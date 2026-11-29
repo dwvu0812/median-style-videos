@@ -1,0 +1,54 @@
+# Video 06 — "One Digit Caught Him: Benford's Law" — long-form 16:9, English
+# Voice: Kokoro bm_fable+bm_lewis blend (deep British male, median F0 ~96 Hz), speed 0.9
+# One beat per line. [cue]word = animation/SFX event on that spoken word.
+# ---------------- HOOK
+This man stole [stole]one point eight million dollars with [checks]twenty-three checks. And he was caught by [single]a single digit. The [first]first digit of every number he wrote. {pause=0.6}
+Not a fingerprint. Not a witness. A [pattern]pattern hiding in almost every list of numbers on Earth. [prices]Prices. [pops]Populations. The lengths of [rivers]rivers. Your [bill]electricity bill. {pause=0.5}
+Almost a [third]third of those numbers start with a one. Fewer than [twenty]one in twenty start with a nine. Nobody [planned]planned this. It just happens. {pause=0.6}
+By the end of this video, you will know [why]why it happens. You will be able to [test]test any list of numbers yourself. And you will see why, if you ever made up numbers, [caught]you would get caught too. {pause=1.0}
+# ---------------- PART 1 — THE PERFECT CRIME
+[arizona]Arizona. A manager in the State Treasurer's office writes a check to a company that [notexist]does not exist. Then [another]another. Then another. [total]Twenty-three in total. {pause=0.5}
+He is careful. Every check stays [under]under one hundred thousand dollars, because above that line, [senior]someone senior has to sign off. {pause=0.5}
+He is clever, too. He does not [repeat]repeat amounts. He does not [round]round them. Amounts like [amount]eighty-nine thousand, twenty-eight dollars and fifty-four cents. Numbers that look [random]random. {pause=0.6}
+And that was [mistake]his mistake. Because the numbers that real life produces are [notrandom]not random. Not even [close]close. {pause=0.6}
+To see it, we need to leave Arizona for a moment, and go back to a [library]library, in [y1881]eighteen eighty-one. {pause=1.0}
+# ---------------- PART 2 — THE DIRTY PAGES
+Before calculators, scientists multiplied big numbers using [book]books of logarithm tables. [thick]Thick books. Page after page of numbers, [sorted]sorted from one to ten. {pause=0.5}
+An astronomer named [newcomb]Simon Newcomb noticed something odd about these books. The first pages were [filthy]filthy. Worn, grey, thumbed to death. The [last]last pages were almost [clean]clean. {pause=0.6}
+The early pages hold numbers starting with [one1]one. The last pages hold numbers starting with [nine1]nine. So people were looking up numbers that start with one [farmore]far, far more often. {pause=0.6}
+Newcomb wrote a short note about it, and the world [ignored]ignored him, for [fiftyseven]fifty-seven years. {pause=0.6}
+Then, in [y1938]nineteen thirty-eight, a physicist at General Electric named [benford]Frank Benford had the same itch. And he did something nobody had done. He [counted]counted. {pause=0.6}
+[n20229]Twenty thousand, two hundred and twenty-nine numbers. From [sources]twenty different sources. The areas of [s1]rivers. City [s2]populations. Physical [s3]constants. Numbers printed in [s4]newspapers. Street [s5]addresses. {pause=0.5}
+Lists that have [nothing]nothing to do with each other. And every one of them [leaned]leaned the same way. {pause=1.0}
+# ---------------- PART 3 — THE SHAPE
+Here is what you would [expect]expect. Nine possible first digits, so each one should show up about [eleven]eleven percent of the time. A [flat]flat line. {pause=0.5}
+Here is what Benford [found]found. One leads with [p1]thirty point one percent. Two, [p2]seventeen point six. Three, [p3]twelve point five. All the way down to [p9]nine. Four point six percent. {pause=0.6}
+The ones beat the nines [sixto1]more than six to one. That shape now carries his name. [law]Benford's Law. {pause=0.6}
+And it is not only messy, real-world data. Take the [fib]Fibonacci numbers. Each one is the [sum]sum of the two before it. Let us count the first digits of the [thousand]first thousand. {pause=0.5}
+[c301]Three hundred and one start with a one. [c45]Forty-five start with a nine. The powers of [pow2]two? Three hundred and one ones. [again]Again. {pause=0.6}
+So why? Why would the universe care [care]what digit a number starts with? {pause=1.0}
+# ---------------- PART 4 — WHY ONES WIN
+Picture something that [grows]grows steadily. Say, [tenpct]ten percent a year. Money in an [account]account. A town. A colony of [bacteria]bacteria. It starts at [start1]one. {pause=0.5}
+To get from one to two, it has to [double]double. At ten percent a year, that takes [sevenyrs]more than seven years. Seven years with a [onefront]one in front. {pause=0.6}
+Now look at the top. To get from [nineten]nine to ten, it only needs [elevenmore]eleven percent more. About [oneyear]one year. Then it [rolls]rolls over to ten, and it is back to a one in front, for [another7]another seven years. {pause=0.6}
+Count the time it spends on each first digit, and you draw [same]the exact same shape. [thirty]Thirty percent on one. [fourpt6]Four point six on nine. {pause=0.6}
+That is the secret. Benford's Law is what [multiplication]multiplication looks like. On a ruler where [timesten]every step means times ten, the gap between one and two takes up [gap30]thirty percent of the space. {pause=1.0}
+# ---------------- PART 5 — THE TWIST
+But here is the part that blew my mind. [units]Change the units. {pause=0.6}
+Take the Fibonacci numbers again, and pretend they are lengths in [metres]metres. Now convert every single one to [feet]feet. Every number [changes]changes. Every first digit gets [shuffled]shuffled. {pause=0.6}
+Count again. [c300]Three hundred ones. [c47]Forty-seven nines. The shape [didnt]did not move. {pause=0.6}
+Prices in [dollars]dollars or yen. Rivers in [miles]miles or kilometres. Benford's Law does not care. In [y1961]nineteen sixty-one, a mathematician named Roger [pinkham]Pinkham showed why. It is the [only]only first-digit pattern that survives [anychange]any change of units. {pause=0.6}
+If nature has a law for first digits, it cannot depend on whether we measure in [feetm]feet or metres. There is only [oneshape]one shape that works. And it is [thisone]this one. {pause=1.0}
+# ---------------- PART 6 — BACK TO ARIZONA
+Now we can go back to our clever thief, and his [his23]twenty-three checks. {pause=0.4}
+Line up the first digits. A [d1]one. A [d2]two. And then. [d7]Seven. Seven. Nine. Eight. Nine. Nine. [d7b]Seven. {pause=0.6}
+Almost every check starts with a [seven]seven, an [eight]eight, or a [nine]nine. Honest numbers would give him [three]about three. {pause=0.6}
+He needed big amounts that stayed under a hundred thousand. So his numbers [piled]piled up just below [line]the line. Exactly where real money almost [never]never piles up. {pause=0.6}
+That is how [forensic]forensic accountants use this today. They do not need a confession. They run the first digits of every [invoice]invoice, every [expense]expense claim, every [tax]tax return. And look for [wrong]the shape that is wrong. {pause=1.0}
+# ---------------- PART 7 — WHEN IT FAILS, AND TRY IT
+One warning, though. Benford's Law is [notmagic]not magic. It fails on numbers with [limits]limits. Adult [heights]heights in metres almost all start with a one. [phone]Phone numbers are assigned. Prices end in [nn]ninety-nine cents because a marketer chose them. {pause=0.6}
+It works on numbers that [grow]grow, that [multiply]multiply, and that spread across [many]many sizes. From [tens]tens, to [thousands]thousands, to [millions]millions. {pause=0.6}
+So try it. Grab your [bank]bank statement, or the populations of the [countries]countries of the world, and [count]count the first digits. You will find the [ones]ones winning. Almost every time. {pause=1.0}
+# ---------------- RECAP
+A man made his numbers look [r1]random. But real numbers are not random. They [r2]multiply. And things that multiply spend most of their lives starting with a [r3]one. {pause=0.7}
+[end23]Twenty-three checks. [end1]One digit. That is [all]all it took.

@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Digit Caught Him — long</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { width:100vw; height:auto; max-height:100vh; aspect-ratio:16/9; display:block; background:#000; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  .halo { paint-order:stroke; stroke:#000; stroke-width:10px; stroke-linejoin:round; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="lens" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff" stop-opacity=".10"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1920" height="1080" fill="#fff" opacity="0"/>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script>
+const { $, mk, set, op, tf, ramp, win, bump, lerp, clamp, ease, C, B } = E;
+const W = 1920, H = 1080, END = E.duration;
+const MINT = "#6FCF97", PERI = "#7E9BFF", CORAL = "#FF6B5E", INK = "#F2F2F2", GREY = "#8A8A8A", CHAR = "#161616", BARC = "#CFCFCF";
+const SFX = (window.SFX = []);
+const sfx = (t, kind, gain = 1) => { if (isFinite(t)) SFX.push({ t: +Math.max(0, t).toFixed(3), kind, gain }); };
+const BENF = [0, ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => Math.log10(1 + 1 / d))];
+const FIB_C = [0, 301, 177, 125, 96, 80, 67, 56, 53, 45];
+const POW_C = [0, 301, 176, 125, 97, 79, 69, 56, 52, 45];
+const FEET_C = [0, 300, 175, 127, 97, 78, 68, 58, 50, 47];
+const AMOUNTS = [89028.54, 1927.48, 92028.28, 79999.99, 99455.74, 74382.10, 91929.73, 89665.59,
+  96499.06, 99551.07, 77641.25, 27902.31, 71206.84, 93622.05, 86851.08, 92363.69, 80968.72,
+  93517.04, 94744.53, 78512.73, 83826.48, 99120.17, 83943.11];
+// order the first digits so the spoken sequence (1, 2, 7, 7, 9, 8, 9, 9, 7 …) matches the screen
+const ORDER = [1, 11, 3, 5, 0, 7, 2, 4, 10, 6, 8, 9, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
+const FIRST = AMOUNTS.map((a) => +String(Math.floor(a))[0]);
+const world = $("world");
+const P = { hook: 0, p1: 4, p2: 9, p3: 16, p4: 22, p5: 27, p6: 32, p7: 37, rc: 40 };
+const partStart = (k) => B[P[k]].start;
+const partEnd = (k) => { const ks = Object.keys(P), i = ks.indexOf(k); return i + 1 < ks.length ? B[P[ks[i + 1]]].start - 0.4 : END; };
+
+// ---------- helpers ----------
+const T = (parent, x, y, text, o = {}) => mk("text", Object.assign({ x, y, text, class: o.serif ? "serif" : "sans", "font-size": o.size || 40,
+  "font-weight": o.w || (o.serif ? 400 : 700), fill: o.fill || INK, "text-anchor": o.anchor || "middle", "letter-spacing": o.ls || 0 },
+  o.italic ? { "font-style": "italic" } : {}, o.halo ? { "paint-order": "stroke", stroke: "#000", "stroke-width": 10 } : {}, o.attrs || {}), parent);
+const G = (parent = world) => mk("g", {}, parent);
+function section(key, fn, din = 0.6, dout = 0.6) {
+  const g = G(); const a = partStart(key) - 0.3, b = partEnd(key) + 0.4;
+  E.on((t) => { const v = win(t, a, b, din, dout); op(g, v); if (v > 0) fn(t, g); });
+  return g;
+}
+function mixHex(a, b, p) {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return "#" + pa.map((v, i) => Math.round(v + (pb[i] - v) * clamp(p)).toString(16).padStart(2, "0")).join("");
+}
+const eyebrows = [];
+function eyebrow(key, text) {
+  const el = T($("fixed"), 120, 104, text, { size: 26, w: 700, fill: GREY, anchor: "start", ls: 6 });
+  const line = mk("line", { x1: 120, x2: 120, y1: 124, y2: 124, stroke: "#3A3A3A", "stroke-width": 2 }, $("fixed"));
+  E.on((t) => { const a = partStart(key), b = partEnd(key); const v = win(t, a - 0.2, b, 0.5, 0.5); op(el, v); op(line, v);
+    set(line, { x2: 120 + 360 * ramp(t, a, a + 1.2, ease.inOut) }); });
+  sfx(partStart(key) - 0.25, "whoosh", 0.5);
+}
+const wordmark = T($("fixed"), 1800, 1040, "one digit — 06", { size: 20, w: 600, fill: "#3A3A3A", anchor: "end", ls: 2 });
+
+// ---------- background digits (always alive) ----------
+const bgD = [];
+{ const r = E.rng(11);
+  for (let i = 0; i < 90; i++) bgD.push({ el: T($("bg"), 0, 0, String(1 + Math.floor(r() * 9)), { serif: true, size: 30, fill: "#fff" }), x: r() * W, y: r() * H, z: 0.3 + r() * 0.9, s: 22 + r() * 46, ph: r() * 6 }); }
+const swells = [["pattern", 1.8], ["notrandom", 2.4], ["units", 1.6]];
+E.on((t) => {
+  let sw = 0; swells.forEach(([c, d]) => (sw = Math.max(sw, win(t, C[c] - 0.1, C[c] + d, 0.3, 1.0))));
+  const zoom = 1 + 0.6 * sw;
+  bgD.forEach((d) => {
+    const x = ((d.x - t * 10 * d.z) % W + W) % W, y = d.y + Math.sin(t * 0.25 + d.ph) * 10;
+    set(d.el, { x: W / 2 + (x - W / 2) * zoom, y: H / 2 + (y - H / 2) * zoom, "font-size": d.s * zoom, opacity: (0.045 + 0.2 * sw) * d.z });
+  });
+});
+
+// ---------- the 23 checks (used in hook, part 1 and part 6) ----------
+function makeCheck(parent, amt, k) {
+  const g = G(parent);
+  const body = mk("rect", { x: -260, y: -115, width: 520, height: 230, rx: 14, fill: CHAR, stroke: "#3A3A3A", "stroke-width": 2 }, g);
+  const det = G(g);
+  T(det, -230, -66, "PAY TO THE ORDER OF", { size: 19, fill: GREY, anchor: "start", ls: 3 });
+  mk("line", { x1: -230, y1: -28, x2: 230, y2: -28, stroke: "#3A3A3A", "stroke-width": 2 }, det);
+  T(det, -230, -40, "Advanced Consulting Svcs.", { serif: true, italic: true, size: 26, fill: "#B8B8B8", anchor: "start" });
+  T(det, 230, -82, "No. " + (1041 + k), { size: 17, w: 400, fill: "#5A5A5A", anchor: "end" });
+  mk("path", { d: "M-225 82 c20 -30 30 10 45 -12 s20 -20 30 4 s25 -6 40 -14", fill: "none", stroke: "#6A6A6A", "stroke-width": 3 }, det);
+  const at = T(det, -75, 72, "", { size: 54, anchor: "start" });
+  mk("tspan", { text: "$" }, at);
+  const first = mk("tspan", { text: String(Math.floor(amt))[0] }, at);
+  mk("tspan", { text: Math.floor(amt).toLocaleString("en-US").slice(1) + "." + amt.toFixed(2).split(".")[1] }, at);
+  return { g, body, det, first, at };
+}
+function poseCheck(c, x, y, s, r, w = 520, h = 230, fill = CHAR, detO = 1, strokeO = 1, o = 1) {
+  set(c.g, { transform: `translate(${x} ${y}) rotate(${r}) scale(${s})`, opacity: o, visibility: o <= 0.001 ? "hidden" : "visible" });
+  set(c.body, { x: -w / 2, y: -h / 2, width: w, height: h, rx: Math.min(14, w / 2), fill, "stroke-opacity": strokeO });
+  op(c.det, detO);
+}
+
+/* =================================== HOOK =================================== */
+const hookChecks = [];
+const HP = { x: 640, y: 600 };
+let digitPos = { x: 640, y: 600 };
+const hook = section("hook", (t) => {
+  // checks fly in, pile, punch-in on the first digit
+  const out = ramp(t, B[1].start - 0.2, B[1].start + 0.5, ease.in);
+  hookChecks.forEach((c) => {
+    const fp = ramp(t, c.land - 0.55, c.land, ease.outExpo), arc = Math.sin(Math.PI * fp) * 90;
+    const x = lerp(c.from.x, c.at.x, fp), y = lerp(c.from.y, c.at.y, fp) - arc + out * 900, r = lerp(c.from.r, c.at.r, fp);
+    const dim = c.top ? 1 : 1 - 0.9 * win(t, C.single - 0.1, C.first + 1.4, 0.3, 0.5);
+    poseCheck(c, x, y, 1.05, r, 520, 230, CHAR, 1, 1, (t < c.land - 0.55 ? 0 : 1) * dim);
+    if (c.top) set(c.first, { fill: t > C.single + 0.15 ? CORAL : INK });
+  });
+  let sum = 0; hookChecks.forEach((c) => (sum += c.amt * ramp(t, c.land - 0.05, c.land + 0.25)));
+  const hv = 1 - ramp(t, B[1].start - 0.2, B[1].start + 0.3);
+  const hide = win(t, C.single - 0.1, C.first + 1.4, 0.25, 0.4);
+  set(hk.counter, { text: E.fmt(Math.floor(sum), "usd") }); op(hk.counter, hv * (1 - hide));
+  op(hk.lbl, hv * (1 - hide) * ramp(t, C.checks - 0.2, C.checks + 0.4));
+  op(hk.title, hv * (1 - hide));
+  // data cards
+  hk.cards.forEach((d, i) => {
+    const t0 = C[d.cue] - 0.2, p = ramp(t, t0, t0 + 0.6, ease.outExpo);
+    const stop = C.third - 0.1;
+    const idx = Math.floor(Math.max(0, Math.min(t, stop) - t0) / 0.12);
+    const val = t >= stop ? d.vals[d.land] : d.vals[idx % d.vals.length];
+    const lead = val[0] === "$" ? 1 : 0;
+    set(d.f, { text: val.slice(0, lead + 1) }); set(d.r, { text: val.slice(lead + 1) });
+    const hot = ramp(t, C.third, C.third + 0.4);
+    set(d.f, { fill: mixHex(INK, MINT, hot) }); set(d.r, { fill: mixHex(INK, "#444444", hot) });
+    const up = ramp(t, C.third - 0.2, C.third + 0.6, ease.inOut);
+    const x = d.x + (1 - p) * 600, y = lerp(470, 300, up);
+    const o = p * (1 - ramp(t, C.why - 0.5, C.why));
+    set(d.g, { transform: `translate(${x} ${y}) scale(${lerp(1, 0.82, up)})`, opacity: o, visibility: o <= 0 ? "hidden" : "visible" });
+  });
+  // preview bins
+  const bv = ramp(t, C.third - 0.1, C.third + 0.4) * (1 - 0.8 * ramp(t, C.why - 0.4, C.why + 0.2));
+  hk.bins.forEach((b) => {
+    const h = BENF[b.d] * 1500 * ramp(t, C.third + b.d * 0.05, C.third + 0.8 + b.d * 0.05, ease.outBack);
+    set(b.r, { y: 960 - h, height: Math.max(0, h), fill: b.d === 1 ? MINT : b.d === 9 && t > C.twenty - 0.1 ? PERI : BARC });
+    op(b.r, bv); op(b.l, bv);
+  });
+  op(hk.base, bv);
+  set(hk.p1, { text: (30.1 * ramp(t, C.third, C.third + 0.9, ease.linear)).toFixed(1) + "%" }); op(hk.p1, bv * ramp(t, C.third, C.third + 0.2));
+  op(hk.p9, bv * ramp(t, C.twenty - 0.1, C.twenty + 0.3));
+  op(hk.nobody, bv * win(t, C.planned - 0.1, C.why - 0.2, 0.4, 0.3));
+  // open loop: three promises
+  hk.chips.forEach((c, i) => {
+    const t0 = C[c.cue] - 0.15, p = ramp(t, t0, t0 + 0.5, ease.outExpo);
+    set(c.g, { transform: `translate(${c.x} ${560 + (1 - p) * 60})`, opacity: p, visibility: p <= 0 ? "hidden" : "visible" });
+  });
+  const lp = ramp(t, C.why, C.caught + 0.6, ease.inOut);
+  set(hk.loopLine, { x2: lerp(420, 1500, lp) }); op(hk.loopLine, ramp(t, C.why - 0.1, C.why + 0.2));
+  set(hk.loopDot, { cx: lerp(420, 1500, lp) }); op(hk.loopDot, ramp(t, C.why - 0.1, C.why + 0.2));
+});
+const hk = {};
+{
+  const r = E.rng(5), land0 = -0.3, land1 = C.checks + 0.9;
+  AMOUNTS.forEach((amt, k) => {
+    const c = makeCheck(hook, amt, k);
+    const ang = r() * Math.PI * 2;
+    Object.assign(c, { amt, top: k === 22, land: land0 + (k * (land1 - land0)) / 22,
+      from: { x: HP.x + Math.cos(ang) * 1500, y: HP.y + Math.sin(ang) * 1100, r: (r() - 0.5) * 120 },
+      at: { x: HP.x + (r() - 0.5) * 110, y: HP.y + (r() - 0.5) * 120, r: k === 22 ? -3 : (r() - 0.5) * 18 } });
+    hookChecks.push(c);
+    sfx(c.land - 0.12, "flick", 0.5);
+  });
+  hk.title = T(hook, 1390, 330, "ONE DIGIT CAUGHT HIM", { size: 46, w: 800, ls: 6 });
+  hk.counter = T(hook, 1390, 500, "", { size: 150, w: 800, fill: MINT, attrs: { filter: "url(#glow)" } });
+  hk.lbl = T(hook, 1390, 570, "STOLEN WITH 23 FAKE CHECKS", { size: 32, w: 600, fill: GREY, ls: 4 });
+  const DATA = [
+    { cue: "prices", label: "PRICES", land: 1, vals: ["$1.29", "$14.99", "$3.49", "$129.00", "$2.75", "$19.99", "$1.05", "$249.00", "$12.40", "$5.25"] },
+    { cue: "pops", label: "POPULATIONS", land: 4, vals: ["8,336,817", "1,603,797", "2,304,580", "142,488", "1,010,026", "3,898,747", "27,040", "673,104"] },
+    { cue: "rivers", label: "RIVER LENGTHS", land: 1, vals: ["6,650 km", "1,243 km", "3,692 km", "2,341 km", "1,060 km", "4,400 km", "571 km", "2,850 km"] },
+    { cue: "bill", label: "ELECTRICITY BILL", land: 0, vals: ["$112.40", "$87.15", "$64.02", "$231.77", "$49.90", "$158.35", "$73.60", "$96.18"] },
+  ];
+  hk.cards = DATA.map((d, i) => {
+    const g = G(hook);
+    mk("rect", { x: -195, y: -100, width: 390, height: 200, rx: 18, fill: "#0E0E0E", stroke: "#2A2A2A", "stroke-width": 2 }, g);
+    T(g, -165, -48, d.label, { size: 22, fill: GREY, anchor: "start", ls: 4 });
+    const vt = T(g, -165, 50, "", { size: 70, anchor: "start" });
+    return Object.assign(d, { g, x: 330 + i * 420, f: mk("tspan", {}, vt), r: mk("tspan", {}, vt) });
+  });
+  hk.base = mk("line", { x1: 560, x2: 1360, y1: 960, y2: 960, stroke: "#5A5A5A", "stroke-width": 3 }, hook);
+  hk.bins = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => {
+    const x = 610 + (d - 1) * 87;
+    return { d, x, r: mk("rect", { x: x - 32, width: 64, rx: 4, fill: BARC }, hook), l: T(hook, x, 1010, String(d), { serif: true, size: 40 }) };
+  });
+  hk.p1 = T(hook, 590, 960 - 0.301 * 1500 - 26, "", { size: 84, w: 800, fill: MINT, anchor: "start", attrs: { filter: "url(#glow)" } });
+  hk.p9 = T(hook, 1306, 960 - 0.046 * 1500 - 24, "4.6%", { size: 54, w: 800, fill: PERI });
+  hk.nobody = T(hook, 1600, 760, "nobody planned this", { serif: true, italic: true, size: 46, fill: GREY });
+  hk.loopLine = mk("line", { x1: 420, x2: 420, y1: 560, y2: 560, stroke: "#3A3A3A", "stroke-width": 4 }, hook);
+  hk.chips = [["why", "WHY IT HAPPENS"], ["test", "TEST ANY LIST"], ["caught", "WHY YOU'D GET CAUGHT"]].map(([cue, label], i) => {
+    const g = G(hook); const x = 420 + i * 540;
+    mk("rect", { x: -230, y: -70, width: 460, height: 140, rx: 70, fill: "#0E0E0E", stroke: i === 2 ? CORAL : MINT, "stroke-width": 4 }, g);
+    T(g, 0, -8, String(i + 1), { serif: true, size: 44, fill: i === 2 ? CORAL : MINT });
+    T(g, 0, 40, label, { size: 28, w: 800, ls: 3 });
+    sfx(C[cue] - 0.15, "pop", 0.6);
+    return { g, cue, x };
+  });
+  hk.loopDot = mk("circle", { cx: 420, cy: 560, r: 12, fill: MINT, filter: "url(#glow)" }, hook);
+  hook.insertBefore(hk.loopLine, hook.firstChild);
+  sfx(C.single - 0.9, "riser", 0.8); sfx(C.single + 0.1, "boom", 0.9);
+  ["prices", "pops", "rivers", "bill"].forEach((c) => sfx(C[c] - 0.2, "whoosh", 0.45));
+  sfx(C.third, "rise", 0.6); sfx(C.twenty, "pop", 0.6);
+}
+
+
+/* hook beat 2: "Not a fingerprint. Not a witness. A pattern…" */
+const wordT = (w, beat) => { const x = E.T.words.find((q) => q.beat === beat && q.w.toLowerCase().startsWith(w)); return x ? x.start : 0; };
+{
+  const tF = wordT("fingerprint", 1), tW = wordT("witness", 1), tP = C.pattern;
+  const mkItem = (x, label) => { const g = G(hook); T(g, 0, 0, label, { size: 84, w: 800, ls: 6 });
+    const st = mk("line", { x1: -260, x2: 260, y1: -28, y2: -28, stroke: CORAL, "stroke-width": 12, "stroke-linecap": "round", pathLength: 100 }, g); return { g, st, x }; };
+  const fi = mkItem(560, "FINGERPRINT"), wi = mkItem(1360, "WITNESS");
+  const pat = T(hook, 960, 600, "a pattern", { serif: true, italic: true, size: 170, fill: MINT, attrs: { filter: "url(#glow)" } });
+  E.on((t) => {
+    [[fi, tF], [wi, tW]].forEach(([it, a]) => { const p = ramp(t, a - 0.1, a + 0.35, ease.outBack), o = p * (1 - ramp(t, tP - 0.3, tP + 0.1));
+      set(it.g, { transform: `translate(${it.x} 560) scale(${p})`, opacity: o, visibility: o <= 0 ? "hidden" : "visible" });
+      E.draw(it.st, ramp(t, a + 0.55, a + 0.85, ease.inOut)); });
+    const pp = win(t, tP - 0.1, C.prices - 0.2, 0.4, 0.3);
+    op(pat, pp); set(pat, { transform: `translate(960 560) scale(${lerp(0.9, 1.08, ramp(t, tP, C.prices, ease.linear))}) translate(-960 -560)` });
+  });
+  sfx(tF - 0.1, "pop", 0.5); sfx(tF + 0.55, "swish", 0.5); sfx(tW - 0.1, "pop", 0.5); sfx(tW + 0.55, "swish", 0.5); sfx(tP, "chime", 0.5);
+}
+/* =================================== PART 1 — THE PERFECT CRIME =================================== */
+eyebrow("p1", "PART 1 · THE PERFECT CRIME");
+const p1c = [];
+const BAR = { x0: 260, x1: 1660, base: 880, top: 330, w: 36 };
+const barX = (k) => BAR.x0 + ((BAR.x1 - BAR.x0 - BAR.w) * k) / 22 + BAR.w / 2;
+const barH = (a) => ((BAR.base - BAR.top) * a) / 100000;
+const gridPos = (k) => ({ x: 900 + (k % 6) * 162, y: 330 + Math.floor(k / 6) * 150 });
+const p1 = section("p1", (t, g) => {
+  // Arizona
+  const az = win(t, C.arizona - 0.3, C.under, 0.5, 0.6);
+  op(q1.az, az); E.draw(q1.azPath, ramp(t, C.arizona - 0.2, C.arizona + 1.6, ease.inOut));
+  op(q1.azStar, ramp(t, C.arizona + 1.0, C.arizona + 1.4)); set(q1.azStar, { r: 9 + 3 * Math.sin(t * 4) });
+  // checks: one appears big, then multiply into a 6×4 grid, then morph into bars
+  const morph0 = C.under - 0.6;
+  const fall = (k) => ramp(t, C.notrandom + 0.05 + (k % 7) * 0.05, C.notrandom + 1.1 + (k % 7) * 0.05, ease.in);
+  p1c.forEach((c, k) => {
+    const appear = k === 0 ? C.notexist - 0.5 : lerp(C.another, C.total, (k - 1) / 21);
+    const ap = ramp(t, appear - 0.1, appear + 0.4, ease.outExpo);
+    const gp = gridPos(k);
+    let x, y, s, w = 520, h = 230, fill = CHAR, detO = 1, strokeO = 1;
+    if (k === 0) { const toGrid = ramp(t, C.another - 0.3, C.another + 0.5, ease.inOut);
+      x = lerp(1280, gp.x, toGrid); y = lerp(540, gp.y, toGrid); s = lerp(1.15, 0.29, toGrid);
+    } else { x = gp.x + (1 - ap) * 300; y = gp.y; s = 0.29 * lerp(1.4, 1, ap); }
+    const p = ramp(t, morph0 + k * 0.015, morph0 + 0.9 + k * 0.015, ease.inOut);
+    const sp = ramp(t, C.random - 0.1, C.random + 0.5, ease.inOut);
+    const bx = lerp(barX(k), barX(q1.shuf[k]), sp), bh = barH(c.amt) * (1 + 0.035 * bump(t, C.under + 0.3 + k * 0.01, 0.5));
+    // in bar space the group scale is 1; interpolate width/height in that space
+    x = lerp(x, bx, p); y = lerp(y, BAR.base - bh / 2, p); s = lerp(s, 1, p);
+    w = lerp(520, BAR.w / s, p); h = lerp(230, bh / s, p);
+    detO = 1 - ramp(t, morph0, morph0 + 0.3); strokeO = 1 - p;
+    fill = mixHex(CHAR, BARC, p);
+    const fl = bump(t, C.mistake + 0.05, 0.7); if (fl > 0.01 && p >= 1) fill = mixHex(BARC, CORAL, fl);
+    const f = fall(k); y += f * 1200;
+    const o = ap * (1 - ramp(t, C.notrandom + 0.7, C.notrandom + 1.3));
+    poseCheck(c, x, y, s, f * (k % 2 ? 60 : -60), w, h, fill, detO, strokeO, o);
+    if (k === 0) op(q1.fake, win(t, C.notexist - 0.05, C.another - 0.2, 0.2, 0.3));
+  });
+  set(q1.count, { text: Math.max(1, Math.round(lerp(1, 23, ramp(t, C.another, C.total + 0.2, ease.linear)))) + " / 23" });
+  op(q1.count, win(t, C.another - 0.2, C.under, 0.3, 0.4));
+  // threshold
+  const lp = ramp(t, C.under - 0.05, C.under + 1.0, ease.inOut), lo = 1 - ramp(t, C.notrandom - 0.3, C.notrandom + 0.3);
+  set(q1.thr, { x2: 200 + 1520 * lp }); op(q1.thr, lo * (lp > 0 ? 1 : 0));
+  op(q1.thrL, lo * ramp(t, C.under + 0.5, C.under + 1.0)); op(q1.thrS, lo * ramp(t, C.senior - 0.1, C.senior + 0.4));
+  // scanner
+  const S0 = C.senior + 1.4, S1 = C.random - 0.3, so = win(t, S0, S1, 0.3, 0.3);
+  op(q1.scan, so);
+  if (so > 0) { const k = Math.floor(clamp((t - S0) / (S1 - S0)) * 22.999), c = p1c[k], bh = barH(c.amt);
+    set(q1.scanR, { x: barX(k) - BAR.w / 2 - 8, y: BAR.base - bh - 8, height: bh + 16 });
+    set(q1.scanT, { x: clamp(barX(k), 300, 1620), y: BAR.base - bh - 28, text: E.fmt(c.amt, "usd") }); }
+  // checklist
+  q1.checks.forEach((c) => {
+    const p = ramp(t, C[c.cue] - 0.1, C[c.cue] + 0.3, ease.outBack);
+    const bad = ramp(t, C.mistake, C.mistake + 0.4);
+    set(c.g, { transform: `translate(${c.x} ${c.y}) scale(${p})`, opacity: p * lo, visibility: p <= 0 ? "hidden" : "visible" });
+    set(c.mark, { text: bad > 0.5 ? "✗" : "✓", fill: mixHex(MINT, CORAL, bad) });
+  });
+  op(q1.amt, win(t, C.amount - 0.1, C.random + 0.2, 0.3, 0.4));
+  // digits under bars
+  q1.dl.forEach((el, k) => {
+    const sp = ramp(t, C.random - 0.1, C.random + 0.5, ease.inOut);
+    const o = win(t, C.under + 0.6 + k * 0.02, C.notrandom + 0.4, 0.3, 0.3);
+    const hot = ramp(t, C.mistake, C.mistake + 0.4);
+    set(el, { x: lerp(barX(k), barX(q1.shuf[k]), sp), opacity: o, fill: FIRST[k] >= 7 ? mixHex(GREY, CORAL, hot) : GREY });
+  });
+  op(q1.illus, win(t, C.notexist, C.notrandom, 0.4, 0.3));
+  // year roll-back
+  const yp = ramp(t, C.library - 0.2, C.y1881 + 0.4, ease.inOut);
+  set(q1.year, { text: String(Math.round(lerp(2026, 1881, yp))) }); op(q1.year, win(t, C.library - 0.3, partEnd("p1") + 0.3, 0.3, 0.5));
+  E.blur(q1.year, 6 * bump(t, C.library - 0.2, 1.0 + C.y1881 - C.library));
+});
+const q1 = {};
+{
+  q1.az = G(p1);
+  q1.azPath = mk("path", { d: "M300 230 L640 230 L640 640 L480 640 L310 560 L322 505 L298 450 L318 380 L292 300 Z", fill: "none", stroke: INK, "stroke-width": 4, "stroke-linejoin": "round", pathLength: 100 }, q1.az);
+  q1.azStar = mk("circle", { cx: 470, cy: 470, r: 9, fill: MINT, filter: "url(#glow)" }, q1.az);
+  T(q1.az, 470, 700, "ARIZONA", { size: 34, w: 800, ls: 8 });
+  T(q1.az, 470, 510, "State Treasurer's office", { serif: true, italic: true, size: 26, fill: GREY });
+  AMOUNTS.forEach((a, k) => p1c.push(Object.assign(makeCheck(p1, a, k), { amt: a })));
+  q1.fake = G(p1);
+  mk("rect", { x: 1040, y: 360, width: 480, height: 64, rx: 8, fill: "none", stroke: CORAL, "stroke-width": 4, "stroke-dasharray": "14 9" }, q1.fake);
+  T(q1.fake, 1280, 344, "THIS COMPANY DOES NOT EXIST", { size: 26, w: 800, fill: CORAL, ls: 3 });
+  q1.count = T(p1, 1335, 960, "", { size: 64, w: 800, fill: INK });
+  q1.thr = mk("line", { x1: 200, x2: 200, y1: BAR.top, y2: BAR.top, stroke: CORAL, "stroke-width": 5, "stroke-dasharray": "22 14" }, p1);
+  q1.thrL = T(p1, 1720, BAR.top - 22, "$100,000", { size: 56, w: 800, fill: CORAL, anchor: "end" });
+  q1.thrS = T(p1, 200, BAR.top - 26, "above this line: a senior official signs off", { size: 30, w: 600, fill: GREY, anchor: "start" });
+  q1.shuf = (() => { const r = E.rng(3), a = [...Array(23).keys()]; for (let i = 22; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; })();
+  q1.scan = G(p1);
+  q1.scanR = mk("rect", { width: BAR.w + 16, rx: 8, fill: MINT, opacity: 0.22 }, q1.scan);
+  q1.scanT = T(q1.scan, 0, 0, "", { size: 40, w: 800, fill: MINT, halo: true });
+  q1.checks = [["repeat", "no repeated amounts"], ["round", "no round numbers"], ["random", "looks random"]].map(([cue, label], i) => {
+    const g = G(p1); const y = 190 + i * 0;
+    const mark = T(g, -560 + i * 0, 0, "✓", { size: 40, w: 800, anchor: "start" });
+    T(g, -510, 0, label, { size: 32, w: 600, anchor: "start" });
+    return { g, mark, cue, x: 760, y: 168 + i * 46 };
+  });
+  q1.checks.forEach((c) => { c.g.setAttribute("transform", `translate(${c.x} ${c.y})`); });
+  q1.amt = T(p1, 1720, 235, "$89,028.54", { size: 76, w: 800, fill: INK, anchor: "end" });
+  q1.dl = FIRST.map((d) => T(p1, 0, BAR.base + 44, String(d), { size: 30, w: 800, fill: GREY }));
+  q1.illus = T(p1, 960, 1030, "AMOUNTS ILLUSTRATIVE · CASE TOTAL $1,878,687 IN 23 CHECKS", { size: 18, w: 600, fill: "#555", ls: 2 });
+  q1.year = T(p1, 960, 640, "", { serif: true, size: 300, fill: INK });
+  sfx(C.arizona, "swish", 0.5); sfx(C.notexist, "stamp", 0.6);
+  for (let k = 1; k < 23; k++) sfx(lerp(C.another, C.total, (k - 1) / 21), "flick", 0.35);
+  sfx(C.under - 0.6, "whoosh", 0.6); sfx(C.under, "swish", 0.6);
+  ["repeat", "round", "random"].forEach((c) => sfx(C[c], "pop", 0.5));
+  sfx(C.random, "shuffle", 0.7); sfx(C.mistake, "hit", 0.7); sfx(C.notrandom, "fall", 0.9);
+  for (let i = 0; i < 18; i++) sfx(lerp(C.library - 0.2, C.y1881 + 0.4, i / 17), "tick", 0.3);
+  sfx(C.y1881 + 0.4, "boom", 0.5);
+}
+
+/* =================================== PART 2 — THE DIRTY PAGES =================================== */
+eyebrow("p2", "PART 2 · THE DIRTY PAGES");
+const EDGE = { x0: 330, x1: 1590, y0: 470, y1: 620 };
+const secX = (d) => EDGE.x0 + ((EDGE.x1 - EDGE.x0) * (d - 1)) / 9;
+const p2 = section("p2", (t) => {
+  // open book
+  const bk = win(t, partStart("p2") - 0.1, C.newcomb - 0.2, 0.5, 0.5);
+  op(q2.book, bk); set(q2.book, { transform: `translate(960 560) rotate(${lerp(-3, 2, ramp(t, C.book - 0.3, C.newcomb, ease.inOut))}) scale(${lerp(0.85, 1.08, ramp(t, partStart("p2") - 0.1, C.newcomb, ease.inOut))})` });
+  const scroll = (t - C.book) * 70;
+  q2.rows.forEach((r, i) => { const y = ((i * 34 - scroll) % (q2.rows.length * 34) + q2.rows.length * 34) % (q2.rows.length * 34);
+    set(r.el, { y: -250 + y, opacity: y < 20 || y > 480 ? 0 : 1 }); });
+  op(q2.tabs, ramp(t, C.sorted - 0.1, C.sorted + 0.5));
+  // fore-edge
+  const ev = win(t, C.newcomb - 0.4, C.ignored + 0.4, 0.5, 0.6) * 1 + 0;
+  op(q2.edge, ev);
+  const dirt = ramp(t, C.filthy - 0.1, C.filthy + 1.6, ease.out);
+  q2.grime.forEach((gm) => set(gm.el, { opacity: gm.o * dirt }));
+  q2.prints.forEach((pr, i) => set(pr, { opacity: 0.16 * ramp(t, C.filthy + 0.4 + i * 0.25, C.filthy + 0.9 + i * 0.25) }));
+  op(q2.cleanLbl, win(t, C.clean - 0.1, C.one1, 0.3, 0.3));
+  op(q2.dirtyLbl, win(t, C.filthy, C.one1, 0.3, 0.3));
+  q2.secL.forEach((el, i) => op(el, ramp(t, C.newcomb + 0.2 + i * 0.06, C.newcomb + 0.6 + i * 0.06)));
+  set(q2.secL[0], { fill: t > C.one1 ? MINT : INK, "font-size": t > C.one1 ? 58 : 44 });
+  set(q2.secL[8], { fill: t > C.nine1 ? PERI : INK, "font-size": t > C.nine1 ? 58 : 44 });
+  // dirt becomes bars
+  const bp = ramp(t, C.farmore - 0.1, C.farmore + 1.2, ease.outBack);
+  q2.bars.forEach((b, i) => { const h = BENF[i + 1] * 900 * bp; set(b, { y: EDGE.y0 - 20 - h, height: Math.max(0, h) }); });
+  op(q2.newcomb, win(t, C.newcomb - 0.1, C.ignored + 0.3, 0.4, 0.5));
+  // timeline 1881 → 1938
+  const tv = win(t, C.ignored - 0.4, partEnd("p2") - 3, 0.4, 0.6);
+  op(q2.tl, tv);
+  const tp = ramp(t, C.ignored, C.y1938 + 0.3, ease.inOut);
+  set(q2.tlLine, { x2: lerp(360, 1560, tp) });
+  set(q2.tlDot, { cx: lerp(360, 1560, tp) });
+  set(q2.tlYrs, { text: Math.round(57 * ramp(t, C.fiftyseven - 0.2, C.fiftyseven + 1.6, ease.linear)) + " YEARS" });
+  op(q2.tlYrs, ramp(t, C.fiftyseven - 0.2, C.fiftyseven + 0.1));
+  op(q2.y38, ramp(t, C.y1938 - 0.1, C.y1938 + 0.3));
+  op(q2.benford, win(t, C.benford - 0.1, C.n20229 + 1.2, 0.4, 0.4));
+  // count of numbers + 20 sources
+  const cv = win(t, C.counted - 0.3, partEnd("p2") + 0.4, 0.4, 0.6);
+  op(q2.cnt, cv * (1 - ramp(t, C.leaned + 0.2, C.leaned + 1.0)));
+  set(q2.cntT, { text: E.fmt(20229 * ramp(t, C.n20229 - 0.2, C.n20229 + 2.6, ease.linear), "int") });
+  const merge = ramp(t, C.leaned - 0.1, C.leaned + 1.3, ease.inOut);
+  q2.chips.forEach((c, i) => {
+    const p = ramp(t, C.sources + i * 0.09, C.sources + 0.4 + i * 0.09, ease.outBack);
+    const hot = c.cue ? ramp(t, C[c.cue] - 0.1, C[c.cue] + 0.3) : 0;
+    const spark = ramp(t, C.nothing + i * 0.05, C.nothing + 0.6 + i * 0.05);
+    const x = lerp(c.x, 960, merge), y = lerp(c.y, 640, merge), s = lerp(1, 3.4, merge);
+    set(c.g, { transform: `translate(${x} ${y}) scale(${p * s})`, opacity: p * (1 - 0.85 * merge) * cv, visibility: p <= 0 ? "hidden" : "visible" });
+    set(c.box, { stroke: mixHex("#2A2A2A", MINT, hot) }); set(c.lbl, { fill: mixHex(GREY, INK, hot), opacity: 1 - merge });
+    c.sp.forEach((b, d) => { const h = c.h[d] * spark; set(b, { y: 34 - h, height: h }); });
+  });
+  op(q2.merged, merge * cv);
+  q2.mbars.forEach((b, d) => { const h = BENF[d + 1] * 1100 * merge; set(b, { y: 900 - h, height: h }); });
+});
+const q2 = {};
+{
+  // book
+  q2.book = G(p2);
+  mk("rect", { x: -560, y: -340, width: 1120, height: 680, rx: 10, fill: "#0E0E0E", stroke: "#3A3A3A", "stroke-width": 3 }, q2.book);
+  mk("line", { x1: 0, x2: 0, y1: -340, y2: 340, stroke: "#3A3A3A", "stroke-width": 3 }, q2.book);
+  T(q2.book, -280, -280, "LOGARITHMS", { size: 26, w: 700, fill: GREY, ls: 8 });
+  T(q2.book, 280, -280, "LOGARITHMS", { size: 26, w: 700, fill: GREY, ls: 8 });
+  const clip = mk("clipPath", { id: "pageclip" }, $("svg").querySelector("defs"));
+  mk("rect", { x: -540, y: -250, width: 1080, height: 520 }, clip);
+  const rowsG = mk("g", { "clip-path": "url(#pageclip)" }, q2.book);
+  q2.rows = [];
+  for (let i = 0; i < 16; i++) {
+    const n = 1 + i * 0.07;
+    const txt = (m) => m.toFixed(2) + "   " + Math.log10(m).toFixed(4);
+    q2.rows.push({ el: T(rowsG, -280, 0, txt(n) + "      " + txt(n + 0.01), { serif: true, size: 26, fill: "#9A9A9A" }) });
+    q2.rows.push({ el: T(rowsG, 280, 0, txt(n + 0.035) + "      " + txt(n + 0.045), { serif: true, size: 26, fill: "#9A9A9A" }) });
+  }
+  q2.tabs = G(q2.book);
+  for (let d = 1; d <= 9; d++) { mk("rect", { x: 560, y: -330 + (d - 1) * 74, width: 46, height: 66, rx: 6, fill: "#1A1A1A", stroke: "#3A3A3A" }, q2.tabs);
+    T(q2.tabs, 583, -287 + (d - 1) * 74, String(d), { serif: true, size: 32 }); }
+  // fore-edge with grime
+  q2.edge = G(p2);
+  mk("rect", { x: EDGE.x0, y: EDGE.y0, width: EDGE.x1 - EDGE.x0, height: EDGE.y1 - EDGE.y0, fill: "#E8E2D4", rx: 4 }, q2.edge);
+  for (let i = 0; i < 120; i++) mk("line", { x1: EDGE.x0 + (i + 0.5) * 10.5, x2: EDGE.x0 + (i + 0.5) * 10.5, y1: EDGE.y0, y2: EDGE.y1, stroke: "#CFC8B8", "stroke-width": 1 }, q2.edge);
+  q2.grime = [];
+  { const r = E.rng(9);
+    for (let i = 0; i < 420; i++) { const x = EDGE.x0 + r() * (EDGE.x1 - EDGE.x0); const d = 1 + Math.floor((9 * (x - EDGE.x0)) / (EDGE.x1 - EDGE.x0));
+      const o = clamp((BENF[d] / BENF[1]) * (0.5 + r() * 0.6)) * 0.85;
+      q2.grime.push({ o, el: mk("rect", { x, y: EDGE.y0 + r() * 30, width: 1.5 + r() * 5, height: (EDGE.y1 - EDGE.y0) - r() * 60, fill: "#2B2620", opacity: 0 }, q2.edge) }); } }
+  q2.prints = [[470, 520, 40], [560, 575, 34], [420, 590, 30], [650, 510, 28]].map(([x, y, r]) => mk("ellipse", { cx: x, cy: y, rx: r, ry: r * 1.3, fill: "#1A1712", opacity: 0 }, q2.edge));
+  q2.secL = []; for (let d = 1; d <= 9; d++) { mk("line", { x1: secX(d), x2: secX(d), y1: EDGE.y1, y2: EDGE.y1 + 18, stroke: GREY, "stroke-width": 2 }, q2.edge);
+    q2.secL.push(T(q2.edge, secX(d) + (EDGE.x1 - EDGE.x0) / 18, EDGE.y1 + 70, String(d), { serif: true, size: 44 })); }
+  q2.dirtyLbl = T(q2.edge, 520, EDGE.y0 - 40, "worn, grey, thumbed to death", { serif: true, italic: true, size: 36, fill: GREY });
+  q2.cleanLbl = T(q2.edge, 1420, EDGE.y0 - 40, "almost clean", { serif: true, italic: true, size: 36, fill: GREY });
+  q2.bars = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => mk("rect", { x: secX(d) + 30, width: (EDGE.x1 - EDGE.x0) / 9 - 60, rx: 4, fill: d === 1 ? MINT : d === 9 ? PERI : BARC }, q2.edge));
+  q2.newcomb = T(p2, 960, 230, "SIMON NEWCOMB · ASTRONOMER · 1881", { size: 34, w: 800, ls: 5 });
+  // timeline
+  q2.tl = G(p2);
+  mk("line", { x1: 360, x2: 1560, y1: 860, y2: 860, stroke: "#2A2A2A", "stroke-width": 6 }, q2.tl);
+  q2.tlLine = mk("line", { x1: 360, x2: 360, y1: 860, y2: 860, stroke: GREY, "stroke-width": 6 }, q2.tl);
+  q2.tlDot = mk("circle", { cx: 360, cy: 860, r: 14, fill: MINT, filter: "url(#glow)" }, q2.tl);
+  T(q2.tl, 360, 920, "1881", { serif: true, size: 48 });
+  q2.y38 = T(q2.tl, 1560, 920, "1938", { serif: true, size: 48, fill: MINT });
+  q2.tlYrs = T(q2.tl, 960, 830, "", { size: 40, w: 800, fill: GREY, ls: 4 });
+  q2.benford = T(p2, 960, 300, "FRANK BENFORD · PHYSICIST · GENERAL ELECTRIC", { size: 34, w: 800, ls: 5, fill: MINT });
+  // count + chips
+  q2.cnt = G(p2);
+  q2.cntT = T(q2.cnt, 960, 420, "", { size: 130, w: 800, fill: INK });
+  T(q2.cnt, 960, 470, "NUMBERS COUNTED BY HAND", { size: 26, w: 700, fill: GREY, ls: 5 });
+  const SRC = [["River areas", "s1"], ["Populations", "s2"], ["Physical constants", "s3"], ["Newspaper numbers", "s4"], ["Street addresses", "s5"],
+    ["Specific heats", 0], ["Pressures", 0], ["Molecular weights", 0], ["Atomic weights", 0], ["Drainage rates", 0], ["Death rates", 0], ["Cost data", 0],
+    ["X-ray voltages", 0], ["Baseball stats", 0], ["Reader's Digest", 0], ["Horsepower lost", 0], ["Engineering design", 0], ["Black-body data", 0], ["Powers & roots", 0], ["Factorials", 0]];
+  const r = E.rng(17);
+  q2.chips = SRC.map(([label, cue], i) => {
+    const g = G(p2); const x = 300 + (i % 5) * 330, y = 600 + Math.floor(i / 5) * 105;
+    const box = mk("rect", { x: -150, y: -42, width: 300, height: 84, rx: 12, fill: "#0E0E0E", stroke: "#2A2A2A", "stroke-width": 3 }, g);
+    const lbl = T(g, -132, 8, label, { size: 22, w: 700, fill: GREY, anchor: "start" });
+    const sp = [], h = [];
+    for (let d = 1; d <= 9; d++) { h.push(Math.max(2, BENF[d] * 100 * (0.75 + r() * 0.5))); sp.push(mk("rect", { x: 70 + (d - 1) * 8, width: 6, y: 34, height: 0, fill: d === 1 ? MINT : BARC }, g)); }
+    g.querySelectorAll("rect").forEach((el, j) => { if (j > 0) el.setAttribute("transform", "translate(0 -10)"); });
+    return { g, box, lbl, sp, h, x, y, cue };
+  });
+  q2.merged = G(p2);
+  mk("line", { x1: 560, x2: 1360, y1: 900, y2: 900, stroke: "#5A5A5A", "stroke-width": 3 }, q2.merged);
+  q2.mbars = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => mk("rect", { x: 610 + (d - 1) * 87 - 32, width: 64, rx: 4, fill: d === 1 ? MINT : BARC }, q2.merged));
+  sfx(C.book, "whoosh", 0.5); sfx(C.sorted, "flick", 0.5); sfx(C.newcomb - 0.3, "whoosh", 0.5);
+  sfx(C.filthy, "hit", 0.5); sfx(C.farmore, "rise", 0.6); sfx(C.ignored, "swish", 0.5);
+  sfx(C.y1938, "ping", 0.6); sfx(C.counted, "pop", 0.5);
+  for (let i = 0; i < 26; i++) sfx(C.n20229 - 0.2 + i * 0.1, "tick", 0.3);
+  for (let i = 0; i < 20; i += 2) sfx(C.sources + i * 0.09, "pop", 0.35);
+  sfx(C.leaned - 0.1, "whoosh", 0.7);
+}
+
+/* =================================== PART 3 — THE SHAPE =================================== */
+eyebrow("p3", "PART 3 · THE SHAPE");
+const BIN = { base: 900, x: (d) => 420 + (d - 1) * 135, w: 96, unit: 1700 };
+const p3 = section("p3", (t) => {
+  const guess = ramp(t, C.expect + 0.6, C.expect + 1.3, ease.outBack) * (1 - 0.6 * ramp(t, C.found, C.found + 0.5));
+  const counting = ramp(t, C.fib - 0.3, C.fib + 0.4);                 // switch to Fibonacci count mode
+  const why = ramp(t, C.care - 0.6, C.care + 0.2);
+  q3.bins.forEach((b) => {
+    const d = b.d;
+    const gh = 0.1111 * BIN.unit * guess;
+    set(b.g, { y: BIN.base - gh, height: gh, opacity: guess > 0 ? 1 - counting : 0 });
+    const cue = d === 1 ? C.p1 : d === 2 ? C.p2 : d === 3 ? C.p3 : lerp(C.p3 + 0.9, C.p9 - 0.1, (d - 4) / 5);
+    const rp = ramp(t, cue - 0.1, cue + 0.6, ease.outBack);
+    let h = BENF[d] * BIN.unit * rp;
+    // counting mode: bars = live counts
+    const fibp = ramp(t, C.thousand + 0.2, C.c301 - 0.2, ease.linear), powp = ramp(t, C.pow2 + 0.2, C.again - 0.1, ease.linear);
+    const cnt = t < C.pow2 ? FIB_C[d] * fibp : lerp(FIB_C[d], POW_C[d], powp);
+    const ch = (cnt / 1000) * BIN.unit;
+    h = lerp(h, ch, counting);
+    const fill = d === 1 && t > C.p1 - 0.1 ? MINT : d === 9 && t > C.p9 - 0.1 ? PERI : BARC;
+    set(b.r, { y: BIN.base - h, height: Math.max(0, h), fill, opacity: 1 - 0.75 * why });
+    set(b.pct, { y: BIN.base - h - 20, text: counting > 0.5 ? String(Math.round(cnt)) : (BENF[d] * 100).toFixed(1) + "%",
+      opacity: (counting > 0.5 ? ramp(t, C.thousand, C.thousand + 0.3) : rp) * (1 - why),
+      fill: (d === 1 && t > C.c301 - 0.1) ? MINT : (d === 9 && t > C.c45 - 0.1) ? PERI : GREY,
+      "font-size": (d === 1 && t > C.c301 - 0.1) || (d === 9 && t > C.c45 - 0.1) ? 50 : 30 });
+    op(b.l, 1 - 0.75 * why);
+  });
+  op(q3.base, 1 - 0.75 * why);
+  op(q3.gLbl, win(t, C.eleven - 0.1, C.found + 0.3, 0.3, 0.3));
+  E.draw(q3.flat, ramp(t, C.flat - 0.1, C.flat + 0.8, ease.inOut)); op(q3.flat, 1 - ramp(t, C.found, C.found + 0.4));
+  // 6.5× bracket
+  op(q3.br, win(t, C.sixto1 - 0.1, C.fib - 0.3, 0.3, 0.4)); E.draw(q3.brPath, ramp(t, C.sixto1 - 0.1, C.sixto1 + 0.7, ease.inOut));
+  const lp = ramp(t, C.law - 0.2, C.law + 1.0);
+  op(q3.law, lp * (1 - ramp(t, C.fib - 0.4, C.fib))); set(q3.law, { "letter-spacing": lerp(20, 0, lp) }); E.blur(q3.law, (1 - lp) * 10);
+  op(q3.form, ramp(t, C.law + 0.6, C.law + 1.2) * (1 - ramp(t, C.fib - 0.4, C.fib)));
+  // Fibonacci ticker
+  const tv = win(t, C.fib - 0.2, C.care - 0.4, 0.4, 0.4);
+  op(q3.tick, tv);
+  const usePow = t > C.pow2 - 0.1;
+  const seq = usePow ? q3.pow : q3.fib;
+  const shift = (t - (usePow ? C.pow2 : C.fib)) * (usePow ? 12 : 3.2) + (usePow ? 0 : 0);
+  const i0 = Math.floor(Math.max(0, shift));
+  q3.tickEls.forEach((el, j) => {
+    const idx = i0 + j; const v = seq[Math.min(idx, seq.length - 1)];
+    const s = v.length > 9 ? v.slice(0, 8) + "…" : v;
+    set(el.f, { text: s[0] }); set(el.r, { text: s.slice(1) });
+    set(el.t, { x: 200 + j * 280 - (shift - i0) * 280 });
+  });
+  set(q3.tickLbl, { text: usePow ? "POWERS OF TWO  2ⁿ" : "FIBONACCI  1, 1, 2, 3, 5, 8, 13 …" });
+  // particles: first digits drop into the bins while counting
+  q3.parts.forEach((q) => {
+    const tt = usePow ? q.t0 - C.thousand + C.pow2 : q.t0;
+    const p = ramp(t, tt, tt + 0.5, ease.in);
+    set(q.el, { x: lerp(q.sx, BIN.x(q.d), p), y: lerp(250, BIN.base - 40, p), opacity: p > 0 && p < 1 ? 1 : 0 });
+  });
+  const wp = win(t, C.care - 0.6, partEnd("p3") + 0.3, 0.4, 0.4);
+  op(q3.why, wp); E.blur(q3.why, (1 - ramp(t, C.care - 0.6, C.care)) * 12);
+  set(q3.why, { transform: `translate(960 560) scale(${lerp(0.92, 1.1, ramp(t, C.care - 0.6, partEnd("p3"), ease.linear))}) translate(-960 -560)` });
+});
+const q3 = {};
+{
+  q3.base = mk("line", { x1: 330, x2: 1590, y1: BIN.base, y2: BIN.base, stroke: "#5A5A5A", "stroke-width": 3 }, p3);
+  q3.bins = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => ({ d,
+    g: mk("rect", { x: BIN.x(d) - BIN.w / 2, width: BIN.w, fill: "none", stroke: GREY, "stroke-width": 3, "stroke-dasharray": "10 8" }, p3),
+    r: mk("rect", { x: BIN.x(d) - BIN.w / 2, width: BIN.w, rx: 5, fill: BARC }, p3),
+    pct: T(p3, BIN.x(d), 0, "", { size: 30, w: 800, fill: GREY }),
+    l: T(p3, BIN.x(d), BIN.base + 60, String(d), { serif: true, size: 52 }) }));
+  q3.gLbl = T(p3, 1590, BIN.base - 0.1111 * BIN.unit - 30, "YOUR GUESS · 11.1% EACH", { size: 30, w: 800, fill: GREY, anchor: "end", ls: 3 });
+  q3.flat = mk("line", { x1: 330, x2: 1590, y1: BIN.base - 0.1111 * BIN.unit, y2: BIN.base - 0.1111 * BIN.unit, stroke: GREY, "stroke-width": 3, "stroke-dasharray": "4 8", pathLength: 100 }, p3);
+  q3.br = G(p3);
+  const y1 = BIN.base - BENF[1] * BIN.unit, y9 = BIN.base - BENF[9] * BIN.unit;
+  q3.brPath = mk("path", { d: `M${BIN.x(1) + 60} ${y1} H${BIN.x(9) + 70} V${y9 - 12}`, fill: "none", stroke: INK, "stroke-width": 3, "stroke-dasharray": "8 8", pathLength: 100 }, q3.br);
+  T(q3.br, BIN.x(7), y1 - 26, "6.5 ×", { size: 70, w: 800, fill: INK });
+  q3.law = T(p3, 1180, 215, "Benford’s Law", { serif: true, size: 96, attrs: { stroke: INK, "stroke-width": 1.2 } });
+  q3.form = T(p3, 1180, 285, "P(d) = log₁₀(1 + 1/d)", { serif: true, italic: true, size: 54, fill: GREY });
+  // sequences
+  const F = [1n, 1n]; while (F.length < 1000) F.push(F[F.length - 1] + F[F.length - 2]);
+  q3.fib = F.map(String); q3.pow = []; for (let k = 1n; k <= 1000n; k++) q3.pow.push((2n ** k).toString());
+  q3.tick = G(p3);
+  q3.tickLbl = T(q3.tick, 960, 170, "", { size: 26, w: 700, fill: GREY, ls: 5 });
+  q3.tickEls = [];
+  for (let j = 0; j < 8; j++) { const tEl = T(q3.tick, 0, 260, "", { serif: true, size: 46 }); q3.tickEls.push({ t: tEl, f: mk("tspan", { fill: MINT }, tEl), r: mk("tspan", {}, tEl) }); }
+  q3.parts = [];
+  { const r = E.rng(31);
+    for (let i = 0; i < 70; i++) { let u = r(), d = 1; while (d < 9 && u > BENF[d]) { u -= BENF[d]; d++; }
+      q3.parts.push({ d, sx: 260 + r() * 1400, t0: lerp(C.thousand + 0.2, C.c301 - 0.6, i / 69), el: T(p3, 0, 0, String(d), { serif: true, size: 40, fill: MINT }) }); } }
+  q3.why = T(p3, 960, 640, "Why?", { serif: true, italic: true, size: 300 });
+  sfx(C.expect + 0.6, "pop", 0.5); sfx(C.flat, "swish", 0.4);
+  ["p1", "p2", "p3"].forEach((c) => sfx(C[c], "pop", 0.6)); sfx(C.p9, "ping", 0.5);
+  sfx(C.sixto1, "swish", 0.5); sfx(C.law, "chime", 0.8);
+  for (let i = 0; i < 70; i += 3) sfx(lerp(C.thousand + 0.7, C.c301 - 0.1, i / 69), "tick", 0.3);
+  sfx(C.c301, "pop", 0.6); sfx(C.c45, "pop", 0.5);
+  for (let i = 0; i < 14; i++) sfx(lerp(C.pow2 + 0.2, C.again - 0.1, i / 13), "tick", 0.25);
+  sfx(C.again, "ping", 0.5); sfx(C.care - 0.6, "riser", 0.6); sfx(C.care - 0.6 + 1.0, "boom", 0.45);
+}
+
+/* =================================== PART 4 — WHY ONES WIN =================================== */
+eyebrow("p4", "PART 4 · WHY THE ONES WIN");
+const RUL = { x0: 300, x1: 1620, y: 790 };
+const linX = (v) => RUL.x0 + ((RUL.x1 - RUL.x0) * (v - 1)) / 9;
+const logX = (v) => RUL.x0 + (RUL.x1 - RUL.x0) * Math.log10(v);
+const YR = Math.log(10) / Math.log(1.1);                  // 24.16 years from 1 to 10 at 10%/year
+// year as a function of time: steady until 9, a held beat across 9→10, then a fast second pass (10→100)
+function yearAt(t) {
+  const a = C.start1 + 0.2, b = C.nineten - 0.3, y9 = Math.log(9) / Math.log(1.1);
+  if (t < a) return 0;
+  if (t < b) return (y9 * (t - a)) / (b - a);
+  if (t < C.rolls) return lerp(y9, YR, ramp(t, C.oneyear - 0.3, C.rolls, ease.inOut));
+  return YR + YR * ramp(t, C.rolls, C.another7 + 1.2, ease.linear);
+}
+const p4 = section("p4", (t) => {
+  const yr = yearAt(t), pass2 = yr > YR;
+  const v = Math.pow(1.1, pass2 ? yr - YR : yr);          // value within the current decade, 1..10
+  const toLog = ramp(t, C.multiplication - 0.2, C.multiplication + 1.6, ease.inOut);
+  const X = (u) => lerp(linX(u), logX(u), toLog);
+  set(q4.line, { x2: lerp(RUL.x0, RUL.x1, ramp(t, partStart("p4") - 0.2, partStart("p4") + 0.9, ease.inOut)) });
+  q4.ticks.forEach((tk) => {
+    const x = X(tk.v), o = ramp(t, partStart("p4") + tk.v * 0.07, partStart("p4") + 0.4 + tk.v * 0.07);
+    set(tk.l, { x1: x, x2: x }); set(tk.t, { x, text: String(pass2 && t < C.same ? tk.v * 10 : tk.v) }); op(tk.l, o); op(tk.t, o);
+  });
+  // dot + readouts
+  const live = ramp(t, C.start1 - 0.3, C.start1);
+  set(q4.dot, { cx: X(v), opacity: live * (1 - ramp(t, C.same, C.same + 0.5)) });
+  set(q4.trail, { x2: X(v), opacity: 0.5 * live * (1 - ramp(t, C.same, C.same + 0.5)) });
+  set(q4.money, { text: "$" + (pass2 ? (v * 10).toFixed(2) : v.toFixed(2)) }); op(q4.money, live * (1 - ramp(t, C.same - 0.3, C.same)));
+  set(q4.year, { text: "YEAR " + yr.toFixed(1) }); op(q4.year, live * (1 - ramp(t, C.same - 0.3, C.same)));
+  q4.chips.forEach((c) => op(c.el, win(t, C[c.cue] - 0.1, C.start1 + 0.8, 0.3, 0.4)));
+  op(q4.rate, win(t, C.tenpct - 0.1, C.same, 0.3, 0.4));
+  // time-spent bars (years in each first digit), both passes add up
+  q4.tbars.forEach((b, i) => {
+    const d = i + 1, lo = Math.log(d) / Math.log(1.1), hi = Math.log(d + 1) / Math.log(1.1);
+    const spent = clamp(yr - lo, 0, hi - lo) + clamp(yr - YR - lo, 0, hi - lo);
+    const scale = 300 / (2 * Math.log(2) / Math.log(1.1));     // after 2 passes the ones bar is 300 px
+    const fin = spent * scale;
+    const w = X(d + 1) - X(d) - 24;
+    set(b, { x: X(d) + 12, width: Math.max(2, w), y: RUL.y - 30 - fin, height: fin, opacity: 1 - ramp(t, C.multiplication - 0.4, C.multiplication + 0.3) });
+  });
+  set(q4.band, { x: X(1), width: X(2) - X(1), opacity: 0.1 * win(t, C.double - 0.2, C.nineten, 0.4, 0.4) + 0.12 * win(t, C.gap30 - 0.2, END, 0.4, 0.4) });
+  // brackets
+  const b1 = win(t, C.double - 0.1, C.same - 0.3, 0.3, 0.4), b9 = win(t, C.elevenmore - 0.1, C.same - 0.3, 0.3, 0.4);
+  op(q4.br1, b1); set(q4.br1, { transform: `translate(${X(1)} 0)` }); set(q4.br1t2, { opacity: ramp(t, C.sevenyrs - 0.1, C.sevenyrs + 0.3) });
+  op(q4.br9, b9); set(q4.br9, { transform: `translate(${X(9)} 0)` }); set(q4.br9t2, { opacity: ramp(t, C.oneyear - 0.1, C.oneyear + 0.3) });
+  op(q4.roll, win(t, C.rolls - 0.1, C.another7 + 1.2, 0.2, 0.4));
+  // Benford outline over the bars
+  const ov = win(t, C.same - 0.2, C.multiplication, 0.4, 0.4);
+  q4.outl.forEach((o, i) => { const d = i + 1, h = BENF[d] / BENF[1] * 300 * ramp(t, C.same + i * 0.05, C.same + 0.6 + i * 0.05, ease.outBack);
+    set(o, { x: linX(d) + 12, width: linX(d + 1) - linX(d) - 24, y: RUL.y - 30 - h, height: h, opacity: ov }); });
+  op(q4.t30, ov * ramp(t, C.thirty - 0.1, C.thirty + 0.3)); op(q4.t46, ov * ramp(t, C.fourpt6 - 0.1, C.fourpt6 + 0.3));
+  // log ruler
+  op(q4.x10, win(t, C.timesten - 0.1, END, 0.4, 0.4)); E.draw(q4.x10p, ramp(t, C.timesten - 0.1, C.timesten + 0.9, ease.inOut));
+  op(q4.gap, win(t, C.gap30 - 0.1, END, 0.4, 0.4));
+  set(q4.gapP, { d: `M${X(1)} ${RUL.y + 110} V${RUL.y + 130} H${X(2)} V${RUL.y + 110}` });
+  set(q4.gapT, { x: (X(1) + X(2)) / 2 });
+  op(q4.mul, win(t, C.multiplication - 0.1, END, 0.4, 0.4));
+});
+const q4 = {};
+{
+  q4.band = mk("rect", { y: RUL.y - 360, height: 440, fill: MINT, opacity: 0 }, p4);
+  q4.line = mk("line", { x1: RUL.x0, x2: RUL.x0, y1: RUL.y, y2: RUL.y, stroke: INK, "stroke-width": 4 }, p4);
+  q4.ticks = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((v) => ({ v, l: mk("line", { y1: RUL.y - 18, y2: RUL.y + 18, stroke: INK, "stroke-width": 4 }, p4), t: T(p4, 0, RUL.y + 74, String(v), { serif: true, size: 50 }) }));
+  q4.tbars = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => mk("rect", { rx: 5, fill: d === 1 ? MINT : d === 9 ? PERI : "#9C9C9C" }, p4));
+  q4.outl = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(() => mk("rect", { fill: "none", stroke: PERI, "stroke-width": 4, "stroke-dasharray": "12 7" }, p4));
+  q4.trail = mk("line", { x1: RUL.x0, x2: RUL.x0, y1: RUL.y, y2: RUL.y, stroke: MINT, "stroke-width": 10, "stroke-linecap": "round" }, p4);
+  q4.dot = mk("circle", { cx: RUL.x0, cy: RUL.y, r: 20, fill: MINT, filter: "url(#glow)" }, p4);
+  q4.money = T(p4, 1620, 260, "", { serif: true, size: 110, anchor: "end" });
+  q4.year = T(p4, 1620, 320, "", { size: 32, w: 800, fill: GREY, anchor: "end", ls: 4 });
+  q4.rate = T(p4, 300, 260, "growing 10% a year", { serif: true, italic: true, size: 56, anchor: "start" });
+  q4.chips = [["account", "money in an account", 340], ["bacteria", "a town · a colony of bacteria", 400]].map(([cue, label, y]) => ({ cue, el: T(p4, 300, y, label, { size: 32, w: 600, fill: GREY, anchor: "start" }) }));
+  const br = (txt1, txt2, color) => { const g = G(p4);
+    mk("path", { d: `M0 ${RUL.y + 110} V${RUL.y + 130} H${linX(2) - linX(1)} V${RUL.y + 110}`, fill: "none", stroke: color, "stroke-width": 4 }, g);
+    T(g, (linX(2) - linX(1)) / 2, RUL.y + 190, txt1, { size: 60, w: 800, fill: color });
+    const t2 = T(g, (linX(2) - linX(1)) / 2, RUL.y + 240, txt2, { size: 32, w: 700, fill: color }); return [g, t2]; };
+  [q4.br1, q4.br1t2] = br("×2", "7.3 years", MINT);
+  [q4.br9, q4.br9t2] = br("+11%", "1.1 years", PERI);
+  q4.roll = T(p4, 960, 420, "→ 10 … back to a one in front", { serif: true, italic: true, size: 54, fill: MINT });
+  q4.t30 = T(p4, linX(1.5), RUL.y - 360, "30.1%", { size: 64, w: 800, fill: MINT });
+  q4.t46 = T(p4, linX(9.5), RUL.y - 110, "4.6%", { size: 48, w: 800, fill: PERI });
+  q4.x10 = G(p4);
+  q4.x10p = mk("path", { d: `M${RUL.x0} ${RUL.y - 40} Q 960 ${RUL.y - 330} ${RUL.x1} ${RUL.y - 40}`, fill: "none", stroke: GREY, "stroke-width": 4, "stroke-dasharray": "10 9", pathLength: 100 }, q4.x10);
+  T(q4.x10, 960, RUL.y - 210, "every step = ×10", { size: 46, w: 800, fill: INK });
+  q4.gap = G(p4);
+  q4.gapP = mk("path", { fill: "none", stroke: MINT, "stroke-width": 5 }, q4.gap);
+  q4.gapT = T(q4.gap, 0, RUL.y + 200, "30.1% of the ruler", { size: 46, w: 800, fill: MINT });
+  q4.mul = T(p4, 960, 260, "Benford's Law = what multiplication looks like", { serif: true, italic: true, size: 54 });
+  sfx(C.start1, "pop", 0.5);
+  for (let v = 2; v <= 9; v++) { const y = Math.log(v) / Math.log(1.1), a = C.start1 + 0.2, b = C.nineten - 0.3; sfx(a + (b - a) * y / (Math.log(9) / Math.log(1.1)), "note" + v, 0.5); }
+  sfx(C.rolls, "note10", 0.6); sfx(C.rolls, "whoosh", 0.5);
+  sfx(C.double, "pop", 0.5); sfx(C.elevenmore, "pop", 0.5); sfx(C.same, "chime", 0.6);
+  sfx(C.multiplication - 0.2, "whoosh", 0.6); sfx(C.gap30, "ping", 0.6);
+}
+
+/* =================================== PART 5 — THE TWIST =================================== */
+eyebrow("p5", "PART 5 · CHANGE THE UNITS");
+const p5 = section("p5", (t) => {
+  const u = ramp(t, C.units - 0.1, C.units + 0.5, ease.outBack);
+  op(q5.units, win(t, C.units - 0.1, C.metres - 0.4, 0.2, 0.4)); set(q5.units, { transform: `translate(960 560) scale(${lerp(1.4, 1, u)}) translate(-960 -560)` });
+  // table: metres -> feet
+  const tv = win(t, C.metres - 0.4, C.c300 - 0.2, 0.4, 0.4);
+  op(q5.table, tv);
+  q5.rows.forEach((r, i) => {
+    const cp = ramp(t, C.feet + i * 0.09, C.feet + 0.35 + i * 0.09, ease.inOut);
+    const val = cp > 0.5 ? r.ft : r.m;
+    const roll = Math.sin(cp * Math.PI);
+    set(r.f, { text: val[0] }); set(r.r, { text: val.slice(1) + (cp > 0.5 ? " ft" : " m") });
+    set(r.t, { y: r.y - roll * 10, opacity: 1 - 0.6 * roll });
+    const hot = ramp(t, C.shuffled - 0.1, C.shuffled + 0.4);
+    set(r.f, { fill: mixHex(INK, r.f0 !== r.f1 ? CORAL : MINT, hot) });
+  });
+  set(q5.colHdr, { text: t > C.feet + 0.3 ? "FEET" : "METRES" });
+  // bins: ghost = metres counts, live = feet counts
+  const bv = ramp(t, C.metres - 0.2, C.metres + 0.4);
+  const recount = ramp(t, C.changes, C.c300 - 0.1, ease.linear);
+  const wob = win(t, C.dollars - 0.2, C.oneshape, 0.4, 0.4);
+  q5.bins.forEach((b) => {
+    const d = b.d;
+    const gh = (FIB_C[d] / 1000) * 1300 * bv;
+    let c = lerp(FIB_C[d], FEET_C[d], recount);
+    c *= 1 + wob * 0.025 * Math.sin(t * 7 + d * 1.7);
+    const h = (c / 1000) * 1300 * bv * (t < C.changes ? 1 : 1 - 0.85 * bump(t, C.changes, 0.6) * (d % 2 ? 1 : 0.4));
+    set(b.ghost, { y: 960 - gh, height: gh, opacity: ramp(t, C.didnt - 0.3, C.didnt + 0.2) });
+    const glow = bump(t, C.thisone, 1.2);
+    set(b.r, { y: 960 - h, height: Math.max(0, h), fill: d === 1 ? mixHex(MINT, "#FFFFFF", glow * 0.4) : d === 9 ? PERI : BARC });
+    op(b.l, bv); set(b.c, { opacity: bv, y: 960 - h - 16, text: String(Math.round(c)), fill: (d === 1 && t > C.c300 - 0.1) ? MINT : (d === 9 && t > C.c47 - 0.1) ? PERI : GREY,
+      "font-size": (d === 1 && t > C.c300 - 0.1) || (d === 9 && t > C.c47 - 0.1) ? 40 : 24 });
+  });
+  op(q5.didnt, win(t, C.didnt - 0.1, C.dollars, 0.3, 0.3));
+  // unit swaps + Pinkham
+  const uv = win(t, C.dollars - 0.3, partEnd("p5") + 0.3, 0.4, 0.4);
+  op(q5.swap, uv);
+  q5.swaps.forEach((s) => { const p = ramp(t, C[s.cue] - 0.1, C[s.cue] + 0.3, ease.outBack); const flip = Math.floor((t - C[s.cue]) / 0.6) % 2 === 1;
+    set(s.g, { transform: `translate(${s.x} 250) scale(${p})` }); set(s.a, { text: flip ? s.B : s.A }); set(s.b, { text: flip ? s.A : s.B }); });
+  op(q5.pink, win(t, C.pinkham - 0.1, C.feetm - 0.3, 0.3, 0.4));
+  op(q5.inv, win(t, C.only - 0.1, partEnd("p5") + 0.3, 0.3, 0.4));
+  // multiplier dial
+  const dv = win(t, C.feetm - 0.4, partEnd("p5") + 0.3, 0.4, 0.4);
+  const M = [1, 3.28084, 0.6214, 149.8, 0.0091, 7.5, 1.0];
+  const mi = Math.floor(clamp((t - C.feetm) / 0.55, 0, M.length - 1));
+  set(q5.dial, { text: "× " + (M[mi] < 1 ? M[mi].toFixed(4) : M[mi].toFixed(2)) }); op(q5.dial, dv * (1 - ramp(t, C.oneshape, C.oneshape + 0.4)));
+  op(q5.one, ramp(t, C.oneshape - 0.1, C.oneshape + 0.4) * dv);
+});
+const q5 = {};
+{
+  q5.units = T(p5, 960, 600, "Change the units.", { serif: true, italic: true, size: 150 });
+  q5.table = G(p5);
+  q5.colHdr = T(q5.table, 420, 210, "METRES", { size: 28, w: 800, fill: GREY, anchor: "start", ls: 5 });
+  const F = [1n, 1n]; while (F.length < 40) F.push(F[F.length - 1] + F[F.length - 2]);
+  q5.rows = [];
+  for (let i = 0; i < 10; i++) {
+    const n = F[18 + i * 2];
+    const m = Number(n).toLocaleString("en-US"), ft = Math.round(Number(n) * 3.28084).toLocaleString("en-US");
+    const y = 270 + i * 66;
+    const tEl = T(q5.table, 420, y, "", { serif: true, size: 48, anchor: "start" });
+    q5.rows.push({ y, t: tEl, m, ft, f0: m[0], f1: ft[0], f: mk("tspan", {}, tEl), r: mk("tspan", {}, tEl) });
+  }
+  q5.bins = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => { const x = 1020 + (d - 1) * 82;
+    return { d, ghost: mk("rect", { x: x - 32, width: 64, fill: "none", stroke: GREY, "stroke-width": 3, "stroke-dasharray": "8 6" }, p5),
+      r: mk("rect", { x: x - 30, width: 60, rx: 4, fill: BARC }, p5), c: T(p5, x, 0, "", { size: 24, w: 800, fill: GREY }),
+      l: T(p5, x, 1012, String(d), { serif: true, size: 40 }) }; });
+  mk("line", { x1: 960, x2: 1740, y1: 960, y2: 960, stroke: "#5A5A5A", "stroke-width": 3 }, p5);
+  q5.didnt = T(p5, 1380, 520, "the shape did not move", { serif: true, italic: true, size: 48, fill: INK });
+  q5.swap = G(p5);
+  q5.swaps = [["dollars", "$", "¥", 420], ["miles", "miles", "km", 760]].map(([cue, A, Bb, x]) => { const g = G(q5.swap);
+    mk("rect", { x: -150, y: -50, width: 300, height: 100, rx: 50, fill: "#0E0E0E", stroke: MINT, "stroke-width": 3 }, g);
+    const a = T(g, -70, 16, A, { size: 44, w: 800 }); T(g, 0, 14, "⇄", { size: 40, w: 800, fill: GREY }); const b = T(g, 74, 16, Bb, { size: 44, w: 800, fill: MINT });
+    return { g, a, b, A, B: Bb, cue, x }; });
+  q5.pink = T(p5, 590, 420, "ROGER PINKHAM · 1961", { size: 34, w: 800, ls: 5, fill: MINT });
+  q5.inv = G(p5);
+  T(q5.inv, 590, 500, "the only first-digit pattern", { serif: true, italic: true, size: 46 });
+  T(q5.inv, 590, 560, "that survives any change of units", { serif: true, italic: true, size: 46 });
+  q5.dial = T(p5, 590, 760, "", { size: 110, w: 800, fill: INK });
+  q5.one = T(p5, 590, 760, "one shape", { serif: true, italic: true, size: 96, fill: MINT, attrs: { filter: "url(#glow)" } });
+  sfx(C.units - 0.6, "riser", 0.9); sfx(C.units, "boom", 0.9);
+  for (let i = 0; i < 10; i++) sfx(C.feet + i * 0.09, "flick", 0.45);
+  sfx(C.changes, "shuffle", 0.6); sfx(C.c300, "pop", 0.6); sfx(C.c47, "pop", 0.5); sfx(C.didnt, "chime", 0.6);
+  sfx(C.dollars, "swish", 0.4); sfx(C.miles, "swish", 0.4); sfx(C.pinkham, "ping", 0.5);
+  for (let i = 1; i < 7; i++) sfx(C.feetm + i * 0.55, "tick", 0.4);
+  sfx(C.thisone, "chime", 0.7);
+}
+
+/* =================================== PART 6 — BACK TO ARIZONA =================================== */
+eyebrow("p6", "PART 6 · BACK TO ARIZONA");
+const p6c = [];
+const BIN6 = { base: 960, x: (d) => 520 + (d - 1) * 110, w: 84, bh: 30 };
+const p6 = section("p6", (t) => {
+  const stackN = {};
+  p6c.forEach((c, j) => {
+    const k = c.k, r = E.rng(200 + k);
+    const back = ramp(t, C.his23 - 0.6 + j * 0.03, C.his23 + 0.1 + j * 0.03, ease.outExpo);
+    const fan = ramp(t, C.his23, C.d1, ease.inOut), ph = r() * 6;
+    const px = 960 + (r() - 0.5) * 120 * (1 + 2.2 * fan) + Math.sin(t * 1.3 + ph) * 8, py = 300 + (r() - 0.5) * 70 + Math.cos(t * 1.1 + ph) * 8, pr = (r() - 0.5) * 16 * (1 + fan);
+    const fx = 960 + (r() - 0.5) * 2200, fy = -500 - r() * 300;
+    let x = lerp(fx, px, back), y = lerp(fy, py, back), rot = lerp((r() - 0.5) * 90, pr, back), s = 0.5, w = 520, h = 230, fill = CHAR, detO = 1, so = 1;
+    const dp = ramp(t, c.drop, c.drop + 0.55, ease.in);
+    if (dp > 0) {
+      const bx = BIN6.x(c.d), by = BIN6.base - (c.slot + 0.5) * BIN6.bh;
+      x = lerp(px, bx, dp); y = lerp(py, by, dp); rot = lerp(pr, 0, dp); s = lerp(0.5, 1, dp);
+      w = lerp(520, (BIN6.w - 6) / s, dp); h = lerp(230, (BIN6.bh - 4) / s, dp); detO = 1 - ramp(t, c.drop, c.drop + 0.2); so = 1 - dp;
+      fill = mixHex(CHAR, CORAL, dp);
+      if (dp >= 1) { const sq = bump(t, c.drop + 0.55, 0.18); h *= 1 - 0.25 * sq; }
+    }
+    const o = back * (1 - ramp(t, C.piled - 0.6, C.piled - 0.1));
+    poseCheck(c, x, y, s, rot, w, h, fill, detO, so, o);
+  });
+  // digit row
+  const dv = win(t, C.d1 - 0.3, C.piled - 0.3, 0.3, 0.4);
+  q6.digits.forEach((el, j) => {
+    const at = j === 0 ? C.d1 : j === 1 ? C.d2 : lerp(C.d7, C.d7b + 0.9, (j - 2) / 20);
+    const p = ramp(t, at - 0.05, at + 0.2, ease.outBack);
+    set(el, { opacity: dv * p, transform: `translate(${q6.dx(j)} 640) scale(${p})` });
+  });
+  // bins
+  const bv = win(t, C.seven - 0.6, C.piled - 0.3, 0.4, 0.4);
+  op(q6.bins, bv);
+  q6.exp.forEach((r, i) => { const d = i + 1, h = BENF[d] * 23 * BIN6.bh * ramp(t, C.seven - 0.5 + i * 0.03, C.seven + 0.2 + i * 0.03, ease.outBack);
+    set(r, { y: BIN6.base - h, height: h }); });
+  op(q6.l21, ramp(t, C.nine + 0.7, C.nine + 1.0)); op(q6.l3, ramp(t, C.three - 0.1, C.three + 0.3));
+  // number line: amounts pile up just below $100k
+  const nv = win(t, C.piled - 0.5, C.forensic - 0.2, 0.4, 0.4);
+  op(q6.nl, nv);
+  q6.dots.forEach((dd, j) => { const p = ramp(t, C.piled - 0.2 + j * 0.04, C.piled + 0.3 + j * 0.04, ease.outBack);
+    set(dd.el, { cy: dd.y - (1 - p) * 300, opacity: p }); });
+  E.draw(q6.lim, ramp(t, C.line - 0.1, C.line + 0.6, ease.inOut));
+  q6.honest.forEach((dd, j) => op(dd, ramp(t, C.never - 0.2 + j * 0.01, C.never + 0.2 + j * 0.01)));
+  op(q6.hLbl, ramp(t, C.never, C.never + 0.4));
+  // forensic: documents → first digits → chart → FLAGGED
+  const fv = win(t, C.forensic - 0.4, partEnd("p6") + 0.3, 0.4, 0.4);
+  op(q6.docs, fv);
+  q6.docList.forEach((d, i) => { const p = ramp(t, C.forensic + 0.3 + i * 0.25, C.forensic + 0.9 + i * 0.25, ease.outExpo);
+    const hot = bump(t, C[d.cue] - 0.1, 1.0);
+    set(d.g, { transform: `translate(${d.x} ${380 + (1 - p) * 80 - hot * 24}) scale(${1 + 0.08 * hot})`, opacity: p }); set(d.box, { stroke: mixHex("#3A3A3A", MINT, hot) }); });
+  op(q6.fHead, win(t, C.forensic - 0.1, C.wrong + 0.2, 0.3, 0.4));
+  const lensP = ramp(t, C.forensic + 1.4, C.wrong - 0.3, ease.inOut);
+  set(q6.lens, { transform: `translate(${lerp(420, 1500, lensP)} ${560 - Math.sin(lensP * Math.PI * 3) * 40})`, opacity: win(t, C.forensic + 1.2, C.wrong, 0.3, 0.3) });
+  const sp = ramp(t, C.forensic + 0.5, partEnd("p6"), ease.linear);
+  q6.feed.forEach((f, j) => { const ph = (sp * 6 + j / q6.feed.length) % 1; set(f, { x: lerp(560, 1500, ph), opacity: fv * Math.sin(Math.PI * ph) * ramp(t, C.invoice, C.invoice + 0.4) }); });
+  const st = ramp(t, C.wrong - 0.05, C.wrong + 0.25, ease.in);
+  set(q6.stamp, { transform: `translate(960 720) rotate(${-9 + 2 * ramp(t, C.wrong + 0.3, C.wrong + 5)}) scale(${lerp(2.4, 1, st) * (1 + 0.06 * ramp(t, C.wrong + 0.3, C.wrong + 5, ease.inOut))})`, opacity: st * fv, visibility: st > 0 ? "visible" : "hidden" });
+});
+const q6 = {};
+{
+  const order = ORDER;
+  const stack = {};
+  const dropAt = { 7: "seven", 8: "eight", 9: "nine" };
+  order.forEach((k, j) => {
+    const c = makeCheck(p6, AMOUNTS[k], k); c.k = k; c.d = FIRST[k];
+    c.slot = (stack[c.d] = (stack[c.d] || 0) + 1) - 1;
+    c.drop = (dropAt[c.d] ? C[dropAt[c.d]] : C.seven - 0.5) - 0.2 + c.slot * 0.06;
+    p6c.push(c); sfx(c.drop + 0.55, "block", 0.55);
+  });
+  q6.dx = (j) => 960 + (j - 11) * 72;
+  q6.digits = order.map((k) => T(p6, 0, 0, String(FIRST[k]), { serif: true, size: 84, fill: FIRST[k] >= 7 ? CORAL : INK }));
+  q6.digits.forEach((el, j) => { const at = j === 0 ? C.d1 : j === 1 ? C.d2 : lerp(C.d7, C.d7b + 0.9, (j - 2) / 20); sfx(at, "tick", 0.5); });
+  q6.bins = G(p6);
+  mk("line", { x1: 440, x2: 1480, y1: BIN6.base, y2: BIN6.base, stroke: "#5A5A5A", "stroke-width": 3 }, q6.bins);
+  q6.exp = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => mk("rect", { x: BIN6.x(d) - BIN6.w / 2, width: BIN6.w, fill: PERI, "fill-opacity": 0.14, stroke: PERI, "stroke-width": 4, "stroke-dasharray": "12 7" }, q6.bins));
+  [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach((d) => T(q6.bins, BIN6.x(d), BIN6.base + 52, String(d), { serif: true, size: 44 }));
+  T(q6.bins, 440, BIN6.base - BENF[1] * 23 * BIN6.bh - 24, "HONEST NUMBERS", { size: 28, w: 800, fill: PERI, anchor: "start", ls: 3 });
+  q6.l21 = T(q6.bins, 1650, 760, "his checks", { size: 40, w: 800, fill: CORAL });
+  q6.l3 = T(q6.bins, 1650, 820, "honest ≈ 3", { size: 40, w: 800, fill: PERI });
+  q6.nl = G(p6);
+  mk("line", { x1: 200, x2: 1720, y1: 760, y2: 760, stroke: INK, "stroke-width": 4 }, q6.nl);
+  [0, 25, 50, 75, 100].forEach((v) => { const x = 200 + v * 15.2; mk("line", { x1: x, x2: x, y1: 744, y2: 776, stroke: INK, "stroke-width": 3 }, q6.nl);
+    T(q6.nl, x, 830, "$" + v + (v ? ",000" : ""), { size: 30, w: 700, fill: GREY }); });
+  q6.lim = mk("line", { x1: 1720, x2: 1720, y1: 790, y2: 240, stroke: CORAL, "stroke-width": 5, "stroke-dasharray": "18 12", pathLength: 100 }, q6.nl);
+  T(q6.nl, 1700, 230, "the line", { size: 34, w: 800, fill: CORAL, anchor: "end" });
+  const bucket = {};
+  q6.dots = AMOUNTS.map((a) => { const x = 200 + (a / 100000) * 1520, b = Math.round(x / 26); bucket[b] = (bucket[b] || 0) + 1;
+    return { el: mk("circle", { cx: x, cy: 0, r: 13, fill: CORAL }, q6.nl), y: 740 - (bucket[b] - 0.5) * 28 }; });
+  q6.dots.forEach((d) => d.el.setAttribute("cy", d.y));
+  q6.honest = [];
+  { const r = E.rng(77); const hb = {};
+    for (let i = 0; i < 46; i++) { const a = Math.pow(10, 3 + r() * 2); if (a > 100000) continue; const x = 200 + (a / 100000) * 1520, b = Math.round(x / 22); hb[b] = (hb[b] || 0) + 1;
+      q6.honest.push(mk("circle", { cx: x, cy: 900 + (hb[b] - 1) * 22, r: 9, fill: GREY }, q6.nl)); } }
+  q6.hLbl = T(q6.nl, 200, 990, "what honest amounts look like: bunched at the small end, thinning out", { size: 28, w: 600, fill: GREY, anchor: "start" });
+  q6.docs = G(p6);
+  q6.docList = [["invoice", "INVOICE", 560], ["expense", "EXPENSE CLAIM", 960], ["tax", "TAX RETURN", 1360]].map(([cue, label, x]) => { const g = G(q6.docs);
+    const box = mk("rect", { x: -160, y: -110, width: 320, height: 220, rx: 12, fill: "#0E0E0E", stroke: "#3A3A3A", "stroke-width": 3 }, g);
+    T(g, 0, -60, label, { size: 26, w: 800, ls: 3 });
+    for (let i = 0; i < 4; i++) mk("line", { x1: -120, x2: 120 - i * 25, y1: -20 + i * 30, y2: -20 + i * 30, stroke: "#3A3A3A", "stroke-width": 6 }, g);
+    sfx(C[cue] - 0.1, "pop", 0.4); return { g, box, cue, x }; });
+  q6.fHead = T(q6.docs, 960, 220, "FORENSIC ACCOUNTANTS", { size: 40, w: 800, ls: 6 });
+  q6.lens = G(q6.docs); mk("circle", { r: 90, fill: "url(#lens)", stroke: INK, "stroke-width": 7 }, q6.lens); mk("line", { x1: 64, y1: 64, x2: 140, y2: 140, stroke: INK, "stroke-width": 16, "stroke-linecap": "round" }, q6.lens);
+  sfx(C.forensic + 0.3, "whoosh", 0.5);
+  q6.feed = []; for (let i = 0; i < 14; i++) q6.feed.push(T(q6.docs, 560, 600, String(1 + (i * 7) % 9), { serif: true, size: 44, fill: MINT }));
+  q6.stamp = G(p6);
+  mk("rect", { x: -320, y: -100, width: 640, height: 200, rx: 16, fill: "#000", "fill-opacity": 0.6, stroke: CORAL, "stroke-width": 12 }, q6.stamp);
+  T(q6.stamp, 0, 46, "FLAGGED", { size: 136, w: 800, fill: CORAL, ls: 8 });
+  sfx(C.his23 - 0.4, "whoosh", 0.6); sfx(C.piled - 0.4, "whoosh", 0.5); sfx(C.line, "swish", 0.5); sfx(C.never, "hit", 0.5);
+  sfx(C.wrong - 0.8, "riser", 0.7); sfx(C.wrong + 0.2, "stamp", 1.0);
+}
+
+/* =================================== PART 7 — WHEN IT FAILS, AND TRY IT =================================== */
+eyebrow("p7", "PART 7 · WHEN IT FAILS, AND HOW TO TRY IT");
+const p7 = section("p7", (t) => {
+  const fv = win(t, C.notmagic - 0.5, C.grow - 0.3, 0.4, 0.4);
+  op(q7.fail, fv);
+  q7.panels.forEach((p) => { const a = ramp(t, C[p.cue] - 0.1, C[p.cue] + 0.5, ease.outExpo);
+    set(p.g, { transform: `translate(${p.x} ${560 + (1 - a) * 80})`, opacity: a }); op(p.x_, ramp(t, C[p.cue] + 0.9, C[p.cue] + 1.2)); });
+  op(q7.lim, win(t, C.limits - 0.1, C.grow, 0.3, 0.3));
+  // works: log axis tens → millions with data spread
+  const wv = win(t, C.grow - 0.3, C.bank - 0.3, 0.4, 0.4);
+  op(q7.works, wv);
+  q7.ax.forEach((a) => op(a.t, ramp(t, C[a.cue] - 0.1, C[a.cue] + 0.3)));
+  q7.wdots.forEach((d, i) => { const p = ramp(t, C.many + i * 0.03, C.many + 0.4 + i * 0.03, ease.outBack); set(d, { r: 9 * p }); });
+  // bank statement + tally
+  const bv = win(t, C.bank - 0.3, partEnd("p7") + 0.3, 0.4, 0.4);
+  op(q7.bank, bv);
+  const sc = (t - C.bank) * 60;
+  q7.rows.forEach((r, i) => { const y = 260 + ((i * 56 - sc) % (q7.rows.length * 56) + q7.rows.length * 56) % (q7.rows.length * 56);
+    set(r.g, { transform: `translate(0 ${y})`, opacity: y > 900 || y < 250 ? 0 : 1 }); });
+  const tp = ramp(t, C.count - 0.2, C.ones + 0.4, ease.linear);
+  q7.tb.forEach((b, i) => { const d = i + 1, h = BENF[d] * 1200 * tp * (1 + 0.15 * Math.sin(d * 3.1) * (1 - tp));
+    set(b, { y: 880 - h, height: h, fill: d === 1 && t > C.ones - 0.1 ? MINT : BARC }); });
+  op(q7.win1, ramp(t, C.ones, C.ones + 0.4));
+});
+const q7 = {};
+{
+  q7.fail = G(p7);
+  q7.lim = T(q7.fail, 960, 250, "numbers with limits", { serif: true, italic: true, size: 64 });
+  q7.panels = [["heights", "ADULT HEIGHTS", 460], ["phone", "PHONE NUMBERS", 960], ["nn", "PRICES", 1460]].map(([cue, label, x], i) => { const g = G(q7.fail);
+    mk("rect", { x: -210, y: -200, width: 420, height: 400, rx: 18, fill: "#0E0E0E", stroke: "#2A2A2A", "stroke-width": 3 }, g);
+    T(g, 0, -150, label, { size: 26, w: 800, fill: GREY, ls: 4 });
+    if (i === 0) { ["1.62 m", "1.75 m", "1.81 m", "1.58 m", "1.94 m"].forEach((s, j) => T(g, 0, -80 + j * 52, s, { serif: true, size: 42 })); }
+    if (i === 1) { ["555-0147", "555-0193", "555-0128"].forEach((s, j) => T(g, 0, -60 + j * 70, s, { serif: true, size: 48 })); T(g, 0, 150, "assigned, not grown", { serif: true, italic: true, size: 30, fill: GREY }); }
+    if (i === 2) { ["$9.99", "$19.99", "$4.99"].forEach((s, j) => T(g, 0, -60 + j * 70, s, { serif: true, size: 56 })); T(g, 0, 150, "chosen by a marketer", { serif: true, italic: true, size: 30, fill: GREY }); }
+    const x_ = T(g, 0, 270, "✗", { size: 90, w: 800, fill: CORAL });
+    sfx(C[cue], "whoosh", 0.4); sfx(C[cue] + 0.9, "hit", 0.35);
+    return { g, cue, x, x_ }; });
+  q7.works = G(p7);
+  mk("line", { x1: 260, x2: 1660, y1: 640, y2: 640, stroke: INK, "stroke-width": 4 }, q7.works);
+  q7.ax = [["tens", "10", 260], ["thousands", "1,000", 960 - 233], ["millions", "1,000,000", 1660]].map(([cue, lbl, x]) => {
+    mk("line", { x1: x, x2: x, y1: 622, y2: 658, stroke: INK, "stroke-width": 4 }, q7.works); return { cue, t: T(q7.works, x, 710, lbl, { serif: true, size: 48 }) }; });
+  [100, 10000, 100000].forEach((v) => { const x = 260 + (Math.log10(v) - 1) * 280; mk("line", { x1: x, x2: x, y1: 630, y2: 650, stroke: GREY, "stroke-width": 3 }, q7.works); });
+  T(q7.works, 960, 300, "numbers that grow, multiply, and span many sizes", { serif: true, italic: true, size: 54, fill: MINT });
+  q7.wdots = []; { const r = E.rng(5); for (let i = 0; i < 60; i++) q7.wdots.push(mk("circle", { cx: 260 + r() * 1400, cy: 600 - r() * 200, r: 0, fill: MINT, opacity: 0.8 }, q7.works)); }
+  q7.bank = G(p7);
+  const r = E.rng(41);
+  q7.rows = [];
+  const items = ["Coffee", "Rent", "Groceries", "Train", "Phone", "Books", "Pharmacy", "Lunch", "Electric", "Gym", "Taxi", "Cinema"];
+  for (let i = 0; i < 14; i++) { const g = G(q7.bank); let u = r(), d = 1; while (d < 9 && u > BENF[d]) { u -= BENF[d]; d++; }
+    const amt = (d + r()) * Math.pow(10, Math.floor(r() * 3));
+    mk("line", { x1: 220, x2: 920, y1: 14, y2: 14, stroke: "#1E1E1E", "stroke-width": 2 }, g);
+    T(g, 230, 0, items[i % items.length], { size: 30, w: 600, fill: GREY, anchor: "start" });
+    const at = T(g, 900, 0, "", { serif: true, size: 36, anchor: "end" }); const s = "$" + amt.toFixed(2);
+    mk("tspan", { text: "$" }, at); mk("tspan", { text: s[1], fill: MINT }, at); mk("tspan", { text: s.slice(2) }, at);
+    q7.rows.push({ g }); }
+  T(q7.bank, 230, 220, "YOUR BANK STATEMENT", { size: 26, w: 800, fill: GREY, anchor: "start", ls: 4 });
+  mk("line", { x1: 1080, x2: 1700, y1: 880, y2: 880, stroke: "#5A5A5A", "stroke-width": 3 }, q7.bank);
+  q7.tb = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => { const x = 1120 + (d - 1) * 68; T(q7.bank, x + 22, 930, String(d), { serif: true, size: 36 }); return mk("rect", { x, width: 44, rx: 4, fill: BARC }, q7.bank); });
+  q7.win1 = T(q7.bank, 1240, 480, "the ones win", { serif: true, italic: true, size: 52, fill: MINT });
+  sfx(C.notmagic, "hit", 0.4); sfx(C.many, "rise", 0.5); sfx(C.bank, "whoosh", 0.5);
+  for (let i = 0; i < 10; i++) sfx(lerp(C.count, C.ones, i / 9), "tick", 0.3); sfx(C.ones, "ping", 0.6);
+}
+
+/* =================================== RECAP =================================== */
+eyebrow("rc", "RECAP");
+const rc = section("rc", (t) => {
+  const steps = [["r1", 0], ["r2", 1], ["r3", 2]];
+  q8.boxes.forEach((b, i) => { const p = ramp(t, C[b.cue] - 0.1, C[b.cue] + 0.4, ease.outBack); set(b.g, { transform: `translate(${b.x} 520) scale(${p})`, opacity: p });
+    if (i === 0) op(b.strike, ramp(t, C.r2 - 0.6, C.r2 - 0.2)); });
+  const ap = ramp(t, C.r1 + 0.4, C.r3, ease.inOut);
+  set(q8.dot, { cx: lerp(380, 1540, ap), opacity: ramp(t, C.r1 + 0.2, C.r1 + 0.4) * (1 - ramp(t, C.end23 - 0.4, C.end23)) });
+  op(q8.chain, 1 - ramp(t, C.end23 - 0.5, C.end23));
+  // ending: checks + one digit
+  const e1 = ramp(t, C.end23 - 0.1, C.end23 + 0.6, ease.outExpo);
+  op(q8.e23, e1 * (1 - ramp(t, END - 0.6, END - 0.1)));
+  const e2 = ramp(t, C.end1 - 0.1, C.end1 + 0.5, ease.outBack);
+  set(q8.one, { transform: `translate(960 600) scale(${lerp(0.4, 1, e2)})`, opacity: e2 * (1 - ramp(t, END - 0.6, END - 0.1)) });
+  op(q8.all, ramp(t, C.all - 0.1, C.all + 0.4) * (1 - ramp(t, END - 0.6, END - 0.1)));
+});
+const q8 = {};
+{
+  q8.chain = G(rc);
+  mk("line", { x1: 380, x2: 1540, y1: 520, y2: 520, stroke: "#2A2A2A", "stroke-width": 6 }, q8.chain);
+  q8.boxes = [["r1", "random?", 380, CORAL], ["r2", "× multiply", 960, INK], ["r3", "starts with 1", 1540, MINT]].map(([cue, label, x, col]) => { const g = G(q8.chain);
+    mk("rect", { x: -230, y: -80, width: 460, height: 160, rx: 20, fill: "#0E0E0E", stroke: col, "stroke-width": 4 }, g);
+    T(g, 0, 18, label, { serif: true, italic: true, size: 58, fill: col });
+    const strike = mk("line", { x1: -170, x2: 170, y1: 0, y2: 0, stroke: CORAL, "stroke-width": 6, opacity: 0 }, g);
+    sfx(C[cue], "pop", 0.6); return { g, cue, x, strike }; });
+  q8.dot = mk("circle", { cx: 380, cy: 520, r: 14, fill: MINT, filter: "url(#glow)" }, q8.chain);
+  q8.e23 = T(rc, 960, 330, "23 checks.", { serif: true, size: 90 });
+  q8.one = G(rc);
+  T(q8.one, 0, 160, "1", { serif: true, size: 420, fill: MINT, attrs: { filter: "url(#glow)" } });
+  q8.all = T(rc, 960, 950, "one digit. that is all it took.", { serif: true, italic: true, size: 50, fill: GREY });
+  sfx(C.end23, "whoosh", 0.6); sfx(C.end1 - 0.6, "riser", 0.7); sfx(C.end1, "boom", 0.9);
+}
+
+/* =================================== camera =================================== */
+E.on((t) => {
+  // slow breathing drift everywhere (long-form never sits dead still)
+  let cx = 960 + Math.sin(t * 0.11) * 14, cy = 540 + Math.cos(t * 0.09) * 9, s = 1.015 + 0.01 * Math.sin(t * 0.07), dx = 0, dy = 0;
+  const z1 = ramp(t, C.single - 0.1, C.single + 0.35, ease.outExpo) * (1 - ramp(t, C.first + 1.0, C.first + 1.8, ease.inOut));
+  cx = lerp(cx, digitPos.x, z1); cy = lerp(cy, digitPos.y, z1); s *= lerp(1, 3.3, z1);
+  const push = (a, b, x, y, k) => { const z = ramp(t, a, a + 1.4, ease.inOut) * (1 - ramp(t, b, b + 1.0, ease.inOut)); cx = lerp(cx, x, z); cy = lerp(cy, y, z); s *= lerp(1, k, z); };
+  push(C.p1, C.p9 - 0.6, 600, 640, 1.18);              // the 30.1% bar
+  push(C.c300 - 0.3, C.dollars - 0.6, 1300, 760, 1.15); // the shape did not move
+  push(C.seven - 0.2, C.three + 0.4, 1350, 820, 1.18);  // towers on 7/8/9
+  [[C.single + 0.1, 12], [C.mistake, 10], [C.notrandom, 12], [C.units, 16], [C.wrong + 0.2, 22], [C.end1, 10]].forEach(([a, amp], i) => {
+    const [x, y] = E.shake(t, a, amp, 0.45, i + 1); dx += x; dy += y; });
+  E.camera(world, cx, cy, s, W, H, dx, dy);
+  const f = 0.22 * bump(t, C.units, 0.25) + 0.3 * bump(t, C.wrong + 0.2, 0.22) + 0.12 * bump(t, C.single + 0.1, 0.2) + 0.15 * bump(t, C.end1, 0.25)
+          + 0.1 * bump(t, C.notrandom, 0.25);
+  set($("flash"), { opacity: clamp(f) });
+  op($("fixed"), 1 - ramp(t, END - 0.8, END - 0.2));
+});
+
+document.fonts.ready.then(() => {
+  const top = hookChecks[22], tEl = top.first.parentNode;
+  const p0 = tEl.getStartPositionOfChar(1), p1_ = tEl.getEndPositionOfChar(1);
+  const lx = ((p0.x + p1_.x) / 2) * 1.05, ly = (p0.y - 20) * 1.05, a = (top.at.r * Math.PI) / 180;
+  digitPos = { x: top.at.x + lx * Math.cos(a) - ly * Math.sin(a), y: top.at.y + lx * Math.sin(a) + ly * Math.cos(a) };
+  SFX.sort((a, b) => a.t - b.t);
+  E.start();
+});
+</script>
+</body>
+</html>
