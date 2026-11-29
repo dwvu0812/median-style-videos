@@ -1,0 +1,6637 @@
+{
+ "voice": "bm_fable,bm_lewis",
+ "speed": 0.82,
+ "total": 438.448,
+ "beats": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "end": 10.356,
+   "text": "This man stole one point eight million dollars with twenty-three checks. And he was caught by a single digit. The first digit of every number he wrote."
+  },
+  {
+   "i": 1,
+   "start": 10.956,
+   "end": 22.538,
+   "text": "Not a fingerprint. Not a witness. A pattern hiding in almost every list of numbers on Earth. Prices. Populations. The lengths of rivers. Your electricity bill."
+  },
+  {
+   "i": 2,
+   "start": 23.038,
+   "end": 32.029,
+   "text": "Almost a third of those numbers start with a one. Fewer than one in twenty start with a nine. Nobody planned this. It just happens."
+  },
+  {
+   "i": 3,
+   "start": 32.629,
+   "end": 44.01,
+   "text": "By the end of this video, you will know why it happens. You will be able to test any list of numbers yourself. And you will see why, if you ever made up numbers, you would get caught too."
+  },
+  {
+   "i": 4,
+   "start": 45.01,
+   "end": 55.723,
+   "text": "Arizona. A manager in the State Treasurer's office writes a check to a company that does not exist. Then another. Then another. Twenty-three in total."
+  },
+  {
+   "i": 5,
+   "start": 56.223,
+   "end": 64.858,
+   "text": "He is careful. Every check stays under one hundred thousand dollars, because above that line, someone senior has to sign off."
+  },
+  {
+   "i": 6,
+   "start": 65.358,
+   "end": 76.822,
+   "text": "He is clever, too. He does not repeat amounts. He does not round them. Amounts like eighty-nine thousand, twenty-eight dollars and fifty-four cents. Numbers that look random."
+  },
+  {
+   "i": 7,
+   "start": 77.422,
+   "end": 84.61,
+   "text": "And that was his mistake. Because the numbers that real life produces are not random. Not even close."
+  },
+  {
+   "i": 8,
+   "start": 85.21,
+   "end": 91.875,
+   "text": "To see it, we need to leave Arizona for a moment, and go back to a library, in eighteen eighty-one."
+  },
+  {
+   "i": 9,
+   "start": 92.875,
+   "end": 104.544,
+   "text": "Before calculators, scientists multiplied big numbers using books of logarithm tables. Thick books. Page after page of numbers, sorted from one to ten."
+  },
+  {
+   "i": 10,
+   "start": 105.044,
+   "end": 117.285,
+   "text": "An astronomer named Simon Newcomb noticed something odd about these books. The first pages were filthy. Worn, grey, thumbed to death. The last pages were almost clean."
+  },
+  {
+   "i": 11,
+   "start": 117.885,
+   "end": 129.321,
+   "text": "The early pages hold numbers starting with one. The last pages hold numbers starting with nine. So people were looking up numbers that start with one far, far more often."
+  },
+  {
+   "i": 12,
+   "start": 129.921,
+   "end": 135.853,
+   "text": "Newcomb wrote a short note about it, and the world ignored him, for fifty-seven years."
+  },
+  {
+   "i": 13,
+   "start": 136.453,
+   "end": 147.282,
+   "text": "Then, in nineteen thirty-eight, a physicist at General Electric named Frank Benford had the same itch. And he did something nobody had done. He counted."
+  },
+  {
+   "i": 14,
+   "start": 147.882,
+   "end": 161.622,
+   "text": "Twenty thousand, two hundred and twenty-nine numbers. From twenty different sources. The areas of rivers. City populations. Physical constants. Numbers printed in newspapers. Street addresses."
+  },
+  {
+   "i": 15,
+   "start": 162.122,
+   "end": 167.593,
+   "text": "Lists that have nothing to do with each other. And every one of them leaned the same way."
+  },
+  {
+   "i": 16,
+   "start": 168.593,
+   "end": 177.983,
+   "text": "Here is what you would expect. Nine possible first digits, so each one should show up about eleven percent of the time. A flat line."
+  },
+  {
+   "i": 17,
+   "start": 178.483,
+   "end": 191.444,
+   "text": "Here is what Benford found. One leads with thirty point one percent. Two, seventeen point six. Three, twelve point five. All the way down to nine. Four point six percent."
+  },
+  {
+   "i": 18,
+   "start": 192.044,
+   "end": 198.717,
+   "text": "The ones beat the nines more than six to one. That shape now carries his name. Benford's Law."
+  },
+  {
+   "i": 19,
+   "start": 199.317,
+   "end": 211.146,
+   "text": "And it is not only messy, real-world data. Take the Fibonacci numbers. Each one is the sum of the two before it. Let us count the first digits of the first thousand."
+  },
+  {
+   "i": 20,
+   "start": 211.646,
+   "end": 220.676,
+   "text": "Three hundred and one start with a one. Forty-five start with a nine. The powers of two? Three hundred and one ones. Again."
+  },
+  {
+   "i": 21,
+   "start": 221.276,
+   "end": 225.693,
+   "text": "So why? Why would the universe care what digit a number starts with?"
+  },
+  {
+   "i": 22,
+   "start": 226.693,
+   "end": 236.98,
+   "text": "Picture something that grows steadily. Say, ten percent a year. Money in an account. A town. A colony of bacteria. It starts at one."
+  },
+  {
+   "i": 23,
+   "start": 237.48,
+   "end": 246.555,
+   "text": "To get from one to two, it has to double. At ten percent a year, that takes more than seven years. Seven years with a one in front."
+  },
+  {
+   "i": 24,
+   "start": 247.155,
+   "end": 259.918,
+   "text": "Now look at the top. To get from nine to ten, it only needs eleven percent more. About one year. Then it rolls over to ten, and it is back to a one in front, for another seven years."
+  },
+  {
+   "i": 25,
+   "start": 260.518,
+   "end": 269.533,
+   "text": "Count the time it spends on each first digit, and you draw the exact same shape. Thirty percent on one. Four point six on nine."
+  },
+  {
+   "i": 26,
+   "start": 270.133,
+   "end": 282.753,
+   "text": "That is the secret. Benford's Law is what multiplication looks like. On a ruler where every step means times ten, the gap between one and two takes up thirty percent of the space."
+  },
+  {
+   "i": 27,
+   "start": 283.753,
+   "end": 288.11,
+   "text": "But here is the part that blew my mind. Change the units."
+  },
+  {
+   "i": 28,
+   "start": 288.71,
+   "end": 300.656,
+   "text": "Take the Fibonacci numbers again, and pretend they are lengths in metres. Now convert every single one to feet. Every number changes. Every first digit gets shuffled."
+  },
+  {
+   "i": 29,
+   "start": 301.256,
+   "end": 306.929,
+   "text": "Count again. Three hundred ones. Forty-seven nines. The shape did not move."
+  },
+  {
+   "i": 30,
+   "start": 307.529,
+   "end": 324.557,
+   "text": "Prices in dollars or yen. Rivers in miles or kilometres. Benford's Law does not care. In nineteen sixty-one, a mathematician named Roger Pinkham showed why. It is the only first-digit pattern that survives any change of units."
+  },
+  {
+   "i": 31,
+   "start": 325.157,
+   "end": 335.671,
+   "text": "If nature has a law for first digits, it cannot depend on whether we measure in feet or metres. There is only one shape that works. And it is this one."
+  },
+  {
+   "i": 32,
+   "start": 336.671,
+   "end": 341.285,
+   "text": "Now we can go back to our clever thief, and his twenty-three checks."
+  },
+  {
+   "i": 33,
+   "start": 341.685,
+   "end": 349.283,
+   "text": "Line up the first digits. A one. A two. And then. Seven. Seven. Nine. Eight. Nine. Nine. Seven."
+  },
+  {
+   "i": 34,
+   "start": 349.883,
+   "end": 357.337,
+   "text": "Almost every check starts with a seven, an eight, or a nine. Honest numbers would give him about three."
+  },
+  {
+   "i": 35,
+   "start": 357.937,
+   "end": 368.45,
+   "text": "He needed big amounts that stayed under a hundred thousand. So his numbers piled up just below the line. Exactly where real money almost never piles up."
+  },
+  {
+   "i": 36,
+   "start": 369.05,
+   "end": 382.99,
+   "text": "That is how forensic accountants use this today. They do not need a confession. They run the first digits of every invoice, every expense claim, every tax return. And look for the shape that is wrong."
+  },
+  {
+   "i": 37,
+   "start": 383.99,
+   "end": 399.615,
+   "text": "One warning, though. Benford's Law is not magic. It fails on numbers with limits. Adult heights in metres almost all start with a one. Phone numbers are assigned. Prices end in ninety-nine cents because a marketer chose them."
+  },
+  {
+   "i": 38,
+   "start": 400.215,
+   "end": 409.007,
+   "text": "It works on numbers that grow, that multiply, and that spread across many sizes. From tens, to thousands, to millions."
+  },
+  {
+   "i": 39,
+   "start": 409.607,
+   "end": 421.08,
+   "text": "So try it. Grab your bank statement, or the populations of the countries of the world, and count the first digits. You will find the ones winning. Almost every time."
+  },
+  {
+   "i": 40,
+   "start": 422.08,
+   "end": 432.77,
+   "text": "A man made his numbers look random. But real numbers are not random. They multiply. And things that multiply spend most of their lives starting with a one."
+  },
+  {
+   "i": 41,
+   "start": 433.47,
+   "end": 437.848,
+   "text": "Twenty-three checks. One digit. That is all it took."
+  }
+ ],
+ "words": [
+  {
+   "w": "This",
+   "start": 0.65,
+   "end": 0.875,
+   "beat": 0
+  },
+  {
+   "w": "man",
+   "start": 0.875,
+   "end": 1.262,
+   "beat": 0
+  },
+  {
+   "w": "stole",
+   "start": 1.262,
+   "end": 1.688,
+   "beat": 0
+  },
+  {
+   "w": "one",
+   "start": 1.688,
+   "end": 1.962,
+   "beat": 0
+  },
+  {
+   "w": "point",
+   "start": 1.962,
+   "end": 2.3,
+   "beat": 0
+  },
+  {
+   "w": "eight",
+   "start": 2.3,
+   "end": 2.65,
+   "beat": 0
+  },
+  {
+   "w": "million",
+   "start": 2.65,
+   "end": 3.1,
+   "beat": 0
+  },
+  {
+   "w": "dollars",
+   "start": 3.1,
+   "end": 3.663,
+   "beat": 0
+  },
+  {
+   "w": "with",
+   "start": 3.663,
+   "end": 3.862,
+   "beat": 0
+  },
+  {
+   "w": "twenty-three",
+   "start": 3.862,
+   "end": 4.55,
+   "beat": 0
+  },
+  {
+   "w": "checks.",
+   "start": 4.55,
+   "end": 5.425,
+   "beat": 0
+  },
+  {
+   "w": "And",
+   "start": 5.525,
+   "end": 5.662,
+   "beat": 0
+  },
+  {
+   "w": "he",
+   "start": 5.662,
+   "end": 5.763,
+   "beat": 0
+  },
+  {
+   "w": "was",
+   "start": 5.763,
+   "end": 5.95,
+   "beat": 0
+  },
+  {
+   "w": "caught",
+   "start": 5.95,
+   "end": 6.35,
+   "beat": 0
+  },
+  {
+   "w": "by",
+   "start": 6.35,
+   "end": 6.525,
+   "beat": 0
+  },
+  {
+   "w": "a",
+   "start": 6.525,
+   "end": 6.65,
+   "beat": 0
+  },
+  {
+   "w": "single",
+   "start": 6.65,
+   "end": 7.088,
+   "beat": 0
+  },
+  {
+   "w": "digit.",
+   "start": 7.088,
+   "end": 7.925,
+   "beat": 0
+  },
+  {
+   "w": "The",
+   "start": 8.062,
+   "end": 8.225,
+   "beat": 0
+  },
+  {
+   "w": "first",
+   "start": 8.225,
+   "end": 8.575,
+   "beat": 0
+  },
+  {
+   "w": "digit",
+   "start": 8.575,
+   "end": 8.9,
+   "beat": 0
+  },
+  {
+   "w": "of",
+   "start": 8.9,
+   "end": 9.075,
+   "beat": 0
+  },
+  {
+   "w": "every",
+   "start": 9.075,
+   "end": 9.425,
+   "beat": 0
+  },
+  {
+   "w": "number",
+   "start": 9.425,
+   "end": 9.75,
+   "beat": 0
+  },
+  {
+   "w": "he",
+   "start": 9.75,
+   "end": 9.875,
+   "beat": 0
+  },
+  {
+   "w": "wrote.",
+   "start": 9.875,
+   "end": 10.725,
+   "beat": 0
+  },
+  {
+   "w": "Not",
+   "start": 11.381,
+   "end": 11.544,
+   "beat": 1
+  },
+  {
+   "w": "a",
+   "start": 11.544,
+   "end": 11.656,
+   "beat": 1
+  },
+  {
+   "w": "fingerprint.",
+   "start": 11.656,
+   "end": 12.431,
+   "beat": 1
+  },
+  {
+   "w": "Not",
+   "start": 12.544,
+   "end": 12.756,
+   "beat": 1
+  },
+  {
+   "w": "a",
+   "start": 12.756,
+   "end": 12.869,
+   "beat": 1
+  },
+  {
+   "w": "witness.",
+   "start": 12.869,
+   "end": 13.781,
+   "beat": 1
+  },
+  {
+   "w": "A",
+   "start": 13.919,
+   "end": 14.044,
+   "beat": 1
+  },
+  {
+   "w": "pattern",
+   "start": 14.044,
+   "end": 14.469,
+   "beat": 1
+  },
+  {
+   "w": "hiding",
+   "start": 14.469,
+   "end": 14.931,
+   "beat": 1
+  },
+  {
+   "w": "in",
+   "start": 14.931,
+   "end": 15.031,
+   "beat": 1
+  },
+  {
+   "w": "almost",
+   "start": 15.031,
+   "end": 15.444,
+   "beat": 1
+  },
+  {
+   "w": "every",
+   "start": 15.444,
+   "end": 15.781,
+   "beat": 1
+  },
+  {
+   "w": "list",
+   "start": 15.781,
+   "end": 15.994,
+   "beat": 1
+  },
+  {
+   "w": "of",
+   "start": 15.994,
+   "end": 16.131,
+   "beat": 1
+  },
+  {
+   "w": "numbers",
+   "start": 16.131,
+   "end": 16.519,
+   "beat": 1
+  },
+  {
+   "w": "on",
+   "start": 16.519,
+   "end": 16.706,
+   "beat": 1
+  },
+  {
+   "w": "Earth.",
+   "start": 16.706,
+   "end": 17.381,
+   "beat": 1
+  },
+  {
+   "w": "Prices.",
+   "start": 17.556,
+   "end": 18.381,
+   "beat": 1
+  },
+  {
+   "w": "Populations.",
+   "start": 18.494,
+   "end": 19.631,
+   "beat": 1
+  },
+  {
+   "w": "The",
+   "start": 19.731,
+   "end": 19.856,
+   "beat": 1
+  },
+  {
+   "w": "lengths",
+   "start": 19.856,
+   "end": 20.219,
+   "beat": 1
+  },
+  {
+   "w": "of",
+   "start": 20.219,
+   "end": 20.356,
+   "beat": 1
+  },
+  {
+   "w": "rivers.",
+   "start": 20.356,
+   "end": 21.006,
+   "beat": 1
+  },
+  {
+   "w": "Your",
+   "start": 21.119,
+   "end": 21.306,
+   "beat": 1
+  },
+  {
+   "w": "electricity",
+   "start": 21.306,
+   "end": 22.106,
+   "beat": 1
+  },
+  {
+   "w": "bill.",
+   "start": 22.106,
+   "end": 22.956,
+   "beat": 1
+  },
+  {
+   "w": "Almost",
+   "start": 23.463,
+   "end": 23.838,
+   "beat": 2
+  },
+  {
+   "w": "a",
+   "start": 23.838,
+   "end": 23.975,
+   "beat": 2
+  },
+  {
+   "w": "third",
+   "start": 23.975,
+   "end": 24.3,
+   "beat": 2
+  },
+  {
+   "w": "of",
+   "start": 24.3,
+   "end": 24.388,
+   "beat": 2
+  },
+  {
+   "w": "those",
+   "start": 24.388,
+   "end": 24.663,
+   "beat": 2
+  },
+  {
+   "w": "numbers",
+   "start": 24.663,
+   "end": 25.1,
+   "beat": 2
+  },
+  {
+   "w": "start",
+   "start": 25.1,
+   "end": 25.513,
+   "beat": 2
+  },
+  {
+   "w": "with",
+   "start": 25.513,
+   "end": 25.65,
+   "beat": 2
+  },
+  {
+   "w": "a",
+   "start": 25.65,
+   "end": 25.738,
+   "beat": 2
+  },
+  {
+   "w": "one.",
+   "start": 25.738,
+   "end": 26.363,
+   "beat": 2
+  },
+  {
+   "w": "Fewer",
+   "start": 26.525,
+   "end": 26.888,
+   "beat": 2
+  },
+  {
+   "w": "than",
+   "start": 26.888,
+   "end": 27.063,
+   "beat": 2
+  },
+  {
+   "w": "one",
+   "start": 27.063,
+   "end": 27.25,
+   "beat": 2
+  },
+  {
+   "w": "in",
+   "start": 27.25,
+   "end": 27.388,
+   "beat": 2
+  },
+  {
+   "w": "twenty",
+   "start": 27.388,
+   "end": 27.8,
+   "beat": 2
+  },
+  {
+   "w": "start",
+   "start": 27.8,
+   "end": 28.213,
+   "beat": 2
+  },
+  {
+   "w": "with",
+   "start": 28.213,
+   "end": 28.35,
+   "beat": 2
+  },
+  {
+   "w": "a",
+   "start": 28.35,
+   "end": 28.438,
+   "beat": 2
+  },
+  {
+   "w": "nine.",
+   "start": 28.438,
+   "end": 29.138,
+   "beat": 2
+  },
+  {
+   "w": "Nobody",
+   "start": 29.313,
+   "end": 29.8,
+   "beat": 2
+  },
+  {
+   "w": "planned",
+   "start": 29.8,
+   "end": 30.263,
+   "beat": 2
+  },
+  {
+   "w": "this.",
+   "start": 30.263,
+   "end": 30.763,
+   "beat": 2
+  },
+  {
+   "w": "It",
+   "start": 30.888,
+   "end": 31.063,
+   "beat": 2
+  },
+  {
+   "w": "just",
+   "start": 31.063,
+   "end": 31.288,
+   "beat": 2
+  },
+  {
+   "w": "happens.",
+   "start": 31.288,
+   "end": 32.438,
+   "beat": 2
+  },
+  {
+   "w": "By",
+   "start": 33.004,
+   "end": 33.167,
+   "beat": 3
+  },
+  {
+   "w": "the",
+   "start": 33.167,
+   "end": 33.317,
+   "beat": 3
+  },
+  {
+   "w": "end",
+   "start": 33.317,
+   "end": 33.542,
+   "beat": 3
+  },
+  {
+   "w": "of",
+   "start": 33.542,
+   "end": 33.629,
+   "beat": 3
+  },
+  {
+   "w": "this",
+   "start": 33.629,
+   "end": 33.829,
+   "beat": 3
+  },
+  {
+   "w": "video,",
+   "start": 33.829,
+   "end": 34.354,
+   "beat": 3
+  },
+  {
+   "w": "you",
+   "start": 34.454,
+   "end": 34.579,
+   "beat": 3
+  },
+  {
+   "w": "will",
+   "start": 34.579,
+   "end": 34.754,
+   "beat": 3
+  },
+  {
+   "w": "know",
+   "start": 34.754,
+   "end": 35.029,
+   "beat": 3
+  },
+  {
+   "w": "why",
+   "start": 35.029,
+   "end": 35.254,
+   "beat": 3
+  },
+  {
+   "w": "it",
+   "start": 35.254,
+   "end": 35.379,
+   "beat": 3
+  },
+  {
+   "w": "happens.",
+   "start": 35.379,
+   "end": 36.379,
+   "beat": 3
+  },
+  {
+   "w": "You",
+   "start": 36.504,
+   "end": 36.642,
+   "beat": 3
+  },
+  {
+   "w": "will",
+   "start": 36.642,
+   "end": 36.742,
+   "beat": 3
+  },
+  {
+   "w": "be",
+   "start": 36.742,
+   "end": 36.842,
+   "beat": 3
+  },
+  {
+   "w": "able",
+   "start": 36.842,
+   "end": 37.054,
+   "beat": 3
+  },
+  {
+   "w": "to",
+   "start": 37.054,
+   "end": 37.192,
+   "beat": 3
+  },
+  {
+   "w": "test",
+   "start": 37.192,
+   "end": 37.567,
+   "beat": 3
+  },
+  {
+   "w": "any",
+   "start": 37.567,
+   "end": 37.854,
+   "beat": 3
+  },
+  {
+   "w": "list",
+   "start": 37.854,
+   "end": 38.117,
+   "beat": 3
+  },
+  {
+   "w": "of",
+   "start": 38.117,
+   "end": 38.254,
+   "beat": 3
+  },
+  {
+   "w": "numbers",
+   "start": 38.254,
+   "end": 38.654,
+   "beat": 3
+  },
+  {
+   "w": "yourself.",
+   "start": 38.654,
+   "end": 39.704,
+   "beat": 3
+  },
+  {
+   "w": "And",
+   "start": 39.804,
+   "end": 39.942,
+   "beat": 3
+  },
+  {
+   "w": "you",
+   "start": 39.942,
+   "end": 40.042,
+   "beat": 3
+  },
+  {
+   "w": "will",
+   "start": 40.042,
+   "end": 40.204,
+   "beat": 3
+  },
+  {
+   "w": "see",
+   "start": 40.204,
+   "end": 40.479,
+   "beat": 3
+  },
+  {
+   "w": "why,",
+   "start": 40.479,
+   "end": 40.954,
+   "beat": 3
+  },
+  {
+   "w": "if",
+   "start": 41.092,
+   "end": 41.229,
+   "beat": 3
+  },
+  {
+   "w": "you",
+   "start": 41.229,
+   "end": 41.354,
+   "beat": 3
+  },
+  {
+   "w": "ever",
+   "start": 41.354,
+   "end": 41.604,
+   "beat": 3
+  },
+  {
+   "w": "made",
+   "start": 41.604,
+   "end": 41.817,
+   "beat": 3
+  },
+  {
+   "w": "up",
+   "start": 41.817,
+   "end": 42.004,
+   "beat": 3
+  },
+  {
+   "w": "numbers,",
+   "start": 42.004,
+   "end": 42.679,
+   "beat": 3
+  },
+  {
+   "w": "you",
+   "start": 42.779,
+   "end": 42.892,
+   "beat": 3
+  },
+  {
+   "w": "would",
+   "start": 42.892,
+   "end": 43.029,
+   "beat": 3
+  },
+  {
+   "w": "get",
+   "start": 43.029,
+   "end": 43.242,
+   "beat": 3
+  },
+  {
+   "w": "caught",
+   "start": 43.242,
+   "end": 43.579,
+   "beat": 3
+  },
+  {
+   "w": "too.",
+   "start": 43.579,
+   "end": 44.479,
+   "beat": 3
+  },
+  {
+   "w": "Arizona.",
+   "start": 45.435,
+   "end": 46.335,
+   "beat": 4
+  },
+  {
+   "w": "A",
+   "start": 46.472,
+   "end": 46.585,
+   "beat": 4
+  },
+  {
+   "w": "manager",
+   "start": 46.585,
+   "end": 47.085,
+   "beat": 4
+  },
+  {
+   "w": "in",
+   "start": 47.085,
+   "end": 47.172,
+   "beat": 4
+  },
+  {
+   "w": "the",
+   "start": 47.172,
+   "end": 47.26,
+   "beat": 4
+  },
+  {
+   "w": "State",
+   "start": 47.26,
+   "end": 47.61,
+   "beat": 4
+  },
+  {
+   "w": "Treasurer's",
+   "start": 47.61,
+   "end": 48.172,
+   "beat": 4
+  },
+  {
+   "w": "office",
+   "start": 48.172,
+   "end": 48.735,
+   "beat": 4
+  },
+  {
+   "w": "writes",
+   "start": 48.735,
+   "end": 49.06,
+   "beat": 4
+  },
+  {
+   "w": "a",
+   "start": 49.06,
+   "end": 49.197,
+   "beat": 4
+  },
+  {
+   "w": "check",
+   "start": 49.197,
+   "end": 49.535,
+   "beat": 4
+  },
+  {
+   "w": "to",
+   "start": 49.535,
+   "end": 49.635,
+   "beat": 4
+  },
+  {
+   "w": "a",
+   "start": 49.635,
+   "end": 49.735,
+   "beat": 4
+  },
+  {
+   "w": "company",
+   "start": 49.735,
+   "end": 50.26,
+   "beat": 4
+  },
+  {
+   "w": "that",
+   "start": 50.26,
+   "end": 50.435,
+   "beat": 4
+  },
+  {
+   "w": "does",
+   "start": 50.435,
+   "end": 50.635,
+   "beat": 4
+  },
+  {
+   "w": "not",
+   "start": 50.635,
+   "end": 50.835,
+   "beat": 4
+  },
+  {
+   "w": "exist.",
+   "start": 50.835,
+   "end": 51.81,
+   "beat": 4
+  },
+  {
+   "w": "Then",
+   "start": 51.972,
+   "end": 52.235,
+   "beat": 4
+  },
+  {
+   "w": "another.",
+   "start": 52.235,
+   "end": 52.935,
+   "beat": 4
+  },
+  {
+   "w": "Then",
+   "start": 53.122,
+   "end": 53.385,
+   "beat": 4
+  },
+  {
+   "w": "another.",
+   "start": 53.385,
+   "end": 54.01,
+   "beat": 4
+  },
+  {
+   "w": "Twenty-three",
+   "start": 54.185,
+   "end": 54.985,
+   "beat": 4
+  },
+  {
+   "w": "in",
+   "start": 54.985,
+   "end": 55.135,
+   "beat": 4
+  },
+  {
+   "w": "total.",
+   "start": 55.135,
+   "end": 56.135,
+   "beat": 4
+  },
+  {
+   "w": "He",
+   "start": 56.623,
+   "end": 56.748,
+   "beat": 5
+  },
+  {
+   "w": "is",
+   "start": 56.748,
+   "end": 56.923,
+   "beat": 5
+  },
+  {
+   "w": "careful.",
+   "start": 56.923,
+   "end": 57.898,
+   "beat": 5
+  },
+  {
+   "w": "Every",
+   "start": 58.06,
+   "end": 58.423,
+   "beat": 5
+  },
+  {
+   "w": "check",
+   "start": 58.423,
+   "end": 58.773,
+   "beat": 5
+  },
+  {
+   "w": "stays",
+   "start": 58.773,
+   "end": 59.185,
+   "beat": 5
+  },
+  {
+   "w": "under",
+   "start": 59.185,
+   "end": 59.423,
+   "beat": 5
+  },
+  {
+   "w": "one",
+   "start": 59.423,
+   "end": 59.598,
+   "beat": 5
+  },
+  {
+   "w": "hundred",
+   "start": 59.598,
+   "end": 59.998,
+   "beat": 5
+  },
+  {
+   "w": "thousand",
+   "start": 59.998,
+   "end": 60.473,
+   "beat": 5
+  },
+  {
+   "w": "dollars,",
+   "start": 60.473,
+   "end": 61.148,
+   "beat": 5
+  },
+  {
+   "w": "because",
+   "start": 61.248,
+   "end": 61.498,
+   "beat": 5
+  },
+  {
+   "w": "above",
+   "start": 61.498,
+   "end": 61.798,
+   "beat": 5
+  },
+  {
+   "w": "that",
+   "start": 61.798,
+   "end": 62.048,
+   "beat": 5
+  },
+  {
+   "w": "line,",
+   "start": 62.048,
+   "end": 62.623,
+   "beat": 5
+  },
+  {
+   "w": "someone",
+   "start": 62.76,
+   "end": 63.21,
+   "beat": 5
+  },
+  {
+   "w": "senior",
+   "start": 63.21,
+   "end": 63.723,
+   "beat": 5
+  },
+  {
+   "w": "has",
+   "start": 63.723,
+   "end": 63.923,
+   "beat": 5
+  },
+  {
+   "w": "to",
+   "start": 63.923,
+   "end": 64.073,
+   "beat": 5
+  },
+  {
+   "w": "sign",
+   "start": 64.073,
+   "end": 64.448,
+   "beat": 5
+  },
+  {
+   "w": "off.",
+   "start": 64.448,
+   "end": 65.323,
+   "beat": 5
+  },
+  {
+   "w": "He",
+   "start": 65.758,
+   "end": 65.883,
+   "beat": 6
+  },
+  {
+   "w": "is",
+   "start": 65.883,
+   "end": 66.045,
+   "beat": 6
+  },
+  {
+   "w": "clever,",
+   "start": 66.045,
+   "end": 66.433,
+   "beat": 6
+  },
+  {
+   "w": "too.",
+   "start": 66.533,
+   "end": 67.083,
+   "beat": 6
+  },
+  {
+   "w": "He",
+   "start": 67.183,
+   "end": 67.32,
+   "beat": 6
+  },
+  {
+   "w": "does",
+   "start": 67.32,
+   "end": 67.458,
+   "beat": 6
+  },
+  {
+   "w": "not",
+   "start": 67.458,
+   "end": 67.658,
+   "beat": 6
+  },
+  {
+   "w": "repeat",
+   "start": 67.658,
+   "end": 68.083,
+   "beat": 6
+  },
+  {
+   "w": "amounts.",
+   "start": 68.083,
+   "end": 68.858,
+   "beat": 6
+  },
+  {
+   "w": "He",
+   "start": 68.958,
+   "end": 69.095,
+   "beat": 6
+  },
+  {
+   "w": "does",
+   "start": 69.095,
+   "end": 69.233,
+   "beat": 6
+  },
+  {
+   "w": "not",
+   "start": 69.233,
+   "end": 69.458,
+   "beat": 6
+  },
+  {
+   "w": "round",
+   "start": 69.458,
+   "end": 69.833,
+   "beat": 6
+  },
+  {
+   "w": "them.",
+   "start": 69.833,
+   "end": 70.408,
+   "beat": 6
+  },
+  {
+   "w": "Amounts",
+   "start": 70.558,
+   "end": 71.083,
+   "beat": 6
+  },
+  {
+   "w": "like",
+   "start": 71.083,
+   "end": 71.32,
+   "beat": 6
+  },
+  {
+   "w": "eighty-nine",
+   "start": 71.32,
+   "end": 71.945,
+   "beat": 6
+  },
+  {
+   "w": "thousand,",
+   "start": 71.945,
+   "end": 72.558,
+   "beat": 6
+  },
+  {
+   "w": "twenty-eight",
+   "start": 72.67,
+   "end": 73.158,
+   "beat": 6
+  },
+  {
+   "w": "dollars",
+   "start": 73.158,
+   "end": 73.558,
+   "beat": 6
+  },
+  {
+   "w": "and",
+   "start": 73.558,
+   "end": 73.683,
+   "beat": 6
+  },
+  {
+   "w": "fifty-four",
+   "start": 73.683,
+   "end": 74.258,
+   "beat": 6
+  },
+  {
+   "w": "cents.",
+   "start": 74.258,
+   "end": 75.083,
+   "beat": 6
+  },
+  {
+   "w": "Numbers",
+   "start": 75.27,
+   "end": 75.808,
+   "beat": 6
+  },
+  {
+   "w": "that",
+   "start": 75.808,
+   "end": 75.983,
+   "beat": 6
+  },
+  {
+   "w": "look",
+   "start": 75.983,
+   "end": 76.195,
+   "beat": 6
+  },
+  {
+   "w": "random.",
+   "start": 76.195,
+   "end": 77.258,
+   "beat": 6
+  },
+  {
+   "w": "And",
+   "start": 77.822,
+   "end": 77.972,
+   "beat": 7
+  },
+  {
+   "w": "that",
+   "start": 77.972,
+   "end": 78.222,
+   "beat": 7
+  },
+  {
+   "w": "was",
+   "start": 78.222,
+   "end": 78.422,
+   "beat": 7
+  },
+  {
+   "w": "his",
+   "start": 78.422,
+   "end": 78.622,
+   "beat": 7
+  },
+  {
+   "w": "mistake.",
+   "start": 78.622,
+   "end": 79.597,
+   "beat": 7
+  },
+  {
+   "w": "Because",
+   "start": 79.722,
+   "end": 80.022,
+   "beat": 7
+  },
+  {
+   "w": "the",
+   "start": 80.022,
+   "end": 80.147,
+   "beat": 7
+  },
+  {
+   "w": "numbers",
+   "start": 80.147,
+   "end": 80.622,
+   "beat": 7
+  },
+  {
+   "w": "that",
+   "start": 80.622,
+   "end": 80.847,
+   "beat": 7
+  },
+  {
+   "w": "real",
+   "start": 80.847,
+   "end": 81.172,
+   "beat": 7
+  },
+  {
+   "w": "life",
+   "start": 81.172,
+   "end": 81.522,
+   "beat": 7
+  },
+  {
+   "w": "produces",
+   "start": 81.522,
+   "end": 82.184,
+   "beat": 7
+  },
+  {
+   "w": "are",
+   "start": 82.184,
+   "end": 82.297,
+   "beat": 7
+  },
+  {
+   "w": "not",
+   "start": 82.297,
+   "end": 82.522,
+   "beat": 7
+  },
+  {
+   "w": "random.",
+   "start": 82.522,
+   "end": 83.272,
+   "beat": 7
+  },
+  {
+   "w": "Not",
+   "start": 83.422,
+   "end": 83.634,
+   "beat": 7
+  },
+  {
+   "w": "even",
+   "start": 83.634,
+   "end": 83.934,
+   "beat": 7
+  },
+  {
+   "w": "close.",
+   "start": 83.934,
+   "end": 84.997,
+   "beat": 7
+  },
+  {
+   "w": "To",
+   "start": 85.635,
+   "end": 85.785,
+   "beat": 8
+  },
+  {
+   "w": "see",
+   "start": 85.785,
+   "end": 86.035,
+   "beat": 8
+  },
+  {
+   "w": "it,",
+   "start": 86.035,
+   "end": 86.21,
+   "beat": 8
+  },
+  {
+   "w": "we",
+   "start": 86.285,
+   "end": 86.397,
+   "beat": 8
+  },
+  {
+   "w": "need",
+   "start": 86.397,
+   "end": 86.56,
+   "beat": 8
+  },
+  {
+   "w": "to",
+   "start": 86.56,
+   "end": 86.66,
+   "beat": 8
+  },
+  {
+   "w": "leave",
+   "start": 86.66,
+   "end": 86.935,
+   "beat": 8
+  },
+  {
+   "w": "Arizona",
+   "start": 86.935,
+   "end": 87.51,
+   "beat": 8
+  },
+  {
+   "w": "for",
+   "start": 87.51,
+   "end": 87.622,
+   "beat": 8
+  },
+  {
+   "w": "a",
+   "start": 87.622,
+   "end": 87.685,
+   "beat": 8
+  },
+  {
+   "w": "moment,",
+   "start": 87.685,
+   "end": 88.41,
+   "beat": 8
+  },
+  {
+   "w": "and",
+   "start": 88.535,
+   "end": 88.66,
+   "beat": 8
+  },
+  {
+   "w": "go",
+   "start": 88.66,
+   "end": 88.835,
+   "beat": 8
+  },
+  {
+   "w": "back",
+   "start": 88.835,
+   "end": 89.11,
+   "beat": 8
+  },
+  {
+   "w": "to",
+   "start": 89.11,
+   "end": 89.26,
+   "beat": 8
+  },
+  {
+   "w": "a",
+   "start": 89.26,
+   "end": 89.36,
+   "beat": 8
+  },
+  {
+   "w": "library,",
+   "start": 89.36,
+   "end": 90.135,
+   "beat": 8
+  },
+  {
+   "w": "in",
+   "start": 90.272,
+   "end": 90.447,
+   "beat": 8
+  },
+  {
+   "w": "eighteen",
+   "start": 90.447,
+   "end": 91.072,
+   "beat": 8
+  },
+  {
+   "w": "eighty-one.",
+   "start": 91.072,
+   "end": 92.335,
+   "beat": 8
+  },
+  {
+   "w": "Before",
+   "start": 93.25,
+   "end": 93.6,
+   "beat": 9
+  },
+  {
+   "w": "calculators,",
+   "start": 93.6,
+   "end": 94.65,
+   "beat": 9
+  },
+  {
+   "w": "scientists",
+   "start": 94.8,
+   "end": 95.55,
+   "beat": 9
+  },
+  {
+   "w": "multiplied",
+   "start": 95.55,
+   "end": 96.275,
+   "beat": 9
+  },
+  {
+   "w": "big",
+   "start": 96.275,
+   "end": 96.525,
+   "beat": 9
+  },
+  {
+   "w": "numbers",
+   "start": 96.525,
+   "end": 97.038,
+   "beat": 9
+  },
+  {
+   "w": "using",
+   "start": 97.038,
+   "end": 97.388,
+   "beat": 9
+  },
+  {
+   "w": "books",
+   "start": 97.388,
+   "end": 97.725,
+   "beat": 9
+  },
+  {
+   "w": "of",
+   "start": 97.725,
+   "end": 97.888,
+   "beat": 9
+  },
+  {
+   "w": "logarithm",
+   "start": 97.888,
+   "end": 98.475,
+   "beat": 9
+  },
+  {
+   "w": "tables.",
+   "start": 98.475,
+   "end": 99.45,
+   "beat": 9
+  },
+  {
+   "w": "Thick",
+   "start": 99.638,
+   "end": 99.975,
+   "beat": 9
+  },
+  {
+   "w": "books.",
+   "start": 99.975,
+   "end": 100.85,
+   "beat": 9
+  },
+  {
+   "w": "Page",
+   "start": 101.025,
+   "end": 101.475,
+   "beat": 9
+  },
+  {
+   "w": "after",
+   "start": 101.475,
+   "end": 101.775,
+   "beat": 9
+  },
+  {
+   "w": "page",
+   "start": 101.775,
+   "end": 102.113,
+   "beat": 9
+  },
+  {
+   "w": "of",
+   "start": 102.113,
+   "end": 102.225,
+   "beat": 9
+  },
+  {
+   "w": "numbers,",
+   "start": 102.225,
+   "end": 102.9,
+   "beat": 9
+  },
+  {
+   "w": "sorted",
+   "start": 103.05,
+   "end": 103.475,
+   "beat": 9
+  },
+  {
+   "w": "from",
+   "start": 103.475,
+   "end": 103.675,
+   "beat": 9
+  },
+  {
+   "w": "one",
+   "start": 103.675,
+   "end": 103.9,
+   "beat": 9
+  },
+  {
+   "w": "to",
+   "start": 103.9,
+   "end": 104.038,
+   "beat": 9
+  },
+  {
+   "w": "ten.",
+   "start": 104.038,
+   "end": 104.975,
+   "beat": 9
+  },
+  {
+   "w": "An",
+   "start": 105.469,
+   "end": 105.569,
+   "beat": 10
+  },
+  {
+   "w": "astronomer",
+   "start": 105.569,
+   "end": 106.169,
+   "beat": 10
+  },
+  {
+   "w": "named",
+   "start": 106.169,
+   "end": 106.469,
+   "beat": 10
+  },
+  {
+   "w": "Simon",
+   "start": 106.469,
+   "end": 106.894,
+   "beat": 10
+  },
+  {
+   "w": "Newcomb",
+   "start": 106.894,
+   "end": 107.319,
+   "beat": 10
+  },
+  {
+   "w": "noticed",
+   "start": 107.319,
+   "end": 108.031,
+   "beat": 10
+  },
+  {
+   "w": "something",
+   "start": 108.031,
+   "end": 108.531,
+   "beat": 10
+  },
+  {
+   "w": "odd",
+   "start": 108.531,
+   "end": 108.806,
+   "beat": 10
+  },
+  {
+   "w": "about",
+   "start": 108.806,
+   "end": 109.094,
+   "beat": 10
+  },
+  {
+   "w": "these",
+   "start": 109.094,
+   "end": 109.356,
+   "beat": 10
+  },
+  {
+   "w": "books.",
+   "start": 109.356,
+   "end": 110.294,
+   "beat": 10
+  },
+  {
+   "w": "The",
+   "start": 110.456,
+   "end": 110.606,
+   "beat": 10
+  },
+  {
+   "w": "first",
+   "start": 110.606,
+   "end": 110.944,
+   "beat": 10
+  },
+  {
+   "w": "pages",
+   "start": 110.944,
+   "end": 111.394,
+   "beat": 10
+  },
+  {
+   "w": "were",
+   "start": 111.394,
+   "end": 111.569,
+   "beat": 10
+  },
+  {
+   "w": "filthy.",
+   "start": 111.569,
+   "end": 112.369,
+   "beat": 10
+  },
+  {
+   "w": "Worn,",
+   "start": 112.556,
+   "end": 113.094,
+   "beat": 10
+  },
+  {
+   "w": "grey,",
+   "start": 113.181,
+   "end": 113.669,
+   "beat": 10
+  },
+  {
+   "w": "thumbed",
+   "start": 113.794,
+   "end": 114.244,
+   "beat": 10
+  },
+  {
+   "w": "to",
+   "start": 114.244,
+   "end": 114.369,
+   "beat": 10
+  },
+  {
+   "w": "death.",
+   "start": 114.369,
+   "end": 115.019,
+   "beat": 10
+  },
+  {
+   "w": "The",
+   "start": 115.156,
+   "end": 115.294,
+   "beat": 10
+  },
+  {
+   "w": "last",
+   "start": 115.294,
+   "end": 115.669,
+   "beat": 10
+  },
+  {
+   "w": "pages",
+   "start": 115.669,
+   "end": 116.119,
+   "beat": 10
+  },
+  {
+   "w": "were",
+   "start": 116.119,
+   "end": 116.244,
+   "beat": 10
+  },
+  {
+   "w": "almost",
+   "start": 116.244,
+   "end": 116.706,
+   "beat": 10
+  },
+  {
+   "w": "clean.",
+   "start": 116.706,
+   "end": 117.719,
+   "beat": 10
+  },
+  {
+   "w": "The",
+   "start": 118.285,
+   "end": 118.41,
+   "beat": 11
+  },
+  {
+   "w": "early",
+   "start": 118.41,
+   "end": 118.723,
+   "beat": 11
+  },
+  {
+   "w": "pages",
+   "start": 118.723,
+   "end": 119.235,
+   "beat": 11
+  },
+  {
+   "w": "hold",
+   "start": 119.235,
+   "end": 119.51,
+   "beat": 11
+  },
+  {
+   "w": "numbers",
+   "start": 119.51,
+   "end": 119.898,
+   "beat": 11
+  },
+  {
+   "w": "starting",
+   "start": 119.898,
+   "end": 120.435,
+   "beat": 11
+  },
+  {
+   "w": "with",
+   "start": 120.435,
+   "end": 120.61,
+   "beat": 11
+  },
+  {
+   "w": "one.",
+   "start": 120.61,
+   "end": 121.36,
+   "beat": 11
+  },
+  {
+   "w": "The",
+   "start": 121.523,
+   "end": 121.66,
+   "beat": 11
+  },
+  {
+   "w": "last",
+   "start": 121.66,
+   "end": 122.073,
+   "beat": 11
+  },
+  {
+   "w": "pages",
+   "start": 122.073,
+   "end": 122.51,
+   "beat": 11
+  },
+  {
+   "w": "hold",
+   "start": 122.51,
+   "end": 122.81,
+   "beat": 11
+  },
+  {
+   "w": "numbers",
+   "start": 122.81,
+   "end": 123.148,
+   "beat": 11
+  },
+  {
+   "w": "starting",
+   "start": 123.148,
+   "end": 123.66,
+   "beat": 11
+  },
+  {
+   "w": "with",
+   "start": 123.66,
+   "end": 123.835,
+   "beat": 11
+  },
+  {
+   "w": "nine.",
+   "start": 123.835,
+   "end": 124.635,
+   "beat": 11
+  },
+  {
+   "w": "So",
+   "start": 124.785,
+   "end": 125.01,
+   "beat": 11
+  },
+  {
+   "w": "people",
+   "start": 125.01,
+   "end": 125.348,
+   "beat": 11
+  },
+  {
+   "w": "were",
+   "start": 125.348,
+   "end": 125.46,
+   "beat": 11
+  },
+  {
+   "w": "looking",
+   "start": 125.46,
+   "end": 125.723,
+   "beat": 11
+  },
+  {
+   "w": "up",
+   "start": 125.723,
+   "end": 125.91,
+   "beat": 11
+  },
+  {
+   "w": "numbers",
+   "start": 125.91,
+   "end": 126.41,
+   "beat": 11
+  },
+  {
+   "w": "that",
+   "start": 126.41,
+   "end": 126.623,
+   "beat": 11
+  },
+  {
+   "w": "start",
+   "start": 126.623,
+   "end": 127.035,
+   "beat": 11
+  },
+  {
+   "w": "with",
+   "start": 127.035,
+   "end": 127.21,
+   "beat": 11
+  },
+  {
+   "w": "one",
+   "start": 127.21,
+   "end": 127.498,
+   "beat": 11
+  },
+  {
+   "w": "far,",
+   "start": 127.498,
+   "end": 128.085,
+   "beat": 11
+  },
+  {
+   "w": "far",
+   "start": 128.26,
+   "end": 128.585,
+   "beat": 11
+  },
+  {
+   "w": "more",
+   "start": 128.585,
+   "end": 128.81,
+   "beat": 11
+  },
+  {
+   "w": "often.",
+   "start": 128.81,
+   "end": 129.76,
+   "beat": 11
+  },
+  {
+   "w": "Newcomb",
+   "start": 130.371,
+   "end": 130.871,
+   "beat": 12
+  },
+  {
+   "w": "wrote",
+   "start": 130.871,
+   "end": 131.084,
+   "beat": 12
+  },
+  {
+   "w": "a",
+   "start": 131.084,
+   "end": 131.196,
+   "beat": 12
+  },
+  {
+   "w": "short",
+   "start": 131.196,
+   "end": 131.521,
+   "beat": 12
+  },
+  {
+   "w": "note",
+   "start": 131.521,
+   "end": 131.821,
+   "beat": 12
+  },
+  {
+   "w": "about",
+   "start": 131.821,
+   "end": 132.196,
+   "beat": 12
+  },
+  {
+   "w": "it,",
+   "start": 132.196,
+   "end": 132.596,
+   "beat": 12
+  },
+  {
+   "w": "and",
+   "start": 132.696,
+   "end": 132.809,
+   "beat": 12
+  },
+  {
+   "w": "the",
+   "start": 132.809,
+   "end": 132.896,
+   "beat": 12
+  },
+  {
+   "w": "world",
+   "start": 132.896,
+   "end": 133.246,
+   "beat": 12
+  },
+  {
+   "w": "ignored",
+   "start": 133.246,
+   "end": 133.734,
+   "beat": 12
+  },
+  {
+   "w": "him,",
+   "start": 133.734,
+   "end": 134.146,
+   "beat": 12
+  },
+  {
+   "w": "for",
+   "start": 134.246,
+   "end": 134.421,
+   "beat": 12
+  },
+  {
+   "w": "fifty-seven",
+   "start": 134.421,
+   "end": 135.221,
+   "beat": 12
+  },
+  {
+   "w": "years.",
+   "start": 135.221,
+   "end": 136.271,
+   "beat": 12
+  },
+  {
+   "w": "Then,",
+   "start": 136.878,
+   "end": 137.203,
+   "beat": 13
+  },
+  {
+   "w": "in",
+   "start": 137.253,
+   "end": 137.378,
+   "beat": 13
+  },
+  {
+   "w": "nineteen",
+   "start": 137.378,
+   "end": 137.903,
+   "beat": 13
+  },
+  {
+   "w": "thirty-eight,",
+   "start": 137.903,
+   "end": 138.853,
+   "beat": 13
+  },
+  {
+   "w": "a",
+   "start": 138.991,
+   "end": 139.128,
+   "beat": 13
+  },
+  {
+   "w": "physicist",
+   "start": 139.128,
+   "end": 139.778,
+   "beat": 13
+  },
+  {
+   "w": "at",
+   "start": 139.778,
+   "end": 139.953,
+   "beat": 13
+  },
+  {
+   "w": "General",
+   "start": 139.953,
+   "end": 140.428,
+   "beat": 13
+  },
+  {
+   "w": "Electric",
+   "start": 140.428,
+   "end": 141.091,
+   "beat": 13
+  },
+  {
+   "w": "named",
+   "start": 141.091,
+   "end": 141.403,
+   "beat": 13
+  },
+  {
+   "w": "Frank",
+   "start": 141.403,
+   "end": 141.766,
+   "beat": 13
+  },
+  {
+   "w": "Benford",
+   "start": 141.766,
+   "end": 142.391,
+   "beat": 13
+  },
+  {
+   "w": "had",
+   "start": 142.391,
+   "end": 142.566,
+   "beat": 13
+  },
+  {
+   "w": "the",
+   "start": 142.566,
+   "end": 142.703,
+   "beat": 13
+  },
+  {
+   "w": "same",
+   "start": 142.703,
+   "end": 143.103,
+   "beat": 13
+  },
+  {
+   "w": "itch.",
+   "start": 143.103,
+   "end": 143.903,
+   "beat": 13
+  },
+  {
+   "w": "And",
+   "start": 144.053,
+   "end": 144.191,
+   "beat": 13
+  },
+  {
+   "w": "he",
+   "start": 144.191,
+   "end": 144.303,
+   "beat": 13
+  },
+  {
+   "w": "did",
+   "start": 144.303,
+   "end": 144.503,
+   "beat": 13
+  },
+  {
+   "w": "something",
+   "start": 144.503,
+   "end": 144.941,
+   "beat": 13
+  },
+  {
+   "w": "nobody",
+   "start": 144.941,
+   "end": 145.453,
+   "beat": 13
+  },
+  {
+   "w": "had",
+   "start": 145.453,
+   "end": 145.628,
+   "beat": 13
+  },
+  {
+   "w": "done.",
+   "start": 145.628,
+   "end": 146.253,
+   "beat": 13
+  },
+  {
+   "w": "He",
+   "start": 146.378,
+   "end": 146.541,
+   "beat": 13
+  },
+  {
+   "w": "counted.",
+   "start": 146.541,
+   "end": 147.678,
+   "beat": 13
+  },
+  {
+   "w": "Twenty",
+   "start": 148.257,
+   "end": 148.557,
+   "beat": 14
+  },
+  {
+   "w": "thousand,",
+   "start": 148.557,
+   "end": 149.082,
+   "beat": 14
+  },
+  {
+   "w": "two",
+   "start": 149.17,
+   "end": 149.407,
+   "beat": 14
+  },
+  {
+   "w": "hundred",
+   "start": 149.407,
+   "end": 149.77,
+   "beat": 14
+  },
+  {
+   "w": "and",
+   "start": 149.77,
+   "end": 149.882,
+   "beat": 14
+  },
+  {
+   "w": "twenty-nine",
+   "start": 149.882,
+   "end": 150.482,
+   "beat": 14
+  },
+  {
+   "w": "numbers.",
+   "start": 150.482,
+   "end": 151.282,
+   "beat": 14
+  },
+  {
+   "w": "From",
+   "start": 151.382,
+   "end": 151.595,
+   "beat": 14
+  },
+  {
+   "w": "twenty",
+   "start": 151.595,
+   "end": 151.982,
+   "beat": 14
+  },
+  {
+   "w": "different",
+   "start": 151.982,
+   "end": 152.32,
+   "beat": 14
+  },
+  {
+   "w": "sources.",
+   "start": 152.32,
+   "end": 153.182,
+   "beat": 14
+  },
+  {
+   "w": "The",
+   "start": 153.282,
+   "end": 153.457,
+   "beat": 14
+  },
+  {
+   "w": "areas",
+   "start": 153.457,
+   "end": 154.057,
+   "beat": 14
+  },
+  {
+   "w": "of",
+   "start": 154.057,
+   "end": 154.22,
+   "beat": 14
+  },
+  {
+   "w": "rivers.",
+   "start": 154.22,
+   "end": 154.982,
+   "beat": 14
+  },
+  {
+   "w": "City",
+   "start": 155.132,
+   "end": 155.432,
+   "beat": 14
+  },
+  {
+   "w": "populations.",
+   "start": 155.432,
+   "end": 156.482,
+   "beat": 14
+  },
+  {
+   "w": "Physical",
+   "start": 156.595,
+   "end": 157.02,
+   "beat": 14
+  },
+  {
+   "w": "constants.",
+   "start": 157.02,
+   "end": 157.957,
+   "beat": 14
+  },
+  {
+   "w": "Numbers",
+   "start": 158.107,
+   "end": 158.52,
+   "beat": 14
+  },
+  {
+   "w": "printed",
+   "start": 158.52,
+   "end": 158.957,
+   "beat": 14
+  },
+  {
+   "w": "in",
+   "start": 158.957,
+   "end": 159.107,
+   "beat": 14
+  },
+  {
+   "w": "newspapers.",
+   "start": 159.107,
+   "end": 160.182,
+   "beat": 14
+  },
+  {
+   "w": "Street",
+   "start": 160.345,
+   "end": 160.782,
+   "beat": 14
+  },
+  {
+   "w": "addresses.",
+   "start": 160.782,
+   "end": 162.032,
+   "beat": 14
+  },
+  {
+   "w": "Lists",
+   "start": 162.572,
+   "end": 163.072,
+   "beat": 15
+  },
+  {
+   "w": "that",
+   "start": 163.072,
+   "end": 163.222,
+   "beat": 15
+  },
+  {
+   "w": "have",
+   "start": 163.222,
+   "end": 163.447,
+   "beat": 15
+  },
+  {
+   "w": "nothing",
+   "start": 163.447,
+   "end": 163.922,
+   "beat": 15
+  },
+  {
+   "w": "to",
+   "start": 163.922,
+   "end": 164.047,
+   "beat": 15
+  },
+  {
+   "w": "do",
+   "start": 164.047,
+   "end": 164.21,
+   "beat": 15
+  },
+  {
+   "w": "with",
+   "start": 164.21,
+   "end": 164.335,
+   "beat": 15
+  },
+  {
+   "w": "each",
+   "start": 164.335,
+   "end": 164.572,
+   "beat": 15
+  },
+  {
+   "w": "other.",
+   "start": 164.572,
+   "end": 165.172,
+   "beat": 15
+  },
+  {
+   "w": "And",
+   "start": 165.297,
+   "end": 165.46,
+   "beat": 15
+  },
+  {
+   "w": "every",
+   "start": 165.46,
+   "end": 165.797,
+   "beat": 15
+  },
+  {
+   "w": "one",
+   "start": 165.797,
+   "end": 165.935,
+   "beat": 15
+  },
+  {
+   "w": "of",
+   "start": 165.935,
+   "end": 166.022,
+   "beat": 15
+  },
+  {
+   "w": "them",
+   "start": 166.022,
+   "end": 166.285,
+   "beat": 15
+  },
+  {
+   "w": "leaned",
+   "start": 166.285,
+   "end": 166.622,
+   "beat": 15
+  },
+  {
+   "w": "the",
+   "start": 166.622,
+   "end": 166.772,
+   "beat": 15
+  },
+  {
+   "w": "same",
+   "start": 166.772,
+   "end": 167.172,
+   "beat": 15
+  },
+  {
+   "w": "way.",
+   "start": 167.172,
+   "end": 168.047,
+   "beat": 15
+  },
+  {
+   "w": "Here",
+   "start": 169.018,
+   "end": 169.405,
+   "beat": 16
+  },
+  {
+   "w": "is",
+   "start": 169.405,
+   "end": 169.568,
+   "beat": 16
+  },
+  {
+   "w": "what",
+   "start": 169.568,
+   "end": 169.768,
+   "beat": 16
+  },
+  {
+   "w": "you",
+   "start": 169.768,
+   "end": 169.893,
+   "beat": 16
+  },
+  {
+   "w": "would",
+   "start": 169.893,
+   "end": 170.043,
+   "beat": 16
+  },
+  {
+   "w": "expect.",
+   "start": 170.043,
+   "end": 171.093,
+   "beat": 16
+  },
+  {
+   "w": "Nine",
+   "start": 171.268,
+   "end": 171.643,
+   "beat": 16
+  },
+  {
+   "w": "possible",
+   "start": 171.643,
+   "end": 172.143,
+   "beat": 16
+  },
+  {
+   "w": "first",
+   "start": 172.143,
+   "end": 172.493,
+   "beat": 16
+  },
+  {
+   "w": "digits,",
+   "start": 172.493,
+   "end": 173.118,
+   "beat": 16
+  },
+  {
+   "w": "so",
+   "start": 173.23,
+   "end": 173.43,
+   "beat": 16
+  },
+  {
+   "w": "each",
+   "start": 173.43,
+   "end": 173.718,
+   "beat": 16
+  },
+  {
+   "w": "one",
+   "start": 173.718,
+   "end": 173.943,
+   "beat": 16
+  },
+  {
+   "w": "should",
+   "start": 173.943,
+   "end": 174.168,
+   "beat": 16
+  },
+  {
+   "w": "show",
+   "start": 174.168,
+   "end": 174.443,
+   "beat": 16
+  },
+  {
+   "w": "up",
+   "start": 174.443,
+   "end": 174.643,
+   "beat": 16
+  },
+  {
+   "w": "about",
+   "start": 174.643,
+   "end": 174.943,
+   "beat": 16
+  },
+  {
+   "w": "eleven",
+   "start": 174.943,
+   "end": 175.368,
+   "beat": 16
+  },
+  {
+   "w": "percent",
+   "start": 175.368,
+   "end": 175.78,
+   "beat": 16
+  },
+  {
+   "w": "of",
+   "start": 175.78,
+   "end": 175.855,
+   "beat": 16
+  },
+  {
+   "w": "the",
+   "start": 175.855,
+   "end": 175.955,
+   "beat": 16
+  },
+  {
+   "w": "time.",
+   "start": 175.955,
+   "end": 176.743,
+   "beat": 16
+  },
+  {
+   "w": "A",
+   "start": 176.88,
+   "end": 177.018,
+   "beat": 16
+  },
+  {
+   "w": "flat",
+   "start": 177.018,
+   "end": 177.418,
+   "beat": 16
+  },
+  {
+   "w": "line.",
+   "start": 177.418,
+   "end": 178.393,
+   "beat": 16
+  },
+  {
+   "w": "Here",
+   "start": 178.908,
+   "end": 179.233,
+   "beat": 17
+  },
+  {
+   "w": "is",
+   "start": 179.233,
+   "end": 179.383,
+   "beat": 17
+  },
+  {
+   "w": "what",
+   "start": 179.383,
+   "end": 179.62,
+   "beat": 17
+  },
+  {
+   "w": "Benford",
+   "start": 179.62,
+   "end": 180.12,
+   "beat": 17
+  },
+  {
+   "w": "found.",
+   "start": 180.12,
+   "end": 181.008,
+   "beat": 17
+  },
+  {
+   "w": "One",
+   "start": 181.183,
+   "end": 181.458,
+   "beat": 17
+  },
+  {
+   "w": "leads",
+   "start": 181.458,
+   "end": 181.783,
+   "beat": 17
+  },
+  {
+   "w": "with",
+   "start": 181.783,
+   "end": 181.97,
+   "beat": 17
+  },
+  {
+   "w": "thirty",
+   "start": 181.97,
+   "end": 182.358,
+   "beat": 17
+  },
+  {
+   "w": "point",
+   "start": 182.358,
+   "end": 182.633,
+   "beat": 17
+  },
+  {
+   "w": "one",
+   "start": 182.633,
+   "end": 182.858,
+   "beat": 17
+  },
+  {
+   "w": "percent.",
+   "start": 182.858,
+   "end": 183.708,
+   "beat": 17
+  },
+  {
+   "w": "Two,",
+   "start": 183.858,
+   "end": 184.308,
+   "beat": 17
+  },
+  {
+   "w": "seventeen",
+   "start": 184.42,
+   "end": 185.008,
+   "beat": 17
+  },
+  {
+   "w": "point",
+   "start": 185.008,
+   "end": 185.358,
+   "beat": 17
+  },
+  {
+   "w": "six.",
+   "start": 185.358,
+   "end": 185.933,
+   "beat": 17
+  },
+  {
+   "w": "Three,",
+   "start": 186.07,
+   "end": 186.483,
+   "beat": 17
+  },
+  {
+   "w": "twelve",
+   "start": 186.558,
+   "end": 186.883,
+   "beat": 17
+  },
+  {
+   "w": "point",
+   "start": 186.883,
+   "end": 187.258,
+   "beat": 17
+  },
+  {
+   "w": "five.",
+   "start": 187.258,
+   "end": 187.908,
+   "beat": 17
+  },
+  {
+   "w": "All",
+   "start": 188.045,
+   "end": 188.245,
+   "beat": 17
+  },
+  {
+   "w": "the",
+   "start": 188.245,
+   "end": 188.333,
+   "beat": 17
+  },
+  {
+   "w": "way",
+   "start": 188.333,
+   "end": 188.533,
+   "beat": 17
+  },
+  {
+   "w": "down",
+   "start": 188.533,
+   "end": 188.833,
+   "beat": 17
+  },
+  {
+   "w": "to",
+   "start": 188.833,
+   "end": 188.958,
+   "beat": 17
+  },
+  {
+   "w": "nine.",
+   "start": 188.958,
+   "end": 189.683,
+   "beat": 17
+  },
+  {
+   "w": "Four",
+   "start": 189.845,
+   "end": 190.133,
+   "beat": 17
+  },
+  {
+   "w": "point",
+   "start": 190.133,
+   "end": 190.495,
+   "beat": 17
+  },
+  {
+   "w": "six",
+   "start": 190.495,
+   "end": 190.808,
+   "beat": 17
+  },
+  {
+   "w": "percent.",
+   "start": 190.808,
+   "end": 191.858,
+   "beat": 17
+  },
+  {
+   "w": "The",
+   "start": 192.444,
+   "end": 192.519,
+   "beat": 18
+  },
+  {
+   "w": "ones",
+   "start": 192.519,
+   "end": 192.844,
+   "beat": 18
+  },
+  {
+   "w": "beat",
+   "start": 192.844,
+   "end": 193.144,
+   "beat": 18
+  },
+  {
+   "w": "the",
+   "start": 193.144,
+   "end": 193.269,
+   "beat": 18
+  },
+  {
+   "w": "nines",
+   "start": 193.269,
+   "end": 193.757,
+   "beat": 18
+  },
+  {
+   "w": "more",
+   "start": 193.757,
+   "end": 193.944,
+   "beat": 18
+  },
+  {
+   "w": "than",
+   "start": 193.944,
+   "end": 194.144,
+   "beat": 18
+  },
+  {
+   "w": "six",
+   "start": 194.144,
+   "end": 194.469,
+   "beat": 18
+  },
+  {
+   "w": "to",
+   "start": 194.469,
+   "end": 194.594,
+   "beat": 18
+  },
+  {
+   "w": "one.",
+   "start": 194.594,
+   "end": 195.194,
+   "beat": 18
+  },
+  {
+   "w": "That",
+   "start": 195.332,
+   "end": 195.619,
+   "beat": 18
+  },
+  {
+   "w": "shape",
+   "start": 195.619,
+   "end": 195.994,
+   "beat": 18
+  },
+  {
+   "w": "now",
+   "start": 195.994,
+   "end": 196.282,
+   "beat": 18
+  },
+  {
+   "w": "carries",
+   "start": 196.282,
+   "end": 196.707,
+   "beat": 18
+  },
+  {
+   "w": "his",
+   "start": 196.707,
+   "end": 196.869,
+   "beat": 18
+  },
+  {
+   "w": "name.",
+   "start": 196.869,
+   "end": 197.519,
+   "beat": 18
+  },
+  {
+   "w": "Benford's",
+   "start": 197.694,
+   "end": 198.244,
+   "beat": 18
+  },
+  {
+   "w": "Law.",
+   "start": 198.244,
+   "end": 199.119,
+   "beat": 18
+  },
+  {
+   "w": "And",
+   "start": 199.692,
+   "end": 199.804,
+   "beat": 19
+  },
+  {
+   "w": "it",
+   "start": 199.804,
+   "end": 199.892,
+   "beat": 19
+  },
+  {
+   "w": "is",
+   "start": 199.892,
+   "end": 200.042,
+   "beat": 19
+  },
+  {
+   "w": "not",
+   "start": 200.042,
+   "end": 200.267,
+   "beat": 19
+  },
+  {
+   "w": "only",
+   "start": 200.267,
+   "end": 200.592,
+   "beat": 19
+  },
+  {
+   "w": "messy,",
+   "start": 200.592,
+   "end": 201.242,
+   "beat": 19
+  },
+  {
+   "w": "real-world",
+   "start": 201.417,
+   "end": 202.179,
+   "beat": 19
+  },
+  {
+   "w": "data.",
+   "start": 202.179,
+   "end": 202.967,
+   "beat": 19
+  },
+  {
+   "w": "Take",
+   "start": 203.129,
+   "end": 203.417,
+   "beat": 19
+  },
+  {
+   "w": "the",
+   "start": 203.417,
+   "end": 203.567,
+   "beat": 19
+  },
+  {
+   "w": "Fibonacci",
+   "start": 203.567,
+   "end": 204.317,
+   "beat": 19
+  },
+  {
+   "w": "numbers.",
+   "start": 204.317,
+   "end": 205.142,
+   "beat": 19
+  },
+  {
+   "w": "Each",
+   "start": 205.304,
+   "end": 205.642,
+   "beat": 19
+  },
+  {
+   "w": "one",
+   "start": 205.642,
+   "end": 205.867,
+   "beat": 19
+  },
+  {
+   "w": "is",
+   "start": 205.867,
+   "end": 206.017,
+   "beat": 19
+  },
+  {
+   "w": "the",
+   "start": 206.017,
+   "end": 206.167,
+   "beat": 19
+  },
+  {
+   "w": "sum",
+   "start": 206.167,
+   "end": 206.429,
+   "beat": 19
+  },
+  {
+   "w": "of",
+   "start": 206.429,
+   "end": 206.567,
+   "beat": 19
+  },
+  {
+   "w": "the",
+   "start": 206.567,
+   "end": 206.717,
+   "beat": 19
+  },
+  {
+   "w": "two",
+   "start": 206.717,
+   "end": 206.992,
+   "beat": 19
+  },
+  {
+   "w": "before",
+   "start": 206.992,
+   "end": 207.467,
+   "beat": 19
+  },
+  {
+   "w": "it.",
+   "start": 207.467,
+   "end": 208.017,
+   "beat": 19
+  },
+  {
+   "w": "Let",
+   "start": 208.192,
+   "end": 208.379,
+   "beat": 19
+  },
+  {
+   "w": "us",
+   "start": 208.379,
+   "end": 208.554,
+   "beat": 19
+  },
+  {
+   "w": "count",
+   "start": 208.554,
+   "end": 208.867,
+   "beat": 19
+  },
+  {
+   "w": "the",
+   "start": 208.867,
+   "end": 209.017,
+   "beat": 19
+  },
+  {
+   "w": "first",
+   "start": 209.017,
+   "end": 209.392,
+   "beat": 19
+  },
+  {
+   "w": "digits",
+   "start": 209.392,
+   "end": 209.779,
+   "beat": 19
+  },
+  {
+   "w": "of",
+   "start": 209.779,
+   "end": 209.854,
+   "beat": 19
+  },
+  {
+   "w": "the",
+   "start": 209.854,
+   "end": 209.992,
+   "beat": 19
+  },
+  {
+   "w": "first",
+   "start": 209.992,
+   "end": 210.404,
+   "beat": 19
+  },
+  {
+   "w": "thousand.",
+   "start": 210.404,
+   "end": 211.542,
+   "beat": 19
+  },
+  {
+   "w": "Three",
+   "start": 212.071,
+   "end": 212.271,
+   "beat": 20
+  },
+  {
+   "w": "hundred",
+   "start": 212.271,
+   "end": 212.634,
+   "beat": 20
+  },
+  {
+   "w": "and",
+   "start": 212.634,
+   "end": 212.746,
+   "beat": 20
+  },
+  {
+   "w": "one",
+   "start": 212.746,
+   "end": 213.121,
+   "beat": 20
+  },
+  {
+   "w": "start",
+   "start": 213.121,
+   "end": 213.546,
+   "beat": 20
+  },
+  {
+   "w": "with",
+   "start": 213.546,
+   "end": 213.684,
+   "beat": 20
+  },
+  {
+   "w": "a",
+   "start": 213.684,
+   "end": 213.771,
+   "beat": 20
+  },
+  {
+   "w": "one.",
+   "start": 213.771,
+   "end": 214.471,
+   "beat": 20
+  },
+  {
+   "w": "Forty-five",
+   "start": 214.646,
+   "end": 215.371,
+   "beat": 20
+  },
+  {
+   "w": "start",
+   "start": 215.371,
+   "end": 215.771,
+   "beat": 20
+  },
+  {
+   "w": "with",
+   "start": 215.771,
+   "end": 215.909,
+   "beat": 20
+  },
+  {
+   "w": "a",
+   "start": 215.909,
+   "end": 215.996,
+   "beat": 20
+  },
+  {
+   "w": "nine.",
+   "start": 215.996,
+   "end": 216.721,
+   "beat": 20
+  },
+  {
+   "w": "The",
+   "start": 216.846,
+   "end": 216.984,
+   "beat": 20
+  },
+  {
+   "w": "powers",
+   "start": 216.984,
+   "end": 217.471,
+   "beat": 20
+  },
+  {
+   "w": "of",
+   "start": 217.471,
+   "end": 217.646,
+   "beat": 20
+  },
+  {
+   "w": "two?",
+   "start": 217.646,
+   "end": 218.171,
+   "beat": 20
+  },
+  {
+   "w": "Three",
+   "start": 218.321,
+   "end": 218.596,
+   "beat": 20
+  },
+  {
+   "w": "hundred",
+   "start": 218.596,
+   "end": 218.984,
+   "beat": 20
+  },
+  {
+   "w": "and",
+   "start": 218.984,
+   "end": 219.096,
+   "beat": 20
+  },
+  {
+   "w": "one",
+   "start": 219.096,
+   "end": 219.346,
+   "beat": 20
+  },
+  {
+   "w": "ones.",
+   "start": 219.346,
+   "end": 219.921,
+   "beat": 20
+  },
+  {
+   "w": "Again.",
+   "start": 220.059,
+   "end": 221.121,
+   "beat": 20
+  },
+  {
+   "w": "So",
+   "start": 221.726,
+   "end": 221.951,
+   "beat": 21
+  },
+  {
+   "w": "why?",
+   "start": 221.951,
+   "end": 222.351,
+   "beat": 21
+  },
+  {
+   "w": "Why",
+   "start": 222.426,
+   "end": 222.676,
+   "beat": 21
+  },
+  {
+   "w": "would",
+   "start": 222.676,
+   "end": 222.814,
+   "beat": 21
+  },
+  {
+   "w": "the",
+   "start": 222.814,
+   "end": 222.901,
+   "beat": 21
+  },
+  {
+   "w": "universe",
+   "start": 222.901,
+   "end": 223.464,
+   "beat": 21
+  },
+  {
+   "w": "care",
+   "start": 223.464,
+   "end": 223.889,
+   "beat": 21
+  },
+  {
+   "w": "what",
+   "start": 223.889,
+   "end": 224.139,
+   "beat": 21
+  },
+  {
+   "w": "digit",
+   "start": 224.139,
+   "end": 224.501,
+   "beat": 21
+  },
+  {
+   "w": "a",
+   "start": 224.501,
+   "end": 224.601,
+   "beat": 21
+  },
+  {
+   "w": "number",
+   "start": 224.601,
+   "end": 224.939,
+   "beat": 21
+  },
+  {
+   "w": "starts",
+   "start": 224.939,
+   "end": 225.401,
+   "beat": 21
+  },
+  {
+   "w": "with?",
+   "start": 225.401,
+   "end": 226.151,
+   "beat": 21
+  },
+  {
+   "w": "Picture",
+   "start": 227.068,
+   "end": 227.418,
+   "beat": 22
+  },
+  {
+   "w": "something",
+   "start": 227.418,
+   "end": 227.893,
+   "beat": 22
+  },
+  {
+   "w": "that",
+   "start": 227.893,
+   "end": 228.018,
+   "beat": 22
+  },
+  {
+   "w": "grows",
+   "start": 228.018,
+   "end": 228.431,
+   "beat": 22
+  },
+  {
+   "w": "steadily.",
+   "start": 228.431,
+   "end": 229.343,
+   "beat": 22
+  },
+  {
+   "w": "Say,",
+   "start": 229.518,
+   "end": 229.793,
+   "beat": 22
+  },
+  {
+   "w": "ten",
+   "start": 229.881,
+   "end": 230.143,
+   "beat": 22
+  },
+  {
+   "w": "percent",
+   "start": 230.143,
+   "end": 230.543,
+   "beat": 22
+  },
+  {
+   "w": "a",
+   "start": 230.543,
+   "end": 230.656,
+   "beat": 22
+  },
+  {
+   "w": "year.",
+   "start": 230.656,
+   "end": 231.268,
+   "beat": 22
+  },
+  {
+   "w": "Money",
+   "start": 231.443,
+   "end": 231.793,
+   "beat": 22
+  },
+  {
+   "w": "in",
+   "start": 231.793,
+   "end": 231.881,
+   "beat": 22
+  },
+  {
+   "w": "an",
+   "start": 231.881,
+   "end": 231.968,
+   "beat": 22
+  },
+  {
+   "w": "account.",
+   "start": 231.968,
+   "end": 232.693,
+   "beat": 22
+  },
+  {
+   "w": "A",
+   "start": 232.806,
+   "end": 232.943,
+   "beat": 22
+  },
+  {
+   "w": "town.",
+   "start": 232.943,
+   "end": 233.568,
+   "beat": 22
+  },
+  {
+   "w": "A",
+   "start": 233.681,
+   "end": 233.818,
+   "beat": 22
+  },
+  {
+   "w": "colony",
+   "start": 233.818,
+   "end": 234.318,
+   "beat": 22
+  },
+  {
+   "w": "of",
+   "start": 234.318,
+   "end": 234.468,
+   "beat": 22
+  },
+  {
+   "w": "bacteria.",
+   "start": 234.468,
+   "end": 235.643,
+   "beat": 22
+  },
+  {
+   "w": "It",
+   "start": 235.793,
+   "end": 235.993,
+   "beat": 22
+  },
+  {
+   "w": "starts",
+   "start": 235.993,
+   "end": 236.406,
+   "beat": 22
+  },
+  {
+   "w": "at",
+   "start": 236.406,
+   "end": 236.518,
+   "beat": 22
+  },
+  {
+   "w": "one.",
+   "start": 236.518,
+   "end": 237.418,
+   "beat": 22
+  },
+  {
+   "w": "To",
+   "start": 237.88,
+   "end": 237.98,
+   "beat": 23
+  },
+  {
+   "w": "get",
+   "start": 237.98,
+   "end": 238.18,
+   "beat": 23
+  },
+  {
+   "w": "from",
+   "start": 238.18,
+   "end": 238.355,
+   "beat": 23
+  },
+  {
+   "w": "one",
+   "start": 238.355,
+   "end": 238.58,
+   "beat": 23
+  },
+  {
+   "w": "to",
+   "start": 238.58,
+   "end": 238.73,
+   "beat": 23
+  },
+  {
+   "w": "two,",
+   "start": 238.73,
+   "end": 239.13,
+   "beat": 23
+  },
+  {
+   "w": "it",
+   "start": 239.205,
+   "end": 239.33,
+   "beat": 23
+  },
+  {
+   "w": "has",
+   "start": 239.33,
+   "end": 239.555,
+   "beat": 23
+  },
+  {
+   "w": "to",
+   "start": 239.555,
+   "end": 239.692,
+   "beat": 23
+  },
+  {
+   "w": "double.",
+   "start": 239.692,
+   "end": 240.58,
+   "beat": 23
+  },
+  {
+   "w": "At",
+   "start": 240.73,
+   "end": 240.955,
+   "beat": 23
+  },
+  {
+   "w": "ten",
+   "start": 240.955,
+   "end": 241.23,
+   "beat": 23
+  },
+  {
+   "w": "percent",
+   "start": 241.23,
+   "end": 241.68,
+   "beat": 23
+  },
+  {
+   "w": "a",
+   "start": 241.68,
+   "end": 241.805,
+   "beat": 23
+  },
+  {
+   "w": "year,",
+   "start": 241.805,
+   "end": 242.305,
+   "beat": 23
+  },
+  {
+   "w": "that",
+   "start": 242.405,
+   "end": 242.58,
+   "beat": 23
+  },
+  {
+   "w": "takes",
+   "start": 242.58,
+   "end": 242.88,
+   "beat": 23
+  },
+  {
+   "w": "more",
+   "start": 242.88,
+   "end": 243.08,
+   "beat": 23
+  },
+  {
+   "w": "than",
+   "start": 243.08,
+   "end": 243.292,
+   "beat": 23
+  },
+  {
+   "w": "seven",
+   "start": 243.292,
+   "end": 243.68,
+   "beat": 23
+  },
+  {
+   "w": "years.",
+   "start": 243.68,
+   "end": 244.38,
+   "beat": 23
+  },
+  {
+   "w": "Seven",
+   "start": 244.542,
+   "end": 244.942,
+   "beat": 23
+  },
+  {
+   "w": "years",
+   "start": 244.942,
+   "end": 245.43,
+   "beat": 23
+  },
+  {
+   "w": "with",
+   "start": 245.43,
+   "end": 245.567,
+   "beat": 23
+  },
+  {
+   "w": "a",
+   "start": 245.567,
+   "end": 245.63,
+   "beat": 23
+  },
+  {
+   "w": "one",
+   "start": 245.63,
+   "end": 245.83,
+   "beat": 23
+  },
+  {
+   "w": "in",
+   "start": 245.83,
+   "end": 246.005,
+   "beat": 23
+  },
+  {
+   "w": "front.",
+   "start": 246.005,
+   "end": 246.93,
+   "beat": 23
+  },
+  {
+   "w": "Now",
+   "start": 247.605,
+   "end": 247.83,
+   "beat": 24
+  },
+  {
+   "w": "look",
+   "start": 247.83,
+   "end": 247.992,
+   "beat": 24
+  },
+  {
+   "w": "at",
+   "start": 247.992,
+   "end": 248.067,
+   "beat": 24
+  },
+  {
+   "w": "the",
+   "start": 248.067,
+   "end": 248.192,
+   "beat": 24
+  },
+  {
+   "w": "top.",
+   "start": 248.192,
+   "end": 248.905,
+   "beat": 24
+  },
+  {
+   "w": "To",
+   "start": 249.042,
+   "end": 249.18,
+   "beat": 24
+  },
+  {
+   "w": "get",
+   "start": 249.18,
+   "end": 249.38,
+   "beat": 24
+  },
+  {
+   "w": "from",
+   "start": 249.38,
+   "end": 249.58,
+   "beat": 24
+  },
+  {
+   "w": "nine",
+   "start": 249.58,
+   "end": 249.93,
+   "beat": 24
+  },
+  {
+   "w": "to",
+   "start": 249.93,
+   "end": 250.067,
+   "beat": 24
+  },
+  {
+   "w": "ten,",
+   "start": 250.067,
+   "end": 250.555,
+   "beat": 24
+  },
+  {
+   "w": "it",
+   "start": 250.655,
+   "end": 250.78,
+   "beat": 24
+  },
+  {
+   "w": "only",
+   "start": 250.78,
+   "end": 251.08,
+   "beat": 24
+  },
+  {
+   "w": "needs",
+   "start": 251.08,
+   "end": 251.38,
+   "beat": 24
+  },
+  {
+   "w": "eleven",
+   "start": 251.38,
+   "end": 251.83,
+   "beat": 24
+  },
+  {
+   "w": "percent",
+   "start": 251.83,
+   "end": 252.28,
+   "beat": 24
+  },
+  {
+   "w": "more.",
+   "start": 252.28,
+   "end": 252.93,
+   "beat": 24
+  },
+  {
+   "w": "About",
+   "start": 253.067,
+   "end": 253.417,
+   "beat": 24
+  },
+  {
+   "w": "one",
+   "start": 253.417,
+   "end": 253.692,
+   "beat": 24
+  },
+  {
+   "w": "year.",
+   "start": 253.692,
+   "end": 254.505,
+   "beat": 24
+  },
+  {
+   "w": "Then",
+   "start": 254.667,
+   "end": 254.88,
+   "beat": 24
+  },
+  {
+   "w": "it",
+   "start": 254.88,
+   "end": 255.042,
+   "beat": 24
+  },
+  {
+   "w": "rolls",
+   "start": 255.042,
+   "end": 255.505,
+   "beat": 24
+  },
+  {
+   "w": "over",
+   "start": 255.505,
+   "end": 255.78,
+   "beat": 24
+  },
+  {
+   "w": "to",
+   "start": 255.78,
+   "end": 255.93,
+   "beat": 24
+  },
+  {
+   "w": "ten,",
+   "start": 255.93,
+   "end": 256.555,
+   "beat": 24
+  },
+  {
+   "w": "and",
+   "start": 256.655,
+   "end": 256.767,
+   "beat": 24
+  },
+  {
+   "w": "it",
+   "start": 256.767,
+   "end": 256.88,
+   "beat": 24
+  },
+  {
+   "w": "is",
+   "start": 256.88,
+   "end": 257.03,
+   "beat": 24
+  },
+  {
+   "w": "back",
+   "start": 257.03,
+   "end": 257.355,
+   "beat": 24
+  },
+  {
+   "w": "to",
+   "start": 257.355,
+   "end": 257.455,
+   "beat": 24
+  },
+  {
+   "w": "a",
+   "start": 257.455,
+   "end": 257.555,
+   "beat": 24
+  },
+  {
+   "w": "one",
+   "start": 257.555,
+   "end": 257.755,
+   "beat": 24
+  },
+  {
+   "w": "in",
+   "start": 257.755,
+   "end": 257.93,
+   "beat": 24
+  },
+  {
+   "w": "front,",
+   "start": 257.93,
+   "end": 258.355,
+   "beat": 24
+  },
+  {
+   "w": "for",
+   "start": 258.43,
+   "end": 258.555,
+   "beat": 24
+  },
+  {
+   "w": "another",
+   "start": 258.555,
+   "end": 258.93,
+   "beat": 24
+  },
+  {
+   "w": "seven",
+   "start": 258.93,
+   "end": 259.305,
+   "beat": 24
+  },
+  {
+   "w": "years.",
+   "start": 259.305,
+   "end": 260.33,
+   "beat": 24
+  },
+  {
+   "w": "Count",
+   "start": 260.918,
+   "end": 261.155,
+   "beat": 25
+  },
+  {
+   "w": "the",
+   "start": 261.155,
+   "end": 261.243,
+   "beat": 25
+  },
+  {
+   "w": "time",
+   "start": 261.243,
+   "end": 261.543,
+   "beat": 25
+  },
+  {
+   "w": "it",
+   "start": 261.543,
+   "end": 261.668,
+   "beat": 25
+  },
+  {
+   "w": "spends",
+   "start": 261.668,
+   "end": 262.055,
+   "beat": 25
+  },
+  {
+   "w": "on",
+   "start": 262.055,
+   "end": 262.155,
+   "beat": 25
+  },
+  {
+   "w": "each",
+   "start": 262.155,
+   "end": 262.405,
+   "beat": 25
+  },
+  {
+   "w": "first",
+   "start": 262.405,
+   "end": 262.743,
+   "beat": 25
+  },
+  {
+   "w": "digit,",
+   "start": 262.743,
+   "end": 263.393,
+   "beat": 25
+  },
+  {
+   "w": "and",
+   "start": 263.493,
+   "end": 263.618,
+   "beat": 25
+  },
+  {
+   "w": "you",
+   "start": 263.618,
+   "end": 263.743,
+   "beat": 25
+  },
+  {
+   "w": "draw",
+   "start": 263.743,
+   "end": 263.993,
+   "beat": 25
+  },
+  {
+   "w": "the",
+   "start": 263.993,
+   "end": 264.143,
+   "beat": 25
+  },
+  {
+   "w": "exact",
+   "start": 264.143,
+   "end": 264.693,
+   "beat": 25
+  },
+  {
+   "w": "same",
+   "start": 264.693,
+   "end": 265.105,
+   "beat": 25
+  },
+  {
+   "w": "shape.",
+   "start": 265.105,
+   "end": 265.843,
+   "beat": 25
+  },
+  {
+   "w": "Thirty",
+   "start": 266.018,
+   "end": 266.418,
+   "beat": 25
+  },
+  {
+   "w": "percent",
+   "start": 266.418,
+   "end": 266.918,
+   "beat": 25
+  },
+  {
+   "w": "on",
+   "start": 266.918,
+   "end": 267.118,
+   "beat": 25
+  },
+  {
+   "w": "one.",
+   "start": 267.118,
+   "end": 267.693,
+   "beat": 25
+  },
+  {
+   "w": "Four",
+   "start": 267.843,
+   "end": 268.118,
+   "beat": 25
+  },
+  {
+   "w": "point",
+   "start": 268.118,
+   "end": 268.493,
+   "beat": 25
+  },
+  {
+   "w": "six",
+   "start": 268.493,
+   "end": 268.805,
+   "beat": 25
+  },
+  {
+   "w": "on",
+   "start": 268.805,
+   "end": 268.993,
+   "beat": 25
+  },
+  {
+   "w": "nine.",
+   "start": 268.993,
+   "end": 269.943,
+   "beat": 25
+  },
+  {
+   "w": "That",
+   "start": 270.533,
+   "end": 270.783,
+   "beat": 26
+  },
+  {
+   "w": "is",
+   "start": 270.783,
+   "end": 270.958,
+   "beat": 26
+  },
+  {
+   "w": "the",
+   "start": 270.958,
+   "end": 271.108,
+   "beat": 26
+  },
+  {
+   "w": "secret.",
+   "start": 271.108,
+   "end": 272.008,
+   "beat": 26
+  },
+  {
+   "w": "Benford's",
+   "start": 272.158,
+   "end": 272.72,
+   "beat": 26
+  },
+  {
+   "w": "Law",
+   "start": 272.72,
+   "end": 273.12,
+   "beat": 26
+  },
+  {
+   "w": "is",
+   "start": 273.12,
+   "end": 273.283,
+   "beat": 26
+  },
+  {
+   "w": "what",
+   "start": 273.283,
+   "end": 273.483,
+   "beat": 26
+  },
+  {
+   "w": "multiplication",
+   "start": 273.483,
+   "end": 274.433,
+   "beat": 26
+  },
+  {
+   "w": "looks",
+   "start": 274.433,
+   "end": 274.683,
+   "beat": 26
+  },
+  {
+   "w": "like.",
+   "start": 274.683,
+   "end": 275.508,
+   "beat": 26
+  },
+  {
+   "w": "On",
+   "start": 275.658,
+   "end": 275.808,
+   "beat": 26
+  },
+  {
+   "w": "a",
+   "start": 275.808,
+   "end": 275.921,
+   "beat": 26
+  },
+  {
+   "w": "ruler",
+   "start": 275.921,
+   "end": 276.333,
+   "beat": 26
+  },
+  {
+   "w": "where",
+   "start": 276.333,
+   "end": 276.57,
+   "beat": 26
+  },
+  {
+   "w": "every",
+   "start": 276.57,
+   "end": 276.921,
+   "beat": 26
+  },
+  {
+   "w": "step",
+   "start": 276.921,
+   "end": 277.283,
+   "beat": 26
+  },
+  {
+   "w": "means",
+   "start": 277.283,
+   "end": 277.595,
+   "beat": 26
+  },
+  {
+   "w": "times",
+   "start": 277.595,
+   "end": 278.108,
+   "beat": 26
+  },
+  {
+   "w": "ten,",
+   "start": 278.108,
+   "end": 278.758,
+   "beat": 26
+  },
+  {
+   "w": "the",
+   "start": 278.883,
+   "end": 279.02,
+   "beat": 26
+  },
+  {
+   "w": "gap",
+   "start": 279.02,
+   "end": 279.358,
+   "beat": 26
+  },
+  {
+   "w": "between",
+   "start": 279.358,
+   "end": 279.708,
+   "beat": 26
+  },
+  {
+   "w": "one",
+   "start": 279.708,
+   "end": 279.921,
+   "beat": 26
+  },
+  {
+   "w": "and",
+   "start": 279.921,
+   "end": 280.058,
+   "beat": 26
+  },
+  {
+   "w": "two",
+   "start": 280.058,
+   "end": 280.583,
+   "beat": 26
+  },
+  {
+   "w": "takes",
+   "start": 280.583,
+   "end": 280.87,
+   "beat": 26
+  },
+  {
+   "w": "up",
+   "start": 280.87,
+   "end": 281.108,
+   "beat": 26
+  },
+  {
+   "w": "thirty",
+   "start": 281.108,
+   "end": 281.508,
+   "beat": 26
+  },
+  {
+   "w": "percent",
+   "start": 281.508,
+   "end": 281.921,
+   "beat": 26
+  },
+  {
+   "w": "of",
+   "start": 281.921,
+   "end": 281.995,
+   "beat": 26
+  },
+  {
+   "w": "the",
+   "start": 281.995,
+   "end": 282.095,
+   "beat": 26
+  },
+  {
+   "w": "space.",
+   "start": 282.095,
+   "end": 283.158,
+   "beat": 26
+  },
+  {
+   "w": "But",
+   "start": 284.128,
+   "end": 284.253,
+   "beat": 27
+  },
+  {
+   "w": "here",
+   "start": 284.253,
+   "end": 284.553,
+   "beat": 27
+  },
+  {
+   "w": "is",
+   "start": 284.553,
+   "end": 284.703,
+   "beat": 27
+  },
+  {
+   "w": "the",
+   "start": 284.703,
+   "end": 284.841,
+   "beat": 27
+  },
+  {
+   "w": "part",
+   "start": 284.841,
+   "end": 285.228,
+   "beat": 27
+  },
+  {
+   "w": "that",
+   "start": 285.228,
+   "end": 285.428,
+   "beat": 27
+  },
+  {
+   "w": "blew",
+   "start": 285.428,
+   "end": 285.653,
+   "beat": 27
+  },
+  {
+   "w": "my",
+   "start": 285.653,
+   "end": 285.853,
+   "beat": 27
+  },
+  {
+   "w": "mind.",
+   "start": 285.853,
+   "end": 286.528,
+   "beat": 27
+  },
+  {
+   "w": "Change",
+   "start": 286.716,
+   "end": 287.253,
+   "beat": 27
+  },
+  {
+   "w": "the",
+   "start": 287.253,
+   "end": 287.391,
+   "beat": 27
+  },
+  {
+   "w": "units.",
+   "start": 287.391,
+   "end": 288.453,
+   "beat": 27
+  },
+  {
+   "w": "Take",
+   "start": 289.11,
+   "end": 289.335,
+   "beat": 28
+  },
+  {
+   "w": "the",
+   "start": 289.335,
+   "end": 289.447,
+   "beat": 28
+  },
+  {
+   "w": "Fibonacci",
+   "start": 289.447,
+   "end": 290.16,
+   "beat": 28
+  },
+  {
+   "w": "numbers",
+   "start": 290.16,
+   "end": 290.535,
+   "beat": 28
+  },
+  {
+   "w": "again,",
+   "start": 290.535,
+   "end": 291.16,
+   "beat": 28
+  },
+  {
+   "w": "and",
+   "start": 291.26,
+   "end": 291.385,
+   "beat": 28
+  },
+  {
+   "w": "pretend",
+   "start": 291.385,
+   "end": 291.86,
+   "beat": 28
+  },
+  {
+   "w": "they",
+   "start": 291.86,
+   "end": 292.01,
+   "beat": 28
+  },
+  {
+   "w": "are",
+   "start": 292.01,
+   "end": 292.147,
+   "beat": 28
+  },
+  {
+   "w": "lengths",
+   "start": 292.147,
+   "end": 292.61,
+   "beat": 28
+  },
+  {
+   "w": "in",
+   "start": 292.61,
+   "end": 292.76,
+   "beat": 28
+  },
+  {
+   "w": "metres.",
+   "start": 292.76,
+   "end": 293.81,
+   "beat": 28
+  },
+  {
+   "w": "Now",
+   "start": 293.985,
+   "end": 294.285,
+   "beat": 28
+  },
+  {
+   "w": "convert",
+   "start": 294.285,
+   "end": 294.797,
+   "beat": 28
+  },
+  {
+   "w": "every",
+   "start": 294.797,
+   "end": 295.172,
+   "beat": 28
+  },
+  {
+   "w": "single",
+   "start": 295.172,
+   "end": 295.61,
+   "beat": 28
+  },
+  {
+   "w": "one",
+   "start": 295.61,
+   "end": 295.835,
+   "beat": 28
+  },
+  {
+   "w": "to",
+   "start": 295.835,
+   "end": 295.985,
+   "beat": 28
+  },
+  {
+   "w": "feet.",
+   "start": 295.985,
+   "end": 296.61,
+   "beat": 28
+  },
+  {
+   "w": "Every",
+   "start": 296.772,
+   "end": 297.11,
+   "beat": 28
+  },
+  {
+   "w": "number",
+   "start": 297.11,
+   "end": 297.46,
+   "beat": 28
+  },
+  {
+   "w": "changes.",
+   "start": 297.46,
+   "end": 298.435,
+   "beat": 28
+  },
+  {
+   "w": "Every",
+   "start": 298.597,
+   "end": 298.96,
+   "beat": 28
+  },
+  {
+   "w": "first",
+   "start": 298.96,
+   "end": 299.372,
+   "beat": 28
+  },
+  {
+   "w": "digit",
+   "start": 299.372,
+   "end": 299.76,
+   "beat": 28
+  },
+  {
+   "w": "gets",
+   "start": 299.76,
+   "end": 300.01,
+   "beat": 28
+  },
+  {
+   "w": "shuffled.",
+   "start": 300.01,
+   "end": 301.035,
+   "beat": 28
+  },
+  {
+   "w": "Count",
+   "start": 301.656,
+   "end": 301.931,
+   "beat": 29
+  },
+  {
+   "w": "again.",
+   "start": 301.931,
+   "end": 302.381,
+   "beat": 29
+  },
+  {
+   "w": "Three",
+   "start": 302.481,
+   "end": 302.731,
+   "beat": 29
+  },
+  {
+   "w": "hundred",
+   "start": 302.731,
+   "end": 303.081,
+   "beat": 29
+  },
+  {
+   "w": "ones.",
+   "start": 303.081,
+   "end": 303.781,
+   "beat": 29
+  },
+  {
+   "w": "Forty-seven",
+   "start": 303.956,
+   "end": 304.706,
+   "beat": 29
+  },
+  {
+   "w": "nines.",
+   "start": 304.706,
+   "end": 305.381,
+   "beat": 29
+  },
+  {
+   "w": "The",
+   "start": 305.481,
+   "end": 305.631,
+   "beat": 29
+  },
+  {
+   "w": "shape",
+   "start": 305.631,
+   "end": 305.981,
+   "beat": 29
+  },
+  {
+   "w": "did",
+   "start": 305.981,
+   "end": 306.131,
+   "beat": 29
+  },
+  {
+   "w": "not",
+   "start": 306.131,
+   "end": 306.356,
+   "beat": 29
+  },
+  {
+   "w": "move.",
+   "start": 306.356,
+   "end": 307.356,
+   "beat": 29
+  },
+  {
+   "w": "Prices",
+   "start": 307.904,
+   "end": 308.454,
+   "beat": 30
+  },
+  {
+   "w": "in",
+   "start": 308.454,
+   "end": 308.616,
+   "beat": 30
+  },
+  {
+   "w": "dollars",
+   "start": 308.616,
+   "end": 309.191,
+   "beat": 30
+  },
+  {
+   "w": "or",
+   "start": 309.191,
+   "end": 309.354,
+   "beat": 30
+  },
+  {
+   "w": "yen.",
+   "start": 309.354,
+   "end": 309.979,
+   "beat": 30
+  },
+  {
+   "w": "Rivers",
+   "start": 310.154,
+   "end": 310.604,
+   "beat": 30
+  },
+  {
+   "w": "in",
+   "start": 310.604,
+   "end": 310.754,
+   "beat": 30
+  },
+  {
+   "w": "miles",
+   "start": 310.754,
+   "end": 311.341,
+   "beat": 30
+  },
+  {
+   "w": "or",
+   "start": 311.341,
+   "end": 311.516,
+   "beat": 30
+  },
+  {
+   "w": "kilometres.",
+   "start": 311.516,
+   "end": 312.579,
+   "beat": 30
+  },
+  {
+   "w": "Benford's",
+   "start": 312.716,
+   "end": 313.266,
+   "beat": 30
+  },
+  {
+   "w": "Law",
+   "start": 313.266,
+   "end": 313.579,
+   "beat": 30
+  },
+  {
+   "w": "does",
+   "start": 313.579,
+   "end": 313.779,
+   "beat": 30
+  },
+  {
+   "w": "not",
+   "start": 313.779,
+   "end": 314.016,
+   "beat": 30
+  },
+  {
+   "w": "care.",
+   "start": 314.016,
+   "end": 314.754,
+   "beat": 30
+  },
+  {
+   "w": "In",
+   "start": 314.916,
+   "end": 315.054,
+   "beat": 30
+  },
+  {
+   "w": "nineteen",
+   "start": 315.054,
+   "end": 315.516,
+   "beat": 30
+  },
+  {
+   "w": "sixty-one,",
+   "start": 315.516,
+   "end": 316.354,
+   "beat": 30
+  },
+  {
+   "w": "a",
+   "start": 316.491,
+   "end": 316.604,
+   "beat": 30
+  },
+  {
+   "w": "mathematician",
+   "start": 316.604,
+   "end": 317.504,
+   "beat": 30
+  },
+  {
+   "w": "named",
+   "start": 317.504,
+   "end": 317.804,
+   "beat": 30
+  },
+  {
+   "w": "Roger",
+   "start": 317.804,
+   "end": 318.091,
+   "beat": 30
+  },
+  {
+   "w": "Pinkham",
+   "start": 318.091,
+   "end": 318.691,
+   "beat": 30
+  },
+  {
+   "w": "showed",
+   "start": 318.691,
+   "end": 319.141,
+   "beat": 30
+  },
+  {
+   "w": "why.",
+   "start": 319.141,
+   "end": 319.854,
+   "beat": 30
+  },
+  {
+   "w": "It",
+   "start": 320.004,
+   "end": 320.179,
+   "beat": 30
+  },
+  {
+   "w": "is",
+   "start": 320.179,
+   "end": 320.316,
+   "beat": 30
+  },
+  {
+   "w": "the",
+   "start": 320.316,
+   "end": 320.466,
+   "beat": 30
+  },
+  {
+   "w": "only",
+   "start": 320.466,
+   "end": 320.891,
+   "beat": 30
+  },
+  {
+   "w": "first-digit",
+   "start": 320.891,
+   "end": 321.716,
+   "beat": 30
+  },
+  {
+   "w": "pattern",
+   "start": 321.716,
+   "end": 322.266,
+   "beat": 30
+  },
+  {
+   "w": "that",
+   "start": 322.266,
+   "end": 322.454,
+   "beat": 30
+  },
+  {
+   "w": "survives",
+   "start": 322.454,
+   "end": 322.991,
+   "beat": 30
+  },
+  {
+   "w": "any",
+   "start": 322.991,
+   "end": 323.329,
+   "beat": 30
+  },
+  {
+   "w": "change",
+   "start": 323.329,
+   "end": 323.791,
+   "beat": 30
+  },
+  {
+   "w": "of",
+   "start": 323.791,
+   "end": 323.929,
+   "beat": 30
+  },
+  {
+   "w": "units.",
+   "start": 323.929,
+   "end": 324.929,
+   "beat": 30
+  },
+  {
+   "w": "If",
+   "start": 325.557,
+   "end": 325.745,
+   "beat": 31
+  },
+  {
+   "w": "nature",
+   "start": 325.745,
+   "end": 326.232,
+   "beat": 31
+  },
+  {
+   "w": "has",
+   "start": 326.232,
+   "end": 326.432,
+   "beat": 31
+  },
+  {
+   "w": "a",
+   "start": 326.432,
+   "end": 326.545,
+   "beat": 31
+  },
+  {
+   "w": "law",
+   "start": 326.545,
+   "end": 326.857,
+   "beat": 31
+  },
+  {
+   "w": "for",
+   "start": 326.857,
+   "end": 327.032,
+   "beat": 31
+  },
+  {
+   "w": "first",
+   "start": 327.032,
+   "end": 327.407,
+   "beat": 31
+  },
+  {
+   "w": "digits,",
+   "start": 327.407,
+   "end": 328.132,
+   "beat": 31
+  },
+  {
+   "w": "it",
+   "start": 328.245,
+   "end": 328.395,
+   "beat": 31
+  },
+  {
+   "w": "cannot",
+   "start": 328.395,
+   "end": 328.757,
+   "beat": 31
+  },
+  {
+   "w": "depend",
+   "start": 328.757,
+   "end": 329.22,
+   "beat": 31
+  },
+  {
+   "w": "on",
+   "start": 329.22,
+   "end": 329.332,
+   "beat": 31
+  },
+  {
+   "w": "whether",
+   "start": 329.332,
+   "end": 329.607,
+   "beat": 31
+  },
+  {
+   "w": "we",
+   "start": 329.607,
+   "end": 329.782,
+   "beat": 31
+  },
+  {
+   "w": "measure",
+   "start": 329.782,
+   "end": 330.182,
+   "beat": 31
+  },
+  {
+   "w": "in",
+   "start": 330.182,
+   "end": 330.395,
+   "beat": 31
+  },
+  {
+   "w": "feet",
+   "start": 330.395,
+   "end": 330.882,
+   "beat": 31
+  },
+  {
+   "w": "or",
+   "start": 330.882,
+   "end": 331.095,
+   "beat": 31
+  },
+  {
+   "w": "metres.",
+   "start": 331.095,
+   "end": 332.107,
+   "beat": 31
+  },
+  {
+   "w": "There",
+   "start": 332.245,
+   "end": 332.395,
+   "beat": 31
+  },
+  {
+   "w": "is",
+   "start": 332.395,
+   "end": 332.507,
+   "beat": 31
+  },
+  {
+   "w": "only",
+   "start": 332.507,
+   "end": 332.82,
+   "beat": 31
+  },
+  {
+   "w": "one",
+   "start": 332.82,
+   "end": 333.12,
+   "beat": 31
+  },
+  {
+   "w": "shape",
+   "start": 333.12,
+   "end": 333.507,
+   "beat": 31
+  },
+  {
+   "w": "that",
+   "start": 333.507,
+   "end": 333.707,
+   "beat": 31
+  },
+  {
+   "w": "works.",
+   "start": 333.707,
+   "end": 334.482,
+   "beat": 31
+  },
+  {
+   "w": "And",
+   "start": 334.582,
+   "end": 334.732,
+   "beat": 31
+  },
+  {
+   "w": "it",
+   "start": 334.732,
+   "end": 334.87,
+   "beat": 31
+  },
+  {
+   "w": "is",
+   "start": 334.87,
+   "end": 335.032,
+   "beat": 31
+  },
+  {
+   "w": "this",
+   "start": 335.032,
+   "end": 335.307,
+   "beat": 31
+  },
+  {
+   "w": "one.",
+   "start": 335.307,
+   "end": 336.082,
+   "beat": 31
+  },
+  {
+   "w": "Now",
+   "start": 337.121,
+   "end": 337.396,
+   "beat": 32
+  },
+  {
+   "w": "we",
+   "start": 337.396,
+   "end": 337.521,
+   "beat": 32
+  },
+  {
+   "w": "can",
+   "start": 337.521,
+   "end": 337.671,
+   "beat": 32
+  },
+  {
+   "w": "go",
+   "start": 337.671,
+   "end": 337.846,
+   "beat": 32
+  },
+  {
+   "w": "back",
+   "start": 337.846,
+   "end": 338.146,
+   "beat": 32
+  },
+  {
+   "w": "to",
+   "start": 338.146,
+   "end": 338.258,
+   "beat": 32
+  },
+  {
+   "w": "our",
+   "start": 338.258,
+   "end": 338.396,
+   "beat": 32
+  },
+  {
+   "w": "clever",
+   "start": 338.396,
+   "end": 338.746,
+   "beat": 32
+  },
+  {
+   "w": "thief,",
+   "start": 338.746,
+   "end": 339.371,
+   "beat": 32
+  },
+  {
+   "w": "and",
+   "start": 339.496,
+   "end": 339.621,
+   "beat": 32
+  },
+  {
+   "w": "his",
+   "start": 339.621,
+   "end": 339.896,
+   "beat": 32
+  },
+  {
+   "w": "twenty-three",
+   "start": 339.896,
+   "end": 340.646,
+   "beat": 32
+  },
+  {
+   "w": "checks.",
+   "start": 340.646,
+   "end": 341.671,
+   "beat": 32
+  },
+  {
+   "w": "Line",
+   "start": 342.135,
+   "end": 342.348,
+   "beat": 33
+  },
+  {
+   "w": "up",
+   "start": 342.348,
+   "end": 342.498,
+   "beat": 33
+  },
+  {
+   "w": "the",
+   "start": 342.498,
+   "end": 342.598,
+   "beat": 33
+  },
+  {
+   "w": "first",
+   "start": 342.598,
+   "end": 342.935,
+   "beat": 33
+  },
+  {
+   "w": "digits.",
+   "start": 342.935,
+   "end": 343.76,
+   "beat": 33
+  },
+  {
+   "w": "A",
+   "start": 343.898,
+   "end": 344.01,
+   "beat": 33
+  },
+  {
+   "w": "one.",
+   "start": 344.01,
+   "end": 344.26,
+   "beat": 33
+  },
+  {
+   "w": "A",
+   "start": 344.348,
+   "end": 344.485,
+   "beat": 33
+  },
+  {
+   "w": "two.",
+   "start": 344.485,
+   "end": 344.81,
+   "beat": 33
+  },
+  {
+   "w": "And",
+   "start": 344.885,
+   "end": 345.035,
+   "beat": 33
+  },
+  {
+   "w": "then.",
+   "start": 345.035,
+   "end": 345.56,
+   "beat": 33
+  },
+  {
+   "w": "Seven.",
+   "start": 345.71,
+   "end": 346.11,
+   "beat": 33
+  },
+  {
+   "w": "Seven.",
+   "start": 346.198,
+   "end": 346.535,
+   "beat": 33
+  },
+  {
+   "w": "Nine.",
+   "start": 346.598,
+   "end": 347.01,
+   "beat": 33
+  },
+  {
+   "w": "Eight.",
+   "start": 347.098,
+   "end": 347.41,
+   "beat": 33
+  },
+  {
+   "w": "Nine.",
+   "start": 347.51,
+   "end": 348.01,
+   "beat": 33
+  },
+  {
+   "w": "Nine.",
+   "start": 348.135,
+   "end": 348.61,
+   "beat": 33
+  },
+  {
+   "w": "Seven.",
+   "start": 348.748,
+   "end": 349.71,
+   "beat": 33
+  },
+  {
+   "w": "Almost",
+   "start": 350.308,
+   "end": 350.721,
+   "beat": 34
+  },
+  {
+   "w": "every",
+   "start": 350.721,
+   "end": 351.058,
+   "beat": 34
+  },
+  {
+   "w": "check",
+   "start": 351.058,
+   "end": 351.383,
+   "beat": 34
+  },
+  {
+   "w": "starts",
+   "start": 351.383,
+   "end": 351.833,
+   "beat": 34
+  },
+  {
+   "w": "with",
+   "start": 351.833,
+   "end": 351.971,
+   "beat": 34
+  },
+  {
+   "w": "a",
+   "start": 351.971,
+   "end": 352.083,
+   "beat": 34
+  },
+  {
+   "w": "seven,",
+   "start": 352.083,
+   "end": 352.733,
+   "beat": 34
+  },
+  {
+   "w": "an",
+   "start": 352.871,
+   "end": 353.046,
+   "beat": 34
+  },
+  {
+   "w": "eight,",
+   "start": 353.046,
+   "end": 353.558,
+   "beat": 34
+  },
+  {
+   "w": "or",
+   "start": 353.696,
+   "end": 353.833,
+   "beat": 34
+  },
+  {
+   "w": "a",
+   "start": 353.833,
+   "end": 353.933,
+   "beat": 34
+  },
+  {
+   "w": "nine.",
+   "start": 353.933,
+   "end": 354.758,
+   "beat": 34
+  },
+  {
+   "w": "Honest",
+   "start": 354.958,
+   "end": 355.421,
+   "beat": 34
+  },
+  {
+   "w": "numbers",
+   "start": 355.421,
+   "end": 355.908,
+   "beat": 34
+  },
+  {
+   "w": "would",
+   "start": 355.908,
+   "end": 356.083,
+   "beat": 34
+  },
+  {
+   "w": "give",
+   "start": 356.083,
+   "end": 356.271,
+   "beat": 34
+  },
+  {
+   "w": "him",
+   "start": 356.271,
+   "end": 356.458,
+   "beat": 34
+  },
+  {
+   "w": "about",
+   "start": 356.458,
+   "end": 356.808,
+   "beat": 34
+  },
+  {
+   "w": "three.",
+   "start": 356.808,
+   "end": 357.758,
+   "beat": 34
+  },
+  {
+   "w": "He",
+   "start": 358.312,
+   "end": 358.437,
+   "beat": 35
+  },
+  {
+   "w": "needed",
+   "start": 358.437,
+   "end": 358.812,
+   "beat": 35
+  },
+  {
+   "w": "big",
+   "start": 358.812,
+   "end": 359.062,
+   "beat": 35
+  },
+  {
+   "w": "amounts",
+   "start": 359.062,
+   "end": 359.612,
+   "beat": 35
+  },
+  {
+   "w": "that",
+   "start": 359.612,
+   "end": 359.812,
+   "beat": 35
+  },
+  {
+   "w": "stayed",
+   "start": 359.812,
+   "end": 360.174,
+   "beat": 35
+  },
+  {
+   "w": "under",
+   "start": 360.174,
+   "end": 360.362,
+   "beat": 35
+  },
+  {
+   "w": "a",
+   "start": 360.362,
+   "end": 360.462,
+   "beat": 35
+  },
+  {
+   "w": "hundred",
+   "start": 360.462,
+   "end": 360.899,
+   "beat": 35
+  },
+  {
+   "w": "thousand.",
+   "start": 360.899,
+   "end": 361.837,
+   "beat": 35
+  },
+  {
+   "w": "So",
+   "start": 361.987,
+   "end": 362.149,
+   "beat": 35
+  },
+  {
+   "w": "his",
+   "start": 362.149,
+   "end": 362.312,
+   "beat": 35
+  },
+  {
+   "w": "numbers",
+   "start": 362.312,
+   "end": 362.712,
+   "beat": 35
+  },
+  {
+   "w": "piled",
+   "start": 362.712,
+   "end": 363.099,
+   "beat": 35
+  },
+  {
+   "w": "up",
+   "start": 363.099,
+   "end": 363.337,
+   "beat": 35
+  },
+  {
+   "w": "just",
+   "start": 363.337,
+   "end": 363.637,
+   "beat": 35
+  },
+  {
+   "w": "below",
+   "start": 363.637,
+   "end": 363.987,
+   "beat": 35
+  },
+  {
+   "w": "the",
+   "start": 363.987,
+   "end": 364.112,
+   "beat": 35
+  },
+  {
+   "w": "line.",
+   "start": 364.112,
+   "end": 364.912,
+   "beat": 35
+  },
+  {
+   "w": "Exactly",
+   "start": 365.087,
+   "end": 365.799,
+   "beat": 35
+  },
+  {
+   "w": "where",
+   "start": 365.799,
+   "end": 366.062,
+   "beat": 35
+  },
+  {
+   "w": "real",
+   "start": 366.062,
+   "end": 366.387,
+   "beat": 35
+  },
+  {
+   "w": "money",
+   "start": 366.387,
+   "end": 366.812,
+   "beat": 35
+  },
+  {
+   "w": "almost",
+   "start": 366.812,
+   "end": 367.324,
+   "beat": 35
+  },
+  {
+   "w": "never",
+   "start": 367.324,
+   "end": 367.624,
+   "beat": 35
+  },
+  {
+   "w": "piles",
+   "start": 367.624,
+   "end": 368.062,
+   "beat": 35
+  },
+  {
+   "w": "up.",
+   "start": 368.062,
+   "end": 368.812,
+   "beat": 35
+  },
+  {
+   "w": "That",
+   "start": 369.45,
+   "end": 369.675,
+   "beat": 36
+  },
+  {
+   "w": "is",
+   "start": 369.675,
+   "end": 369.825,
+   "beat": 36
+  },
+  {
+   "w": "how",
+   "start": 369.825,
+   "end": 370.063,
+   "beat": 36
+  },
+  {
+   "w": "forensic",
+   "start": 370.063,
+   "end": 370.675,
+   "beat": 36
+  },
+  {
+   "w": "accountants",
+   "start": 370.675,
+   "end": 371.338,
+   "beat": 36
+  },
+  {
+   "w": "use",
+   "start": 371.338,
+   "end": 371.6,
+   "beat": 36
+  },
+  {
+   "w": "this",
+   "start": 371.6,
+   "end": 371.825,
+   "beat": 36
+  },
+  {
+   "w": "today.",
+   "start": 371.825,
+   "end": 372.475,
+   "beat": 36
+  },
+  {
+   "w": "They",
+   "start": 372.625,
+   "end": 372.775,
+   "beat": 36
+  },
+  {
+   "w": "do",
+   "start": 372.775,
+   "end": 372.913,
+   "beat": 36
+  },
+  {
+   "w": "not",
+   "start": 372.913,
+   "end": 373.125,
+   "beat": 36
+  },
+  {
+   "w": "need",
+   "start": 373.125,
+   "end": 373.338,
+   "beat": 36
+  },
+  {
+   "w": "a",
+   "start": 373.338,
+   "end": 373.425,
+   "beat": 36
+  },
+  {
+   "w": "confession.",
+   "start": 373.425,
+   "end": 374.6,
+   "beat": 36
+  },
+  {
+   "w": "They",
+   "start": 374.738,
+   "end": 374.925,
+   "beat": 36
+  },
+  {
+   "w": "run",
+   "start": 374.925,
+   "end": 375.163,
+   "beat": 36
+  },
+  {
+   "w": "the",
+   "start": 375.163,
+   "end": 375.3,
+   "beat": 36
+  },
+  {
+   "w": "first",
+   "start": 375.3,
+   "end": 375.7,
+   "beat": 36
+  },
+  {
+   "w": "digits",
+   "start": 375.7,
+   "end": 376.113,
+   "beat": 36
+  },
+  {
+   "w": "of",
+   "start": 376.113,
+   "end": 376.263,
+   "beat": 36
+  },
+  {
+   "w": "every",
+   "start": 376.263,
+   "end": 376.613,
+   "beat": 36
+  },
+  {
+   "w": "invoice,",
+   "start": 376.613,
+   "end": 377.325,
+   "beat": 36
+  },
+  {
+   "w": "every",
+   "start": 377.463,
+   "end": 377.8,
+   "beat": 36
+  },
+  {
+   "w": "expense",
+   "start": 377.8,
+   "end": 378.438,
+   "beat": 36
+  },
+  {
+   "w": "claim,",
+   "start": 378.438,
+   "end": 379.0,
+   "beat": 36
+  },
+  {
+   "w": "every",
+   "start": 379.138,
+   "end": 379.525,
+   "beat": 36
+  },
+  {
+   "w": "tax",
+   "start": 379.525,
+   "end": 379.975,
+   "beat": 36
+  },
+  {
+   "w": "return.",
+   "start": 379.975,
+   "end": 381.0,
+   "beat": 36
+  },
+  {
+   "w": "And",
+   "start": 381.125,
+   "end": 381.275,
+   "beat": 36
+  },
+  {
+   "w": "look",
+   "start": 381.275,
+   "end": 381.5,
+   "beat": 36
+  },
+  {
+   "w": "for",
+   "start": 381.5,
+   "end": 381.625,
+   "beat": 36
+  },
+  {
+   "w": "the",
+   "start": 381.625,
+   "end": 381.775,
+   "beat": 36
+  },
+  {
+   "w": "shape",
+   "start": 381.775,
+   "end": 382.175,
+   "beat": 36
+  },
+  {
+   "w": "that",
+   "start": 382.175,
+   "end": 382.325,
+   "beat": 36
+  },
+  {
+   "w": "is",
+   "start": 382.325,
+   "end": 382.488,
+   "beat": 36
+  },
+  {
+   "w": "wrong.",
+   "start": 382.488,
+   "end": 383.425,
+   "beat": 36
+  },
+  {
+   "w": "One",
+   "start": 384.415,
+   "end": 384.678,
+   "beat": 37
+  },
+  {
+   "w": "warning,",
+   "start": 384.678,
+   "end": 385.14,
+   "beat": 37
+  },
+  {
+   "w": "though.",
+   "start": 385.19,
+   "end": 385.59,
+   "beat": 37
+  },
+  {
+   "w": "Benford's",
+   "start": 385.728,
+   "end": 386.265,
+   "beat": 37
+  },
+  {
+   "w": "Law",
+   "start": 386.265,
+   "end": 386.54,
+   "beat": 37
+  },
+  {
+   "w": "is",
+   "start": 386.54,
+   "end": 386.69,
+   "beat": 37
+  },
+  {
+   "w": "not",
+   "start": 386.69,
+   "end": 386.915,
+   "beat": 37
+  },
+  {
+   "w": "magic.",
+   "start": 386.915,
+   "end": 387.64,
+   "beat": 37
+  },
+  {
+   "w": "It",
+   "start": 387.74,
+   "end": 387.928,
+   "beat": 37
+  },
+  {
+   "w": "fails",
+   "start": 387.928,
+   "end": 388.353,
+   "beat": 37
+  },
+  {
+   "w": "on",
+   "start": 388.353,
+   "end": 388.54,
+   "beat": 37
+  },
+  {
+   "w": "numbers",
+   "start": 388.54,
+   "end": 388.94,
+   "beat": 37
+  },
+  {
+   "w": "with",
+   "start": 388.94,
+   "end": 389.115,
+   "beat": 37
+  },
+  {
+   "w": "limits.",
+   "start": 389.115,
+   "end": 389.99,
+   "beat": 37
+  },
+  {
+   "w": "Adult",
+   "start": 390.128,
+   "end": 390.503,
+   "beat": 37
+  },
+  {
+   "w": "heights",
+   "start": 390.503,
+   "end": 390.89,
+   "beat": 37
+  },
+  {
+   "w": "in",
+   "start": 390.89,
+   "end": 391.04,
+   "beat": 37
+  },
+  {
+   "w": "metres",
+   "start": 391.04,
+   "end": 391.553,
+   "beat": 37
+  },
+  {
+   "w": "almost",
+   "start": 391.553,
+   "end": 391.965,
+   "beat": 37
+  },
+  {
+   "w": "all",
+   "start": 391.965,
+   "end": 392.215,
+   "beat": 37
+  },
+  {
+   "w": "start",
+   "start": 392.215,
+   "end": 392.665,
+   "beat": 37
+  },
+  {
+   "w": "with",
+   "start": 392.665,
+   "end": 392.803,
+   "beat": 37
+  },
+  {
+   "w": "a",
+   "start": 392.803,
+   "end": 392.89,
+   "beat": 37
+  },
+  {
+   "w": "one.",
+   "start": 392.89,
+   "end": 393.49,
+   "beat": 37
+  },
+  {
+   "w": "Phone",
+   "start": 393.653,
+   "end": 394.065,
+   "beat": 37
+  },
+  {
+   "w": "numbers",
+   "start": 394.065,
+   "end": 394.49,
+   "beat": 37
+  },
+  {
+   "w": "are",
+   "start": 394.49,
+   "end": 394.59,
+   "beat": 37
+  },
+  {
+   "w": "assigned.",
+   "start": 394.59,
+   "end": 395.49,
+   "beat": 37
+  },
+  {
+   "w": "Prices",
+   "start": 395.653,
+   "end": 396.203,
+   "beat": 37
+  },
+  {
+   "w": "end",
+   "start": 396.203,
+   "end": 396.54,
+   "beat": 37
+  },
+  {
+   "w": "in",
+   "start": 396.54,
+   "end": 396.69,
+   "beat": 37
+  },
+  {
+   "w": "ninety-nine",
+   "start": 396.69,
+   "end": 397.415,
+   "beat": 37
+  },
+  {
+   "w": "cents",
+   "start": 397.415,
+   "end": 397.878,
+   "beat": 37
+  },
+  {
+   "w": "because",
+   "start": 397.878,
+   "end": 398.153,
+   "beat": 37
+  },
+  {
+   "w": "a",
+   "start": 398.153,
+   "end": 398.253,
+   "beat": 37
+  },
+  {
+   "w": "marketer",
+   "start": 398.253,
+   "end": 398.89,
+   "beat": 37
+  },
+  {
+   "w": "chose",
+   "start": 398.89,
+   "end": 399.315,
+   "beat": 37
+  },
+  {
+   "w": "them.",
+   "start": 399.315,
+   "end": 400.065,
+   "beat": 37
+  },
+  {
+   "w": "It",
+   "start": 400.59,
+   "end": 400.715,
+   "beat": 38
+  },
+  {
+   "w": "works",
+   "start": 400.715,
+   "end": 401.003,
+   "beat": 38
+  },
+  {
+   "w": "on",
+   "start": 401.003,
+   "end": 401.19,
+   "beat": 38
+  },
+  {
+   "w": "numbers",
+   "start": 401.19,
+   "end": 401.64,
+   "beat": 38
+  },
+  {
+   "w": "that",
+   "start": 401.64,
+   "end": 401.865,
+   "beat": 38
+  },
+  {
+   "w": "grow,",
+   "start": 401.865,
+   "end": 402.465,
+   "beat": 38
+  },
+  {
+   "w": "that",
+   "start": 402.565,
+   "end": 402.803,
+   "beat": 38
+  },
+  {
+   "w": "multiply,",
+   "start": 402.803,
+   "end": 403.665,
+   "beat": 38
+  },
+  {
+   "w": "and",
+   "start": 403.765,
+   "end": 403.878,
+   "beat": 38
+  },
+  {
+   "w": "that",
+   "start": 403.878,
+   "end": 404.09,
+   "beat": 38
+  },
+  {
+   "w": "spread",
+   "start": 404.09,
+   "end": 404.415,
+   "beat": 38
+  },
+  {
+   "w": "across",
+   "start": 404.415,
+   "end": 404.79,
+   "beat": 38
+  },
+  {
+   "w": "many",
+   "start": 404.79,
+   "end": 405.053,
+   "beat": 38
+  },
+  {
+   "w": "sizes.",
+   "start": 405.053,
+   "end": 406.14,
+   "beat": 38
+  },
+  {
+   "w": "From",
+   "start": 406.303,
+   "end": 406.553,
+   "beat": 38
+  },
+  {
+   "w": "tens,",
+   "start": 406.553,
+   "end": 407.19,
+   "beat": 38
+  },
+  {
+   "w": "to",
+   "start": 407.29,
+   "end": 407.428,
+   "beat": 38
+  },
+  {
+   "w": "thousands,",
+   "start": 407.428,
+   "end": 408.09,
+   "beat": 38
+  },
+  {
+   "w": "to",
+   "start": 408.14,
+   "end": 408.265,
+   "beat": 38
+  },
+  {
+   "w": "millions.",
+   "start": 408.265,
+   "end": 409.415,
+   "beat": 38
+  },
+  {
+   "w": "So",
+   "start": 410.032,
+   "end": 410.282,
+   "beat": 39
+  },
+  {
+   "w": "try",
+   "start": 410.282,
+   "end": 410.682,
+   "beat": 39
+  },
+  {
+   "w": "it.",
+   "start": 410.682,
+   "end": 411.182,
+   "beat": 39
+  },
+  {
+   "w": "Grab",
+   "start": 411.357,
+   "end": 411.707,
+   "beat": 39
+  },
+  {
+   "w": "your",
+   "start": 411.707,
+   "end": 411.907,
+   "beat": 39
+  },
+  {
+   "w": "bank",
+   "start": 411.907,
+   "end": 412.207,
+   "beat": 39
+  },
+  {
+   "w": "statement,",
+   "start": 412.207,
+   "end": 412.932,
+   "beat": 39
+  },
+  {
+   "w": "or",
+   "start": 413.032,
+   "end": 413.182,
+   "beat": 39
+  },
+  {
+   "w": "the",
+   "start": 413.182,
+   "end": 413.282,
+   "beat": 39
+  },
+  {
+   "w": "populations",
+   "start": 413.282,
+   "end": 414.119,
+   "beat": 39
+  },
+  {
+   "w": "of",
+   "start": 414.119,
+   "end": 414.194,
+   "beat": 39
+  },
+  {
+   "w": "the",
+   "start": 414.194,
+   "end": 414.307,
+   "beat": 39
+  },
+  {
+   "w": "countries",
+   "start": 414.307,
+   "end": 414.769,
+   "beat": 39
+  },
+  {
+   "w": "of",
+   "start": 414.769,
+   "end": 414.844,
+   "beat": 39
+  },
+  {
+   "w": "the",
+   "start": 414.844,
+   "end": 414.969,
+   "beat": 39
+  },
+  {
+   "w": "world,",
+   "start": 414.969,
+   "end": 415.557,
+   "beat": 39
+  },
+  {
+   "w": "and",
+   "start": 415.657,
+   "end": 415.832,
+   "beat": 39
+  },
+  {
+   "w": "count",
+   "start": 415.832,
+   "end": 416.207,
+   "beat": 39
+  },
+  {
+   "w": "the",
+   "start": 416.207,
+   "end": 416.357,
+   "beat": 39
+  },
+  {
+   "w": "first",
+   "start": 416.357,
+   "end": 416.757,
+   "beat": 39
+  },
+  {
+   "w": "digits.",
+   "start": 416.757,
+   "end": 417.732,
+   "beat": 39
+  },
+  {
+   "w": "You",
+   "start": 417.869,
+   "end": 418.019,
+   "beat": 39
+  },
+  {
+   "w": "will",
+   "start": 418.019,
+   "end": 418.157,
+   "beat": 39
+  },
+  {
+   "w": "find",
+   "start": 418.157,
+   "end": 418.444,
+   "beat": 39
+  },
+  {
+   "w": "the",
+   "start": 418.444,
+   "end": 418.532,
+   "beat": 39
+  },
+  {
+   "w": "ones",
+   "start": 418.532,
+   "end": 418.844,
+   "beat": 39
+  },
+  {
+   "w": "winning.",
+   "start": 418.844,
+   "end": 419.482,
+   "beat": 39
+  },
+  {
+   "w": "Almost",
+   "start": 419.619,
+   "end": 420.144,
+   "beat": 39
+  },
+  {
+   "w": "every",
+   "start": 420.144,
+   "end": 420.494,
+   "beat": 39
+  },
+  {
+   "w": "time.",
+   "start": 420.494,
+   "end": 421.532,
+   "beat": 39
+  },
+  {
+   "w": "A",
+   "start": 422.505,
+   "end": 422.58,
+   "beat": 40
+  },
+  {
+   "w": "man",
+   "start": 422.58,
+   "end": 422.955,
+   "beat": 40
+  },
+  {
+   "w": "made",
+   "start": 422.955,
+   "end": 423.167,
+   "beat": 40
+  },
+  {
+   "w": "his",
+   "start": 423.167,
+   "end": 423.342,
+   "beat": 40
+  },
+  {
+   "w": "numbers",
+   "start": 423.342,
+   "end": 423.755,
+   "beat": 40
+  },
+  {
+   "w": "look",
+   "start": 423.755,
+   "end": 423.967,
+   "beat": 40
+  },
+  {
+   "w": "random.",
+   "start": 423.967,
+   "end": 424.83,
+   "beat": 40
+  },
+  {
+   "w": "But",
+   "start": 424.93,
+   "end": 425.13,
+   "beat": 40
+  },
+  {
+   "w": "real",
+   "start": 425.13,
+   "end": 425.48,
+   "beat": 40
+  },
+  {
+   "w": "numbers",
+   "start": 425.48,
+   "end": 425.98,
+   "beat": 40
+  },
+  {
+   "w": "are",
+   "start": 425.98,
+   "end": 426.08,
+   "beat": 40
+  },
+  {
+   "w": "not",
+   "start": 426.08,
+   "end": 426.317,
+   "beat": 40
+  },
+  {
+   "w": "random.",
+   "start": 426.317,
+   "end": 427.13,
+   "beat": 40
+  },
+  {
+   "w": "They",
+   "start": 427.267,
+   "end": 427.467,
+   "beat": 40
+  },
+  {
+   "w": "multiply.",
+   "start": 427.467,
+   "end": 428.555,
+   "beat": 40
+  },
+  {
+   "w": "And",
+   "start": 428.705,
+   "end": 428.867,
+   "beat": 40
+  },
+  {
+   "w": "things",
+   "start": 428.867,
+   "end": 429.23,
+   "beat": 40
+  },
+  {
+   "w": "that",
+   "start": 429.23,
+   "end": 429.442,
+   "beat": 40
+  },
+  {
+   "w": "multiply",
+   "start": 429.442,
+   "end": 430.192,
+   "beat": 40
+  },
+  {
+   "w": "spend",
+   "start": 430.192,
+   "end": 430.58,
+   "beat": 40
+  },
+  {
+   "w": "most",
+   "start": 430.58,
+   "end": 430.867,
+   "beat": 40
+  },
+  {
+   "w": "of",
+   "start": 430.867,
+   "end": 430.955,
+   "beat": 40
+  },
+  {
+   "w": "their",
+   "start": 430.955,
+   "end": 431.155,
+   "beat": 40
+  },
+  {
+   "w": "lives",
+   "start": 431.155,
+   "end": 431.642,
+   "beat": 40
+  },
+  {
+   "w": "starting",
+   "start": 431.642,
+   "end": 432.18,
+   "beat": 40
+  },
+  {
+   "w": "with",
+   "start": 432.18,
+   "end": 432.317,
+   "beat": 40
+  },
+  {
+   "w": "a",
+   "start": 432.317,
+   "end": 432.405,
+   "beat": 40
+  },
+  {
+   "w": "one.",
+   "start": 432.405,
+   "end": 433.23,
+   "beat": 40
+  },
+  {
+   "w": "Twenty-three",
+   "start": 433.87,
+   "end": 434.595,
+   "beat": 41
+  },
+  {
+   "w": "checks.",
+   "start": 434.595,
+   "end": 435.295,
+   "beat": 41
+  },
+  {
+   "w": "One",
+   "start": 435.445,
+   "end": 435.857,
+   "beat": 41
+  },
+  {
+   "w": "digit.",
+   "start": 435.857,
+   "end": 436.495,
+   "beat": 41
+  },
+  {
+   "w": "That",
+   "start": 436.607,
+   "end": 436.87,
+   "beat": 41
+  },
+  {
+   "w": "is",
+   "start": 436.87,
+   "end": 437.02,
+   "beat": 41
+  },
+  {
+   "w": "all",
+   "start": 437.02,
+   "end": 437.22,
+   "beat": 41
+  },
+  {
+   "w": "it",
+   "start": 437.22,
+   "end": 437.357,
+   "beat": 41
+  },
+  {
+   "w": "took.",
+   "start": 437.357,
+   "end": 438.245,
+   "beat": 41
+  }
+ ],
+ "cues": {
+  "stole": 1.688,
+  "checks": 3.862,
+  "single": 6.525,
+  "first": 8.225,
+  "pattern": 14.044,
+  "prices": 17.556,
+  "pops": 18.494,
+  "rivers": 20.356,
+  "bill": 21.306,
+  "third": 23.975,
+  "twenty": 27.063,
+  "planned": 29.8,
+  "why": 35.029,
+  "test": 37.192,
+  "caught": 42.779,
+  "arizona": 45.435,
+  "notexist": 50.435,
+  "another": 52.235,
+  "total": 54.185,
+  "under": 59.185,
+  "senior": 62.76,
+  "repeat": 67.658,
+  "round": 69.458,
+  "amount": 71.32,
+  "random": 76.195,
+  "mistake": 78.422,
+  "notrandom": 82.297,
+  "close": 83.934,
+  "library": 89.36,
+  "y1881": 90.447,
+  "book": 97.388,
+  "thick": 99.638,
+  "sorted": 103.05,
+  "newcomb": 106.469,
+  "filthy": 111.569,
+  "last": 115.294,
+  "clean": 116.706,
+  "one1": 120.61,
+  "nine1": 123.835,
+  "farmore": 127.498,
+  "ignored": 133.246,
+  "fiftyseven": 134.421,
+  "y1938": 137.378,
+  "benford": 141.403,
+  "counted": 146.541,
+  "n20229": 148.257,
+  "sources": 151.595,
+  "s1": 154.22,
+  "s2": 155.432,
+  "s3": 157.02,
+  "s4": 159.107,
+  "s5": 160.782,
+  "nothing": 163.447,
+  "leaned": 166.285,
+  "expect": 170.043,
+  "eleven": 174.943,
+  "flat": 177.018,
+  "found": 180.12,
+  "p1": 181.97,
+  "p2": 184.42,
+  "p3": 186.558,
+  "p9": 188.958,
+  "sixto1": 193.757,
+  "law": 197.694,
+  "fib": 203.567,
+  "sum": 206.167,
+  "thousand": 209.992,
+  "c301": 212.071,
+  "c45": 214.646,
+  "pow2": 217.646,
+  "again": 220.059,
+  "care": 223.889,
+  "grows": 228.018,
+  "tenpct": 229.881,
+  "account": 231.968,
+  "bacteria": 234.468,
+  "start1": 236.518,
+  "double": 239.692,
+  "sevenyrs": 242.88,
+  "onefront": 245.63,
+  "nineten": 249.58,
+  "elevenmore": 251.38,
+  "oneyear": 253.417,
+  "rolls": 255.042,
+  "another7": 258.555,
+  "same": 263.993,
+  "thirty": 266.018,
+  "fourpt6": 267.843,
+  "multiplication": 273.483,
+  "timesten": 276.57,
+  "gap30": 281.108,
+  "units": 286.716,
+  "metres": 292.76,
+  "feet": 295.985,
+  "changes": 297.46,
+  "shuffled": 300.01,
+  "c300": 302.481,
+  "c47": 303.956,
+  "didnt": 305.981,
+  "dollars": 308.616,
+  "miles": 310.754,
+  "y1961": 315.054,
+  "pinkham": 318.091,
+  "only": 320.466,
+  "anychange": 322.991,
+  "feetm": 330.395,
+  "oneshape": 332.82,
+  "thisone": 335.032,
+  "his23": 339.896,
+  "d1": 344.01,
+  "d2": 344.485,
+  "d7": 345.71,
+  "d7b": 348.748,
+  "seven": 352.083,
+  "eight": 353.046,
+  "nine": 353.933,
+  "three": 356.458,
+  "piled": 362.712,
+  "line": 363.987,
+  "never": 367.324,
+  "forensic": 370.063,
+  "invoice": 376.613,
+  "expense": 377.8,
+  "tax": 379.525,
+  "wrong": 381.625,
+  "notmagic": 386.69,
+  "limits": 389.115,
+  "heights": 390.503,
+  "phone": 393.653,
+  "nn": 396.69,
+  "grow": 401.865,
+  "multiply": 402.803,
+  "many": 404.79,
+  "tens": 406.553,
+  "thousands": 407.428,
+  "millions": 408.265,
+  "bank": 411.907,
+  "countries": 414.307,
+  "count": 415.832,
+  "ones": 418.532,
+  "r1": 423.967,
+  "r2": 427.467,
+  "r3": 432.405,
+  "end23": 433.87,
+  "end1": 435.445,
+  "all": 437.02
+ }
+}
