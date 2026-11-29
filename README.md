@@ -12,8 +12,14 @@ Workflow hoàn chỉnh để làm video giải thích theo phong cách kênh You
 | 02 | Embedding là gì? | 55 giây | [facebook.com/reel/1142893768252712](https://facebook.com/reel/1142893768252712/) |
 | 03 | Why GPS Would Fail in 2 Minutes Without Einstein (tiếng Anh) | 12:45 (bản cuối v2.5, 1.0x) | [YouTube](https://youtu.be/bqZfkYy7t8M) — xem [videos/03-gps/](videos/03-gps/) (kèm thumbnail + publish pack) |
 | 04 | Why 23 People Is Enough — The Birthday Paradox (tiếng Anh) | 10:28 (bản cuối v1.1, 1.0x) | [YouTube](https://youtu.be/nV5hiMjqB9M) — xem [videos/04-birthday/](videos/04-birthday/) (kèm thumbnail + publish pack + 3 Shorts) |
+| 05 | One Digit Caught Him — Benford's Law (Short dọc, tiếng Anh) | 58 giây | chưa đăng — xem [videos/05-benford/](videos/05-benford/), **video đầu tiên làm bằng pipeline v4** |
+| 06 | One Digit Caught a $1.9 Million Thief — Benford's Law (bản dài, tiếng Anh) | 7:18 | chưa đăng — xem [videos/06-benford-long/](videos/06-benford-long/) (thumbnail + phụ đề + publish pack), pipeline v4, giọng nam trầm |
 
-## Quickstart — làm video mới trong 7 bước
+## Pipeline v4 (mới, khuyên dùng)
+
+Video = hàm của thời gian, xuất từng khung hình, giọng Kokoro miễn phí có thời gian từng chữ, nhạc + SFX tự tổng hợp. 4 lệnh — xem [WORKFLOW.md §10](WORKFLOW.md).
+
+## Quickstart cũ (v3, ghi màn hình) — làm video mới trong 7 bước
 
 ```bash
 # 0. Chuẩn bị: ffmpeg, python3, playwright + chromium, tts CLI

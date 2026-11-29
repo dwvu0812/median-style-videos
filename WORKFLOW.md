@@ -480,3 +480,62 @@ biệt thắng với slideshow là (a), (b), (c) dưới đây.
 - Trong widget chat, animation chạy theo timer riêng, audio có thể không tự phát —
   mở file HTML trên trình duyệt thì hình + tiếng chạy cùng nhau.
 - GitHub web upload làm phẳng thư mục — upload từng thư mục riêng, hoặc push bằng git.
+
+## 10. Pipeline v4 — frame-exact, cinematic (2026-11-29, video 05)
+
+Thay cho bước 3–6 cũ. Mục tiêu: video là **hàm của thời gian**, không còn ghi màn hình.
+Video mẫu: `videos/05-benford/` (Short dọc 58s, xem BUILD-NOTE.md).
+
+```bash
+# 0. Một lần: môi trường riêng (Kokoro TTS + Playwright)
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python kokoro soundfile playwright numpy scipy pillow
+# 1. script.txt: mỗi dòng = 1 beat; đánh dấu [cue]từ để gắn hình/âm vào ĐÚNG chữ được nói
+.venv/bin/python scripts/voice_kokoro.py videos/NN/script.txt videos/NN/build/      # vo.wav + timing.json/js (thời gian từng chữ)
+# 2. animation.html dùng template/engine.js: mọi thứ = E.on(t => ...), cue = E.C.ten
+#    xem thử: mở file trong trình duyệt (space phát, ←/→ tua, ?t=12 nhảy tới)
+.venv/bin/python scripts/render_frames.py videos/NN/animation.html out/ --stills 0,5,12   # ảnh kiểm tra
+# 3. âm thanh: SFX lấy từ chính trang (window.SFX), nhạc + SFX tự tổng hợp, duck dưới giọng, −14 LUFS
+.venv/bin/python scripts/render_frames.py videos/NN/animation.html x --dump-sfx videos/NN/build/sfx.json
+.venv/bin/python scripts/mix_cinematic.py videos/NN/build/
+# 4. xuất: 6 trình duyệt song song, nhanh hơn thời gian thực (58s video ≈ 66s)
+.venv/bin/python scripts/render_frames.py videos/NN/animation.html videos/NN/final.mp4 --audio videos/NN/build/mix.wav
+.venv/bin/python scripts/measure_framediff.py videos/NN/final.mp4
+```
+
+**Vì sao đổi:** cách cũ ghi màn hình realtime → phải đo độ lệch click, đồng hồ trôi,
+video 12 phút ghi mất 12 phút, chỉ dùng được CSS/SMIL nên hình hay đứng yên. Cách mới:
+`renderAt(t)` đặt mọi thuộc tính từ `t` → khung hình chính xác tuyệt đối, tua được, hình
+và tiếng không bao giờ lệch, morph/camera/đếm số viết tự do bằng JS.
+
+**Quy tắc làm video thu hút (rút ra từ video 05):**
+- **Câu chuyện có người thật + rủi ro thật**, kiến thức là cú twist ("lỗi của hắn là… số
+  thật không ngẫu nhiên"), không phải bài giảng. Cấu trúc: tội ác → bí ẩn → quy luật →
+  tại sao → quay lại bắt hắn → câu cuối nối vào khung 1 (Short lặp vòng).
+- **Một vật xuyên suốt biến hình**: tấm séc → cột → khối. Người xem theo dõi 1 thứ.
+- **Khoảng lặng trước cú đấm:** nhạc tắt 0.5s trước chữ "Wrong" / "never", rồi BOOM +
+  rung camera + chớp sáng. Đó là nơi burst ≥25 đến (05: 40.8).
+- **Phụ đề từng chữ** (từ thời gian Kokoro), ≤3 chữ/cụm, chữ khoá màu mint/coral,
+  tự co để không tràn khung.
+- **Mỗi giây có thứ đang chạy:** máy quét đọc số, số đếm, chấm leo thước, khối rơi.
+- Số liệu thật phải đúng; số minh hoạ phải ghi "illustrative" trên màn hình.
+- Trộn âm: giọng ≥ +10 dB trên nền khi đang nói (mix_cinematic.py in ra số này) —
+  SFX boom rất dễ lấn giọng, đo đừng đoán.
+- Grain nhẹ (`--grain 2`); grain mạnh làm file 400MB.
+
+### 10b. Video dài bằng pipeline v4 (video 06, 2026-11-29)
+
+- **Giọng nam trầm (thay Muse Quivering Oak khi không có `tts`):** trộn 2 giọng Kokoro
+  `KOKORO_VOICE=bm_fable,bm_lewis KOKORO_SPEED=0.82` → pitch trung vị ~96 Hz (Quivering Oak
+  101 Hz), 142 wpm. Đo pitch bằng `librosa.pyin` trước khi chọn, đừng đoán theo tên giọng.
+  Kokoro **không có tiếng Việt** — video tiếng Việt vẫn cần Muse.
+- **Khung 16:9:** `render_frames.py ... --w 1920 --h 1080`. 7:18 video xuất trong ~7.5 phút
+  (8 worker).
+- **Cấu trúc trong animation.html:** mỗi phần một `section("p1", fn)` — nhóm tự mờ vào/ra ở
+  ranh giới chương (dissolve chỉ ở đây), bên trong là morph. Thêm `eyebrow()` cho tên phần.
+  `P = {hook:0, p1:4, ...}` = chỉ số beat bắt đầu mỗi phần trong script.txt.
+- **Camera luôn thở** (drift rất chậm) + `push()` vào đúng phép tính chính — đừng đẩy camera
+  khi khung đã kín chữ (phần 4 bản đầu bị cắt chữ).
+- **Phụ đề YouTube:** `python3 scripts/make_srt.py videos/NN/build/timing.json videos/NN/captions.srt`
+  (dùng thời gian từng chữ, không cần đốt phụ đề vào video dài).
+- **Tìm đoạn chậm:** sau khi đo, liệt kê các giây có frame-diff <0.5; đoạn ≥3 giây nào
+  cũng phải có thứ đang chuyển động (cuốn sách cuộn, đống séc trôi, dấu FLAGGED thở).
