@@ -1,0 +1,11 @@
+# Video 05 — "One Digit Caught Him" (Benford's Law) — vertical Short, English
+# One beat per line. [cue]word = animation/SFX event on that spoken word.
+A man stole nearly [two]two million dollars with [checks]twenty-three fake checks. [one]One [digit]digit gave him away. {pause=0.5}
+He worked for the state of [arizona]Arizona. He kept every check [under]under a hundred thousand dollars, so [nolook]no one would look. And he made the amounts look [random]random. {pause=0.45}
+That was his [mistake]mistake. Real numbers are [notrandom]not random. {pause=0.4}
+Take any real list. [prices]Prices, [pops]populations, [rivers]river lengths. Now look at the [first]first digit. You would guess each one shows up about [eleven]eleven percent of the time. {pause=0.45}
+[wrong]Wrong. Almost [third]a third start with a one. Less than [five]five percent start with a [nine]nine. {pause=0.5}
+Why? To grow from [onetwo]one to two, a number has to [double]double. From [nineten]nine to ten, it only needs [elevenmore]eleven percent more. So numbers [linger]linger in the ones. {pause=0.45}
+This is [benford]Benford's Law. Now look at [his]his checks. {pause=0.35}
+Almost every one started with a [seven]seven, an [eight]eight, or a [ninee]nine. Real money [never]never looks like that. {pause=0.5}
+Auditors [audit]still run this test today. Because [onedigit]one digit... can [away]give you away.
