@@ -265,6 +265,8 @@ Dòng 3: ... — đó là <chủ đề>, <số giây> giây là hiểu.' \
 - [ ] Đã tăng tốc 1.25x, caption ghi đúng số giây mới
 - [ ] Đã xem 3 frame kiểm tra (đầu/giữa/cuối), không nháy cảnh lạ
 - [ ] `check_density.py` PASS; bài kiểm tra xem lại (§9: gần-đóng-băng hook ≤10%, burst ≥25, mật độ hook ≥6, frame-diff sàng ≥1.5) đã ghi vào build note
+- [ ] **Cửa 1 — bài test người lạ 2 giây** (§9 "3 cửa viral"): `scripts/check_frame1.py` PASS trên frame 1 (Shorts) / `thumbnail.html --thumb` (video dài), RỒI đọc to dòng chữ to nhất: người lạ có biết video nói về cái gì và tại sao phải xem không?
+- [ ] **Cửa 2 — chẩn đoán sau đăng:** hẹn xem Studio sau 24–48h; ghi view / % ở lại (Shorts) hoặc CTR / thời gian xem (video dài) vào build note, áp quy tắc chẩn đoán §9 trước khi sửa gì
 
 **Checklist thêm cho video dài (video 03):**
 
@@ -490,6 +492,18 @@ COINCIDENCE" rớt — chữ to nhưng người lạ không biết 400× là gì
 quẹt đi. Chữ to thôi chưa đủ; chữ phải hiểu ngay trong một cái liếc. Đây là dạng
 nghiêm hơn của quy tắc "payoff to ngay frame 1" ở §8.
 
+**Máy kiểm phần đo được, người kiểm phần còn lại:**
+`.venv/bin/python scripts/check_frame1.py videos/NN/animation.html` (Shorts, frame 1) hoặc
+`... videos/NN/thumbnail.html --thumb` (video dài). FAIL (exit 1) khi: (1) chữ TO NHẤT
+trên khung là số/nhãn trơn chứ không phải câu ≥2 từ; (2) không câu nào đủ to (≥4.5%
+chiều cao khung dọc, ≥7% thumbnail); (3) có dải trống >1/3 vùng dùng được. WARN khi
+không có "cái giá" cụ thể (số, tiền, thời gian, con người). Script in ra 3 dòng chữ to
+nhất — đọc to lên và tự trả lời câu hỏi của người lạ; máy không chấm được "có hay không".
+Ví dụ thật: Short 05 bản đầu rớt — thứ to nhất là "$122,851" (con số đang đếm, người lạ
+không biết là gì), câu "ONE DIGIT CAUGHT HIM" chỉ cỡ 46px, nhãn "stolen with 23
+fake checks" 3 giây sau mới hiện. Sửa đúng: câu khổng lồ "HE STOLE $1.9M" ngay frame 1,
+số đếm làm phụ.
+
 **Hai kiểu hỏng thật của kênh (Studio, 2026-12-01) — chẩn đoán rớt cửa nào TRƯỚC
 khi sửa:**
 - Moon Short 02 "The 400× coincidence": qua cửa 1 (~990 view trong <3h — đợt
@@ -536,6 +550,9 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python kokoro s
 # 2. animation.html dùng template/engine.js: mọi thứ = E.on(t => ...), cue = E.C.ten
 #    xem thử: mở file trong trình duyệt (space phát, ←/→ tua, ?t=12 nhảy tới)
 .venv/bin/python scripts/render_frames.py videos/NN/animation.html out/ --stills 0,5,12   # ảnh kiểm tra
+#    cửa 1 — TRƯỚC khi xuất: frame 1 (Shorts) / thumbnail (video dài) phải qua bài test người lạ 2 giây
+.venv/bin/python scripts/check_frame1.py videos/NN/animation.html              # Shorts (dọc)
+.venv/bin/python scripts/check_frame1.py videos/NN/thumbnail.html --thumb      # video dài
 # 3. âm thanh: SFX lấy từ chính trang (window.SFX), nhạc + SFX tự tổng hợp, duck dưới giọng, −14 LUFS
 .venv/bin/python scripts/render_frames.py videos/NN/animation.html x --dump-sfx videos/NN/build/sfx.json
 .venv/bin/python scripts/mix_cinematic.py videos/NN/build/
@@ -548,6 +565,11 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python kokoro s
 video 12 phút ghi mất 12 phút, chỉ dùng được CSS/SMIL nên hình hay đứng yên. Cách mới:
 `renderAt(t)` đặt mọi thuộc tính từ `t` → khung hình chính xác tuyệt đối, tua được, hình
 và tiếng không bao giờ lệch, morph/camera/đếm số viết tự do bằng JS.
+
+**Thứ tự làm việc theo 3 cửa:** viết 1 câu frame 1 / tiêu đề + thumbnail TRƯỚC (cửa 1),
+rồi mới viết kịch bản (cửa 2). Câu frame 1 là câu người lạ hiểu ngay và có "cái giá"
+("HE STOLE $1.9M. ONE DIGIT CAUGHT HIM."), không phải con số hay nhãn ("$122,851",
+"THE 400× COINCIDENCE"). Số đang đếm / con số lạ chỉ được làm phụ, nhỏ hơn câu.
 
 **Quy tắc làm video thu hút (rút ra từ video 05):**
 - **Câu chuyện có người thật + rủi ro thật**, kiến thức là cú twist ("lỗi của hắn là… số

@@ -3,3 +3,5 @@ mix-raw.wav
 *-export.html
 __pycache__/
 .DS_Store
+.venv/
+videos/*/build/*.wav
