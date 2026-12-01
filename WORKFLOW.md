@@ -80,7 +80,7 @@ phong cách. Video 03 làm mẫu:
   cảnh (dissolve chỉ ở ranh giới chương), Write cho công thức/số chính mỗi cảnh,
   zoom tiết kiệm (một push-in mỗi phép tính), payoff NÓI RA trước 5 giây, mở vòng
   lặp trước ~0:18, móc lại mỗi 2–3 phút, hay nhất ở ~2/3, chương là chuỗi vòng lặp.
-  Chạy `scripts/check_density.py` và phải PASS trước khi xuất — GPS v2.5 fail nó
+  Chạy `scripts/check_density.py` (v4: `scripts/check_hook.py`) và phải PASS trước khi xuất — GPS v2.5 fail nó
   (5 sự kiện/60s đầu, payoff ở 18s).
 
 ## 3. Dựng animation từ template
@@ -255,28 +255,36 @@ Dòng 3: ... — đó là <chủ đề>, <số giây> giây là hiểu.' \
 **Video dài tiếng Anh thì không đăng Facebook** — deliverable là MP4 + thumbnail
 (+ publish pack, xem §2b). Đăng YouTube bằng tay với publish pack.
 
-## Checklist trước khi đăng
+## Checklist trước khi đăng (pipeline v4 — sửa 2026-12-01)
 
-- [ ] Đọc thử kịch bản thành tiếng, bấm giờ: 55–65 giây (giọng A, speed 90)
-- [ ] Đủ 9 cảnh, mỗi cảnh 1 ý, chuyển cảnh crossfade không cắt cứng
-- [ ] Xem không bật tiếng vẫn hiểu ~80% (chữ trên màn hình đủ rõ)
-- [ ] Nghe không nhìn hình vẫn hiểu câu chuyện
-- [ ] Không dòng "Bài gốc", không credit AI, không hình AI-generated
-- [ ] Đã tăng tốc 1.25x, caption ghi đúng số giây mới
-- [ ] Đã xem 3 frame kiểm tra (đầu/giữa/cuối), không nháy cảnh lạ
-- [ ] `check_density.py` PASS; bài kiểm tra xem lại (§9: gần-đóng-băng hook ≤10%, burst ≥25, mật độ hook ≥6, frame-diff sàng ≥1.5) đã ghi vào build note
-- [ ] **Cửa 1 — bài test người lạ 2 giây** (§9 "3 cửa viral"): `scripts/check_frame1.py` PASS trên frame 1 (Shorts) / `thumbnail.html --thumb` (video dài), RỒI đọc to dòng chữ to nhất: người lạ có biết video nói về cái gì và tại sao phải xem không?
-- [ ] **Cửa 2 — chẩn đoán sau đăng:** hẹn xem Studio sau 24–48h; ghi view / % ở lại (Shorts) hoặc CTR / thời gian xem (video dài) vào build note, áp quy tắc chẩn đoán §9 trước khi sửa gì
+Áp dụng cho mọi video YouTube làm bằng pipeline v4 (§10). Video tiếng Việt 60s cho page
+Facebook (giọng Muse, tăng tốc 1.25x, §4–§7) giữ checklist riêng ở cuối mục này.
 
-**Checklist thêm cho video dài (video 03):**
+**Cửa 1 — được chọn (làm TRƯỚC kịch bản):**
+- [ ] Câu frame 1 (Shorts) / tiêu đề + thumbnail (video dài) viết xong trước kịch bản
+- [ ] `scripts/check_frame1.py` PASS (frame 1 hoặc `thumbnail.html --thumb`), rồi đọc to dòng chữ to nhất: người lạ có biết video nói gì và tại sao phải xem không?
+- [ ] Tiêu đề ≤60 ký tự, không lặp chữ của thumbnail — hai cái nói 2 nửa của một lời hứa (§9 "Tiêu đề")
+- [ ] Video dài: 3 thumbnail khác nhau, đưa vào YouTube "Test & Compare"
 
-- [ ] Có through-line 1 câu hỏi xuyên suốt + chuyện đời thường gắn vào
-- [ ] 3 giây đầu là hình mạnh nhất; mỗi chương có 1 khoảnh khắc tương phản mạnh
-- [ ] Thumbnail 1280x720 đã làm, đọc được ở cỡ nhỏ
-- [ ] Đã xem 4–5 frame (hook/giữa/số chính/recap/cuối), hình–tiếng khớp ở **cuối**
-- [ ] Publish pack (tiêu đề/mô tả/chapters/tags) đã viết xong
-- [ ] Không đăng lên page Bug 5h Chiều (video tiếng Anh cho YouTube)
-- [ ] `check_density.py` PASS trên 60 giây đầu (payoff nói ra trước 5 giây); bài kiểm tra xem lại §9 đã ghi vào build note
+**Cửa 2 — ở lại xem:**
+- [ ] `scripts/check_hook.py --payoff "<regex>"` PASS: lời hứa của tiêu đề nói ra trước 5 giây, ≥6 sự kiện hình trong 60 giây đầu; đọc từng WARN
+- [ ] `scripts/measure_framediff.py` trên bản xuất: gần-đóng-băng hook ≤10%, burst ≥25, median ≥1.5 (Shorts 5 giây đầu ≥1.0) — ghi vào build note
+- [ ] Xem không bật tiếng vẫn hiểu ~80%; nghe không nhìn vẫn hiểu câu chuyện
+- [ ] Không cắt cảnh trong chương — biến hình; dissolve chỉ ở ranh giới chương
+- [ ] Giọng ≥ +10 dB trên nền (mix_cinematic.py in ra), mix ≈ −14 LUFS
+- [ ] Shorts: 25–45 giây (dài hơn phải có lý do), giây cuối nối về frame 1 để lặp vòng
+- [ ] Video dài: mốc 0:30 — trong 30 giây đầu đã có lời hứa, ví dụ cụ thể, và lý do người xem phải quan tâm (§9 "Mốc 0:30")
+- [ ] Video dài: kết ngay sau câu cuối — không chào kết, không "hẹn gặp lại"; 5–20 giây cuối để chỗ cho end screen trỏ sang video tiếp theo
+- [ ] Đã xem các ảnh kiểm tra (`--stills`): hook / giữa / số chính / cuối — không chữ tràn, không vật chạy qua chữ
+- [ ] Số thật đúng nguồn; số minh hoạ ghi "illustrative" trên màn hình
+
+**Cửa 3 — sau khi đăng:**
+- [ ] Hẹn xem Studio sau 24–48h; ghi view / % ở lại (Shorts) hoặc CTR / % giữ ở 0:30 / thời gian xem (video dài) vào build note, áp quy tắc chẩn đoán §9 trước khi sửa gì
+- [ ] Video dài: publish pack (tiêu đề, mô tả, chapters, tags, `captions.srt`) xong; không đăng lên page Bug 5h Chiều
+
+**Checklist riêng cho video tiếng Việt 60s (page Facebook, cách cũ §2–§7):** đọc thử
+55–65 giây (giọng A, speed 90); 9 câu / 9 cảnh; đã tăng tốc 1.25x và caption ghi đúng
+số giây mới; không dòng "Bài gốc", không credit AI, không hình AI-generated.
 
 ## 2c. Bài học review + đo Median thật (video 03 v2.2–v2.5, video 04 v1.1)
 
@@ -397,7 +405,8 @@ và ngồi TRÊN bảng phong cách Median (§3) — không nới lỏng phong c
   `trace` là cùng đường đó với stroke-dashoffset chạy bằng JS trong TOÀN BỘ cảnh
   (không phải `draw` 2.5s rồi dừng). Vật chạy không bao giờ cắt qua chữ. Thiếu
   travel/trace trong một cảnh là lỗi review.
-- **Kiểm tra mật độ hook trước khi xuất — `scripts/check_density.py`:**
+- **Kiểm tra mật độ hook trước khi xuất — `scripts/check_density.py`** (cách cũ, đọc
+  `BEATS[]`/`scenes[]`; **pipeline v4 dùng `scripts/check_hook.py`**, xem §10):
   `python3 scripts/check_density.py <animation.html> --payoff "<regex>"`.
   FAIL (exit 1) trừ khi: sự kiện hình trong 60 giây đầu ≥6; không cảnh nào ≥12s
   có <4 events; payoff được nói trước 5 giây (kiểm tra với CAPTIONS[] cho Shorts,
@@ -421,7 +430,7 @@ với số của video dài — chẩn đoán flop đo trên video dài trước
   phép tính làm ra, 1.15–1.4×, 3–5s.
 - Kể chuyện: payoff NÓI RA trước 5 giây; mở vòng lặp trước ~0:18; móc lại mỗi
   2–3 phút; hay nhất ở ~2/3; chương là chuỗi vòng lặp.
-- Kiểm tra trước khi xuất: `check_density.py` kiểm tra cả 60 giây đầu của video
+- Kiểm tra trước khi xuất: `check_density.py` (v4: `check_hook.py`) kiểm tra cả 60 giây đầu của video
   dài (đọc `scenes[]` + caps) — phải PASS mới xuất. GPS v2.5 fail; đó chính là
   ý nghĩa của nó.
 - Bài kiểm tra xem lại dưới đây áp dụng cho cả video dài lẫn Shorts (video dài:
@@ -454,7 +463,7 @@ biệt thắng với slideshow là (a), (b), (c) dưới đây.
    vẫn là slideshow.
 3. **(c) Mật độ hook.** **≥6 sự kiện hình trong 60 giây đầu** (bên thắng: 7 điểm
    gián đoạn trong riêng cửa sổ 25–35 giây; Kurzgesagt cắt mỗi 1.3–2.2 giây).
-   Ép trước khi xuất bằng `check_density.py` — phải PASS mới xuất.
+   Ép trước khi xuất bằng `check_density.py` (v4: `check_hook.py`) — phải PASS mới xuất.
 4. **Median frame-diff (chỉ sàng): ≥1.5** (Shorts 5 giây đầu ≥1.0) — đo trên bản
    xuất cuối ở tỉ lệ gốc (xem ghi chú thước bị bóp ở trên), ghi vào build note.
    Dưới 1.0 = slideshow, đừng xuất. Trên 1.5 = qua sàng, chưa chứng minh là hay —
@@ -478,7 +487,8 @@ cách chẩn đoán trước khi đăng.
   trung bình ngành giáo dục; Shorts: giữ 3 giây đầu >80%, tỉ lệ quẹt đi <30%.
 - **Cửa 2 — ở lại xem.** Shorts: ở lại ≥70% là khỏe, <60% là chết, ≥80% là bùng;
   APV >70% khỏe, >100% = xem lại (vòng lặp). Video dài: giữ được trên 50% với
-  video >5 phút.
+  video >5 phút là mục tiêu; mốc đo sớm và sửa được là **giây 30** (xem "Mốc 0:30"
+  dưới đây).
 - **Cửa 3 — thuật toán test theo từng lô.** Nó đẩy video cho một lô nhỏ; lô đó ở
   lại tốt thì đẩy lô to hơn, cứ thế nhân lên. Hỏng BẤT KỲ cửa nào là dừng đẩy.
   Video được 990 view rồi dừng không phải "bị thuật toán giết" — nó rớt một cửa
@@ -521,6 +531,38 @@ người). View thấp + ở lại cao = hỏng cửa 1 (đóng gói). View th�
 hỏng cả hai — bắt đầu từ frame 1. Đừng dựng lại animation cho video rớt cửa 1,
 và đừng đổi tiêu đề cho video rớt cửa 2.
 
+### Cửa 1 và cửa 2 — luật cụ thể (thêm 2026-12-01)
+
+**Tiêu đề (cửa 1, video dài và Shorts).**
+- ≤60 ký tự, để không bị cắt trên điện thoại. Chữ chính nằm ở nửa đầu.
+- **Tiêu đề và thumbnail nói 2 nửa của một lời hứa, không lặp chữ của nhau.** Thumbnail
+  "ONE DIGIT / CAUGHT HIM" + tiêu đề "One Digit Caught a $1.9 Million Thief" lặp 3 chữ —
+  phí chỗ; tiêu đề nên thêm cái thumbnail chưa nói (ví dụ: "How a Weird Math Law Catches
+  Fraudsters").
+- Có "cái giá" cụ thể (tiền, thời gian, con người, con số dễ hiểu). Không nhãn trừu tượng.
+- **Lời hứa của tiêu đề phải được NÓI trong 5 giây đầu** (người bấm vào cần biết mình
+  bấm đúng) — `check_hook.py --payoff` kiểm cái này. Số trong lời nói và tiêu đề phải
+  khớp (đừng tiêu đề "$1.9M" mà giọng đọc "one point eight million").
+- **Thử thật thay vì đoán:** video dài làm 3 thumbnail khác nhau (khác hình chính, không
+  chỉ khác màu) và đưa vào "Test & Compare" của YouTube Studio; ghi bản thắng vào build note.
+
+**Mốc 0:30 (cửa 2, video dài).** Studio cho xem % người còn lại ở giây 30. Mốc này đo
+được sớm và sửa được: GPS giữ ~65% ở 0:30 rồi rơi còn ~30% ở 1:00. Trong 30 giây đầu
+phải có đủ: lời hứa (0–5s), ví dụ cụ thể chứng minh nó (5–15s), lý do *bạn* phải quan
+tâm / vòng lặp mở (≤18s), lộ trình 1 câu (≤30s). Mục tiêu: còn ≥70% ở 0:30 (con số
+tham khảo, chưa đo trên kênh — cập nhật khi có số thật).
+
+**Kết video (cửa 2 → cửa 3).** Nói xong câu cuối là hết — không chào kết, không "nếu
+thích thì like/subscribe", không đoạn nhạc dài: người xem bỏ đi ở đó và đường giữ chân
+rơi. Video dài chừa 5–20 giây cuối (hình tĩnh nhẹ, có nhạc) cho end screen trỏ sang 1
+video cụ thể của kênh — người xem đi tiếp trên kênh là tín hiệu tốt cho lô test sau.
+
+**Độ dài Shorts.** Mục tiêu **25–45 giây**. Short càng ngắn càng dễ được xem hết và xem
+lại (APV >100% chỉ có khi lặp vòng). Dài hơn 45 giây phải có lý do câu chuyện — Short 05
+58 giây là ví dụ cần cắt. `check_hook.py` cảnh báo khi Short >45 giây. Đây là kinh
+nghiệm chung, chưa phải số đo của kênh — so sánh bằng số Studio khi có 2–3 Short cùng chủ
+đề khác độ dài.
+
 ## Các lỗi đã gặp (đừng lặp lại)
 
 - Thumbnail Median dùng 3D phát sáng nhưng trong video không có — đừng thêm 3D.
@@ -553,6 +595,8 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python kokoro s
 #    cửa 1 — TRƯỚC khi xuất: frame 1 (Shorts) / thumbnail (video dài) phải qua bài test người lạ 2 giây
 .venv/bin/python scripts/check_frame1.py videos/NN/animation.html              # Shorts (dọc)
 .venv/bin/python scripts/check_frame1.py videos/NN/thumbnail.html --thumb      # video dài
+#    cửa 2 — lời hứa nói trước 5s, ≥6 sự kiện hình/60s đầu, không khoảng chết, Shorts ≤45s
+.venv/bin/python scripts/check_hook.py videos/NN/animation.html --payoff "stole|caught"
 # 3. âm thanh: SFX lấy từ chính trang (window.SFX), nhạc + SFX tự tổng hợp, duck dưới giọng, −14 LUFS
 .venv/bin/python scripts/render_frames.py videos/NN/animation.html x --dump-sfx videos/NN/build/sfx.json
 .venv/bin/python scripts/mix_cinematic.py videos/NN/build/
