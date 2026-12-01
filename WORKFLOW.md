@@ -289,7 +289,7 @@ Mỗi video dài cắt 2–3 Shorts (30–60s, 1 ý mỗi cái, hook 2 giây đ�
 
 - **Format: 1080x1920 full-bleed, vertical-native. KHÔNG letterbox.** Cách cũ (video 16:9 scale 1080x607 đặt giữa nền đen) đã nghỉ hưu: khung video chỉ 31.6% chiều cao khung hình và tự nó ~96% đen, nên frame 1 là 95–98% đen và 5 giây đầu không có gì chuyển động (median frame-diff 0.00–0.17) — đó là lý do Short flop. Dựng animation trực tiếp ở 1080×1920 (template dọc riêng), hoặc crop/zoom master 16:9 sao cho hình vẽ lấp đầy khung. Xem quy tắc đầy đủ ở skill §"Cinematic rules — Shorts".
 - **Motion ngay frame 1:** Short bắt đầu giữa chuyển động (chấm đang chạy / số đang đếm), không fade-in, không title card tĩnh. Mục tiêu: median frame-diff 5 giây đầu ≥1.0.
-- **Payoff to ngay frame 1 — TRONG HÌNH, không chỉ ở tiêu đề overlay:** một hình đầy khung + một dòng chữ khổng lồ (≤6 từ hoặc một con số) nêu payoff, đọc được khi tắt tiếng. Bài học từ cinematic v2: frame 1 của v2 chỉ có "+45 vs −7" và "= 0", không có "11 km/day" ở đâu cả — người xem trong feed phải đợi ~20s mới biết Short nói về cái gì. **Đặt payoff (to, mint) vào chính frame 1, gắn với phần setup** (ví dụ: tug-of-war ở trên, "11 km / day" khổng lồ ở dưới) — đừng đợi tới beat chứng minh mới nêu đáp án. Thắng thua ở feed quyết định trong ~1 giây đầu.
+- **Payoff to ngay frame 1 — TRONG HÌNH, không chỉ ở tiêu đề overlay:** một hình đầy khung + một dòng chữ khổng lồ (≤6 từ hoặc một con số) nêu payoff, đọc được khi tắt tiếng. Chữ phải qua bài test người lạ 2 giây (xem §3 cửa viral dưới đây): câu hiểu ngay, không phải nhãn trừu tượng. Bài học từ cinematic v2: frame 1 của v2 chỉ có "+45 vs −7" và "= 0", không có "11 km/day" ở đâu cả — người xem trong feed phải đợi ~20s mới biết Short nói về cái gì. **Đặt payoff (to, mint) vào chính frame 1, gắn với phần setup** (ví dụ: tug-of-war ở trên, "11 km / day" khổng lồ ở dưới) — đừng đợi tới beat chứng minh mới nêu đáp án. Thắng thua ở feed quyết định trong ~1 giây đầu.
 - **Dùng hết chiều cao dọc:** dựng bố cục cho toàn bộ 1080×1920 — rải yếu tố theo chiều dọc (eyebrow, vật chính, thước/bảng, payoff, phụ đề mỗi thứ một vùng riêng theo chiều dọc), làm vật chính cao hơn, và **không bao giờ để trống 1/3 khung hình**. Bài học từ cinematic v2: mọi bố cục v2 là một dải ngang nổi giữa nền đen — trên trống ~25%, dưới trống ~35% ở mọi khung hình. Vùng dùng được là y≈150–1330 (phụ đề ở 1335–1393, dưới y≈1420 để trống cho UI của YouTube).
 - **Kết vòng lặp được:** giây cuối chảy về frame 1 để Short lặp lại mượt mà. H.264 + AAC 160k, yuv420p, faststart. Script: `videos/NN-ten/shorts/build_shorts.py` (bản cũ letterbox) — bản dựng vertical-native mới: `cinematic-v2/` trong thư mục Shorts của video (xem GPS Short 1 cinematic v2 làm mẫu).
 - Mô tả Short gắn link video dài thật (điền sau khi video dài đã lên sóng). Nút "Related video" cần xác minh kênh 1 lần (xác minh bằng số điện thoại trong Studio) — chưa xác minh thì bỏ qua, chỉ dùng link trong mô tả.
@@ -464,6 +464,48 @@ biệt thắng với slideshow là (a), (b), (c) dưới đây.
 8. **Bài kiểm tra con người, nói thật trong build note:** mình (người làm) có muốn
    xem lại không? Đoạn 10 giây nào muốn tua, khung nào muốn chụp, chỗ nào còn
    chán? Không tự khen — nêu lỗi tệ nhất còn lại và nó đã sửa hay cố tình để vậy.
+
+### 3 cửa viral — video nào cũng phải qua đủ 3 (thêm 2026-12-01, từ số liệu thật của kênh)
+
+Viral không phải may mắn — nó là một cái máy có 3 cửa, video phải qua đủ 3 mới
+bùng được. Các quy tắc điện ảnh ở trên tồn tại để qua 3 cửa này; đây là lý do và
+cách chẩn đoán trước khi đăng.
+
+- **Cửa 1 — được chọn xem.** Thumbnail + tiêu đề làm người ta bấm (video dài),
+  hoặc frame 1 làm người lạ dừng quẹt (Shorts). Chuẩn: CTR video dài ~4.5% là
+  trung bình ngành giáo dục; Shorts: giữ 3 giây đầu >80%, tỉ lệ quẹt đi <30%.
+- **Cửa 2 — ở lại xem.** Shorts: ở lại ≥70% là khỏe, <60% là chết, ≥80% là bùng;
+  APV >70% khỏe, >100% = xem lại (vòng lặp). Video dài: giữ được trên 50% với
+  video >5 phút.
+- **Cửa 3 — thuật toán test theo từng lô.** Nó đẩy video cho một lô nhỏ; lô đó ở
+  lại tốt thì đẩy lô to hơn, cứ thế nhân lên. Hỏng BẤT KỲ cửa nào là dừng đẩy.
+  Video được 990 view rồi dừng không phải "bị thuật toán giết" — nó rớt một cửa
+  ở đúng cỡ lô đó.
+
+**Bài test người lạ 2 giây (bắt buộc trước khi đăng).** Cho người lạ xem frame 1
+(hoặc tưởng tượng): trong 2 giây họ phải hiểu video NÓI VỀ CÁI GÌ và TẠI SAO PHẢI
+XEM. Frame 1 phải là **một câu mà người ta hiểu ngay, không phải một nhãn trừu
+tượng**. "THE MOON IS LEAVING US" đạt — câu nói thẳng ai cũng hiểu. "THE 400×
+COINCIDENCE" rớt — chữ to nhưng người lạ không biết 400× là gì trong 2 giây nên
+quẹt đi. Chữ to thôi chưa đủ; chữ phải hiểu ngay trong một cái liếc. Đây là dạng
+nghiêm hơn của quy tắc "payoff to ngay frame 1" ở §8.
+
+**Hai kiểu hỏng thật của kênh (Studio, 2026-12-01) — chẩn đoán rớt cửa nào TRƯỚC
+khi sửa:**
+- Moon Short 02 "The 400× coincidence": qua cửa 1 (~990 view trong <3h — đợt
+  đẩy lớn nhất kênh từng có) nhưng rớt cửa 2 (chỉ 4.0% ở lại, 96% quẹt đi) →
+  thuật toán dừng. Cách sửa = cửa 2 (rõ ràng frame 1 + giữ người), không phải
+  tiêu đề.
+- Benford Short 03 "Change the units": qua cửa 2 (70.0% ở lại — giữ người tốt
+  nhất kênh) nhưng rớt cửa 1 (31 view — chưa bao giờ được test rộng). Cách sửa =
+  cửa 1 (đóng gói: tiêu đề/thumbnail/frame 1), không phải animation.
+- Moon dài: 150 lượt hiển thị, CTR 2.0%, xem trung bình 2:51 (21%) — CẢ HAI cửa
+  đều dưới chuẩn; sửa cửa 1 trước (đóng gói + frame 1), rồi tới cửa 2.
+
+**Quy tắc chẩn đoán:** view cao + ở lại thấp = hỏng cửa 2 (rõ ràng hook, giữ
+người). View thấp + ở lại cao = hỏng cửa 1 (đóng gói). View thấp + ở lại thấp =
+hỏng cả hai — bắt đầu từ frame 1. Đừng dựng lại animation cho video rớt cửa 1,
+và đừng đổi tiêu đề cho video rớt cửa 2.
 
 ## Các lỗi đã gặp (đừng lặp lại)
 
