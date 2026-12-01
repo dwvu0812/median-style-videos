@@ -1,0 +1,1130 @@
+{
+ "sfx": [
+  {
+   "t": 0.3,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 0.653,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 1.007,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 1.36,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 1.713,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 2.067,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 2.312,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 2.42,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 2.773,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 3.127,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 3.312,
+   "kind": "fall",
+   "gain": 0.12
+  },
+  {
+   "t": 3.432,
+   "kind": "fall",
+   "gain": 0.12
+  },
+  {
+   "t": 3.48,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 3.552,
+   "kind": "fall",
+   "gain": 0.12
+  },
+  {
+   "t": 3.672,
+   "kind": "fall",
+   "gain": 0.12
+  },
+  {
+   "t": 3.792,
+   "kind": "fall",
+   "gain": 0.12
+  },
+  {
+   "t": 3.833,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 3.912,
+   "kind": "fall",
+   "gain": 0.12
+  },
+  {
+   "t": 4.032,
+   "kind": "fall",
+   "gain": 0.12
+  },
+  {
+   "t": 4.152,
+   "kind": "fall",
+   "gain": 0.12
+  },
+  {
+   "t": 4.187,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 4.272,
+   "kind": "fall",
+   "gain": 0.12
+  },
+  {
+   "t": 4.392,
+   "kind": "fall",
+   "gain": 0.12
+  },
+  {
+   "t": 4.54,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 4.893,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 5.247,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 5.45,
+   "kind": "riser",
+   "gain": 0.7
+  },
+  {
+   "t": 5.6,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 6.25,
+   "kind": "boom",
+   "gain": 0.85
+  },
+  {
+   "t": 13.7,
+   "kind": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 14.662,
+   "kind": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 15.65,
+   "kind": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 19.398,
+   "kind": "stamp",
+   "gain": 0.45
+  },
+  {
+   "t": 19.578,
+   "kind": "stamp",
+   "gain": 0.45
+  },
+  {
+   "t": 19.758,
+   "kind": "stamp",
+   "gain": 0.45
+  },
+  {
+   "t": 19.938,
+   "kind": "stamp",
+   "gain": 0.45
+  },
+  {
+   "t": 20.118,
+   "kind": "stamp",
+   "gain": 0.45
+  },
+  {
+   "t": 24.377,
+   "kind": "riser",
+   "gain": 0.8
+  },
+  {
+   "t": 25.277,
+   "kind": "boom",
+   "gain": 1
+  },
+  {
+   "t": 25.777,
+   "kind": "chime",
+   "gain": 0.5
+  },
+  {
+   "t": 29.906,
+   "kind": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 33.156,
+   "kind": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 36.706,
+   "kind": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 41.299,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 42.399,
+   "kind": "block",
+   "gain": 0.5
+  },
+  {
+   "t": 42.679,
+   "kind": "block",
+   "gain": 0.5
+  },
+  {
+   "t": 42.959,
+   "kind": "block",
+   "gain": 0.5
+  },
+  {
+   "t": 43.239,
+   "kind": "block",
+   "gain": 0.5
+  },
+  {
+   "t": 43.519,
+   "kind": "block",
+   "gain": 0.5
+  },
+  {
+   "t": 43.799,
+   "kind": "block",
+   "gain": 0.5
+  },
+  {
+   "t": 44.924,
+   "kind": "fall",
+   "gain": 0.35
+  },
+  {
+   "t": 46.799,
+   "kind": "fall",
+   "gain": 0.35
+  },
+  {
+   "t": 48.536,
+   "kind": "fall",
+   "gain": 0.35
+  },
+  {
+   "t": 50.691,
+   "kind": "swish",
+   "gain": 0.6
+  },
+  {
+   "t": 51.041,
+   "kind": "boom",
+   "gain": 0.9
+  },
+  {
+   "t": 51.441,
+   "kind": "fall",
+   "gain": 0.6
+  },
+  {
+   "t": 54.916,
+   "kind": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 55.036,
+   "kind": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 55.156,
+   "kind": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 55.276,
+   "kind": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 55.396,
+   "kind": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 59.145,
+   "kind": "tick",
+   "gain": 0.3
+  },
+  {
+   "t": 59.745,
+   "kind": "tick",
+   "gain": 0.3
+  },
+  {
+   "t": 60.345,
+   "kind": "tick",
+   "gain": 0.3
+  },
+  {
+   "t": 60.945,
+   "kind": "tick",
+   "gain": 0.3
+  },
+  {
+   "t": 61.545,
+   "kind": "tick",
+   "gain": 0.3
+  },
+  {
+   "t": 62.145,
+   "kind": "tick",
+   "gain": 0.3
+  },
+  {
+   "t": 62.745,
+   "kind": "tick",
+   "gain": 0.3
+  },
+  {
+   "t": 63.345,
+   "kind": "tick",
+   "gain": 0.3
+  },
+  {
+   "t": 66.052,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 69.327,
+   "kind": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 72.027,
+   "kind": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 75.94,
+   "kind": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 79.207,
+   "kind": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 79.207,
+   "kind": "ping",
+   "gain": 0.6
+  },
+  {
+   "t": 82.258,
+   "kind": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 87.133,
+   "kind": "stamp",
+   "gain": 0.7
+  },
+  {
+   "t": 89.316,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 91.741,
+   "kind": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 93.116,
+   "kind": "flick",
+   "gain": 0.5
+  },
+  {
+   "t": 97.391,
+   "kind": "stamp",
+   "gain": 0.8
+  },
+  {
+   "t": 100.163,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 102.363,
+   "kind": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 107.688,
+   "kind": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 111.151,
+   "kind": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 111.251,
+   "kind": "rise",
+   "gain": 0.5
+  },
+  {
+   "t": 119.422,
+   "kind": "riser",
+   "gain": 0.6
+  },
+  {
+   "t": 119.722,
+   "kind": "swish",
+   "gain": 0.5
+  },
+  {
+   "t": 120.122,
+   "kind": "boom",
+   "gain": 0.8
+  },
+  {
+   "t": 121.878,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 125.566,
+   "kind": "pop",
+   "gain": 0.25
+  },
+  {
+   "t": 126.016,
+   "kind": "pop",
+   "gain": 0.25
+  },
+  {
+   "t": 126.466,
+   "kind": "pop",
+   "gain": 0.25
+  },
+  {
+   "t": 126.916,
+   "kind": "pop",
+   "gain": 0.25
+  },
+  {
+   "t": 127.366,
+   "kind": "pop",
+   "gain": 0.25
+  },
+  {
+   "t": 127.816,
+   "kind": "pop",
+   "gain": 0.25
+  },
+  {
+   "t": 128.266,
+   "kind": "pop",
+   "gain": 0.25
+  },
+  {
+   "t": 128.716,
+   "kind": "pop",
+   "gain": 0.25
+  },
+  {
+   "t": 141.14,
+   "kind": "whoosh",
+   "gain": 0.7
+  },
+  {
+   "t": 141.44,
+   "kind": "shuffle",
+   "gain": 0.5
+  },
+  {
+   "t": 143.428,
+   "kind": "tick",
+   "gain": 0.25
+  },
+  {
+   "t": 143.728,
+   "kind": "tick",
+   "gain": 0.25
+  },
+  {
+   "t": 144.028,
+   "kind": "tick",
+   "gain": 0.25
+  },
+  {
+   "t": 144.328,
+   "kind": "tick",
+   "gain": 0.25
+  },
+  {
+   "t": 144.628,
+   "kind": "tick",
+   "gain": 0.25
+  },
+  {
+   "t": 144.928,
+   "kind": "tick",
+   "gain": 0.25
+  },
+  {
+   "t": 145.228,
+   "kind": "tick",
+   "gain": 0.25
+  },
+  {
+   "t": 145.528,
+   "kind": "tick",
+   "gain": 0.25
+  },
+  {
+   "t": 145.828,
+   "kind": "tick",
+   "gain": 0.25
+  },
+  {
+   "t": 146.128,
+   "kind": "tick",
+   "gain": 0.25
+  },
+  {
+   "t": 146.428,
+   "kind": "tick",
+   "gain": 0.25
+  },
+  {
+   "t": 146.728,
+   "kind": "tick",
+   "gain": 0.25
+  },
+  {
+   "t": 149.419,
+   "kind": "ping",
+   "gain": 0.5
+  },
+  {
+   "t": 152.094,
+   "kind": "ping",
+   "gain": 0.5
+  },
+  {
+   "t": 153.494,
+   "kind": "ping",
+   "gain": 0.5
+  },
+  {
+   "t": 155.694,
+   "kind": "boom",
+   "gain": 0.6
+  },
+  {
+   "t": 155.794,
+   "kind": "fall",
+   "gain": 0.25
+  },
+  {
+   "t": 155.974,
+   "kind": "fall",
+   "gain": 0.25
+  },
+  {
+   "t": 156.154,
+   "kind": "fall",
+   "gain": 0.25
+  },
+  {
+   "t": 156.334,
+   "kind": "fall",
+   "gain": 0.25
+  },
+  {
+   "t": 156.514,
+   "kind": "fall",
+   "gain": 0.25
+  },
+  {
+   "t": 156.694,
+   "kind": "fall",
+   "gain": 0.25
+  },
+  {
+   "t": 156.874,
+   "kind": "fall",
+   "gain": 0.25
+  },
+  {
+   "t": 157.054,
+   "kind": "fall",
+   "gain": 0.25
+  },
+  {
+   "t": 159.09,
+   "kind": "chime",
+   "gain": 0.5
+  },
+  {
+   "t": 161.503,
+   "kind": "riser",
+   "gain": 0.6
+  },
+  {
+   "t": 163.103,
+   "kind": "hit",
+   "gain": 0.6
+  },
+  {
+   "t": 164.903,
+   "kind": "chime",
+   "gain": 0.6
+  },
+  {
+   "t": 168.928,
+   "kind": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 182.294,
+   "kind": "ping",
+   "gain": 0.5
+  },
+  {
+   "t": 186.989,
+   "kind": "stamp",
+   "gain": 0.6
+  },
+  {
+   "t": 187.109,
+   "kind": "stamp",
+   "gain": 0.6
+  },
+  {
+   "t": 187.229,
+   "kind": "stamp",
+   "gain": 0.6
+  },
+  {
+   "t": 187.349,
+   "kind": "stamp",
+   "gain": 0.6
+  },
+  {
+   "t": 187.389,
+   "kind": "boom",
+   "gain": 0.8
+  },
+  {
+   "t": 188.368,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 198.403,
+   "kind": "block",
+   "gain": 0.3
+  },
+  {
+   "t": 198.503,
+   "kind": "block",
+   "gain": 0.3
+  },
+  {
+   "t": 198.603,
+   "kind": "block",
+   "gain": 0.3
+  },
+  {
+   "t": 198.703,
+   "kind": "block",
+   "gain": 0.3
+  },
+  {
+   "t": 198.803,
+   "kind": "block",
+   "gain": 0.3
+  },
+  {
+   "t": 202.732,
+   "kind": "hit",
+   "gain": 0.5
+  },
+  {
+   "t": 206.469,
+   "kind": "boom",
+   "gain": 0.6
+  },
+  {
+   "t": 212.386,
+   "kind": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "t": 212.986,
+   "kind": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 213.336,
+   "kind": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 213.686,
+   "kind": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 214.036,
+   "kind": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 214.386,
+   "kind": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 214.736,
+   "kind": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 215.086,
+   "kind": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 215.436,
+   "kind": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 215.786,
+   "kind": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 216.136,
+   "kind": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 216.486,
+   "kind": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 216.836,
+   "kind": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 217.186,
+   "kind": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 217.536,
+   "kind": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 221.998,
+   "kind": "chime",
+   "gain": 0.5
+  },
+  {
+   "t": 224.998,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 226.623,
+   "kind": "riser",
+   "gain": 0.7
+  },
+  {
+   "t": 227.423,
+   "kind": "boom",
+   "gain": 0.8
+  },
+  {
+   "t": 236.247,
+   "kind": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 236.247,
+   "kind": "tick",
+   "gain": 0.2
+  },
+  {
+   "t": 236.407,
+   "kind": "tick",
+   "gain": 0.2
+  },
+  {
+   "t": 236.567,
+   "kind": "tick",
+   "gain": 0.2
+  },
+  {
+   "t": 236.727,
+   "kind": "tick",
+   "gain": 0.2
+  },
+  {
+   "t": 236.887,
+   "kind": "tick",
+   "gain": 0.2
+  },
+  {
+   "t": 237.047,
+   "kind": "tick",
+   "gain": 0.2
+  },
+  {
+   "t": 237.207,
+   "kind": "tick",
+   "gain": 0.2
+  },
+  {
+   "t": 237.367,
+   "kind": "tick",
+   "gain": 0.2
+  },
+  {
+   "t": 237.527,
+   "kind": "tick",
+   "gain": 0.2
+  },
+  {
+   "t": 237.687,
+   "kind": "tick",
+   "gain": 0.2
+  },
+  {
+   "t": 240.785,
+   "kind": "rise",
+   "gain": 0.5
+  },
+  {
+   "t": 261.989,
+   "kind": "hit",
+   "gain": 0.5
+  },
+  {
+   "t": 265.339,
+   "kind": "chime",
+   "gain": 0.5
+  },
+  {
+   "t": 267.502,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 273.202,
+   "kind": "fall",
+   "gain": 0.3
+  },
+  {
+   "t": 273.352,
+   "kind": "fall",
+   "gain": 0.3
+  },
+  {
+   "t": 273.502,
+   "kind": "fall",
+   "gain": 0.3
+  },
+  {
+   "t": 273.652,
+   "kind": "fall",
+   "gain": 0.3
+  },
+  {
+   "t": 273.802,
+   "kind": "fall",
+   "gain": 0.3
+  },
+  {
+   "t": 273.952,
+   "kind": "fall",
+   "gain": 0.3
+  },
+  {
+   "t": 275.715,
+   "kind": "ping",
+   "gain": 0.5
+  },
+  {
+   "t": 277.452,
+   "kind": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 282.365,
+   "kind": "shuffle",
+   "gain": 0.5
+  },
+  {
+   "t": 286.479,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 289.691,
+   "kind": "hit",
+   "gain": 0.4
+  },
+  {
+   "t": 295.516,
+   "kind": "rise",
+   "gain": 0.6
+  },
+  {
+   "t": 296.807,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 303.41,
+   "kind": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 306.433,
+   "kind": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 309.9,
+   "kind": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 311.925,
+   "kind": "swish",
+   "gain": 0.5
+  },
+  {
+   "t": 315.499,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 317.762,
+   "kind": "chime",
+   "gain": 0.6
+  },
+  {
+   "t": 320.168,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 323.818,
+   "kind": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 326.893,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 333.473,
+   "kind": "chime",
+   "gain": 0.6
+  },
+  {
+   "t": 334.938,
+   "kind": "riser",
+   "gain": 0.7
+  },
+  {
+   "t": 335.738,
+   "kind": "boom",
+   "gain": 0.9
+  }
+ ],
+ "duration": 337.523,
+ "cues": {
+  "never": 2.312,
+  "did": 5.838,
+  "lying": 6.25,
+  "holes": 12.262,
+  "wings": 13.75,
+  "body": 14.712,
+  "tail": 15.7,
+  "armor": 19.198,
+  "backwards": 25.277,
+  "why": 30.056,
+  "doctors": 33.306,
+  "investors": 34.243,
+  "you": 35.343,
+  "missing": 36.856,
+  "heavy": 41.999,
+  "toomuch": 43.624,
+  "slow": 44.924,
+  "fuel": 46.799,
+  "far": 48.536,
+  "toolittle": 50.266,
+  "shotdown": 51.041,
+  "choose": 54.916,
+  "counted": 59.145,
+  "hole": 62.507,
+  "table": 66.052,
+  "fuselage": 69.327,
+  "fuelsys": 72.027,
+  "rest": 75.94,
+  "engines": 77.994,
+  "eng111": 79.207,
+  "clustered": 82.258,
+  "safe": 85.195,
+  "fus2": 86.883,
+  "newyork": 91.941,
+  "srg": 93.116,
+  "secret": 97.291,
+  "wald": 100.363,
+  "y1902": 102.463,
+  "hungary": 105.138,
+  "jewish": 106.663,
+  "y1938": 107.788,
+  "austria": 110.251,
+  "fled": 111.251,
+  "arethe": 118.372,
+  "missingq": 120.122,
+  "aiming": 125.566,
+  "random": 128.991,
+  "every": 132.879,
+  "even": 135.329,
+  "two00": 141.14,
+  "anywhere": 143.428,
+  "eng": 146.028,
+  "limps": 149.419,
+  "home": 152.094,
+  "engine": 153.494,
+  "down": 155.694,
+  "return": 159.09,
+  "one": 161.503,
+  "everywhere": 164.903,
+  "nothit": 168.928,
+  "nevercame": 172.477,
+  "shot": 178.932,
+  "survive": 182.294,
+  "arent": 185.714,
+  "onengines": 186.789,
+  "gap": 191.655,
+  "evenly": 195.628,
+  "same": 198.403,
+  "short": 201.015,
+  "shortfall": 202.732,
+  "died": 206.469,
+  "deadly": 208.907,
+  "memos": 212.586,
+  "onlysurv": 217.561,
+  "living": 221.998,
+  "missinggap": 223.661,
+  "name": 227.423,
+  "unsee": 230.785,
+  "y1987": 232.71,
+  "cats132": 236.247,
+  "ninety": 240.785,
+  "higher": 247.713,
+  "lesshurt": 249.551,
+  "relax": 254.901,
+  "whogets": 258.051,
+  "nevertaken": 261.989,
+  "survivors": 265.339,
+  "buildings": 267.502,
+  "better": 269.677,
+  "tornd": 272.702,
+  "lasted": 275.715,
+  "dropout": 277.452,
+  "thousands": 282.365,
+  "interviews": 284.59,
+  "funds": 286.479,
+  "closed": 289.691,
+  "list": 291.979,
+  "great": 295.516,
+  "data": 300.307,
+  "q1": 303.41,
+  "from": 305.335,
+  "q2": 306.433,
+  "in": 308.757,
+  "q3": 309.9,
+  "vanished": 311.925,
+  "visible": 315.499,
+  "shape": 317.762,
+  "r1": 323.818,
+  "r2": 326.893,
+  "r3": 330.723,
+  "cant": 332.348,
+  "r4": 333.473,
+  "end": 335.738
+ }
+}

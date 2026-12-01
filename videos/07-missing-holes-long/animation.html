@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Planes That Never Came Back — long</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { width:100vw; height:auto; max-height:100vh; aspect-ratio:16/9; display:block; background:#000; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1920" height="1080" fill="#fff" opacity="0"/>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit.js"></script>
+<script src="bomber.js"></script>
+<script>
+const { $, mk, set, op, tf, ramp, win, bump, lerp, clamp, ease, C, B } = E;
+const W = 1920, H = 1080, END = E.duration;
+const { MINT, PERI, CORAL, INK, GREY, DIM, SLATE } = COL;
+const K = Kit({ W, H, parts: { hook: 0, p1: 5, p2: 11, p3: 14, p4: 22, p5: 26, p6: 33, rc: 38 } });
+const { T, G, sfx, section, eyebrow, pop, mixHex } = K;
+const world = $("world");
+Bomber.symbol($("defs"), mk);
+function hole(parent, x, y, r = 8, col = CORAL) {
+  const g = mk("g", { transform: `translate(${x} ${y})` }, parent);
+  mk("circle", { r, fill: "#050505", stroke: col, "stroke-width": r * 0.38 }, g);
+  return g;
+}
+const posePlane = (pl, x, y, s, r = 0, o = 1) => set(pl.g, { transform: `translate(${x} ${y}) rotate(${r}) scale(${s})`, opacity: o, visibility: o <= 0.001 ? "hidden" : "visible" });
+const T2S = (x, y, s, hx, hy) => ({ x: x + hx * s, y: y + hy * s });   // plane-local -> screen
+T($("fixed"), 1800, 1040, "the missing holes — 07", { size: 20, w: 600, fill: DIM, anchor: "end", ls: 2 });
+
+// ---------- the simulation (seeded, computed — used everywhere) ----------
+const LOSS = { engine: 0.8, fuel: 0.1, fuselage: 0.05, wing: 0.02, tail: 0.03 };
+const SIM = [];
+{ const r = E.rng(7);
+  for (let i = 0; i < 200; i++) {
+    const k = 2 + Math.floor(r() * 5), hits = [];
+    for (let j = 0; j < k; j++) hits.push(Bomber.hit(r));
+    let lost = false; hits.forEach((h) => { if (r() < LOSS[h.part]) lost = true; });
+    SIM.push({ hits, lost, eng: hits.some((h) => h.part === "engine") });
+  } }
+const SURV = SIM.filter((p) => !p.lost), LOST = SIM.filter((p) => p.lost);
+const SURV_HOLES = SURV.flatMap((p) => p.hits), LOST_ENG = LOST.flatMap((p) => p.hits.filter((h) => h.part === "engine"));
+const PARTS = ["engine", "fuselage", "fuel", "wing", "tail"];
+const dens = (planes) => { const c = {}; PARTS.forEach((k) => (c[k] = 0)); planes.forEach((p) => p.hits.forEach((h) => c[h.part]++));
+  const out = {}; PARTS.forEach((k) => (out[k] = c[k] / planes.length / Bomber.AREA[k])); return out; };
+const D_ALL = dens(SIM), D_SURV = dens(SURV);
+{ const m = PARTS.reduce((a, k) => a + D_ALL[k], 0) / PARTS.length; PARTS.forEach((k) => { D_ALL[k] /= m; D_SURV[k] /= m; }); }
+console.log("survivors", SURV.length, "lost", LOST.length, D_ALL, D_SURV);
+
+// ---------- background: drifting faint tracer crosses (always alive) ----------
+const bgX = [];
+{ const r = E.rng(3);
+  for (let i = 0; i < 70; i++) { const g = G($("bg")); mk("path", { d: "M-6 0H6M0 -6V6", stroke: "#fff", "stroke-width": 2 }, g);
+    bgX.push({ g, x: r() * W, y: r() * H, z: 0.3 + r() * 0.9, ph: r() * 6 }); } }
+E.on((t) => bgX.forEach((d) => { const y = ((d.y + t * 9 * d.z) % H + H) % H, x = d.x + Math.sin(t * 0.2 + d.ph) * 12;
+  set(d.g, { transform: `translate(${x} ${y}) scale(${0.6 + d.z})`, opacity: 0.05 * d.z + 0.03 }); }));
+
+/* =================================== HOOK =================================== */
+const hk = {};
+const hook = section("hook", (t) => {
+  // hero plane with the survivors' holes, right side
+  const shrink = ramp(t, B[4].start - 0.3, B[4].start + 1.0, ease.inOut);
+  const px = lerp(1180, 960, shrink), py = lerp(560, 330, shrink), ps = lerp(0.78, 0.42, shrink);
+  posePlane(hk.plane, px, py + Math.sin(t * 0.8) * 6, ps, Math.sin(t * 0.5) * 1.2);
+  hk.holes.forEach((h, i) => { const a = h.at, p = ramp(t, a, a + 0.3, ease.outBack);
+    set(h.g, { transform: `translate(${h.x} ${h.y}) scale(${p})` }); });
+  // ghosts that never came back (left)
+  hk.ghosts.forEach((g, i) => { const a = C.never + 0.1 + i * 0.12, f = ramp(t, a, a + 1.6, ease.in);
+    const o = ramp(t, 0.1, 0.6) * (1 - f) * (1 - ramp(t, C.lying - 0.3, C.lying));
+    set(g.u, { transform: `translate(${g.x - 45 + f * 40} ${g.y - 30 + f * 420}) rotate(${f * 50 * g.dir} 45 30)`, opacity: o, visibility: o <= 0 ? "hidden" : "visible",
+      style: `color:${f > 0.02 ? CORAL : "#4A4A4A"}` }); });
+  op(hk.never, win(t, C.never + 0.2, C.lying - 0.2, 0.4, 0.3));
+  const ly = win(t, C.lying - 0.05, B[1].start + 0.2, 0.2, 0.4);
+  const [sx, sy] = E.shake(t, C.lying, 10, 0.5, 2);
+  set(hk.lying, { transform: `translate(${430 + sx} ${600 + sy}) scale(${lerp(1.25, 1, ramp(t, C.lying, C.lying + 0.4))})`, opacity: ly, visibility: ly <= 0 ? "hidden" : "visible" });
+  // beat 1: counting + labels
+  const cv = win(t, B[1].start - 0.1, C.armor - 0.3, 0.4, 0.4);
+  set(hk.count, { text: E.fmt(SURV_HOLES.length * ramp(t, B[1].start, C.holes + 0.6, ease.linear)) }); op(hk.count, cv); op(hk.countL, cv);
+  hk.labels.forEach((l) => { const v = ramp(t, C[l.cue] - 0.1, C[l.cue] + 0.3) * (1 - ramp(t, C.armor - 0.4, C.armor)) * (1 - shrink);
+    op(l.g, v); E.draw(l.line, ramp(t, C[l.cue] - 0.1, C[l.cue] + 0.4, ease.out)); });
+  // beat 2: armor where the holes are
+  hk.plates.forEach((pl, i) => { const a = C.armor + i * 0.18, p = ramp(t, a, a + 0.35, ease.outExpo);
+    const off = ramp(t, C.backwards, C.backwards + 0.9, ease.in);
+    set(pl.el, { transform: `translate(${pl.x + off * pl.dx} ${pl.y - (1 - p) * 120 + off * pl.dy}) rotate(${off * pl.rot})`, opacity: p * (1 - off), visibility: p <= 0 ? "hidden" : "visible" }); });
+  op(hk.here, win(t, C.armor, C.backwards, 0.3, 0.2));
+  // beat 3: backwards — the engines light up
+  const bk = win(t, C.backwards - 0.05, B[4].start, 0.2, 0.5);
+  set(hk.back, { opacity: bk, visibility: bk <= 0 ? "hidden" : "visible", transform: `translate(430 580) scale(${lerp(1.2, 1, ramp(t, C.backwards, C.backwards + 0.4))})` });
+  const ring = ramp(t, C.backwards + 0.5, C.backwards + 1.1) * (1 - ramp(t, C.why - 0.5, C.why));
+  hk.rings.forEach((r) => { set(r, { "stroke-width": 7 + 3 * Math.sin(t * 6), opacity: ring }); });
+  // beat 4: open loop — three promises
+  hk.chips.forEach((c) => { const p = ramp(t, C[c.cue] - 0.15, C[c.cue] + 0.35, ease.outExpo);
+    set(c.g, { transform: `translate(${c.x} ${760 + (1 - p) * 60})`, opacity: p, visibility: p <= 0 ? "hidden" : "visible" }); });
+  hk.who.forEach((w) => op(w.el, ramp(t, C[w.cue] - 0.1, C[w.cue] + 0.2)));
+  const lp = ramp(t, C.why, C.missing + 1.2, ease.inOut);
+  set(hk.loopLine, { x2: lerp(420, 1500, lp) }); op(hk.loopLine, ramp(t, C.why - 0.1, C.why + 0.2));
+  set(hk.loopDot, { cx: lerp(420, 1500, lp) }); op(hk.loopDot, ramp(t, C.why - 0.1, C.why + 0.2));
+});
+{
+  hk.plane = Bomber.draw(hook, mk);
+  const r = E.rng(21), hs = SURV_HOLES.slice(0, 220);
+  hk.holes = hs.map((h, i) => { const g = hole(hk.plane.holes, 0, 0, 9); return { g, x: h.x, y: h.y, at: 0.15 + (i / hs.length) * 5.6 + r() * 0.2 }; });
+  hk.rings = Bomber.ENG.map((e) => mk("ellipse", { cx: e.x, cy: e.y, rx: e.rx + 22, ry: e.ry + 22, fill: "none", stroke: MINT, "stroke-width": 7, opacity: 0, filter: "url(#glow)" }, hk.plane.g));
+  hk.ghosts = [];
+  for (let i = 0; i < 10; i++) { const u = mk("use", { href: "#bomberSym", width: 90, height: 61, style: "color:#4A4A4A" }, hook);
+    hk.ghosts.push({ u, x: 200 + (i % 4) * 130 + (Math.floor(i / 4) % 2) * 65, y: 330 + Math.floor(i / 4) * 120, dir: i % 2 ? 1 : -1 }); }
+  hk.never = T(hook, 430, 760, "never came back", { serif: true, italic: true, size: 52, fill: GREY });
+  hk.lying = T(hook, 0, 0, "lying.", { serif: true, italic: true, size: 170, fill: CORAL, attrs: { filter: "url(#glow)" } });
+  hk.count = T(hook, 430, 560, "0", { size: 150, w: 800, fill: CORAL });
+  hk.countL = T(hook, 430, 630, "BULLET HOLES ON PLANES THAT RETURNED", { size: 26, w: 700, fill: GREY, ls: 3 });
+  const L = (cue, label, lx, ly, hx, hy) => { const g = G(hook); const s = T2S(1180, 560, 0.78, hx, hy);
+    const line = mk("line", { x1: lx, y1: ly + 12, x2: s.x, y2: s.y, stroke: INK, "stroke-width": 2, pathLength: 100 }, g);
+    mk("circle", { cx: s.x, cy: s.y, r: 7, fill: INK }, g);
+    T(g, lx, ly, label, { size: 34, w: 800, ls: 4, anchor: lx < s.x ? "end" : "start" }); sfx(C[cue] - 0.05, "pop", 0.5); return { g, line, cue }; };
+  hk.labels = [L("wings", "WINGS", 1640, 330, 400, -30), L("body", "BODY", 960, 250, 0, -120), L("tail", "TAIL", 1500, 920, 130, 280)];
+  hk.plates = [[-330, -40, 230, 70], [330, -40, 230, 70], [0, 40, 70, 380], [-110, 270, 140, 34], [110, 270, 140, 34]].map(([x, y, w, h], i) => {
+    const el = mk("rect", { x: -w / 2, y: -h / 2, width: w, height: h, rx: 6, fill: SLATE, opacity: 0, stroke: "#9DB2D6", "stroke-width": 4 }, hk.plane.g);
+    mk("rect", { x: -w / 2 + 6, y: -h / 2 + 6, width: w - 12, height: h - 12, rx: 4, fill: "none", stroke: "#9DB2D6", "stroke-width": 2, opacity: 0.5 }, el);
+    sfx(C.armor + i * 0.18 + 0.2, "stamp", 0.45);
+    return { el, x, y, dx: (i % 2 ? 1 : -1) * (500 + i * 80), dy: -600 + i * 130, rot: (i % 2 ? 1 : -1) * 120 }; });
+  hk.plates.forEach((p) => { p.el.remove(); const g = mk("g", {}, hk.plane.g); g.appendChild(p.el); p.el = p.el; });
+  hk.here = T(hook, 430, 580, "armor here ✓", { serif: true, italic: true, size: 80, fill: SLATE });
+  hk.back = G(hook);
+  T(hk.back, 0, 0, "exactly", { serif: true, italic: true, size: 96, fill: INK });
+  T(hk.back, 0, 120, "backwards", { serif: true, italic: true, size: 130, fill: CORAL, attrs: { filter: "url(#glow)" } });
+  hk.loopLine = mk("line", { x1: 420, x2: 420, y1: 760, y2: 760, stroke: DIM, "stroke-width": 4 }, hook);
+  hk.chips = [["why", "WHY HE WAS RIGHT"], ["doctors", ""], ["missing", "THE MISSING DATA"]].map(([cue, label], i) => {
+    const g = G(hook); const x = 420 + i * 540;
+    mk("rect", { x: -240, y: -80, width: 480, height: 160, rx: 80, fill: "#0E0E0E", stroke: i === 2 ? CORAL : MINT, "stroke-width": 4 }, g);
+    T(g, 0, -18, String(i + 1), { serif: true, size: 44, fill: i === 2 ? CORAL : MINT });
+    if (label) T(g, 0, 36, label, { size: 30, w: 800, ls: 3 });
+    sfx(C[cue] - 0.15, "pop", 0.6); return { g, cue, x, i }; });
+  hk.who = [["doctors", "DOCTORS", -150], ["investors", "INVESTORS", 0], ["you", "YOU", 150]].map(([cue, s, dx]) =>
+    ({ cue, el: T(hk.chips[1].g, dx, 36, s, { size: 26, w: 800, ls: 2, fill: cue === "you" ? CORAL : INK }) }));
+  hk.loopDot = mk("circle", { cx: 420, cy: 760, r: 12, fill: MINT, filter: "url(#glow)" }, hook);
+  hook.insertBefore(hk.loopLine, hk.chips[0].g);
+  sfx(C.never, "whoosh", 0.5); for (let i = 0; i < 10; i++) sfx(C.never + 0.1 + i * 0.12 + 0.9, "fall", 0.12);
+  sfx(C.lying - 0.8, "riser", 0.7); sfx(C.lying, "boom", 0.85);
+  for (let i = 0; i < 16; i++) sfx(lerp(0.3, 5.6, i / 15), "flick", 0.25);
+  sfx(C.backwards - 0.9, "riser", 0.8); sfx(C.backwards, "boom", 1.0); sfx(C.backwards + 0.5, "chime", 0.5);
+}
+
+/* =================================== PART 1 — THE ARMOR PROBLEM =================================== */
+eyebrow("p1", "PART 1 — THE ARMOR PROBLEM");
+const q1 = {};
+const p1 = section("p1", (t) => {
+  // plane + armor blocks + meters  (beats 5–6)
+  const vA = 1 - ramp(t, B[7].start - 0.5, B[7].start);
+  const sink = 50 * ramp(t, C.toomuch, C.toomuch + 1.2, ease.inOut) * (1 - ramp(t, C.toolittle - 0.3, C.toolittle + 0.3));
+  const down = ramp(t, C.shotdown + 0.15, C.shotdown + 2.2, ease.in), back = ramp(t, C.choose - 0.9, C.choose - 0.2, ease.out);
+  const dy = down * 700 * (1 - back);
+  posePlane(q1.plane, 640, 560 + sink + dy + Math.sin(t * 0.9) * 5, 0.62, down * 35 * (1 - back), vA * (down > 0.999 && back < 0.01 ? 0 : 1));
+  q1.blocks.forEach((b, i) => { const a = C.heavy + 0.1 + i * 0.28, p = ramp(t, a, a + 0.4, ease.outExpo), off = ramp(t, C.toolittle - 0.2, C.toolittle + 0.5, ease.in);
+    set(b, { transform: `translate(${640 - 165 + (i % 3) * 110 + off * (i - 2.5) * 260} ${470 + sink - Math.floor(i / 3) * 52 - (1 - p) * 300 - off * 500})`,
+      opacity: p * (1 - off) * vA, visibility: p <= 0 ? "hidden" : "visible" }); });
+  q1.meters.forEach((m) => { const drain = ramp(t, C[m.cue] - 0.1, C[m.cue] + 1.0, ease.inOut) * (1 - ramp(t, C.toolittle - 0.2, C.toolittle + 0.6, ease.inOut));
+    const v = ramp(t, C.heavy + 0.3, C.heavy + 0.8) * vA; op(m.g, v);
+    set(m.bar, { width: 500 * (1 - 0.68 * drain), fill: drain > 0.5 ? CORAL : MINT }); });
+  // tracer + "?" parts
+  const tr = ramp(t, C.shotdown - 0.35, C.shotdown, ease.linear);
+  set(q1.tracer, { x1: lerp(1900, 1300, tr), y1: lerp(140, 400, tr), x2: lerp(1900, 720, tr), y2: lerp(140, 560, tr), opacity: win(t, C.shotdown - 0.35, C.shotdown + 0.2, 0.05, 0.15) });
+  q1.qs.forEach((q, i) => pop(q, t, C.choose + i * 0.12, B[7].start, q.__x, q.__y));
+  // counting conveyor (beat 7)
+  const vC = win(t, B[7].start - 0.2, C.table - 0.2, 0.5, 0.5);
+  op(q1.conv, vC);
+  if (vC > 0) q1.minis.forEach((m, i) => { const x = ((2100 - (t - B[7].start) * 230 - i * 330) % 2310 + 2310) % 2310 - 200;
+    set(m.g, { transform: `translate(${x} 520)` }); });
+  set(q1.cnt, { text: E.fmt(Math.floor(lerp(0, 6418, ramp(t, C.counted, C.table - 0.3, ease.linear)))) });
+  // the table (beats 8–10)
+  const vT = ramp(t, C.table - 0.2, C.table + 0.4), slide = ramp(t, C.clustered - 0.2, C.clustered + 0.8, ease.inOut);
+  set(q1.table, { transform: `translate(${lerp(0, -330, slide)} 0)`, opacity: vT, visibility: vT <= 0 ? "hidden" : "visible" });
+  q1.rows.forEach((rw) => { const p = ramp(t, C[rw.cue] - 0.05, C[rw.cue] + 0.9, ease.out);
+    op(rw.g, ramp(t, C[rw.cue] - 0.1, C[rw.cue] + 0.2)); set(rw.bar, { width: 380 * (rw.v / 1.85) * p }); set(rw.num, { text: (rw.v * p).toFixed(2) }); });
+  const only = ramp(t, C.eng111, C.eng111 + 0.3) * (1 - 0.6 * ramp(t, C.clustered, C.clustered + 0.4));
+  op(q1.only, only); set(q1.engRing, { opacity: only * (0.6 + 0.4 * Math.sin(t * 6)) });
+  // heat plane
+  const vh = ramp(t, C.clustered, C.clustered + 0.6);
+  posePlane(q1.heat, 1430, 560 + Math.sin(t * 0.8) * 5, 0.5, 0, vh);
+  set(q1.heat.parts.fus, { fill: mixHex("#3A3A38", CORAL, 0.7 * ramp(t, C.clustered, C.clustered + 0.8)) });
+  [q1.heat.parts.wingL, q1.heat.parts.wingR].forEach((w) => set(w, { fill: mixHex("#2A2A28", CORAL, 0.5 * ramp(t, C.clustered + 0.3, C.clustered + 1.1)) }));
+  op(q1.safe, ramp(t, C.safe - 0.1, C.safe + 0.3)); q1.safeRings.forEach((r) => set(r, { opacity: ramp(t, C.safe, C.safe + 0.3) * (0.5 + 0.5 * Math.sin(t * 5)) }));
+  const st = ramp(t, C.fus2, C.fus2 + 0.3, ease.outExpo);
+  set(q1.plate, { transform: `translate(0 ${-(1 - st) * 200})`, opacity: st, visibility: st <= 0 ? "hidden" : "visible" });
+  op(q1.right, ramp(t, C.fus2 + 0.5, C.fus2 + 0.9));
+});
+{
+  q1.plane = Bomber.draw(p1, mk);
+  q1.blocks = [];
+  for (let i = 0; i < 6; i++) { const g = G(p1); mk("rect", { x: 0, y: 0, width: 100, height: 46, rx: 5, fill: SLATE, stroke: "#9DB2D6", "stroke-width": 3 }, g);
+    T(g, 50, 32, "ARMOR", { size: 18, w: 800, fill: "#0A0A0A", ls: 2 }); q1.blocks.push(g); sfx(C.heavy + 0.1 + i * 0.28 + 0.3, "block", 0.5); }
+  q1.meters = [["slow", "SPEED", 380], ["fuel", "FUEL", 560], ["far", "RANGE", 740]].map(([cue, label, y]) => { const g = G(p1);
+    T(g, 1240, y - 20, label, { size: 28, w: 800, fill: GREY, anchor: "start", ls: 5 });
+    mk("rect", { x: 1240, y, width: 500, height: 44, rx: 8, fill: "#111", stroke: DIM, "stroke-width": 2 }, g);
+    const bar = mk("rect", { x: 1240, y, width: 500, height: 44, rx: 8, fill: MINT }, g); sfx(C[cue], "fall", 0.35); return { g, bar, cue }; });
+  q1.tracer = mk("line", { stroke: "#FFD27A", "stroke-width": 5, "stroke-linecap": "round", filter: "url(#glow)", opacity: 0 }, p1);
+  sfx(C.shotdown - 0.35, "swish", 0.6); sfx(C.shotdown, "boom", 0.9); sfx(C.shotdown + 0.4, "fall", 0.6);
+  q1.qs = [[640, 440], [640 - 230, 520], [640 + 230, 520], [640 - 90, 515], [640, 700]].map(([x, y], i) => {
+    const g = G(p1); g.__x = x; g.__y = y; mk("circle", { r: 34, fill: "#0E0E0E", stroke: PERI, "stroke-width": 4 }, g);
+    T(g, 0, 15, "?", { size: 44, w: 800, fill: PERI }); sfx(C.choose + i * 0.12, "pop", 0.35); return g; });
+  q1.conv = G(p1);
+  q1.minis = [];
+  { const r = E.rng(31); for (let i = 0; i < 7; i++) { const g = G(q1.conv); mk("use", { href: "#bomberSym", x: -130, y: -88, width: 260, height: 176, style: "color:#3A3A38" }, g);
+      for (let j = 0; j < 9; j++) { const h = Bomber.hit(r); if (h.part === "engine") continue; hole(g, h.x * 0.255, h.y * 0.255, 5); }
+      q1.minis.push({ g }); } }
+  T(q1.conv, 960, 860, "HOLES COUNTED", { size: 28, w: 800, fill: GREY, ls: 5 });
+  q1.cnt = T(q1.conv, 960, 800, "0", { size: 96, w: 800, fill: INK });
+  T(q1.conv, 960, 910, "(illustrative count)", { serif: true, italic: true, size: 26, fill: DIM });
+  for (let i = 0; i < 8; i++) sfx(C.counted + i * 0.6, "tick", 0.3);
+  q1.table = G(p1);
+  T(q1.table, 960, 250, "BULLET HOLES PER SQUARE FOOT", { size: 34, w: 800, ls: 5 });
+  T(q1.table, 960, 296, "on the planes that came back", { serif: true, italic: true, size: 32, fill: GREY });
+  q1.rows = [["fuselage", "FUSELAGE", 1.73], ["fuelsys", "FUEL SYSTEM", 1.55], ["rest", "REST OF PLANE", 1.8], ["eng111", "ENGINES", 1.11]].map(([cue, label, v], i) => {
+    const g = G(q1.table), y = 400 + i * 130;
+    T(g, 830, y + 14, label, { size: 34, w: 800, anchor: "end", ls: 3, fill: i === 3 ? PERI : INK });
+    mk("rect", { x: 870, y: y - 30, width: 380, height: 60, rx: 6, fill: "#111" }, g);
+    const bar = mk("rect", { x: 870, y: y - 30, width: 0, height: 60, rx: 6, fill: i === 3 ? PERI : CORAL }, g);
+    const num = T(g, 1290, y + 18, "", { serif: true, size: 56, anchor: "start", fill: i === 3 ? PERI : INK });
+    sfx(C[cue], "pop", 0.5); return { g, bar, num, v, cue }; });
+  q1.engRing = mk("rect", { x: 560, y: 400 + 3 * 130 - 50, width: 900, height: 100, rx: 50, fill: "none", stroke: PERI, "stroke-width": 4, opacity: 0 }, q1.table);
+  q1.only = T(q1.table, 1500, 400 + 3 * 130 + 18, "only", { serif: true, italic: true, size: 50, fill: PERI, anchor: "start" });
+  T(q1.table, 960, 1000, "figures as retold in Jordan Ellenberg, How Not to Be Wrong (2014)", { serif: true, italic: true, size: 24, fill: DIM });
+  q1.heat = Bomber.draw(p1, mk);
+  q1.safeRings = Bomber.ENG.map((e) => mk("ellipse", { cx: e.x, cy: e.y, rx: e.rx + 18, ry: e.ry + 18, fill: "none", stroke: MINT, "stroke-width": 8, opacity: 0 }, q1.heat.g));
+  q1.safe = T(q1.heat.g, 0, -420, "looks safe", { serif: true, italic: true, size: 84, fill: MINT });
+  q1.plate = mk("g", {}, q1.heat.g);
+  mk("rect", { x: -60, y: -230, width: 120, height: 470, rx: 10, fill: SLATE, stroke: "#9DB2D6", "stroke-width": 6 }, q1.plate);
+  q1.right = T(q1.heat.g, 0, 520, "right?", { serif: true, italic: true, size: 110, fill: INK });
+  sfx(C.table, "whoosh", 0.5); sfx(C.eng111, "ping", 0.6); sfx(C.clustered, "whoosh", 0.4); sfx(C.fus2 + 0.25, "stamp", 0.7);
+}
+
+/* =================================== PART 2 — THE MAN IN THE ROOM =================================== */
+eyebrow("p2", "PART 2 — THE MAN IN THE ROOM");
+const q2 = {};
+const p2 = section("p2", (t) => {
+  const vNY = 1 - ramp(t, C.wald - 0.5, C.wald);
+  q2.sky.forEach((b, i) => { const p = ramp(t, C.newyork - 0.3 + i * 0.03, C.newyork + 0.3 + i * 0.03, ease.outExpo);
+    set(b.el, { y: 900 - b.h * p, height: b.h * p }); });
+  q2.win.forEach((w, i) => op(w, vNY * ramp(t, C.newyork + 0.5 + (i % 17) * 0.05, C.newyork + 0.8 + (i % 17) * 0.05) * (0.4 + 0.6 * (Math.sin(t * 2 + i) > -0.6))));
+  op(q2.skyG, vNY); op(q2.nyT, vNY * ramp(t, C.newyork, C.newyork + 0.4));
+  pop(q2.card, t, C.srg - 0.1, C.wald, 960, 470);
+  const sp = ramp(t, C.secret, C.secret + 0.25, ease.outExpo);
+  set(q2.stamp, { transform: `translate(1240 600) rotate(-12) scale(${lerp(2.2, 1, sp)})`, opacity: sp * vNY, visibility: sp <= 0 ? "hidden" : "visible" });
+  // Wald + timeline
+  const vw = ramp(t, C.wald - 0.1, C.wald + 0.5) * (1 - ramp(t, C.arethe - 0.6, C.arethe - 0.1));
+  op(q2.wald, vw); set(q2.name, { "letter-spacing": lerp(30, 8, ramp(t, C.wald, C.wald + 1.2, ease.out)) });
+  const tp = Math.max(ramp(t, C.y1902 - 0.2, C.y1902 + 0.6, ease.inOut) * 0.0, 0);
+  const prog = C.y1902 > t ? 0 : t < C.y1938 ? lerp(0, 0.5, ramp(t, C.y1902, C.y1938, ease.inOut)) : lerp(0.5, 1, ramp(t, C.fled, C.fled + 1.6, ease.inOut));
+  set(q2.tl, { x2: lerp(320, 1600, prog) }); set(q2.tdot, { cx: lerp(320, 1600, prog), opacity: ramp(t, C.y1902 - 0.2, C.y1902) });
+  q2.stops.forEach((s) => pop(s.g, t, C[s.cue] - 0.1, 1e9, s.x, 720, 0.4));
+  // the question
+  const vq = ramp(t, C.arethe - 0.2, C.arethe + 0.3);
+  op(q2.q, vq); E.draw(q2.strike, ramp(t, C.missingq - 0.4, C.missingq - 0.05, ease.inOut));
+  const mq = ramp(t, C.missingq, C.missingq + 0.5, ease.outBack);
+  set(q2.q2, { transform: `translate(960 640) scale(${lerp(0.7, 1, mq)})`, opacity: mq, visibility: mq <= 0 ? "hidden" : "visible" });
+});
+{
+  q2.skyG = G(p2); q2.sky = []; q2.win = [];
+  { const r = E.rng(77); let x = 120;
+    while (x < 1800) { const w = 50 + r() * 90, h = 120 + r() * 380 * (r() < 0.15 ? 1.6 : 1); const el = mk("rect", { x, y: 900, width: w - 8, height: 0, fill: "#141414", stroke: "#2A2A2A", "stroke-width": 2 }, q2.skyG);
+      q2.sky.push({ el, h });
+      for (let k = 0; k < 4; k++) { const wy = 900 - 30 - r() * (h - 50); q2.win.push(mk("rect", { x: x + 8 + r() * (w - 30), y: wy, width: 8, height: 12, fill: "#FFD27A", opacity: 0 }, q2.skyG)); }
+      x += w; } }
+  mk("line", { x1: 100, x2: 1820, y1: 900, y2: 900, stroke: DIM, "stroke-width": 3 }, q2.skyG);
+  q2.nyT = T(p2, 960, 990, "NEW YORK", { size: 40, w: 800, ls: 14, fill: GREY });
+  q2.card = G(p2);
+  mk("rect", { x: -480, y: -110, width: 960, height: 220, rx: 18, fill: "#0E0E0E", stroke: PERI, "stroke-width": 4 }, q2.card);
+  T(q2.card, 0, -10, "STATISTICAL RESEARCH GROUP", { size: 50, w: 800, ls: 4 });
+  T(q2.card, 0, 56, "Columbia University · wartime mathematicians", { serif: true, italic: true, size: 34, fill: GREY });
+  q2.stamp = G(p2);
+  mk("rect", { x: -190, y: -46, width: 380, height: 92, rx: 8, fill: "none", stroke: CORAL, "stroke-width": 7 }, q2.stamp);
+  T(q2.stamp, 0, 20, "CLASSIFIED", { size: 56, w: 800, fill: CORAL, ls: 6 });
+  q2.wald = G(p2);
+  q2.name = T(q2.wald, 960, 400, "ABRAHAM WALD", { serif: true, size: 120, fill: INK });
+  T(q2.wald, 960, 470, "mathematician", { serif: true, italic: true, size: 40, fill: GREY });
+  mk("line", { x1: 320, x2: 1600, y1: 720, y2: 720, stroke: "#222", "stroke-width": 6 }, q2.wald);
+  q2.tl = mk("line", { x1: 320, x2: 320, y1: 720, y2: 720, stroke: MINT, "stroke-width": 6 }, q2.wald);
+  q2.stops = [["y1902", 320, "1902", "born in Kolozsvár", "then Hungary"], ["y1938", 960, "1938", "Nazis take Austria", "Jewish — he has to leave"], ["fled", 1600, "→ USA", "flees to America", "safe, and working"]].map(([cue, x, yr, a, b]) => {
+    const g = G(q2.wald); mk("circle", { r: 16, fill: "#000", stroke: INK, "stroke-width": 5 }, g);
+    T(g, 0, -40, yr, { serif: true, size: 56, fill: cue === "y1938" ? CORAL : INK });
+    T(g, 0, 74, a, { size: 30, w: 700 }); T(g, 0, 116, b, { serif: true, italic: true, size: 28, fill: GREY });
+    sfx(C[cue] - 0.1, "pop", 0.5); return { g, cue, x }; });
+  q2.tdot = mk("circle", { cx: 320, cy: 720, r: 14, fill: MINT, filter: "url(#glow)" }, q2.wald);
+  q2.q = G(p2);
+  T(q2.q, 960, 420, "Where are the holes?", { serif: true, size: 92, fill: GREY });
+  q2.strike = mk("line", { x1: 560, x2: 1360, y1: 392, y2: 392, stroke: CORAL, "stroke-width": 10, "stroke-linecap": "round", pathLength: 100 }, q2.q);
+  q2.q2 = G(p2);
+  T(q2.q2, 0, 0, "Where are the", { serif: true, size: 92, fill: INK });
+  T(q2.q2, 0, 140, "missing holes?", { serif: true, italic: true, size: 150, fill: MINT, attrs: { filter: "url(#glow)" } });
+  sfx(C.newyork - 0.2, "whoosh", 0.4); sfx(C.srg, "flick", 0.5); sfx(C.secret + 0.1, "stamp", 0.8); sfx(C.wald - 0.2, "whoosh", 0.5);
+  sfx(C.fled, "rise", 0.5); sfx(C.missingq - 0.4, "swish", 0.5); sfx(C.missingq - 0.7, "riser", 0.6); sfx(C.missingq, "boom", 0.8);
+}
+
+/* =================================== PART 3 — THE MISSING HOLES =================================== */
+eyebrow("p3", "PART 3 — THE MISSING HOLES");
+const q3 = {};
+const BX = 960, BY = 590, BS = 0.9;   // big plane pose
+const GRID = (i) => ({ x: 219 + (i % 20) * 78, y: 300 + Math.floor(i / 20) * 62 });
+const p3 = section("p3", (t) => {
+  // big plane: random hits (beats 14–15)
+  const vBig1 = 1 - ramp(t, C.two00 - 0.6, C.two00 - 0.1);
+  const vBig2 = ramp(t, C.one - 0.3, C.one + 0.4);
+  posePlane(q3.big, BX, BY + Math.sin(t * 0.7) * 4, BS, 0, Math.max(vBig1, vBig2));
+  q3.rand.forEach((h) => { const p = ramp(t, h.at, h.at + 0.25, ease.outBack); set(h.g, { transform: `translate(${h.x} ${h.y}) scale(${p})`, opacity: vBig1 }); });
+  const ci = q3.rand.findIndex((h) => h.at > t); const cur = q3.rand[Math.max(0, ci < 0 ? q3.rand.length - 1 : ci)];
+  const cp = T2S(BX, BY, BS, cur.x, cur.y);
+  set(q3.cross, { transform: `translate(${cp.x} ${cp.y})`, opacity: win(t, C.aiming - 0.2, C.even + 1.0, 0.3, 0.4) });
+  op(q3.notaim, win(t, C.aiming, C.random + 1.2, 0.3, 0.4));
+  // even bars (beat 15)
+  const ve = win(t, C.even - 0.2, C.two00 - 0.3, 0.4, 0.4); op(q3.evenG, ve);
+  q3.evenBars.forEach((b) => set(b.r, { height: b.h * ramp(t, C.even + b.i * 0.08, C.even + 0.6 + b.i * 0.08, ease.outBack), y: 760 - b.h * ramp(t, C.even + b.i * 0.08, C.even + 0.6 + b.i * 0.08, ease.outBack) }));
+  // 200 bombers (beats 16–18)
+  const vg = win(t, C.two00 - 0.2, C.one + 2.6, 0.3, 0.6);
+  op(q3.gridG, vg);
+  if (vg > 0) {
+    const fall0 = C.down;
+    q3.minis.forEach((m, i) => {
+      const a = C.two00 + (i % 20) * 0.02 + Math.floor(i / 20) * 0.06, p = ramp(t, a, a + 0.5, ease.outExpo);
+      const lost = m.p.lost, f = lost ? ramp(t, fall0 + m.k * 0.012, fall0 + 1.4 + m.k * 0.012, ease.in) : 0;
+      const ret = ramp(t, C.return - 0.2, C.return + 0.8, ease.inOut);
+      const drift = Math.sin(t * 1.3 + i) * 3 - 6 * (1 - ret) * Math.sin(t * 0.6);
+      const { x, y } = GRID(i);
+      const col = lost && t > C.down - 0.3 ? CORAL : "#5A5A5A";
+      const o = p * (1 - f) * (1 - ramp(t, C.one + 0.4, C.one + 1.6));
+      set(m.u, { transform: `translate(${x - 30} ${y - 20 + (1 - p) * 220 + f * 500 + drift}) rotate(${f * 40 * (i % 2 ? 1 : -1)} 30 20)`, opacity: o, visibility: o <= 0 ? "hidden" : "visible", style: `color:${col}` });
+      m.dots.forEach((d) => { const da = d.at, dp = ramp(t, da, da + 0.2);
+        // survivors' dots fly to the big plane
+        const fly = lost ? 0 : ramp(t, C.one + d.fly, C.one + d.fly + 1.0, ease.inOut);
+        const s = T2S(BX, BY, BS, d.h.x, d.h.y);
+        const sx = x + d.h.x * 0.059, sy = y + d.h.y * 0.059 + (1 - p) * 220 + f * 500 + drift;
+        const dx = lerp(sx, s.x, fly), dy = lerp(sy, s.y, fly);
+        const oo = dp * (1 - f) * (fly >= 1 ? 0 : 1);
+        set(d.el, { cx: dx, cy: dy, r: lerp(2.6, 8, fly), opacity: oo, visibility: oo <= 0 ? "hidden" : "visible", fill: d.h.part === "engine" ? CORAL : "#FFB3AA" });
+      });
+    });
+    const nLost = LOST.filter((p, k) => t > C.down + 0.6 + p.k * 0.012).length;
+    set(q3.flown, { text: "200 FLY OUT" }); op(q3.flown, ramp(t, C.two00, C.two00 + 0.4) * (1 - ramp(t, C.down + 0.2, C.down + 0.5)));
+    set(q3.back, { text: `${SURV.length} COME BACK` }); op(q3.back, ramp(t, C.return - 0.1, C.return + 0.4) * (1 - ramp(t, C.everywhere - 0.4, C.everywhere)));
+    set(q3.lostT, { text: `${nLost} LOST` }); op(q3.lostT, ramp(t, C.down + 0.6, C.down + 0.9) * (1 - ramp(t, C.one + 0.4, C.one + 1.0)));
+  }
+  q3.calls.forEach((c) => { const v = win(t, C[c.cue] - 0.1, c.end, 0.3, 0.3); op(c.g, v); });
+  // stacked holes on big plane (fixed copies after flight)
+  const landed = ramp(t, C.one + 1.6, C.one + 1.9);
+  op(q3.stack, landed * vBig2);
+  const ring = ramp(t, C.everywhere - 0.1, C.everywhere + 0.4);
+  q3.rings.forEach((r) => set(r, { opacity: ring * (1 - ramp(t, C.arent - 0.3, C.arent)) * (0.6 + 0.4 * Math.sin(t * 5)) }));
+  op(q3.except, win(t, C.everywhere + 0.6, C.nothit + 0.3, 0.4, 0.3));
+  q3.ghost.forEach((g) => { const p = ramp(t, C.nothit + g.k * 0.03, C.nothit + 0.4 + g.k * 0.03); set(g.g, { opacity: p * (0.55 + 0.25 * Math.sin(t * 3 + g.k)) * (1 - 0.5 * ramp(t, C.arent, C.arent + 0.4)) }); });
+  op(q3.never, win(t, C.nevercame - 0.1, C.shot - 0.4, 0.4, 0.4));
+  // where a bomber gets shot ... and survive
+  const sv = win(t, C.shot - 0.2, C.arent - 0.3, 0.3, 0.3); op(q3.shotG, sv);
+  E.draw(q3.shotStrike, ramp(t, C.survive - 1.4, C.survive - 1.0, ease.inOut));
+  op(q3.surv, ramp(t, C.survive - 0.1, C.survive + 0.3));
+  // armor on the engines
+  q3.engPlates.forEach((pl, i) => { const a = C.onengines + i * 0.12, p = ramp(t, a, a + 0.3, ease.outExpo);
+    set(pl, { transform: `translate(0 ${-(1 - p) * 260})`, opacity: p, visibility: p <= 0 ? "hidden" : "visible" }); });
+  op(q3.armorT, ramp(t, C.arent - 0.1, C.arent + 0.4));
+});
+{
+  q3.big = Bomber.draw(p3, mk);
+  const r = E.rng(9), N = 140;
+  q3.rand = [];
+  for (let i = 0; i < N; i++) { const h = Bomber.hit(r); const g = hole(q3.big.holes, 0, 0, 8);
+    q3.rand.push({ g, x: h.x, y: h.y, part: h.part, at: C.aiming + (i < 8 ? i * 0.45 : 3.6 + (i - 8) * ((C.even + 0.5 - C.aiming - 3.6) / (N - 8))) }); }
+  for (let i = 0; i < 8; i++) sfx(C.aiming + i * 0.45, "pop", 0.25);
+  q3.cross = G(p3);
+  mk("circle", { r: 34, fill: "none", stroke: "#FFD27A", "stroke-width": 3 }, q3.cross);
+  mk("path", { d: "M-50 0H-18M18 0H50M0 -50V-18M0 18V50", stroke: "#FFD27A", "stroke-width": 3 }, q3.cross);
+  q3.notaim = T(p3, 960, 990, "bullets land more or less at random", { serif: true, italic: true, size: 44, fill: GREY });
+  // even bars from those random holes
+  q3.evenG = G(p3);
+  const cnt = {}; PARTS.forEach((k) => (cnt[k] = 0)); q3.rand.forEach((h) => cnt[h.part]++);
+  const dd = PARTS.map((k) => cnt[k] / Bomber.AREA[k]), dm = dd.reduce((a, b) => a + b) / dd.length;
+  mk("line", { x1: 1530, x2: 1870, y1: 760, y2: 760, stroke: "#5A5A5A", "stroke-width": 3 }, q3.evenG);
+  T(q3.evenG, 1700, 400, "holes per area", { serif: true, italic: true, size: 32, fill: GREY });
+  q3.evenBars = PARTS.map((k, i) => { const h = 220 * (dd[i] / dm), x = 1545 + i * 66;
+    const rr = mk("rect", { x, y: 760, width: 46, height: 0, rx: 4, fill: k === "engine" ? PERI : "#CFCFCF" }, q3.evenG);
+    T(q3.evenG, x + 23, 800, ["ENG", "BODY", "FUEL", "WING", "TAIL"][i], { size: 18, w: 800, fill: GREY }); return { r: rr, h, i }; });
+  T(q3.evenG, 1700, 870, "≈ even", { serif: true, italic: true, size: 44, fill: INK });
+  // the 200
+  q3.gridG = G(p3);
+  q3.minis = SIM.map((p, i) => { const u = mk("use", { href: "#bomberSym", width: 60, height: 41, style: "color:#5A5A5A" }, q3.gridG); return { u, p, dots: [] }; });
+  let lk = 0; SIM.forEach((p) => { if (p.lost) p.k = lk++; else p.k = 0; });
+  q3.minis.forEach((m) => (m.k = m.p.k));
+  const rd = E.rng(17);
+  q3.minis.forEach((m, i) => m.p.hits.forEach((h) => {
+    m.dots.push({ h, el: mk("circle", { r: 2.6, fill: "#FFB3AA" }, q3.gridG), at: C.anywhere + rd() * (C.limps - C.anywhere - 0.4), fly: rd() * 1.4 }); }));
+  q3.flown = T(p3, 960, 230, "", { size: 40, w: 800, ls: 8 });
+  q3.back = T(p3, 960, 1000, "", { size: 46, w: 800, ls: 8, fill: MINT });
+  q3.lostT = T(p3, 960, 230, "", { size: 46, w: 800, ls: 8, fill: CORAL });
+  sfx(C.two00, "whoosh", 0.7); sfx(C.two00 + 0.3, "shuffle", 0.5);
+  for (let i = 0; i < 12; i++) sfx(C.anywhere + i * 0.3, "tick", 0.25);
+  sfx(C.down, "boom", 0.6); for (let i = 0; i < 8; i++) sfx(C.down + 0.1 + i * 0.18, "fall", 0.25);
+  sfx(C.return, "chime", 0.5); sfx(C.one, "riser", 0.6); sfx(C.one + 1.6, "hit", 0.6);
+  // callouts: wing → home, body → home, engine → down
+  const pick = (f) => SIM.findIndex(f);
+  const iw = pick((p) => !p.lost && p.hits.every((h) => h.part === "wing" || h.part === "tail"));
+  const ib = pick((p) => !p.lost && p.hits.some((h) => h.part === "fuselage") && !p.eng);
+  const ie = pick((p) => p.lost && p.eng);
+  q3.calls = [[iw, "limps", "home ✓", MINT, C.home - 0.2], [ib, "home", "home ✓", MINT, C.engine - 0.1], [ie, "engine", "down ✗", CORAL, C.down + 0.6]].map(([i, cue, lbl, col, end]) => {
+    const { x, y } = GRID(i), g = G(p3);
+    mk("rect", { x: x - 40, y: y - 30, width: 80, height: 60, rx: 10, fill: "none", stroke: col, "stroke-width": 4 }, g);
+    const bx = clamp(x, 300, 1620), by = y < 500 ? y + 130 : y - 110;
+    mk("line", { x1: x, y1: y < 500 ? y + 30 : y - 30, x2: bx, y2: y < 500 ? by - 50 : by + 20, stroke: col, "stroke-width": 3 }, g);
+    mk("rect", { x: bx - 130, y: by - 50, width: 260, height: 74, rx: 37, fill: "#0A0A0A", stroke: col, "stroke-width": 4 }, g);
+    T(g, bx, by + 2, lbl, { size: 38, w: 800, fill: col }); sfx(C[cue], "ping", 0.5); return { g, cue, end }; });
+  // stacked survivors' holes (static copy shown once the flight lands)
+  q3.stack = G(q3.big.holes);
+  SURV_HOLES.forEach((h) => hole(q3.stack, h.x, h.y, 8, h.part === "engine" ? CORAL : "#FF8A7E"));
+  q3.rings = Bomber.ENG.map((e) => mk("ellipse", { cx: e.x, cy: e.y, rx: e.rx + 24, ry: e.ry + 24, fill: "none", stroke: MINT, "stroke-width": 8, opacity: 0, filter: "url(#glow)" }, q3.big.g));
+  q3.except = T(p3, 960, 975, "everywhere — except the engines", { serif: true, italic: true, size: 50, fill: MINT });
+  q3.ghost = LOST_ENG.map((h, k) => { const g = mk("g", { transform: `translate(${h.x} ${h.y})`, opacity: 0 }, q3.big.g);
+    mk("circle", { r: 9, fill: "none", stroke: CORAL, "stroke-width": 3, "stroke-dasharray": "4 4" }, g); return { g, k }; });
+  q3.never = T(p3, 960, 975, "the missing holes: planes that never came home", { serif: true, italic: true, size: 46, fill: CORAL });
+  q3.shotG = G(p3);
+  T(q3.shotG, 960, 215, "not where a bomber gets shot", { serif: true, size: 54, fill: GREY });
+  q3.shotStrike = mk("line", { x1: 600, x2: 1320, y1: 197, y2: 197, stroke: CORAL, "stroke-width": 8, "stroke-linecap": "round", pathLength: 100 }, q3.shotG);
+  q3.surv = T(q3.shotG, 960, 975, "where it can get shot — and survive", { serif: true, italic: true, size: 60, fill: MINT });
+  q3.engPlates = Bomber.ENG.map((e) => { const g = mk("g", { opacity: 0 }, q3.big.g);
+    mk("ellipse", { cx: e.x, cy: e.y, rx: e.rx + 14, ry: e.ry + 14, fill: SLATE, stroke: MINT, "stroke-width": 7 }, g); return g; });
+  q3.armorT = T(p3, 960, 215, "armor where the holes aren't", { serif: true, italic: true, size: 64, fill: INK });
+  Bomber.ENG.forEach((e, i) => sfx(C.onengines + i * 0.12 + 0.2, "stamp", 0.6)); sfx(C.onengines + 0.6, "boom", 0.8);
+  sfx(C.everywhere, "chime", 0.6); sfx(C.nothit, "whoosh", 0.4); sfx(C.survive, "ping", 0.5);
+}
+
+/* =================================== PART 4 — READING THE GAP =================================== */
+eyebrow("p4", "PART 4 — READING THE GAP");
+const q4 = {};
+const p4 = section("p4", (t) => {
+  const vChart = 1 - ramp(t, C.memos - 0.5, C.memos);
+  op(q4.chart, vChart);
+  q4.bars.forEach((b) => {
+    const pe = ramp(t, C.gap + 0.2 + b.i * 0.1, C.gap + 0.8 + b.i * 0.1, ease.outBack);
+    set(b.exp, { y: 800 - b.he * pe, height: Math.max(0, b.he * pe) });
+    const po = ramp(t, C.same - 0.1 + b.i * 0.1, C.same + 0.7 + b.i * 0.1, ease.out);
+    const ho = b.ho * po * (b.k === "engine" ? lerp(1, 1, 1) : 1);
+    set(b.obs, { y: 800 - ho, height: Math.max(0, ho) });
+    const gp = ramp(t, C.shortfall - 0.1, C.shortfall + 0.5) * (b.k === "engine" ? 1 : ramp(t, C.deadly, C.deadly + 0.6));
+    set(b.gap, { y: 800 - b.he, height: Math.max(0, (b.he - b.ho) * gp), opacity: gp * (0.55 + 0.25 * Math.sin(t * 4)) });
+  });
+  op(q4.legE, ramp(t, C.gap + 0.2, C.gap + 0.6)); op(q4.legO, ramp(t, C.same, C.same + 0.4));
+  op(q4.shortT, ramp(t, C.short - 0.1, C.short + 0.3));
+  pop(q4.died, t, C.died - 0.1, 1e9, 0, 0, 0.8);
+  // memo
+  const mv = ramp(t, C.memos - 0.2, C.memos + 0.6, ease.outExpo);
+  set(q4.memo, { transform: `translate(${lerp(2300, 960, mv)} 560) rotate(${lerp(10, -2, mv)})`, opacity: mv, visibility: mv <= 0 ? "hidden" : "visible" });
+  let chars = Math.floor(q4.title.join("").length * ramp(t, C.memos + 0.4, C.onlysurv + 0.6, ease.linear));
+  q4.titleEls.forEach((el, i) => { const L = q4.title[i]; set(el, { text: L.slice(0, Math.max(0, chars)) }); chars -= L.length; });
+  E.draw(q4.under, ramp(t, C.onlysurv + 0.5, C.onlysurv + 1.1, ease.inOut));
+  op(q4.living, ramp(t, C.living - 0.2, C.living + 0.4));
+});
+{
+  q4.chart = G(p4);
+  T(q4.chart, 960, 230, "holes per area — every plane that flew vs the planes that came back", { serif: true, italic: true, size: 36, fill: GREY });
+  mk("line", { x1: 330, x2: 1590, y1: 800, y2: 800, stroke: "#5A5A5A", "stroke-width": 3 }, q4.chart);
+  const lbl = { engine: "ENGINES", fuselage: "FUSELAGE", fuel: "FUEL SYSTEM", wing: "WINGS", tail: "TAIL" };
+  q4.bars = PARTS.map((k, i) => { const x = 420 + i * 240, he = 360 * D_ALL[k], ho = 360 * D_SURV[k] * (SURV.length / SIM.length);
+    const exp = mk("rect", { x: x - 70, y: 800, width: 140, height: 0, rx: 6, fill: "none", stroke: INK, "stroke-width": 3, "stroke-dasharray": "10 8" }, q4.chart);
+    const gap = mk("rect", { x: x - 70, y: 800, width: 140, height: 0, rx: 6, fill: CORAL, opacity: 0 }, q4.chart);
+    const obs = mk("rect", { x: x - 62, y: 800, width: 124, height: 0, rx: 4, fill: k === "engine" ? PERI : "#CFCFCF" }, q4.chart);
+    T(q4.chart, x, 850, lbl[k], { size: 26, w: 800, ls: 2, fill: k === "engine" ? PERI : INK });
+    sfx(C.same + i * 0.1, "block", 0.3); return { k, i, x, he, ho, exp, gap, obs }; });
+  q4.legE = G(q4.chart); mk("rect", { x: 1260, y: 300, width: 40, height: 26, fill: "none", stroke: INK, "stroke-width": 3, "stroke-dasharray": "6 5" }, q4.legE);
+  T(q4.legE, 1315, 322, "if every plane came back", { size: 26, w: 600, anchor: "start" });
+  q4.legO = G(q4.chart); mk("rect", { x: 1260, y: 345, width: 40, height: 26, fill: "#CFCFCF" }, q4.legO);
+  T(q4.legO, 1315, 367, "what actually came back", { size: 26, w: 600, anchor: "start" });
+  q4.shortT = T(q4.chart, 420, 800 - q4.bars[0].he - 30, "short", { serif: true, italic: true, size: 50, fill: PERI });
+  q4.died = G(q4.chart);
+  { const b = q4.bars[0]; const y = 800 - (b.he + b.ho) / 2;
+    mk("line", { x1: b.x + 80, x2: b.x + 200, y1: y, y2: y - 260, stroke: CORAL, "stroke-width": 3 }, q4.died);
+    T(q4.died, b.x + 210, y - 300, "the shape of the", { serif: true, italic: true, size: 44, fill: CORAL, anchor: "start" });
+    T(q4.died, b.x + 210, y - 245, "planes that died", { serif: true, italic: true, size: 64, fill: CORAL, anchor: "start", attrs: { filter: "url(#glow)" } }); }
+  q4.memo = G(p4);
+  mk("rect", { x: -420, y: -300, width: 840, height: 600, rx: 6, fill: "#E9E4D8" }, q4.memo);
+  T(q4.memo, -360, -230, "STATISTICAL RESEARCH GROUP · 1943", { size: 22, w: 800, fill: "#555", anchor: "start", ls: 3 });
+  mk("line", { x1: -360, x2: 360, y1: -205, y2: -205, stroke: "#999", "stroke-width": 2 }, q4.memo);
+  q4.title = ["A Method of Estimating Plane", "Vulnerability Based on", "Damage of Survivors"];
+  q4.titleEls = q4.title.map((L, i) => T(q4.memo, -360, -140 + i * 54, "", { serif: true, size: 42, fill: "#111", anchor: "start" }));
+  q4.under = mk("line", { x1: -360, x2: 30, y1: -16, y2: -16, stroke: CORAL, "stroke-width": 6, pathLength: 100 }, q4.memo);
+  for (let i = 0; i < 5; i++) mk("rect", { x: -360, y: 30 + i * 42, width: 720 - (i * 97) % 260, height: 12, rx: 6, fill: "#C9C3B4" }, q4.memo);
+  T(q4.memo, -360, 260, "A. Wald", { serif: true, italic: true, size: 34, fill: "#333", anchor: "start" });
+  q4.living = T(p4, 960, 990, "learn about the dead from the living", { serif: true, italic: true, size: 54, fill: MINT });
+  for (let i = 0; i < 14; i++) sfx(C.memos + 0.4 + i * 0.35, "tick", 0.22);
+  sfx(C.memos - 0.2, "whoosh", 0.6); sfx(C.shortfall, "hit", 0.5); sfx(C.died, "boom", 0.6); sfx(C.living, "chime", 0.5);
+}
+
+/* =================================== PART 5 — IT IS EVERYWHERE =================================== */
+eyebrow("p5", "PART 5 — IT IS EVERYWHERE");
+const q5 = {};
+const p5 = section("p5", (t) => {
+  // the name
+  const nv = win(t, C.name - 0.1, C.y1987 - 0.3, 0.3, 0.4);
+  op(q5.name, nv); set(q5.name, { "letter-spacing": lerp(40, 10, ramp(t, C.name, C.name + 1.4, ease.out)) });
+  op(q5.unsee, win(t, C.unsee - 0.1, C.y1987 - 0.3, 0.3, 0.4));
+  // cats
+  const vc = win(t, C.y1987 - 0.2, C.buildings - 0.3, 0.5, 0.5); op(q5.cats, vc);
+  if (vc > 0) {
+    set(q5.catN, { text: String(Math.round(132 * ramp(t, C.cats132, C.cats132 + 1.6, ease.linear))) });
+    q5.falls.forEach((c) => { const a = c.at, d = c.dur; const p = clamp((t - a) / d);
+      const y = lerp(c.y0, c.yl, p * p); const toVet = c.dead ? 0 : ramp(t, C.whogets + 1.0 + c.k * 0.012, C.whogets + 2.0 + c.k * 0.012, ease.inOut);
+      const showDead = c.dead ? 1 - ramp(t, C.nevertaken + 0.6, C.nevertaken + 1.4) * 0.85 : 1;
+      const x = lerp(lerp(c.x0, c.x, p), 1060, toVet), yy = lerp(y, 830, toVet);
+      set(c.el, { cx: x, cy: yy, opacity: (t > a ? 1 : 0) * (toVet >= 1 ? 0 : 1) * showDead, fill: c.dead && t > C.nevertaken ? CORAL : "#FFD27A" }); });
+    const r90 = ramp(t, C.ninety, C.ninety + 1.0, ease.out);
+    set(q5.arc, { "stroke-dashoffset": 100 - 90 * r90 }); op(q5.ring, ramp(t, C.ninety - 0.2, C.ninety + 0.2) * (1 - ramp(t, C.higher - 0.4, C.higher)));
+    set(q5.pct, { text: Math.round(90 * r90) + "%" });
+    const vch = win(t, C.higher - 0.1, C.whogets - 0.1, 0.4, 0.4); op(q5.chartG, vch); E.draw(q5.curve, ramp(t, C.higher, C.lesshurt + 1.2, ease.inOut));
+    op(q5.relax, win(t, C.relax - 0.1, C.whogets - 0.1, 0.3, 0.3));
+    const vv = ramp(t, C.whogets - 0.1, C.whogets + 0.4); op(q5.vet, vv);
+    op(q5.onlyT, ramp(t, C.survivors - 0.1, C.survivors + 0.3));
+  }
+  // buildings
+  const vb = win(t, C.buildings - 0.2, C.dropout - 0.3, 0.4, 0.5); op(q5.bld, vb);
+  q5.blds.forEach((b, i) => { const p = ramp(t, C.buildings + i * 0.08, C.buildings + 0.5 + i * 0.08, ease.outExpo);
+    const c = b.weak ? ramp(t, C.tornd + b.k * 0.15, C.tornd + 0.8 + b.k * 0.15, ease.in) : 0;
+    set(b.g, { transform: `translate(${b.x} ${900 + (1 - p) * 300 + c * 420}) rotate(${c * 10 * (i % 2 ? 1 : -1)})`, opacity: p * (1 - c) });
+    if (!b.weak) set(b.r, { stroke: t > C.lasted - 0.1 ? MINT : "#5A5A5A" }); });
+  op(q5.better, win(t, C.better - 0.1, C.tornd + 1.2, 0.3, 0.3)); op(q5.lastedT, ramp(t, C.lasted - 0.1, C.lasted + 0.3));
+  // dropout
+  const vd = win(t, C.dropout - 0.2, C.funds - 0.3, 0.4, 0.5); op(q5.drop, vd);
+  pop(q5.hero, t, C.dropout - 0.1, 1e9, 960, 520);
+  q5.crowd.forEach((c) => op(c.el, ramp(t, C.thousands + c.k * 0.004, C.thousands + 0.3 + c.k * 0.004) * 0.75));
+  op(q5.inter, ramp(t, C.interviews - 0.1, C.interviews + 0.3));
+  // funds
+  const vf = ramp(t, C.funds - 0.2, C.funds + 0.4); op(q5.fundsG, vf);
+  const xp = ramp(t, C.funds, C.closed + 0.3, ease.linear);
+  q5.lines.forEach((l) => { const cut = l.closed ? ramp(t, C.closed + l.k * 0.06, C.closed + 0.5 + l.k * 0.06) : 0;
+    E.draw(l.el, l.closed ? Math.min(xp, l.stopP) : xp);
+    set(l.el, { stroke: l.closed && t > C.closed - 0.1 ? CORAL : "#7A7A7A", opacity: 0.85 * (1 - 0.88 * ramp(t, C.list + l.k * 0.04, C.list + 0.6 + l.k * 0.04) * (l.closed ? 1 : 0)) });
+    op(l.x, cut * (1 - ramp(t, C.list + 0.3, C.list + 0.8))); });
+  E.draw(q5.avgS, ramp(t, C.great - 0.2, C.great + 1.0, ease.inOut)); E.draw(q5.avgA, ramp(t, C.great + 0.4, C.great + 1.4, ease.inOut));
+  op(q5.greatT, ramp(t, C.great, C.great + 0.4)); op(q5.allT, ramp(t, C.great + 1.0, C.great + 1.4));
+});
+{
+  q5.name = T(p5, 960, 580, "SURVIVORSHIP BIAS", { size: 130, w: 800, fill: INK, attrs: { filter: "url(#glow)" } });
+  q5.unsee = T(p5, 960, 700, "once you see it, you cannot unsee it", { serif: true, italic: true, size: 50, fill: GREY });
+  // cats
+  q5.cats = G(p5);
+  mk("rect", { x: 220, y: 160, width: 260, height: 740, fill: "#111", stroke: "#3A3A3A", "stroke-width": 3 }, q5.cats);
+  for (let f = 1; f < 20; f++) mk("line", { x1: 220, x2: 480, y1: 900 - f * 37, y2: 900 - f * 37, stroke: "#1E1E1E", "stroke-width": 2 }, q5.cats);
+  for (let f = 0; f < 20; f++) for (let k = 0; k < 3; k++) mk("rect", { x: 245 + k * 80, y: 900 - f * 37 - 26, width: 50, height: 16, fill: "#1A1A1A" }, q5.cats);
+  mk("line", { x1: 150, x2: 1250, y1: 900, y2: 900, stroke: "#5A5A5A", "stroke-width": 3 }, q5.cats);
+  T(q5.cats, 350, 960, "NEW YORK, 1987", { size: 24, w: 800, fill: GREY, ls: 4 });
+  q5.catN = T(q5.cats, 760, 330, "0", { size: 150, w: 800, fill: "#FFD27A" });
+  T(q5.cats, 760, 390, "CATS THAT FELL", { size: 28, w: 800, fill: GREY, ls: 5 });
+  T(q5.cats, 760, 430, "Whitney & Mehlhaff, 1987", { serif: true, italic: true, size: 26, fill: DIM });
+  q5.falls = []; { const r = E.rng(51); let k = 0;
+    for (let i = 0; i < 132; i++) { const floor = 2 + Math.floor(r() * 18), dead = floor > 8 && r() < 0.3;
+      const at = C.cats132 + (i / 132) * 1.6 + r() * 0.4 + (i % 3) * 3.5;
+      q5.falls.push({ el: mk("circle", { r: 6, fill: "#FFD27A", opacity: 0 }, q5.cats), x0: 490, x: 520 + (i % 44) * 10, yl: 890 - Math.floor(i / 44) * 13, y0: 900 - floor * 37, at, dur: 0.35 + floor * 0.03, dead, k: k++ }); } }
+  q5.ring = G(q5.cats);
+  mk("circle", { cx: 1500, cy: 520, r: 150, fill: "none", stroke: "#222", "stroke-width": 26 }, q5.ring);
+  q5.arc = mk("circle", { cx: 1500, cy: 520, r: 150, fill: "none", stroke: MINT, "stroke-width": 26, pathLength: 100, "stroke-dasharray": "100 100", "stroke-dashoffset": 100, transform: "rotate(-90 1500 520)" }, q5.ring);
+  q5.pct = T(q5.ring, 1500, 548, "0%", { size: 84, w: 800, fill: MINT });
+  T(q5.ring, 1500, 740, "of the cats treated survived", { serif: true, italic: true, size: 36, fill: GREY });
+  q5.chartG = G(q5.cats);
+  mk("line", { x1: 1250, x2: 1800, y1: 760, y2: 760, stroke: "#5A5A5A", "stroke-width": 3 }, q5.chartG);
+  mk("line", { x1: 1250, x2: 1250, y1: 400, y2: 760, stroke: "#5A5A5A", "stroke-width": 3 }, q5.chartG);
+  T(q5.chartG, 1525, 810, "floors fallen →", { size: 26, w: 700, fill: GREY }); T(q5.chartG, 1230, 400, "injuries", { size: 26, w: 700, fill: GREY, anchor: "end" });
+  q5.curve = mk("path", { d: "M1260 720 C1360 600 1430 470 1500 450 C1580 430 1640 560 1790 620", fill: "none", stroke: CORAL, "stroke-width": 7, pathLength: 100 }, q5.chartG);
+  T(q5.chartG, 1525, 360, "the reported pattern (shape only)", { serif: true, italic: true, size: 26, fill: DIM });
+  q5.relax = T(q5.cats, 1525, 280, "maybe they relax and spread out?", { serif: true, italic: true, size: 36, fill: INK });
+  q5.vet = G(q5.cats);
+  mk("rect", { x: 990, y: 760, width: 140, height: 140, rx: 10, fill: "#0E0E0E", stroke: MINT, "stroke-width": 4 }, q5.vet);
+  T(q5.vet, 1060, 845, "VET", { size: 40, w: 800, fill: MINT, ls: 4 });
+  q5.onlyT = T(q5.cats, 1500, 950, "the study only sees the survivors", { serif: true, italic: true, size: 44, fill: MINT });
+  // buildings
+  q5.bld = G(p5);
+  mk("line", { x1: 150, x2: 1770, y1: 900, y2: 900, stroke: "#5A5A5A", "stroke-width": 3 }, q5.bld);
+  q5.blds = []; { const r = E.rng(61); let k = 0;
+    for (let i = 0; i < 11; i++) { const weak = [1, 2, 4, 6, 7, 9].includes(i), w = 110, h = 180 + r() * 300, g = G(q5.bld);
+      const rr = mk("rect", { x: -w / 2, y: -h, width: w, height: h, fill: weak ? "#161616" : "#1E1E1E", stroke: "#5A5A5A", "stroke-width": 3 }, g);
+      if (!weak) { mk("path", { d: `M${-w / 2 - 10} ${-h} L0 ${-h - 50} L${w / 2 + 10} ${-h} Z`, fill: "#2A2A2A", stroke: "#5A5A5A", "stroke-width": 3 }, g);
+        for (let c = 0; c < 2; c++) mk("rect", { x: -32 + c * 40, y: -h + 30, width: 24, height: 60, rx: 12, fill: "#2E2E2E" }, g); }
+      else for (let c = 0; c < 4; c++) mk("line", { x1: -w / 2, x2: w / 2, y1: -h + 40 + c * 40, y2: -h + 40 + c * 40, stroke: "#262626", "stroke-width": 2 }, g);
+      q5.blds.push({ g, r: rr, x: 240 + i * 145, weak, k: weak ? k++ : 0 }); } }
+  q5.better = T(q5.bld, 960, 300, "“they built things better back then”", { serif: true, italic: true, size: 54, fill: INK });
+  q5.lastedT = T(q5.bld, 960, 300, "we only see the ones that lasted", { serif: true, italic: true, size: 54, fill: MINT });
+  // dropout
+  q5.drop = G(p5); q5.crowd = [];
+  { const r = E.rng(71); for (let i = 0; i < 520; i++) { const x = 140 + r() * 1640, y = 230 + r() * 660; if (Math.hypot(x - 960, y - 520) < 220) continue;
+      const g = mk("g", { opacity: 0 }, q5.drop); mk("circle", { cx: x, cy: y - 9, r: 5, fill: "#5A5A5A" }, g); mk("rect", { x: x - 5, y: y - 3, width: 10, height: 14, rx: 4, fill: "#5A5A5A" }, g);
+      q5.crowd.push({ el: g, k: i }); } }
+  q5.hero = G(q5.drop);
+  mk("circle", { cx: 0, cy: -70, r: 50, fill: MINT }, q5.hero); mk("rect", { x: -56, y: -10, width: 112, height: 140, rx: 40, fill: MINT }, q5.hero);
+  T(q5.hero, 0, 210, "dropout → billionaire", { serif: true, italic: true, size: 44, fill: MINT });
+  q5.inter = T(q5.drop, 960, 1000, "thousands of others — not giving interviews", { serif: true, italic: true, size: 44, fill: GREY });
+  // funds
+  q5.fundsG = G(p5);
+  mk("line", { x1: 260, x2: 1660, y1: 860, y2: 860, stroke: "#5A5A5A", "stroke-width": 3 }, q5.fundsG);
+  T(q5.fundsG, 260, 230, "INVESTMENT FUNDS", { size: 28, w: 800, fill: GREY, anchor: "start", ls: 5 });
+  T(q5.fundsG, 1660, 900, "years →", { size: 24, w: 700, fill: GREY, anchor: "end" });
+  q5.lines = []; const avgAll = [], avgS = [];
+  { const r = E.rng(81), N = 26, S = 40; const paths = [];
+    for (let i = 0; i < N; i++) { let v = 560; const pts = [];
+      for (let s = 0; s <= S; s++) { pts.push(v); v += (r() - 0.5) * 62; v = clamp(v, 280, 840); }
+      paths.push(pts); }
+    paths.forEach((pts, i) => { const end = pts[S], closed = end > 600; let stop = S;
+      if (closed) { stop = S; for (let s = 10; s <= S; s++) if (pts[s] > 640) { stop = s; break; } }
+      const d = pts.slice(0, stop + 1).map((y, s) => `${s ? "L" : "M"}${260 + s * 35} ${y}`).join(" ");
+      const el = mk("path", { d, fill: "none", stroke: "#7A7A7A", "stroke-width": 3, pathLength: 100 }, q5.fundsG);
+      const x = T(q5.fundsG, 260 + stop * 35 + 10, pts[stop] + 10, "✗", { size: 30, w: 800, fill: CORAL, anchor: "start" });
+      q5.lines.push({ el, closed, stopP: stop / S, k: i, x }); });
+    for (let s = 0; s <= S; s++) { avgAll.push(paths.reduce((a, p) => a + p[s], 0) / N); const sv = paths.filter((p) => p[S] <= 600); avgS.push(sv.reduce((a, p) => a + p[s], 0) / sv.length); } }
+  const ap = (arr) => arr.map((y, s) => `${s ? "L" : "M"}${260 + s * 35} ${y}`).join(" ");
+  q5.avgA = mk("path", { d: ap(avgAll), fill: "none", stroke: INK, "stroke-width": 5, "stroke-dasharray": "14 10", pathLength: 100 }, q5.fundsG);
+  q5.avgS = mk("path", { d: ap(avgS), fill: "none", stroke: MINT, "stroke-width": 8, pathLength: 100, filter: "url(#glow)" }, q5.fundsG);
+  q5.greatT = T(q5.fundsG, 1660, Math.min(avgS[40], avgAll[40]) - 60, "survivors' average", { serif: true, italic: true, size: 38, fill: MINT, anchor: "end" });
+  q5.allT = T(q5.fundsG, 1660, Math.max(avgS[40], avgAll[40]) + 80, "every fund's average (incl. closed)", { serif: true, italic: true, size: 32, fill: INK, anchor: "end" });
+  T(q5.fundsG, 960, 960, "illustrative random walks", { serif: true, italic: true, size: 24, fill: DIM });
+  sfx(C.name - 0.8, "riser", 0.7); sfx(C.name, "boom", 0.8); sfx(C.cats132, "whoosh", 0.4);
+  for (let i = 0; i < 10; i++) sfx(C.cats132 + i * 0.16, "tick", 0.2);
+  sfx(C.ninety, "rise", 0.5); sfx(C.nevertaken, "hit", 0.5); sfx(C.survivors, "chime", 0.5);
+  sfx(C.buildings, "whoosh", 0.5); for (let i = 0; i < 6; i++) sfx(C.tornd + i * 0.15 + 0.5, "fall", 0.3); sfx(C.lasted, "ping", 0.5);
+  sfx(C.dropout, "pop", 0.6); sfx(C.thousands, "shuffle", 0.5); sfx(C.funds, "whoosh", 0.5); sfx(C.closed, "hit", 0.4); sfx(C.great, "rise", 0.6);
+}
+
+/* =================================== PART 6 — HOW TO SEE WHAT IS MISSING =================================== */
+eyebrow("p6", "PART 6 — HOW TO SEE WHAT IS MISSING");
+const q6 = {};
+const p6 = section("p6", (t) => {
+  pop(q6.title, t, C.data - 0.2, C.visible - 0.3, 960, 260, 0.8);
+  q6.cards.forEach((c) => pop(c.g, t, C[c.cue] - 0.1, C.visible - 0.3, c.x, 600, 0.5));
+  q6.dots.forEach((d) => { const v = ramp(t, C.vanished + d.k * 0.05, C.vanished + 0.4 + d.k * 0.05); set(d.el, { opacity: 1 - v, cy: d.y - v * 40 }); });
+  const vp = ramp(t, C.visible - 0.2, C.visible + 0.5);
+  posePlane(q6.plane, 960, 560, 0.75, 0, vp);
+  q6.ghost.forEach((g) => set(g, { opacity: ramp(t, C.shape - 0.2, C.shape + 0.4) * (0.6 + 0.4 * Math.sin(t * 4)) }));
+  op(q6.vis, ramp(t, C.visible, C.visible + 0.3)); op(q6.shapeT, ramp(t, C.shape, C.shape + 0.4));
+});
+{
+  q6.title = T(p6, 0, 0, "ask three questions", { serif: true, italic: true, size: 64, fill: GREY });
+  q6.title.remove(); q6.title = (() => { const g = G(p6); T(g, 0, 0, "ask three questions", { serif: true, italic: true, size: 64, fill: GREY }); return g; })();
+  q6.cards = [["q1", "WHERE DID THESE", "NUMBERS COME FROM?"], ["q2", "WHAT DID IT TAKE", "TO GET IN?"], ["q3", "WHO FAILED", "AND VANISHED?"]].map(([cue, a, b], i) => {
+    const g = G(p6), x = 400 + i * 560;
+    mk("rect", { x: -250, y: -190, width: 500, height: 380, rx: 22, fill: "#0E0E0E", stroke: i === 2 ? CORAL : MINT, "stroke-width": 4 }, g);
+    T(g, 0, -80, String(i + 1), { serif: true, size: 110, fill: i === 2 ? CORAL : MINT });
+    T(g, 0, 40, a, { size: 30, w: 800, ls: 2 }); T(g, 0, 86, b, { size: 30, w: 800, ls: 2 });
+    sfx(C[cue], "pop", 0.6); return { g, cue, x }; });
+  q6.dots = []; for (let k = 0; k < 9; k++) q6.dots.push({ el: mk("circle", { cx: 1120 - 160 + (k % 3) * 160 / 1 + (k > 5 ? 40 : 0), cy: 0, r: 9, fill: CORAL }, q6.cards[2].g), y: 150 - Math.floor(k / 3) * 0, k });
+  q6.dots.forEach((d, k) => set(d.el, { cx: -120 + k * 30, cy: 150 }));
+  q6.dots.forEach((d) => (d.y = 150));
+  q6.plane = Bomber.draw(p6, mk, { fus: "#262624", wing: "#1C1C1A", eng: "#2E2E2C" });
+  SURV_HOLES.slice(0, 160).forEach((h) => hole(q6.plane.holes, h.x, h.y, 8, "#7A4A45"));
+  q6.ghost = LOST_ENG.map((h) => { const g = mk("circle", { cx: h.x, cy: h.y, r: 10, fill: "none", stroke: MINT, "stroke-width": 4, opacity: 0 }, q6.plane.g); return g; });
+  q6.vis = T(p6, 960, 180, "not in the data you can see", { serif: true, size: 54, fill: GREY });
+  q6.shapeT = T(p6, 960, 1000, "in the shape of what is missing", { serif: true, italic: true, size: 64, fill: MINT, attrs: { filter: "url(#glow)" } });
+  sfx(C.vanished, "swish", 0.5); sfx(C.visible, "whoosh", 0.5); sfx(C.shape, "chime", 0.6);
+}
+
+/* =================================== RECAP =================================== */
+eyebrow("rc", "RECAP");
+const q7 = {};
+const rc = section("rc", (t) => {
+  posePlane(q7.plane, 960, 590 + Math.sin(t * 0.7) * 4, 0.8, 0, 1);
+  op(q7.holes, ramp(t, C.r1 - 0.4, C.r1 + 0.6));
+  op(q7.t1, win(t, C.r1 - 0.2, C.r3 - 0.3, 0.3, 0.3));
+  q7.ghosts.forEach((g, i) => { const a = C.r2 + i * 0.1, f = ramp(t, a, a + 1.6, ease.in), o = ramp(t, a - 0.2, a) * (1 - f);
+    set(g, { transform: `translate(${200 + i * 190} ${150 + f * 380})`, opacity: o * 0.8, visibility: o <= 0 ? "hidden" : "visible" }); });
+  op(q7.t2, win(t, C.r2 - 0.1, C.r3 - 0.3, 0.3, 0.3));
+  op(q7.t3, win(t, C.r3 - 0.1, C.end - 0.3, 0.3, 0.3));
+  q7.rings.forEach((r) => set(r, { opacity: ramp(t, C.r4 - 0.2, C.r4 + 0.3) * (0.6 + 0.4 * Math.sin(t * 5)) }));
+  op(q7.t4, win(t, C.r4 - 0.1, C.end - 0.3, 0.3, 0.3));
+  const e = ramp(t, C.end - 0.1, C.end + 0.6, ease.outBack);
+  set(q7.end, { transform: `translate(960 1010) scale(${lerp(0.8, 1, e)})`, opacity: e * (1 - ramp(t, END - 0.5, END - 0.05)), visibility: e <= 0 ? "hidden" : "visible" });
+  op(q7.plane.g, 1 - ramp(t, END - 0.6, END - 0.05));
+});
+{
+  q7.plane = Bomber.draw(rc, mk);
+  q7.holes = G(q7.plane.holes); SURV_HOLES.forEach((h) => hole(q7.holes, h.x, h.y, 8));
+  q7.rings = LOST_ENG.map((h) => { const g = mk("circle", { cx: h.x, cy: h.y, r: 11, fill: "none", stroke: MINT, "stroke-width": 5, opacity: 0, filter: "url(#glow)" }, q7.plane.g); return g; });
+  q7.ghosts = []; for (let i = 0; i < 9; i++) q7.ghosts.push(mk("use", { href: "#bomberSym", x: -60, y: -40, width: 120, height: 82, style: `color:${CORAL}`, opacity: 0 }, rc));
+  q7.t1 = T(rc, 960, 200, "they counted the planes that came back", { serif: true, size: 50, fill: GREY });
+  q7.t2 = T(rc, 960, 1010, "Wald asked about the ones that didn't", { serif: true, italic: true, size: 54, fill: CORAL });
+  q7.t3 = T(rc, 960, 200, "the holes you see: where a plane survives", { serif: true, size: 50, fill: INK });
+  q7.t4 = T(rc, 960, 1010, "the holes you can't see: where it dies", { serif: true, italic: true, size: 54, fill: MINT });
+  q7.end = G(rc); T(q7.end, 0, 0, "Look for the missing holes.", { serif: true, italic: true, size: 72, fill: INK, attrs: { filter: "url(#glow)" } });
+  sfx(C.r1, "pop", 0.5); sfx(C.r2, "whoosh", 0.5); sfx(C.r4, "chime", 0.6); sfx(C.end - 0.8, "riser", 0.7); sfx(C.end, "boom", 0.9);
+}
+
+/* =================================== camera =================================== */
+K.camera({
+  pushes: [[C.engines - 0.4, C.clustered - 0.8, 960, 640, 1.08], [C.everywhere - 0.2, C.nevercame + 1.5, 960, 560, 1.1],
+           [C.shortfall - 0.3, C.memos - 1.2, 900, 600, 1.07], [C.cats132 - 0.2, C.ninety - 0.4, 700, 560, 1.12]],
+  shakes: [[C.lying, 10], [C.backwards, 16], [C.shotdown, 14], [C.down, 10], [C.missingq, 8], [C.onengines + 0.4, 14], [C.name, 10], [C.died, 10], [C.end, 8]],
+  flashes: [[C.backwards, 0.25], [C.lying, 0.12], [C.shotdown, 0.15], [C.onengines + 0.4, 0.12], [C.name, 0.1], [C.end, 0.12]],
+});
+
+document.fonts.ready.then(() => { SFX.sort((a, b) => a.t - b.t); E.start(); });
+</script>
+</body>
+</html>

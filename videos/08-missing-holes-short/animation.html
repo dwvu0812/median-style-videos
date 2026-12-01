@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bullet Holes That Lied</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { height:100vh; width:auto; aspect-ratio:9/16; display:block; background:#000; }
+  html.render svg { width:100vw; height:100vh; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  .cap { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; font-weight:800;
+         paint-order:stroke; stroke:#000; stroke-width:12px; stroke-linejoin:round; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1080" height="1920" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  <g id="caps"></g>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit.js"></script>
+<script src="../07-missing-holes-long/bomber.js"></script>
+<script>
+const { $, mk, set, op, ramp, win, bump, lerp, clamp, ease, C } = E;
+const W = 1080, H = 1920;
+const { MINT, PERI, CORAL, INK, GREY, DIM, SLATE, GOLD } = COL;
+const K = Kit({ W, H });
+const { T, G, sfx, pop, END } = K;
+Bomber.symbol($("defs"), mk);
+const world = $("world");
+const PX = 540, PY = 860, PS = 1.0;               // plane pose: fills the width
+const T2S = (hx, hy) => ({ x: PX + hx * PS, y: PY + hy * PS });
+function hole(parent, x, y, r = 9, col = CORAL) {
+  const g = mk("g", { transform: `translate(${x} ${y})` }, parent);
+  mk("circle", { r, fill: "#050505", stroke: col, "stroke-width": r * 0.38 }, g); return g;
+}
+
+// ---------- same seeded simulation as the long video ----------
+const LOSS = { engine: 0.8, fuel: 0.1, fuselage: 0.05, wing: 0.02, tail: 0.03 };
+const SIM = []; { const r = E.rng(7);
+  for (let i = 0; i < 200; i++) { const k = 2 + Math.floor(r() * 5), hits = []; for (let j = 0; j < k; j++) hits.push(Bomber.hit(r));
+    let lost = false; hits.forEach((h) => { if (r() < LOSS[h.part]) lost = true; }); SIM.push({ hits, lost }); } }
+const SURV_HOLES = SIM.filter((p) => !p.lost).flatMap((p) => p.hits);
+const LOST_ENG = SIM.filter((p) => p.lost).flatMap((p) => p.hits.filter((h) => h.part === "engine"));
+
+// ---------- background crosses ----------
+const bgX = []; { const r = E.rng(3); for (let i = 0; i < 60; i++) { const g = G($("bg")); mk("path", { d: "M-6 0H6M0 -6V6", stroke: "#fff", "stroke-width": 2 }, g); bgX.push({ g, x: r() * W, y: r() * H, z: 0.3 + r() * 0.9, ph: r() * 6 }); } }
+E.on((t) => bgX.forEach((d) => { const y = ((d.y + t * 14 * d.z) % H + H) % H; set(d.g, { transform: `translate(${d.x + Math.sin(t * 0.3 + d.ph) * 10} ${y}) scale(${0.6 + d.z})`, opacity: 0.05 * d.z + 0.03 }); }));
+
+/* ---------- the plane ---------- */
+const plane = Bomber.draw(world, mk);
+const holes = SURV_HOLES.slice(0, 240).map((h, i) => ({ g: hole(plane.holes, h.x, h.y), x: h.x, y: h.y, at: i < 150 ? -1 : (i - 150) * 0.035 }));
+const rings = Bomber.ENG.map((e) => mk("ellipse", { cx: e.x, cy: e.y, rx: e.rx + 24, ry: e.ry + 24, fill: "none", stroke: MINT, "stroke-width": 9, opacity: 0, filter: "url(#glow)" }, plane.g));
+const ghost = LOST_ENG.map((h, k) => { const g = mk("circle", { cx: h.x, cy: h.y, r: 10, fill: "none", stroke: CORAL, "stroke-width": 4, "stroke-dasharray": "5 4", opacity: 0 }, plane.g); return { g, k }; });
+const plates = [[-330, -40, 230, 70], [330, -40, 230, 70], [0, 40, 70, 380], [-110, 270, 140, 34], [110, 270, 140, 34]].map(([x, y, w, h], i) => {
+  const g = mk("g", { opacity: 0 }, plane.g); mk("rect", { x: -w / 2, y: -h / 2, width: w, height: h, rx: 6, fill: SLATE, stroke: "#9DB2D6", "stroke-width": 4 }, g);
+  sfx(C.armor + i * 0.15 + 0.2, "stamp", 0.45); return { g, x, y, dx: (i % 2 ? 1 : -1) * (500 + i * 60), dy: -700 + i * 160, rot: (i % 2 ? 1 : -1) * 140 }; });
+const engPlates = Bomber.ENG.map((e) => { const g = mk("g", { opacity: 0 }, plane.g); mk("ellipse", { cx: e.x, cy: e.y, rx: e.rx + 14, ry: e.ry + 14, fill: SLATE, stroke: MINT, "stroke-width": 7 }, g); return g; });
+
+E.on((t) => {
+  const bias = ramp(t, C.bias - 0.2, C.bias + 0.6, ease.inOut) * (1 - ramp(t, C.these - 0.9, C.these - 0.1, ease.inOut));
+  const s = lerp(PS, 0.62, bias), y = lerp(PY, 1000, bias);
+  set(plane.g, { transform: `translate(${PX} ${y + Math.sin(t * 0.9) * 6}) rotate(${Math.sin(t * 0.6) * 1.2}) scale(${s})` });
+  holes.forEach((h) => { const p = h.at < 0 ? 1 : ramp(t, h.at, h.at + 0.25, ease.outBack); set(h.g, { transform: `translate(${h.x} ${h.y}) scale(${p})` }); });
+  plates.forEach((pl, i) => { const a = C.armor + i * 0.15, p = ramp(t, a, a + 0.3, ease.outExpo), off = ramp(t, C.wrong, C.wrong + 0.8, ease.in);
+    set(pl.g, { transform: `translate(${pl.x + off * pl.dx} ${pl.y - (1 - p) * 150 + off * pl.dy}) rotate(${off * pl.rot})`, opacity: p * (1 - off), visibility: p <= 0 || off >= 1 ? "hidden" : "visible" }); });
+  const rv = ramp(t, C.no - 0.1, C.no + 0.4) * (1 - ramp(t, C.hit - 0.5, C.hit));
+  rings.forEach((r) => set(r, { opacity: rv * (0.6 + 0.4 * Math.sin(t * 6)) }));
+  ghost.forEach((g) => set(g.g, { opacity: ramp(t, C.never + g.k * 0.03, C.never + 0.4 + g.k * 0.03) * (1 - ramp(t, C.bias - 0.3, C.bias)) * (0.6 + 0.3 * Math.sin(t * 4 + g.k)) }));
+  engPlates.forEach((g, i) => { const p = ramp(t, C.survive + 0.6 + i * 0.1, C.survive + 0.9 + i * 0.1, ease.outExpo);
+    set(g, { transform: `translate(0 ${-(1 - p) * 240})`, opacity: p * (1 - ramp(t, C.these - 0.9, C.these - 0.3)) }); });
+});
+
+/* ---------- words on screen (all ≥ 64px, inside y 150–1330) ---------- */
+const head = G($("fixed"));
+T(head, 540, 280, "THESE HOLES", { size: 118, w: 800 });
+T(head, 540, 410, "ARE LYING", { size: 118, w: 800, fill: CORAL, attrs: { filter: "url(#glow)" } });
+T(head, 540, 500, "TO YOU", { size: 76, w: 800 });
+const lbl = (y, text, o = {}) => T(G($("fixed")), 540, y, text, Object.assign({ size: 64, w: 800 }, o)).parentNode;
+const L = {
+  back: lbl(1290, "planes that came back ✓", { serif: true, italic: true, w: 400, fill: MINT, size: 60 }),
+  here: lbl(330, "ARMOR HERE?", { size: 104, fill: "#9DB2D6" }),
+  wald: lbl(300, "ABRAHAM WALD", { serif: true, size: 92, w: 400 }),
+  wrong: lbl(470, "WRONG.", { size: 170, fill: CORAL, attrs: { filter: "url(#glow)" } }),
+  noh: lbl(330, "where there are", { serif: true, italic: true, size: 72, w: 400 }),
+  noh2: lbl(460, "NO HOLES", { size: 140, fill: MINT, attrs: { filter: "url(#glow)" } }),
+  never: lbl(560, "hit in the engines: never came back", { serif: true, italic: true, size: 50, w: 400, fill: CORAL }),
+  gethit: lbl(300, "not where planes get hit", { serif: true, size: 64, w: 400, fill: GREY }),
+  surv: lbl(440, "where they SURVIVE", { size: 92, fill: MINT }),
+  bias: lbl(330, "SURVIVORSHIP", { size: 132, attrs: { filter: "url(#glow)" } }),
+  bias2: lbl(470, "BIAS", { size: 132, fill: CORAL }),
+  succ: lbl(620, "every success story has its missing holes", { serif: true, italic: true, size: 46, w: 400, fill: GREY }),
+};
+const strike = mk("line", { x1: 180, x2: 900, y1: 280, y2: 280, stroke: CORAL, "stroke-width": 8, "stroke-linecap": "round", pathLength: 100 }, L.gethit);
+// ghost planes falling at the top (beat "never")
+const ghosts = []; for (let i = 0; i < 6; i++) ghosts.push(mk("use", { href: "#bomberSym", width: 120, height: 82, style: `color:${CORAL}`, opacity: 0 }, $("fixed")));
+E.on((t) => {
+  const hv = (1 - ramp(t, C.came - 0.1, C.came + 0.3)) + ramp(t, C.these - 0.5, C.these + 0.1);
+  op(head, clamp(hv));
+  const P = (el, a, b, s0 = 0.7) => { const p = ramp(t, a, a + 0.4, ease.outBack), o = ramp(t, a, a + 0.2) * (1 - ramp(t, b - 0.3, b));
+    set(el, { transform: `translate(540 0) scale(${lerp(s0, 1, p)}) translate(-540 0)`, opacity: o, visibility: o <= 0.001 ? "hidden" : "visible" }); };
+  P(L.back, C.came - 0.1, C.armor + 1.5);
+  P(L.here, C.armor - 0.1, C.wald - 0.2);
+  P(L.wald, C.wald - 0.15, C.no - 0.2, 0.9);
+  const [sx, sy] = E.shake(t, C.wrong, 14, 0.5, 3);
+  P(L.wrong, C.wrong - 0.05, C.no - 0.2, 1.4); set(L.wrong.firstChild, { x: 540 + sx, y: 470 + sy });
+  P(L.noh, C.no - 0.3, C.never - 0.1); P(L.noh2, C.no - 0.05, C.never - 0.1, 1.3);
+  P(L.never, C.never - 0.1, C.hit - 0.3);
+  ghosts.forEach((g, i) => { const a = C.never + i * 0.15, f = ramp(t, a, a + 1.5, ease.in), o = ramp(t, a - 0.3, a) * (1 - f) * 0.85;
+    set(g, { transform: `translate(${120 + i * 150} ${170 + f * 520}) rotate(${f * 60 * (i % 2 ? 1 : -1)} 60 41)`, opacity: o, visibility: o <= 0 ? "hidden" : "visible" }); });
+  P(L.gethit, C.hit - 0.1, C.bias - 0.2, 0.9); E.draw(strike, ramp(t, C.survive - 1.2, C.survive - 0.8, ease.inOut));
+  P(L.surv, C.survive - 0.1, C.bias - 0.2, 1.2);
+  P(L.bias, C.bias - 0.1, C.these - 0.5, 1.3); P(L.bias2, C.bias + 0.25, C.these - 0.5, 1.3);
+  P(L.succ, C.success - 0.1, C.these - 0.5, 0.9);
+});
+
+/* ---------- sound ---------- */
+for (let i = 0; i < 6; i++) sfx(0.05 + i * 0.55, "flick", 0.25);
+sfx(C.came, "chime", 0.45); sfx(C.armor - 0.1, "whoosh", 0.4);
+sfx(C.wald - 0.1, "pop", 0.5); sfx(C.wrong - 0.7, "riser", 0.7); sfx(C.wrong, "boom", 1.0);
+sfx(C.no, "ping", 0.6); sfx(C.never, "whoosh", 0.5); for (let i = 0; i < 6; i++) sfx(C.never + i * 0.15 + 1.0, "fall", 0.2);
+sfx(C.hit, "pop", 0.4); sfx(C.survive, "chime", 0.5); Bomber.ENG.forEach((e, i) => sfx(C.survive + 0.8 + i * 0.1, "stamp", 0.45));
+sfx(C.bias - 0.8, "riser", 0.7); sfx(C.bias, "boom", 0.85); sfx(C.success, "whoosh", 0.4); sfx(C.these - 0.3, "rise", 0.5);
+
+/* ---------- captions + camera ---------- */
+K.captions({ x: 540, y: 1420, size: 72, maxW: 980,
+  key: /^(bullet|holes|lying|armor|wald|wrong|no|engines|never|hit|survive|survivorship|bias|success)/i, hot: /^(lying|wrong|never)/i });
+K.camera({
+  breathe: 0.8, fadeFixed: false,
+  pushes: [[C.no - 0.2, C.hit - 0.6, 540, 820, 1.1]],     // the clean engines
+  shakes: [[C.wrong, 16], [C.bias, 10]],
+  flashes: [[C.wrong, 0.35], [C.bias, 0.15]],
+});
+document.fonts.ready.then(() => { SFX.sort((a, b) => a.t - b.t); E.start(); });
+</script>
+</body>
+</html>

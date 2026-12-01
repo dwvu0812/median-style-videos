@@ -1,0 +1,54 @@
+# Video 07 — "The Planes That Never Came Back" (survivorship bias) — long-form 16:9, English
+# Voice: Kokoro bm_fable+bm_lewis blend, speed 0.82 (deep British male, as video 06)
+# One beat per line. [cue]word = animation/SFX event on that spoken word.
+# Facts: Wald / SRG (Columbia, WWII); hole densities as retold in Ellenberg, "How Not to Be Wrong" (2014);
+# cats: Whitney & Mehlhaff, JAVMA 1987 (132 cats, 90% of treated cats survived). The simulation is illustrative.
+# ---------------- HOOK
+In the Second World War, [never]hundreds of bombers never came back. And the ones that [did]did were [lying]lying to everyone. {pause=0.5}
+The military studied every plane that returned. They found [holes]bullet holes. In the [wings]wings. In the [body]body. In the [tail]tail. {pause=0.4}
+So the plan was obvious. Put [armor]armor where the holes are. {pause=0.5}
+Then a mathematician looked at the same planes and said, [backwards]that is exactly backwards. {pause=0.6}
+By the end of this video, you will know [why]why he was right. Why the same mistake fools [doctors]doctors, [investors]investors, and [you]you. And how to see the [missing]missing data hiding behind almost every success story. {pause=1.0}
+# ---------------- PART 1 — THE ARMOR PROBLEM
+[heavy]Armor is heavy. Put too [toomuch]much on a bomber, and it gets [slow]slow. It burns more [fuel]fuel. It cannot fly as [far]far. {pause=0.4}
+Put too [toolittle]little, and it gets [shotdown]shot down. So you cannot armor the whole plane. You have to [choose]choose. {pause=0.5}
+So the officers did the sensible thing. They [counted]counted. Every plane that came home, every [hole]hole, on every part. {pause=0.5}
+And they turned it into a [table]table. Bullet holes per square foot. The [fuselage]fuselage, one point seven three. The [fuelsys]fuel system, one point five five. The rest of the plane, [rest]one point eight. {pause=0.4}
+And the [engines]engines? Only [eng111]one point one one. {pause=0.6}
+The holes were [clustered]clustered on the body and the wings. The engines looked [safe]safe. So, armor the [fus2]fuselage. Right? {pause=1.0}
+# ---------------- PART 2 — THE MAN IN THE ROOM
+The numbers went to a small group in [newyork]New York. The [srg]Statistical Research Group. A team of mathematicians working [secret]in secret on the war. {pause=0.5}
+One of them was [wald]Abraham Wald. Born in [y1902]nineteen oh two, in a town that was then part of [hungary]Hungary. He was [jewish]Jewish, and in [y1938]nineteen thirty-eight, when the Nazis took [austria]Austria, he [fled]fled to America. {pause=0.6}
+Wald looked at the table, and asked a question nobody else had asked. Not where [arethe]are the holes. But where are the [missingq]missing holes? {pause=1.0}
+# ---------------- PART 3 — THE MISSING HOLES
+Think about it. A German gunner in the sky is not [aiming]aiming at the fuel system. Bullets land more or less [random]at random, all over the plane. {pause=0.5}
+So if you could see [every]every plane that flew, the holes would be [even]spread out evenly. Engines included. {pause=0.5}
+Let us test it. Send out [two00]two hundred bombers. Bullets land [anywhere]anywhere. Wings, body, tail, [eng]engines. {pause=0.5}
+A hole in the wing? The plane [limps]limps home. A hole in the body? Still [home]home. A hole in the [engine]engine? Many of those planes go [down]down. {pause=0.6}
+Now count only the planes that [return]returned. Stack their holes on [one]one plane. {pause=0.5}
+And there it is. Holes [everywhere]everywhere, except the engines. Not because the engines were [nothit]not hit. Because the planes that were hit in the engines [nevercame]never came home to be counted. {pause=0.8}
+The holes on the returning planes do not show where a bomber gets [shot]shot. They show where a bomber can get shot, and [survive]survive. {pause=0.6}
+So the armor goes where the holes [arent]aren't. On the [onengines]engines. {pause=1.0}
+# ---------------- PART 4 — READING THE GAP
+And Wald went further. He showed that the [gap]gap itself is data. {pause=0.4}
+If the holes should be spread out [evenly]evenly, then every part should show about the [same]same number. The engines come up [short]short. {pause=0.5}
+That [shortfall]shortfall is not noise. It is the shape of the planes that [died]died. The bigger the gap, the more [deadly]deadly a hit there is. {pause=0.6}
+He wrote it up in a set of [memos]memos, a method for estimating how vulnerable a plane is, using [onlysurv]only the damage on the survivors. You can learn about the dead from the [living]living, if you know what is [missinggap]missing. {pause=1.0}
+# ---------------- PART 5 — IT IS EVERYWHERE
+This mistake has a name. [name]Survivorship bias. And once you see it, you cannot [unsee]unsee it. {pause=0.6}
+In [y1987]nineteen eighty-seven, two vets in New York studied [cats132]one hundred and thirty-two cats that fell from tall buildings. [ninety]Ninety percent of the ones they treated survived. {pause=0.5}
+And something strange. The cats that fell from [higher]higher floors often seemed [lesshurt]less hurt than the cats that fell from lower ones. {pause=0.5}
+Maybe cats have time to [relax]relax and spread out as they fall. But look at [whogets]who gets counted. A cat that dies in the fall is often [nevertaken]never taken to the vet. The study only sees the [survivors]survivors. {pause=0.6}
+Old [buildings]buildings? We say they built things [better]better back then. But the ugly, weak ones were [tornd]torn down long ago. We only see the ones that [lasted]lasted. {pause=0.5}
+The [dropout]college dropout who became a billionaire? For every one you hear about, there are [thousands]thousands who dropped out and are not giving [interviews]interviews. {pause=0.5}
+And [funds]investment funds. The ones that did badly get [closed]closed, and quietly vanish from the [list]list. So the average of the funds still standing looks [great]great. {pause=1.0}
+# ---------------- PART 6 — HOW TO SEE WHAT IS MISSING
+So here is the trick. When someone shows you [data]data, ask three questions. {pause=0.4}
+[q1]One. Where did these numbers come [from]from? {pause=0.3}
+[q2]Two. What did something have to do to get [in]in? {pause=0.3}
+[q3]Three. Who failed that test, and [vanished]vanished? {pause=0.6}
+The answer is usually not in the [visible]data you can see. It is in the [shape]shape of what is missing. {pause=1.0}
+# ---------------- RECAP
+The officers counted the holes on the planes that came [r1]back. Wald asked about the planes that [r2]didn't. {pause=0.6}
+The holes you can see are where a plane can [r3]survive. The holes you [cant]can't see are where it [r4]dies. {pause=0.7}
+Look for the [end]missing holes.

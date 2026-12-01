@@ -14,6 +14,8 @@ Workflow hoàn chỉnh để làm video giải thích theo phong cách kênh You
 | 04 | Why 23 People Is Enough — The Birthday Paradox (tiếng Anh) | 10:28 (bản cuối v1.1, 1.0x) | [YouTube](https://youtu.be/nV5hiMjqB9M) — xem [videos/04-birthday/](videos/04-birthday/) (kèm thumbnail + publish pack + 3 Shorts) |
 | 05 | One Digit Caught Him — Benford's Law (Short dọc, tiếng Anh) | 58 giây | chưa đăng — xem [videos/05-benford/](videos/05-benford/), **video đầu tiên làm bằng pipeline v4** |
 | 06 | One Digit Caught a $1.9 Million Thief — Benford's Law (bản dài, tiếng Anh) | 7:18 | chưa đăng — xem [videos/06-benford-long/](videos/06-benford-long/) (thumbnail + phụ đề + publish pack), pipeline v4, giọng nam trầm |
+| 07 | The Planes That Never Came Back — Survivorship Bias (bản dài, tiếng Anh) | 5:38 | chưa đăng — xem [videos/07-missing-holes-long/](videos/07-missing-holes-long/) (3 thumbnail cho Test & Compare, phụ đề, publish pack), dùng `template/kit.js` |
+| 08 | These Bullet Holes Are Lying to You (Short dọc, tiếng Anh) | 35 giây | chưa đăng — xem [videos/08-missing-holes-short/](videos/08-missing-holes-short/), cặp với 07 |
 
 ## Pipeline v4 (mới, khuyên dùng)
 

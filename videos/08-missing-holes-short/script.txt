@@ -1,0 +1,9 @@
+# Video 08 — "The Bullet Holes That Lied" — vertical Short, English (pairs with long-form 07)
+# Voice: Kokoro bm_fable+bm_lewis, speed 0.88 (a touch faster for the feed). Target 30–40 s.
+# The last line flows into the first, so the Short loops.
+These [holes]bullet holes are lying to you. They are on bombers that [came]came back from the war. {pause=0.3}
+So the military wanted to put [armor]armor right where the holes are. {pause=0.3}
+A mathematician named Abraham [wald]Wald said, [wrong]wrong. Put it where there are [no]no holes. {pause=0.4}
+Because the planes that were hit in the [engines]engines [never]never came back to be counted. {pause=0.4}
+The holes do not show where planes get [hit]hit. They show where a plane can get hit, and [survive]survive. {pause=0.4}
+It is called [bias]survivorship bias. So next time you look at a [success]success story, remember the planes that [these]never came back.

@@ -1,0 +1,190 @@
+{
+ "sfx": [
+  {
+   "t": 0.05,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 0.6,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 1.15,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 1.7,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 2.25,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 2.8,
+   "kind": "flick",
+   "gain": 0.25
+  },
+  {
+   "t": 3.875,
+   "kind": "chime",
+   "gain": 0.45
+  },
+  {
+   "t": 7.217,
+   "kind": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 7.517,
+   "kind": "stamp",
+   "gain": 0.45
+  },
+  {
+   "t": 7.667,
+   "kind": "stamp",
+   "gain": 0.45
+  },
+  {
+   "t": 7.817,
+   "kind": "stamp",
+   "gain": 0.45
+  },
+  {
+   "t": 7.967,
+   "kind": "stamp",
+   "gain": 0.45
+  },
+  {
+   "t": 8.117,
+   "kind": "stamp",
+   "gain": 0.45
+  },
+  {
+   "t": 11.434,
+   "kind": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 11.797,
+   "kind": "riser",
+   "gain": 0.7
+  },
+  {
+   "t": 12.497,
+   "kind": "boom",
+   "gain": 1
+  },
+  {
+   "t": 13.959,
+   "kind": "ping",
+   "gain": 0.6
+  },
+  {
+   "t": 18.269,
+   "kind": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 19.269,
+   "kind": "fall",
+   "gain": 0.2
+  },
+  {
+   "t": 19.419,
+   "kind": "fall",
+   "gain": 0.2
+  },
+  {
+   "t": 19.569,
+   "kind": "fall",
+   "gain": 0.2
+  },
+  {
+   "t": 19.719,
+   "kind": "fall",
+   "gain": 0.2
+  },
+  {
+   "t": 19.869,
+   "kind": "fall",
+   "gain": 0.2
+  },
+  {
+   "t": 20.019,
+   "kind": "fall",
+   "gain": 0.2
+  },
+  {
+   "t": 22.798,
+   "kind": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 25.548,
+   "kind": "chime",
+   "gain": 0.5
+  },
+  {
+   "t": 26.348,
+   "kind": "stamp",
+   "gain": 0.45
+  },
+  {
+   "t": 26.448,
+   "kind": "stamp",
+   "gain": 0.45
+  },
+  {
+   "t": 26.548,
+   "kind": "stamp",
+   "gain": 0.45
+  },
+  {
+   "t": 26.648,
+   "kind": "stamp",
+   "gain": 0.45
+  },
+  {
+   "t": 26.881,
+   "kind": "riser",
+   "gain": 0.7
+  },
+  {
+   "t": 27.681,
+   "kind": "boom",
+   "gain": 0.85
+  },
+  {
+   "t": 30.631,
+   "kind": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 32.881,
+   "kind": "rise",
+   "gain": 0.5
+  }
+ ],
+ "duration": 34.811,
+ "cues": {
+  "holes": 0.887,
+  "came": 3.875,
+  "armor": 7.317,
+  "wald": 11.534,
+  "wrong": 12.497,
+  "no": 13.959,
+  "engines": 17.344,
+  "never": 18.269,
+  "hit": 22.798,
+  "survive": 25.548,
+  "bias": 27.681,
+  "success": 30.631,
+  "these": 33.181
+ }
+}

@@ -1,0 +1,64 @@
+1
+00:00:00,625 --> 00:00:02,855
+These bullet holes are lying to you.
+
+2
+00:00:02,875 --> 00:00:04,568
+They are on bombers that came back from
+
+3
+00:00:04,588 --> 00:00:05,675
+the war.
+
+4
+00:00:05,817 --> 00:00:07,584
+So the military wanted to put armor
+
+5
+00:00:07,604 --> 00:00:09,717
+right where the holes are.
+
+6
+00:00:09,834 --> 00:00:12,477
+A mathematician named Abraham Wald said,
+
+7
+00:00:12,497 --> 00:00:15,359
+wrong. Put it where there are no holes.
+
+8
+00:00:15,619 --> 00:00:17,186
+Because the planes that were hit in
+
+9
+00:00:17,206 --> 00:00:20,594
+the engines never came back to be counted.
+
+10
+00:00:20,848 --> 00:00:22,778
+The holes do not show where planes get
+
+11
+00:00:22,798 --> 00:00:24,878
+hit. They show where a plane can get
+
+12
+00:00:24,898 --> 00:00:26,723
+hit, and survive.
+
+13
+00:00:26,956 --> 00:00:29,423
+It is called survivorship bias.
+
+14
+00:00:29,443 --> 00:00:31,786
+So next time you look at a success story,
+
+15
+00:00:31,806 --> 00:00:33,736
+remember the planes that never came
+
+16
+00:00:33,756 --> 00:00:34,731
+back.
+

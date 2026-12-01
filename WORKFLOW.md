@@ -589,7 +589,8 @@ Video mẫu: `videos/05-benford/` (Short dọc 58s, xem BUILD-NOTE.md).
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python kokoro soundfile playwright numpy scipy pillow
 # 1. script.txt: mỗi dòng = 1 beat; đánh dấu [cue]từ để gắn hình/âm vào ĐÚNG chữ được nói
 .venv/bin/python scripts/voice_kokoro.py videos/NN/script.txt videos/NN/build/      # vo.wav + timing.json/js (thời gian từng chữ)
-# 2. animation.html dùng template/engine.js: mọi thứ = E.on(t => ...), cue = E.C.ten
+# 2. animation.html dùng template/engine.js + template/kit.js: mọi thứ = E.on(t => ...), cue = E.C.ten
+#    kit.js = phần dùng chung (chữ, chương, eyebrow, pop, SFX, phụ đề từng chữ, camera) — ĐỪNG chép lại vào video
 #    xem thử: mở file trong trình duyệt (space phát, ←/→ tua, ?t=12 nhảy tới)
 .venv/bin/python scripts/render_frames.py videos/NN/animation.html out/ --stills 0,5,12   # ảnh kiểm tra
 #    cửa 1 — TRƯỚC khi xuất: frame 1 (Shorts) / thumbnail (video dài) phải qua bài test người lạ 2 giây
@@ -604,6 +605,14 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python kokoro s
 .venv/bin/python scripts/render_frames.py videos/NN/animation.html videos/NN/final.mp4 --audio videos/NN/build/mix.wav
 .venv/bin/python scripts/measure_framediff.py videos/NN/final.mp4
 ```
+
+**Thư viện dùng chung `template/kit.js` (thêm 2026-12-01, video 07–08):** trước đây mỗi video
+chép lại cùng một bộ hàm (T, G, section, eyebrow, mixHex, phụ đề, camera). Giờ:
+`const K = Kit({ W, H, parts: {hook: 0, p1: 5, ...} })` rồi dùng `K.T`, `K.section`, `K.eyebrow`,
+`K.pop`, `K.sfx`, `K.captions({...})` (Shorts), `K.camera({pushes, shakes, flashes, fadeFixed})`.
+Màu thương hiệu ở `COL`. Vật dùng chung theo chủ đề (ví dụ máy bay `videos/07-missing-holes-long/bomber.js`)
+để trong thư mục video, video khác trỏ tới. Video 05/06 vẫn dùng bản chép cũ — chưa chuyển vì phải
+xuất lại và so từng khung.
 
 **Vì sao đổi:** cách cũ ghi màn hình realtime → phải đo độ lệch click, đồng hồ trôi,
 video 12 phút ghi mất 12 phút, chỉ dùng được CSS/SMIL nên hình hay đứng yên. Cách mới:

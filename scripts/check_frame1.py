@@ -7,7 +7,8 @@
 What a feed viewer sees in ~1 s is the BIGGEST text plus where the picture is.
 This script renders frame 1 (renderAt(0)) or the thumbnail page and checks:
 
-  1. BIGGEST TEXT IS A SENTENCE, not a label.  The largest visible text line must
+  1. BIGGEST TEXT IS A SENTENCE, not a label.  The largest visible text block (stacked
+     lines of similar size are joined: "THE HOLES / LIED" is one sentence) must
      contain >= 2 words with letters (e.g. "HE STOLE $1.9M", "THE MOON IS LEAVING US").
      A bare number / symbol ("$122,851", "400×", "50.7%") as the biggest thing = FAIL:
      a stranger cannot tell what it means in 2 s.
@@ -40,10 +41,19 @@ JS = r"""
     if (hidden || o < 0.5) continue;
     const r = el.getBoundingClientRect();
     if (r.width < 2 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > innerWidth) continue;
-    out.push({ txt, h: r.height, y: r.top, o: +o.toFixed(2) });
+    out.push({ txt, h: r.height, y: r.top, cx: r.left + r.width / 2, o: +o.toFixed(2) });
   }
-  out.sort((a, b) => b.h - a.h);
-  return out;
+  // join stacked lines into one block: a headline split over 2–3 lines is ONE sentence
+  out.sort((a, b) => a.y - b.y);
+  const blocks = [];
+  for (const l of out) {
+    const b = blocks.find((q) => l.y >= q.top && l.y - q.bottom < 0.6 * Math.min(l.h, q.lineH) &&
+                                 Math.min(l.h, q.lineH) / Math.max(l.h, q.lineH) > 0.45 && Math.abs(l.cx - q.cx) < 0.6 * innerWidth);
+    if (b) { b.txt += " " + l.txt; b.h = Math.max(b.h, l.h); b.bottom = l.y + l.h; b.lineH = l.h; }
+    else blocks.push({ txt: l.txt, h: l.h, y: l.y, top: l.y, bottom: l.y + l.h, lineH: l.h, cx: l.cx, o: l.o });
+  }
+  blocks.sort((a, b) => b.h - a.h);
+  return blocks;
 }
 """
 
@@ -102,7 +112,7 @@ async def main():
         if not sent or sent[0]["h"] / H < need:
             fails.append(f"no sentence is big enough (biggest {100 * (sent[0]['h'] / H if sent else 0):.1f}% "
                          f"of height, need ≥{100 * need:.1f}%) — readable on a phone, muted")
-        stake = re.compile(r"(\$|£|€|¥|\d|%|\b(he|she|you|your|they|we|i|man|woman|people|thief|killer|dead|lie|lying)\b)", re.I)
+        stake = re.compile(r"(\$|£|€|¥|\d|%|\b(he|she|you|your|they|we|i|man|woman|people|thief|killer|dead|lie|lied|lies|lying)\b)", re.I)
         if not any(stake.search(l["txt"]) for l in lines[:6]):
             warns.append("no concrete stake visible (number, money, time or a person) — abstraction loses the feed")
     if empty_frac > 1 / 3:
