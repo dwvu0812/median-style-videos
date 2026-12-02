@@ -656,3 +656,31 @@ rồi mới viết kịch bản (cửa 2). Câu frame 1 là câu người lạ h
   (dùng thời gian từng chữ, không cần đốt phụ đề vào video dài).
 - **Tìm đoạn chậm:** sau khi đo, liệt kê các giây có frame-diff <0.5; đoạn ≥3 giây nào
   cũng phải có thứ đang chuyển động (cuốn sách cuộn, đống séc trôi, dấu FLAGGED thở).
+
+## Packaging lint — title + thumbnail as one pairing (youtube-agent-skill, adopted 2026-12-02)
+
+Source: github.com/jakeschincariol/youtube-agent-skill (8,445★, MIT, no API key).
+Tools vendored in `tools/youtube-packaging/` (same layout as upstream `skills/`: yt-script/hookscore.py + hooks.json, yt-package/title.py, yt-retention/retention.py, yt-viral/swipe.py, yt-edit/deadair.py, yt-chapters/chapters.py).
+Run the lint BEFORE every publish. Never gate a publish on hookscore.py.
+
+- Title + thumbnail are ONE unit. Thumbnail must NOT repeat the title's words. Max 3 words on thumbnail.
+- Title: ≤60 chars desktop, ≤40 chars mobile feed — the MOBILE cut must keep the subject/topic visible.
+- Title must carry a number, a name, or a date. Max 2 all-caps words.
+- Generate 10 titles, run through title.py, keep the top 2–3 with scores.
+- Measured 2026-12-02: Telescopes 100, Moon 100, GPS 98, Birthday 94, Benford 94, Survivorship 76 →
+  retitled "Survivorship Bias in WW2: The Planes That Never Came Back" (100/100). Benford thumbnail
+  "ONE DIGIT CAUGHT HIM" repeats 3 title words — reword on next thumbnail test.
+- SEO 3-query test: write the 3 search queries the video should win; title + first 2 description lines
+  must contain the query words, else the title is the problem.
+- Retention: 3 problems — HOOK LEAK (<25% lost in first 30 s is healthy, fix the first 15 s of script),
+  CLIFFS (with transcript, name what was being said), SLIDE (pacing, fix by cutting). Name the single
+  biggest leak + one change. retention.py reads a Studio Audience-retention CSV export.
+- Shorts must survive standalone (complete opening thought, a turn, ends on a line) with a NEW first
+  line + on-screen text for the first 2 s in different words from the spoken line.
+- Hook: first 15 s confirm the click, open an unclosable question, prove the payoff exists.
+  hookscore.py is a weak signal only (talking-head-calibrated; our paradox-claim format scores 32–45
+  WEAK while real data says otherwise) — never a publish gate. Usable signal: add "you" + a question.
+- Comments: triage questions / corrections / praise / bait; pin the question most people share;
+  replies <30 words.
+- Audit ends in ONE fix, not twenty.
+- Viral research: rank by multiple over each channel's OWN median (≥4 videos/channel), never raw views.
