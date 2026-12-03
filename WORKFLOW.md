@@ -6,6 +6,13 @@ Bug 5h Chiều), 03 GPS (video dài tiếng Anh, cho kênh YouTube quốc tế �
 
 ---
 
+## Quyết định kênh (2026-12-03) — GIỮ kênh "The Maths Inside", KHÔNG làm kênh mới
+
+- Ngày 2026-12-03 chủ nhân hỏi có nên bỏ kênh / làm hẳn kênh mới không. Quyết định: **GIỮ kênh hiện tại**. Lý do bằng số: lô Fourier ngày 3/12 chứng minh kênh VẪN được phân phối — Short vỗ tay 228 view/2,5h, video dài 626 impressions/3,7h, nhiều nhất từ trước tới giờ (video Survivorship 40 tiếng mới được 7 impressions). Kênh mới reset phân phối về 0 mà không sửa được gì.
+- **Bệnh đã đổi:** sáng 3/12 là phân phối (video không được đưa ra); tối 3/12 là **GIỮ CHÂN + CTR** — Short giữ chỉ 12–38% (camera 12,5%), video dài CTR 0,5%, AVD 0:49/6:09. Cái này đi theo video, không đi theo kênh. Sửa mở đầu + giữ người ở video tiếp theo, không phải đổi kênh hay đăng thêm kiểu cũ.
+- **Luật đánh giá:** chỉ kết luận sau 10–20 video dài. Hiện tại 7 video dài (GPS, Birthday, Telescopes, Benford, Moon, Survivorship, Fourier). Chưa đủ mẫu — không bỏ kênh trước mốc đó.
+- Kênh mới chỉ hợp lý nếu đo được khán giả hiện tại sai hẳn (vd: toàn view Việt Nam cho nội dung tiếng Anh) — chưa đo địa lý lô Fourier, nên chưa phải lý do.
+
 ## 0. Yêu cầu
 
 - `ffmpeg`, `python3`, `node` (chỉ để kiểm tra cú pháp JS)
