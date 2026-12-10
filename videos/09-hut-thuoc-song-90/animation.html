@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ông tôi hút thuốc vẫn sống 90 tuổi — video dài</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { width:100vw; height:auto; max-height:100vh; aspect-ratio:16/9; display:block; background:#000; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1920" height="1080" fill="#fff" opacity="0"/>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit.js"></script>
+<script src="../07-missing-holes-long/bomber.js"></script>
+<script>
+const { $, mk, set, op, ramp, win, bump, lerp, clamp, ease, C, B } = E;
+const W = 1920, H = 1080;
+const { MINT, CORAL, INK, GREY, DIM, SLATE, GOLD } = COL;
+const PARTS_AT = { hook: 0, p1: 4, p2: 7, p3: 15, p4: 22, p5: 26, p6: 30, rc: 34 };
+const K = Kit({ W, H, parts: PARTS_AT });
+const { T, G, sfx, section, eyebrow, pop, fit, END } = K;
+const FITS = [];                                   // texts to shrink once fonts are loaded
+const TT = (parent, x, y, text, o = {}, maxW = 0) => { const el = T(parent, x, y, text, o); if (maxW) FITS.push([el, maxW]); return el; };
+Bomber.symbol($("defs"), mk);
+T($("fixed"), 1800, 1040, "lemora", { size: 22, w: 700, fill: DIM, anchor: "end", ls: 4 });
+const SRC = (parent, text) => T(parent, 960, 1035, text, { size: 22, w: 500, fill: GREY });
+
+/* ---------- shared drawings ---------- */
+function hole(parent, x, y, r = 8, col = CORAL) {
+  const g = mk("g", { transform: `translate(${x} ${y})` }, parent);
+  mk("circle", { r, fill: "#050505", stroke: col, "stroke-width": r * 0.38 }, g); return g;
+}
+const posePlane = (pl, x, y, s, r = 0, o = 1) => set(pl.g, { transform: `translate(${x} ${y}) rotate(${r}) scale(${s})`, opacity: o, visibility: o <= 0.001 ? "hidden" : "visible" });
+const T2S = (x, y, s, hx, hy) => ({ x: x + hx * s, y: y + hy * s });
+/** line-art grandpa, centre of body at (0,0); head at y≈-230 */
+function grandpa(parent) {
+  const g = mk("g", {}, parent);
+  mk("circle", { cx: 0, cy: -230, r: 78, fill: "none", stroke: INK, "stroke-width": 7 }, g);
+  mk("path", { d: "M-40 -228 h22 M18 -228 h22", stroke: INK, "stroke-width": 6, "stroke-linecap": "round" }, g);
+  mk("path", { d: "M-26 -180 q26 14 52 0", fill: "none", stroke: INK, "stroke-width": 6, "stroke-linecap": "round" }, g);
+  mk("path", { d: "M-170 200 v-150 q0 -110 110 -110 h120 q110 0 110 110 v150", fill: "none", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round" }, g);
+  mk("path", { d: "M172 120 L262 40 L212 -72", fill: "none", stroke: INK, "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  mk("line", { x1: 205, y1: -78, x2: 290, y2: -112, stroke: INK, "stroke-width": 12, "stroke-linecap": "round" }, g);
+  const ember = mk("circle", { cx: 292, cy: -113, r: 9, fill: CORAL, filter: "url(#glow)" }, g);
+  const smoke = [0, 1, 2].map(() => mk("path", { d: "M0 0 q-22 -40 0 -80 q22 -40 0 -80", fill: "none", stroke: GREY, "stroke-width": 5, "stroke-linecap": "round" }, g));
+  return { g, tick(t) { set(ember, { r: 8 + 3 * Math.sin(t * 5) });
+    smoke.forEach((p, i) => { const ph = (t * 0.45 + i / 3) % 1; set(p, { transform: `translate(${296 + Math.sin(t + i) * 6} ${-125 - ph * 90}) scale(${0.6 + ph * 0.6})`, opacity: Math.sin(Math.PI * ph) * 0.6 }); }); } };
+}
+/** small person glyph (for rows of people) */
+function person(parent, x, y, s, col, smoker) {
+  const g = mk("g", { transform: `translate(${x} ${y}) scale(${s})` }, parent);
+  mk("circle", { cx: 0, cy: -40, r: 18, fill: "none", stroke: col, "stroke-width": 5 }, g);
+  mk("path", { d: "M-34 40 v-30 q0 -26 26 -26 h16 q26 0 26 26 v30", fill: "none", stroke: col, "stroke-width": 5 }, g);
+  if (smoker) { mk("line", { x1: 18, y1: -34, x2: 46, y2: -44, stroke: INK, "stroke-width": 5, "stroke-linecap": "round" }, g); mk("circle", { cx: 48, cy: -45, r: 5, fill: CORAL }, g); }
+  return g;
+}
+
+/* ---------- the plane simulation (same seed as video 07) ---------- */
+const LOSS = { engine: 0.8, fuel: 0.1, fuselage: 0.05, wing: 0.02, tail: 0.03 };
+const SIM = []; { const r = E.rng(7);
+  for (let i = 0; i < 200; i++) { const k = 2 + Math.floor(r() * 5), hits = []; for (let j = 0; j < k; j++) hits.push(Bomber.hit(r));
+    let lost = false; hits.forEach((h) => { if (r() < LOSS[h.part]) lost = true; }); SIM.push({ hits, lost }); } }
+const SURV = SIM.filter((p) => !p.lost), LOST = SIM.filter((p) => p.lost);
+const SURV_HOLES = SURV.flatMap((p) => p.hits), LOST_ENG = LOST.flatMap((p) => p.hits.filter((h) => h.part === "engine"));
+let lk = 0; SIM.forEach((p) => (p.k = p.lost ? lk++ : 0));
+
+/* ---------- the two crowds (Doll & Peto, BMJ 2004 — estimate) ---------- */
+// smokers: 43 die 35–70, 53 die 70–90, 4 past 90 (57 alive at 70, 4 at 90)
+// non-smokers: 15 die 35–70, 57 die 70–90, 28 past 90 (85 at 70, 28 at 90)
+function deaths(a, b, c) { const r = E.rng(a * 7 + b), out = [];
+  for (let i = 0; i < a; i++) out.push(35 + r() * 35); for (let i = 0; i < b; i++) out.push(70 + r() * 20); for (let i = 0; i < c; i++) out.push(99);
+  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out; }
+const SMOKE_D = deaths(43, 53, 4), NON_D = deaths(15, 57, 28);
+const ageAt = (t) => t < C.age70 ? 35 : t < C.age90 ? lerp(35, 70, ramp(t, C.age70, C.age70 + 2.4, ease.inOut)) : lerp(70, 90, ramp(t, C.age90, C.age90 + 2.4, ease.inOut));
+
+/* ---------- background ---------- */
+const bgD = []; { const r = E.rng(3); for (let i = 0; i < 70; i++) { const g = G($("bg")); mk("circle", { r: 2.2, fill: "#fff" }, g); bgD.push({ g, x: r() * W, y: r() * H, z: 0.3 + r() * 0.9, ph: r() * 6 }); } }
+E.on((t) => bgD.forEach((d) => { const y = ((d.y - t * 8 * d.z) % H + H) % H; set(d.g, { transform: `translate(${d.x + Math.sin(t * 0.2 + d.ph) * 12} ${y})`, opacity: 0.05 * d.z + 0.02 }); }));
+
+/* =================================== MỞ ĐẦU =================================== */
+const h0 = {};
+const hook = section("hook", (t) => {
+  const toPlane = ramp(t, C.planes - 0.2, C.planes + 1.2, ease.inOut);
+  set(h0.gp.g, { transform: `translate(${lerp(640, 960, toPlane)} ${lerp(600, 560, toPlane)}) scale(${lerp(lerp(0.7, 1, ramp(t, 0, 0.5, ease.outBack)), 0.05, toPlane)})`, opacity: 1 - ramp(t, C.planes + 0.4, C.planes + 1.0) });
+  h0.gp.tick(t);
+  pop(h0.ninety, t, C.ninety, C.planes + 0.5, 380, 420, 0.4);
+  h0.chips.forEach((c, i) => pop(c, t, C.tet + i * 0.35 - 0.5, C.question + 2.0, 1400, 380 + i * 90, 0.8));
+  pop(h0.q, t, C.question, C.true - 0.1, 1400, 720, 0.85);
+  pop(h0.truth, t, C.true, C.planes - 0.2, 1400, 480, 1.3);
+  pop(h0.lie, t, C.lying, C.planes - 0.2, 1400 + E.shake(t, C.lying, 10, 0.5, 2)[0], 640, 1.3);
+  posePlane(h0.plane, 960, 540 + Math.sin(t * 0.8) * 5, lerp(0.02, 0.7, ramp(t, C.planes + 0.2, C.planes + 1.4, ease.outBack)), 0, ramp(t, C.planes + 0.2, C.planes + 0.6));
+  pop(h0.year, t, C.planes + 0.8, 1e9, 960, 960, 0.7);
+});
+{
+  h0.gp = grandpa(hook);
+  h0.ninety = G(hook); T(h0.ninety, 0, 0, "90", { size: 190, w: 800, fill: CORAL, attrs: { filter: "url(#glow)" } }); T(h0.ninety, 0, 70, "TUỔI", { size: 44, w: 800, fill: CORAL, ls: 6 });
+  h0.chips = ["ĐÁM CƯỚI", "BÀN NHẬU", "NGÀY TẾT"].map((s) => { const g = G(hook);
+    mk("rect", { x: -190, y: -42, width: 380, height: 74, rx: 37, fill: "#0E0E0E", stroke: DIM, "stroke-width": 3 }, g); T(g, 0, 10, s, { size: 34, w: 800, fill: GREY, ls: 4 }); return g; });
+  h0.q = G(hook); TT(h0.q, 0, 0, "Thuốc lá có hại", { serif: true, italic: true, size: 84, fill: GOLD }); TT(h0.q, 0, 100, "thật không?", { serif: true, italic: true, size: 84, fill: GOLD });
+  h0.truth = TT(hook, 0, 0, "CHUYỆN THẬT", { size: 76, w: 800, fill: MINT }, 820);
+  h0.lie = TT(hook, 0, 0, "NHƯNG ĐÁNH LỪA BẠN", { size: 100, w: 800, fill: CORAL, attrs: { filter: "url(#glow)" } }, 820);
+  h0.plane = Bomber.draw(hook, mk);
+  h0.year = T(hook, 0, 0, "1943", { serif: true, size: 70, fill: GREY });
+  sfx(0.05, "pop", 0.4); sfx(C.ninety, "ping", 0.5); [0, 1, 2].forEach((i) => sfx(C.tet + i * 0.35 - 0.5, "pop", 0.35));
+  sfx(C.question, "whoosh", 0.4); sfx(C.true, "stamp", 0.6); sfx(C.lying - 0.7, "riser", 0.7); sfx(C.lying, "boom", 0.85);
+  sfx(C.planes, "whoosh", 0.6); sfx(C.planes + 0.8, "chime", 0.4);
+}
+
+/* =================================== PHẦN 1 =================================== */
+eyebrow("p1", "PHẦN 1 — VÌ SAO CÂU CHUYỆN NGHE ĐÚNG");
+const q1 = {};
+const p1 = section("p1", (t) => {
+  const out = ramp(t, C.friends - 0.3, C.friends + 1.2, ease.inOut);
+  set(q1.gp.g, { transform: `translate(960 ${lerp(640, 600, out)}) scale(${lerp(0.95, 0.55, out)})` }); q1.gp.tick(t);
+  q1.dots.forEach((d, i) => op(d, ramp(t, C.see + 0.2 + i * 0.25, C.see + 0.4 + i * 0.25) * (0.4 + 0.6 * bump((t * 1.5 + i / 3) % 1, 0, 1)) * (1 - out)));
+  op(q1.bub, 1 - out);
+  pop(q1.living, t, C.living, C.friends - 0.2, 480, 520, 0.8);
+  const chart = ramp(t, C.living + 0.6, C.living + 1.2, ease.outExpo), push = ramp(t, C.beat - 0.1, C.beat + 0.6, ease.in);
+  set(q1.chart, { transform: `translate(${1480 + (1 - chart) * 300 + push * 700} 520)`, opacity: chart * (1 - push) });
+  q1.friends.forEach((f, i) => { const a = C.friends + 0.4 + i * 0.12; pop(f.g, t, a, 1e9, f.x, f.y, 0.3); set(f.c, { opacity: 0.5 + 0.3 * Math.sin(t * 3 + i) }); });
+  pop(q1.where, t, C.where, 1e9, 960, 960, 0.8);
+});
+{
+  q1.gp = grandpa(p1);
+  q1.bub = G(p1);
+  q1.dots = [0, 1, 2].map((i) => mk("circle", { cx: 1170 + i * 40, cy: 330, r: 12, fill: INK }, q1.bub));
+  mk("path", { d: "M1130 300 h160 q20 0 20 20 v20 q0 20 -20 20 h-130 l-30 24 v-24 q-20 0 -20 -20 v-20 q0 -20 20 -20z", fill: "none", stroke: GREY, "stroke-width": 3, opacity: 0.6 }, q1.bub);
+  q1.living = G(p1); TT(q1.living, 0, 0, "bằng chứng sống", { serif: true, italic: true, size: 70, fill: MINT }); TT(q1.living, 0, 70, "ngay trước mắt", { serif: true, italic: true, size: 48, fill: GREY });
+  q1.chart = G(p1); mk("rect", { x: -150, y: -130, width: 300, height: 260, rx: 16, fill: "#0E0E0E", stroke: DIM, "stroke-width": 3 }, q1.chart);
+  [60, 110, 80, 140].forEach((h, i) => mk("rect", { x: -110 + i * 60, y: 90 - h, width: 40, height: h, fill: "#4A4A4A" }, q1.chart));
+  T(q1.chart, 0, 115, "số liệu", { serif: true, italic: true, size: 28, fill: GREY });
+  q1.friends = []; for (let i = 0; i < 10; i++) { const a = Math.PI * (0.05 + 0.9 * i / 9), x = 960 + Math.cos(a) * 640 * (i % 2 ? 1 : 0.88), y = 640 - Math.sin(a) * 380;
+    const g = G(p1); const c = mk("circle", { r: 34, fill: "none", stroke: GREY, "stroke-width": 4, "stroke-dasharray": "8 9" }, g); q1.friends.push({ g, c, x, y }); }
+  q1.where = TT(p1, 0, 0, "BẠN CỦA ÔNG, GIỜ Ở ĐÂU?", { size: 72, w: 800, fill: CORAL }, 1500);
+  sfx(C.see, "pop", 0.4); sfx(C.living, "chime", 0.4); sfx(C.beat, "swish", 0.5);
+  for (let i = 0; i < 10; i++) sfx(C.friends + 0.4 + i * 0.12, "tick", 0.25); sfx(C.where, "boom", 0.6);
+}
+
+/* =================================== PHẦN 2 — MÁY BAY =================================== */
+eyebrow("p2", "PHẦN 2 — NHỮNG CHIẾC MÁY BAY");
+const q2 = {};
+const BX = 960, BY = 560, BS = 0.82;
+const GRID = (i) => ({ x: 219 + (i % 20) * 78, y: 280 + Math.floor(i / 20) * 62 });
+const p2 = section("p2", (t) => {
+  const vBig = (1 - ramp(t, C.two00 - 0.6, C.two00 - 0.1)) + ramp(t, C.everywhere - 0.6, C.everywhere);
+  posePlane(q2.big, BX, BY + Math.sin(t * 0.7) * 4, BS, 0, clamp(vBig));
+  // returning planes: holes build up
+  q2.holes.forEach((h) => set(h.g, { transform: `translate(${h.x} ${h.y}) scale(${ramp(t, h.at, h.at + 0.25, ease.outBack)})`, opacity: 1 - ramp(t, C.two00 - 0.6, C.two00 - 0.1) }));
+  q2.labels.forEach((l) => { const v = win(t, C[l.cue] - 0.1, C.table - 0.2, 0.3, 0.3); op(l.g, v); E.draw(l.line, ramp(t, C[l.cue] - 0.1, C[l.cue] + 0.4)); });
+  // table
+  const tv = win(t, C.table - 0.2, C.armor - 0.2, 0.4, 0.4); op(q2.tab, tv);
+  q2.rows.forEach((r) => { const p = ramp(t, r.at, r.at + 0.5, ease.outExpo); set(r.bar, { width: r.w * p }); op(r.g, ramp(t, r.at - 0.1, r.at + 0.2)); });
+  q2.rings.forEach((r) => set(r, { opacity: win(t, C.clean - 0.1, C.armor + 0.3, 0.3, 0.3) * (0.6 + 0.4 * Math.sin(t * 5)), "stroke-width": 7 + 2 * Math.sin(t * 6) }));
+  // armor, Wald, backwards
+  q2.plates.forEach((pl, i) => { const a = C.armor + i * 0.15, p = ramp(t, a, a + 0.35, ease.outExpo), off = ramp(t, C.backwards, C.backwards + 0.9, ease.in);
+    set(pl.el, { transform: `translate(${pl.x + off * pl.dx} ${pl.y - (1 - p) * 120 + off * pl.dy}) rotate(${off * pl.rot})`, opacity: p * (1 - off), visibility: p <= 0 ? "hidden" : "visible" }); });
+  pop(q2.armorT, t, C.armor, C.wald - 0.2, 290, 560, 0.8);
+  pop(q2.wald, t, C.wald, C.missingq - 0.2, 290, 470, 0.8);
+  pop(q2.back, t, C.backwards, C.missingq - 0.2, 290, 620, 1.3);
+  pop(q2.miss, t, C.missingq, C.random - 0.2, 960, 980, 0.8);
+  // 200 bombers
+  const vg = win(t, C.two00 - 0.2, C.everywhere - 0.2, 0.3, 0.6); op(q2.gridG, vg);
+  if (vg > 0) q2.minis.forEach((m, i) => {
+    const a = C.two00 + (i % 20) * 0.02 + Math.floor(i / 20) * 0.06, p = ramp(t, a, a + 0.5, ease.outExpo);
+    const f = m.p.lost ? ramp(t, C.down + m.p.k * 0.012, C.down + 1.4 + m.p.k * 0.012, ease.in) : 0;
+    const { x, y } = GRID(i), dr = Math.sin(t * 1.3 + i) * 3;
+    set(m.u, { transform: `translate(${x - 30} ${y - 20 + (1 - p) * 220 + f * 500 + dr}) rotate(${f * 40 * (i % 2 ? 1 : -1)} 30 20)`, opacity: p * (1 - f), style: `color:${m.p.lost && t > C.down - 0.3 ? CORAL : "#5A5A5A"}` });
+    m.dots.forEach((d) => set(d.el, { cx: x + d.h.x * 0.059, cy: y + d.h.y * 0.059 + (1 - p) * 220 + f * 500 + dr, opacity: ramp(t, d.at, d.at + 0.2) * (1 - f), fill: d.h.part === "engine" ? CORAL : "#FFB3AA" }));
+  });
+  pop(q2.fly, t, C.two00, C.down + 0.4, 960, 200, 0.8);
+  pop(q2.wingOk, t, C.limps, C.down + 0.4, 560, 980, 0.8); pop(q2.engDown, t, C.engine, C.everywhere - 0.3, 1360, 980, 0.8);
+  pop(q2.tally, t, C.down + 0.8, C.everywhere - 0.3, 960, 200, 0.8);
+  // stacked holes, missing engines
+  op(q2.stack, ramp(t, C.everywhere - 0.4, C.everywhere + 0.3));
+  q2.rings2.forEach((r) => set(r, { opacity: win(t, C.everywhere, C.onengines, 0.4, 0.3) * (0.6 + 0.4 * Math.sin(t * 5)) }));
+  pop(q2.except, t, C.everywhere + 0.5, C.nevercame - 0.1, 960, 990, 0.8);
+  q2.ghost.forEach((g) => set(g.g, { opacity: ramp(t, C.nevercame + g.k * 0.03, C.nevercame + 0.4 + g.k * 0.03) * (0.55 + 0.25 * Math.sin(t * 3 + g.k)) }));
+  pop(q2.never, t, C.nevercame, C.survive - 0.2, 960, 990, 0.8);
+  pop(q2.surv, t, C.survive, C.onengines - 0.1, 960, 990, 0.8);
+  q2.engPlates.forEach((pl, i) => { const p = ramp(t, C.onengines + i * 0.12, C.onengines + 0.3 + i * 0.12, ease.outExpo); set(pl, { transform: `translate(0 ${-(1 - p) * 260})`, opacity: p }); });
+  pop(q2.armor2, t, C.onengines, 1e9, 960, 990, 0.8);
+});
+{
+  q2.big = Bomber.draw(p2, mk);
+  const r = E.rng(21), hs = SURV_HOLES.slice(0, 220), a0 = C.return, a1 = C.table - 0.3;
+  q2.holes = hs.map((h, i) => ({ g: hole(q2.big.holes, 0, 0, 9), x: h.x, y: h.y, at: a0 + (i / hs.length) * (a1 - a0) + r() * 0.2 }));
+  for (let i = 0; i < 14; i++) sfx(lerp(a0, a1, i / 13), "flick", 0.22);
+  const L = (cue, label, lx, ly, hx, hy) => { const g = G(p2), s = T2S(BX, BY, BS, hx, hy);
+    const line = mk("line", { x1: lx, y1: ly + 12, x2: s.x, y2: s.y, stroke: INK, "stroke-width": 2, pathLength: 100 }, g); mk("circle", { cx: s.x, cy: s.y, r: 7, fill: INK }, g);
+    T(g, lx, ly, label, { size: 36, w: 800, ls: 4, anchor: lx < s.x ? "end" : "start" }); sfx(C[cue], "pop", 0.5); return { g, line, cue }; };
+  q2.labels = [L("wings", "CÁNH", 1640, 330, 400, -30), L("body", "THÂN", 700, 220, 0, -120), L("tail", "ĐUÔI", 1420, 940, 130, 280)];
+  q2.tab = G(p2); mk("rect", { x: 1440, y: 250, width: 440, height: 380, rx: 18, fill: "#0A0A0A", stroke: DIM, "stroke-width": 3 }, q2.tab);
+  T(q2.tab, 1660, 300, "lỗ đạn / mét vuông", { serif: true, italic: true, size: 32, fill: GREY });
+  q2.rows = [["Thân", "18,6", 18.6, C.table], ["Nhiên liệu", "16,7", 16.7, C.table + 0.4], ["Còn lại", "19,4", 19.4, C.table + 0.8], ["Động cơ", "11,9", 11.9, C.engines]].map(([n, s, v, at], i) => {
+    const g = G(q2.tab), y = 370 + i * 70, eng = i === 3;
+    T(g, 1470, y + 12, n, { size: 30, w: 700, anchor: "start", fill: eng ? MINT : INK });
+    const bar = mk("rect", { x: 1640, y: y - 14, width: 0, height: 30, rx: 6, fill: eng ? MINT : "#CFCFCF" }, g);
+    T(g, 1860, y + 12, s, { size: 30, w: 800, anchor: "end", fill: eng ? MINT : INK }); sfx(at, eng ? "ping" : "tick", 0.4);
+    return { g, bar, w: v * 8, at }; });
+  q2.rings = Bomber.ENG.map((e) => mk("ellipse", { cx: e.x, cy: e.y, rx: e.rx + 22, ry: e.ry + 22, fill: "none", stroke: MINT, "stroke-width": 7, opacity: 0, filter: "url(#glow)" }, q2.big.g));
+  q2.plates = [[-330, -40, 230, 70], [330, -40, 230, 70], [0, 40, 70, 380], [-110, 270, 140, 34], [110, 270, 140, 34]].map(([x, y, w, h], i) => {
+    const g = mk("g", {}, q2.big.g), el = mk("g", {}, g);
+    mk("rect", { x: -w / 2, y: -h / 2, width: w, height: h, rx: 6, fill: SLATE, stroke: "#9DB2D6", "stroke-width": 4 }, el);
+    sfx(C.armor + i * 0.15 + 0.2, "stamp", 0.45); return { el, x, y, dx: (i % 2 ? 1 : -1) * (500 + i * 80), dy: -600 + i * 130, rot: (i % 2 ? 1 : -1) * 120 }; });
+  q2.armorT = TT(p2, 0, 0, "bọc giáp ở đây ✓", { serif: true, italic: true, size: 64, fill: SLATE }, 440);
+  q2.wald = G(p2); FITS.push([T(q2.wald, 0, 0, "ABRAHAM WALD", { size: 48, w: 800, ls: 4 }), 440]); T(q2.wald, 0, 50, "nhà toán học · 1943", { serif: true, italic: true, size: 34, fill: GREY });
+  q2.back = TT(p2, 0, 0, "làm ngược rồi", { serif: true, italic: true, size: 96, fill: CORAL, attrs: { filter: "url(#glow)" } }, 440);
+  q2.miss = TT(p2, 0, 0, "Những lỗ đạn BỊ THIẾU ở đâu?", { size: 64, w: 800, fill: GOLD }, 1500);
+  q2.gridG = G(p2);
+  q2.minis = SIM.map((p) => ({ u: mk("use", { href: "#bomberSym", width: 60, height: 41, style: "color:#5A5A5A" }, q2.gridG), p, dots: [] }));
+  const rd = E.rng(17); q2.minis.forEach((m) => m.p.hits.forEach((h) => m.dots.push({ h, el: mk("circle", { r: 2.6, fill: "#FFB3AA" }, q2.gridG), at: C.random + rd() * Math.max(0.5, C.limps - C.random - 0.4) })));
+  q2.fly = T(p2, 0, 0, "200 CHIẾC XUẤT KÍCH", { size: 44, w: 800, ls: 6 });
+  q2.wingOk = T(p2, 0, 0, "trúng cánh → về ✓", { serif: true, italic: true, size: 50, fill: MINT });
+  q2.engDown = T(p2, 0, 0, "trúng động cơ → rơi ✗", { serif: true, italic: true, size: 50, fill: CORAL });
+  q2.tally = G(p2); T(q2.tally, -220, 0, `${SURV.length} QUAY VỀ`, { size: 46, w: 800, fill: MINT, ls: 4 }); T(q2.tally, 220, 0, `${LOST.length} RƠI`, { size: 46, w: 800, fill: CORAL, ls: 4 });
+  q2.stack = G(q2.big.holes); SURV_HOLES.forEach((h) => hole(q2.stack, h.x, h.y, 8, h.part === "engine" ? CORAL : "#FF8A7E"));
+  q2.rings2 = Bomber.ENG.map((e) => mk("ellipse", { cx: e.x, cy: e.y, rx: e.rx + 24, ry: e.ry + 24, fill: "none", stroke: MINT, "stroke-width": 8, opacity: 0, filter: "url(#glow)" }, q2.big.g));
+  q2.except = TT(p2, 0, 0, "lỗ đạn ở khắp nơi — trừ động cơ", { serif: true, italic: true, size: 54, fill: MINT }, 1500);
+  q2.ghost = LOST_ENG.map((h, k) => { const g = mk("g", { transform: `translate(${h.x} ${h.y})`, opacity: 0 }, q2.big.g);
+    mk("circle", { r: 9, fill: "none", stroke: CORAL, "stroke-width": 3, "stroke-dasharray": "4 4" }, g); return { g, k }; });
+  q2.never = TT(p2, 0, 0, "chiếc trúng động cơ không bao giờ về để được đếm", { serif: true, italic: true, size: 50, fill: CORAL }, 1600);
+  q2.surv = TT(p2, 0, 0, "lỗ bạn thấy = chỗ bị bắn mà vẫn sống sót", { serif: true, italic: true, size: 54, fill: MINT }, 1600);
+  q2.engPlates = Bomber.ENG.map((e) => { const g = mk("g", { opacity: 0 }, q2.big.g); mk("ellipse", { cx: e.x, cy: e.y, rx: e.rx + 14, ry: e.ry + 14, fill: SLATE, stroke: MINT, "stroke-width": 7 }, g); return g; });
+  q2.armor2 = TT(p2, 0, 0, "bọc giáp chỗ KHÔNG có lỗ", { size: 56, w: 800 }, 1500);
+  sfx(C.armorT || C.armor, "whoosh", 0.3); sfx(C.wald, "pop", 0.5); sfx(C.backwards - 0.9, "riser", 0.8); sfx(C.backwards, "boom", 1.0);
+  sfx(C.missingq, "chime", 0.5); sfx(C.two00, "whoosh", 0.7); sfx(C.two00 + 0.3, "shuffle", 0.5);
+  sfx(C.limps, "ping", 0.4); sfx(C.engine, "ping", 0.5); sfx(C.down, "boom", 0.6); for (let i = 0; i < 8; i++) sfx(C.down + 0.1 + i * 0.18, "fall", 0.25);
+  sfx(C.everywhere, "chime", 0.6); sfx(C.nevercame, "whoosh", 0.4); sfx(C.survive, "ping", 0.5);
+  Bomber.ENG.forEach((e, i) => sfx(C.onengines + i * 0.12 + 0.2, "stamp", 0.6)); sfx(C.onengines + 0.6, "boom", 0.7);
+}
+
+/* =================================== PHẦN 3 — ÔNG LÀ CHIẾC MÁY BAY TRỞ VỀ =================================== */
+eyebrow("p3", "PHẦN 3 — ÔNG LÀ CHIẾC MÁY BAY TRỞ VỀ");
+const q3 = {};
+const CR = [{ x0: 393, d: SMOKE_D, col: CORAL, label: "HÚT THUỐC", at: () => C.hundred, n70: () => C.s57, n90: () => C.s4 },
+            { x0: 1113, d: NON_D, col: MINT, label: "KHÔNG HÚT", at: () => C.hundred2, n70: () => C.ns85, n90: () => C.ns28 }];
+const SP = 46, GY0 = 330;
+const p3 = section("p3", (t) => {
+  const m = ramp(t, C.plane, C.plane + 1.4, ease.inOut), gone = ramp(t, C.doctors - 0.4, C.doctors);
+  posePlane(q3.plane, 960, 560, lerp(0.7, 0.3, m), 0, (1 - m) * (1 - gone));
+  set(q3.gp.g, { transform: `translate(960 ${600}) scale(${lerp(0.2, 0.9, m)})`, opacity: m * (1 - gone) }); q3.gp.tick(t);
+  pop(q3.isPlane, t, C.plane + 0.6, C.doctors - 0.3, 960, 1000, 0.8);
+  // the study
+  const sv = win(t, C.doctors - 0.2, C.hundred - 0.3, 0.4, 0.4); op(q3.study, sv);
+  if (sv > 0) q3.docs.forEach((d) => set(d.el, { opacity: ramp(t, C.doctors + d.a, C.doctors + d.a + 0.3) * (t > C.died + d.a * 1.5 && d.dies ? 0.15 : 0.8) }));
+  // the crowds
+  const age = ageAt(t);
+  set(q3.age, { text: `${Math.round(age)} TUỔI` }); op(q3.age, win(t, C.hundred, C.gap - 0.2, 0.4, 0.4)); op(q3.ageL, win(t, C.hundred, C.gap - 0.2, 0.4, 0.4));
+  q3.crowds.forEach((c) => {
+    const v = win(t, c.at() - 0.1, C.gap - 0.2, 0.3, 0.4); op(c.g, v); if (v <= 0) return;
+    let alive = 0;
+    c.dots.forEach((d) => { const born = ramp(t, c.at() + d.at, c.at() + d.at + 0.3, ease.outBack), dead = d.age <= age; if (!dead) alive++;
+      set(d.dot, { r: 15 * born * (dead ? 0.35 : 1) + (!dead && t >= C.tell ? 3 * Math.sin(t * 4 + d.x) : 0), opacity: dead ? 0.12 : 1, filter: !dead && t >= C.tell ? "url(#glow)" : "none" });
+      set(d.ring, { opacity: dead && t >= C.silent ? 0.35 + 0.25 * Math.sin(t * 3 + d.x * 0.05) : 0 }); });
+    set(c.count, { text: String(alive) });
+    const k = Math.max(bump(t, c.n70(), 0.6), bump(t, c.n90(), 0.7)); const cx = c.x0 + 4.5 * SP, cy = GY0 + 10 * SP + 90;
+    set(c.count, { transform: `translate(${cx} ${cy}) scale(${1 + 0.45 * k}) translate(${-cx} ${-cy})` });
+  });
+  op(q3.src, win(t, C.hundred, C.gap - 0.2, 0.4, 0.4) * 0.8);
+  pop(q3.tell, t, C.tell, C.silent - 0.1, 960, 985, 0.8); pop(q3.silent, t, C.silent, C.gap - 0.2, 960, 985, 0.8);
+});
+{
+  q3.plane = Bomber.draw(p3, mk); const st = G(q3.plane.holes); SURV_HOLES.forEach((h) => hole(st, h.x, h.y, 8));
+  q3.gp = grandpa(p3);
+  q3.isPlane = TT(p3, 0, 0, "ông = chiếc máy bay trở về", { serif: true, italic: true, size: 60, fill: MINT }, 1500);
+  q3.study = G(p3); q3.docs = [];
+  { const r = E.rng(5); for (let i = 0; i < 640; i++) { const x = 160 + (i % 40) * 41, y = 260 + Math.floor(i / 40) * 36;
+      q3.docs.push({ el: mk("circle", { cx: x, cy: y, r: 7, fill: GREY }, q3.study), a: r() * 1.2, dies: r() < 0.5 }); } }
+  TT(q3.study, 960, 900, "34.439 bác sĩ nam · Anh · theo dõi 1951–2001", { size: 44, w: 800 }, 1500);
+  TT(q3.study, 960, 960, "Doll & Peto, BMJ 2004", { serif: true, italic: true, size: 36, fill: GREY });
+  q3.age = T(p3, 960, 190, "35 TUỔI", { size: 70, w: 800 }); q3.ageL = G(p3);
+  q3.crowds = CR.map((c, ci) => { const g = G(p3);
+    T(g, c.x0 + 4.5 * SP, GY0 - 60, c.label, { size: 44, w: 800, fill: c.col, ls: 3 });
+    const dots = c.d.map((age, i) => { const x = c.x0 + (i % 10) * SP, y = GY0 + Math.floor(i / 10) * SP;
+      return { ring: mk("circle", { cx: x, cy: y, r: 15, fill: "none", stroke: GREY, "stroke-width": 2, "stroke-dasharray": "4 5", opacity: 0 }, g),
+               dot: mk("circle", { cx: x, cy: y, r: 15, fill: c.col }, g), age, x, at: Math.floor(i / 10) * 0.05 + (i % 10) * 0.02 }; });
+    const count = T(g, c.x0 + 4.5 * SP, GY0 + 10 * SP + 90, "100", { size: 110, w: 800, fill: c.col });
+    sfx(c.at(), "shuffle", 0.4); sfx(c.n70(), "tick", 0.5); sfx(c.n90(), ci ? "chime" : "stamp", ci ? 0.45 : 0.85);
+    return Object.assign({}, c, { g, dots, count }); });
+  for (let i = 0; i < 8; i++) { sfx(C.age70 + 0.3 + i * 0.28, "tick", 0.2); sfx(C.age90 + 0.3 + i * 0.28, "tick", 0.2); }
+  q3.src = SRC(p3, "ước tính từ Doll & Peto, BMJ 2004 — sống tới 70 và từ 70 tới 90");
+  q3.tell = TT(p3, 0, 0, "4 ÔNG CỤ — VÀ HỌ KỂ CHUYỆN", { size: 60, w: 800, fill: CORAL }, 1500);
+  q3.silent = TT(p3, 0, 0, "96 NGƯỜI KHÔNG CÒN ĐỂ KỂ", { size: 60, w: 800, fill: GREY }, 1500);
+  sfx(C.plane, "whoosh", 0.5); sfx(C.doctors, "shuffle", 0.5); sfx(C.tell, "ping", 0.5); sfx(C.silent - 0.6, "riser", 0.5); sfx(C.silent, "boom", 0.6);
+}
+
+/* =================================== PHẦN 4 — ĐỌC KHOẢNG TRỐNG =================================== */
+eyebrow("p4", "PHẦN 4 — ĐỌC KHOẢNG TRỐNG");
+const q4 = {};
+const p4 = section("p4", (t) => {
+  // the gap: the 96 empty rings become the outline of a plane
+  const gv = win(t, C.gap - 0.3, C.ten - 0.2, 0.4, 0.4); op(q4.gapG, gv);
+  q4.rings.forEach((r, i) => { const m = ramp(t, C.gap + 0.3 + i * 0.008, C.gap + 1.6 + i * 0.008, ease.inOut);
+    set(r.el, { cx: lerp(r.x0, r.x1, m), cy: lerp(r.y0, r.y1, m), opacity: 0.5 + 0.3 * Math.sin(t * 3 + i) }); });
+  pop(q4.gapT, t, C.gap + 0.4, C.ten - 0.2, 960, 960, 0.8);
+  // ten years
+  const tv = win(t, C.ten - 0.2, C.men41 - 0.2, 0.4, 0.4); op(q4.tenG, tv);
+  const b0 = B[PARTS_AT.p4 + 1].start;
+  set(q4.barN, { width: 1100 * ramp(t, b0 + 0.2, b0 + 1.2, ease.outExpo) }); set(q4.barS, { width: 960 * ramp(t, b0 + 0.5, b0 + 1.5, ease.outExpo) });
+  op(q4.br, ramp(t, C.ten - 0.1, C.ten + 0.3));
+  // Vietnam
+  const vv = win(t, C.men41 - 0.2, C.notseen - 0.2, 0.4, 0.4); op(q4.vnG, vv);
+  q4.men.forEach((m, i) => pop(m, t, C.men41 + i * 0.08, 1e9, 390 + i * 126, 420, 0.5));
+  const n = Math.round(100000 * ramp(t, C.vn100k, C.vn100k + 1.2, ease.out));
+  set(q4.cnt, { text: (n >= 100000 ? "100.000+" : n.toLocaleString("vi-VN")) }); op(q4.cntG, ramp(t, C.vn100k - 0.1, C.vn100k + 0.3));
+  // the empty chairs + planes that never came back
+  const cv = win(t, C.notseen - 0.2, END, 0.4, 0.6); op(q4.tableG, cv);
+  q4.ghosts.forEach((g, i) => { const f = ramp(t, C.lostplanes + i * 0.15, C.lostplanes + 2.6 + i * 0.15, ease.in);
+    set(g, { transform: `translate(${1450 + i * 60 + f * 500} ${560 - i * 40 - f * 520}) rotate(35)`, opacity: ramp(t, C.lostplanes + i * 0.15, C.lostplanes + 0.3 + i * 0.15) * (1 - f) }); });
+  pop(q4.lostT, t, C.lostplanes, 1e9, 960, 990, 0.8);
+});
+{
+  q4.gapG = G(p4);
+  const pts = []; { const r = E.rng(4); while (pts.length < 96) { const h = Bomber.hit(r); pts.push(h); } }
+  const dead = []; SMOKE_D.forEach((a, i) => { if (a < 90) dead.push(i); });
+  q4.rings = dead.map((i, k) => { const x0 = CR[0].x0 + (i % 10) * SP, y0 = GY0 + Math.floor(i / 10) * SP, h = pts[k % pts.length];
+    return { el: mk("circle", { cx: x0, cy: y0, r: 13, fill: "none", stroke: CORAL, "stroke-width": 3, "stroke-dasharray": "5 5" }, q4.gapG), x0, y0, x1: 960 + h.x * 0.75, y1: 500 + h.y * 0.75 }; });
+  q4.gapT = TT(p4, 0, 0, "khoảng trống mới là dữ liệu", { serif: true, italic: true, size: 64, fill: INK }, 1500);
+  q4.tenG = G(p4);
+  T(q4.tenG, 380, 420, "KHÔNG HÚT", { size: 36, w: 800, fill: MINT, anchor: "end", ls: 3 }); q4.barN = mk("rect", { x: 420, y: 390, width: 0, height: 44, rx: 8, fill: MINT }, q4.tenG);
+  T(q4.tenG, 380, 560, "HÚT CẢ ĐỜI", { size: 36, w: 800, fill: CORAL, anchor: "end", ls: 3 }); q4.barS = mk("rect", { x: 420, y: 530, width: 0, height: 44, rx: 8, fill: CORAL }, q4.tenG);
+  q4.br = G(q4.tenG); mk("path", { d: "M1380 600 v30 h140 v-30", fill: "none", stroke: INK, "stroke-width": 4 }, q4.br);
+  T(q4.br, 1450, 700, "≈ 10 NĂM", { size: 64, w: 800, fill: GOLD });
+  SRC(q4.tenG, "Doll & Peto, BMJ 2004 — người hút liên tục mất sớm hơn trung bình khoảng 10 năm");
+  q4.vnG = G(p4);
+  q4.men = [...Array(10)].map((_, i) => person(q4.vnG, 0, 0, 1.4, i < 4 ? INK : GREY, i < 4));
+  TT(q4.vnG, 960, 590, "cứ 10 người đàn ông Việt, khoảng 4 người hút thuốc", { serif: true, italic: true, size: 48, fill: GREY }, 1500);
+  q4.cntG = G(q4.vnG); q4.cnt = T(q4.cntG, 960, 800, "0", { size: 150, w: 800, fill: CORAL, attrs: { filter: "url(#glow)" } });
+  TT(q4.cntG, 960, 880, "người Việt mất mỗi năm vì bệnh liên quan tới thuốc lá", { size: 38, w: 700 }, 1500);
+  SRC(q4.vnG, "WHO Việt Nam (tỉ lệ hút ở nam giới ~41%, 2021; >100.000 ca tử vong/năm)");
+  q4.tableG = G(p4);
+  mk("rect", { x: 560, y: 520, width: 800, height: 120, rx: 60, fill: "#141414", stroke: "#4A4A4A", "stroke-width": 4 }, q4.tableG);
+  for (let i = 0; i < 8; i++) { const x = 620 + i * 97, top = i % 2 === 0, y = top ? 470 : 690, empty = i % 3 !== 0;
+    mk("circle", { cx: x, cy: y, r: 30, fill: empty ? "none" : INK, stroke: empty ? GREY : INK, "stroke-width": 4, "stroke-dasharray": empty ? "7 8" : "none" }, q4.tableG); }
+  TT(q4.tableG, 960, 360, "bạn không gặp họ ở bàn nhậu", { serif: true, italic: true, size: 54, fill: GREY }, 1400);
+  q4.ghosts = [...Array(6)].map(() => mk("use", { href: "#bomberSym", x: -60, y: -40, width: 120, height: 82, style: `color:${CORAL}`, opacity: 0 }, p4));
+  q4.lostT = TT(p4, 0, 0, "những chiếc máy bay không trở về", { serif: true, italic: true, size: 60, fill: CORAL }, 1500);
+  sfx(C.gap, "whoosh", 0.5); sfx(B[PARTS_AT.p4 + 1].start + 0.2, "swish", 0.5); sfx(C.ten, "stamp", 0.6);
+  for (let i = 0; i < 10; i++) sfx(C.men41 + i * 0.08, "tick", 0.25); sfx(C.vn100k - 0.6, "riser", 0.6); sfx(C.vn100k + 1.2, "boom", 0.7);
+  sfx(C.notseen, "pop", 0.4); sfx(C.lostplanes, "whoosh", 0.6);
+}
+
+/* =================================== PHẦN 5 — Ở KHẮP NƠI =================================== */
+eyebrow("p5", "PHẦN 5 — NÓ Ở KHẮP NƠI");
+const q5 = {};
+const p5 = section("p5", (t) => {
+  pop(q5.name, t, C.name, C.dropout - 0.2, 960, 500, 1.4); pop(q5.all, t, C.all, C.dropout - 0.2, 960, 640, 0.8);
+  const dv = win(t, C.dropout - 0.2, C.stocks - 0.2, 0.4, 0.4); op(q5.dropG, dv);
+  pop(q5.star, t, C.dropout, 1e9, 420, 560, 0.5);
+  q5.crowd.forEach((d) => op(d.el, ramp(t, C.thousands + d.a, C.thousands + d.a + 0.3) * 0.7));
+  const sv = win(t, C.stocks - 0.2, C.nohelmet - 0.2, 0.4, 0.4); op(q5.chatG, sv);
+  q5.msgs.forEach((m) => { const a = C.stocks + m.d, p = ramp(t, a, a + 0.4, ease.outBack), out = m.bad ? ramp(t, C.leave + m.d * 0.3, C.leave + 0.8 + m.d * 0.3, ease.in) : 0;
+    set(m.g, { transform: `translate(${960 + out * 900} ${m.y + (1 - p) * 40})`, opacity: p * (1 - out) }); });
+  pop(q5.left, t, C.leave + 0.6, C.nohelmet - 0.2, 960, 990, 0.8);
+  const rv = win(t, C.nohelmet - 0.2, END, 0.4, 0.6); op(q5.roadG, rv);
+  const bx = 300 + ((t - C.nohelmet) * 260) % 1400; set(q5.bike, { transform: `translate(${bx} ${560 + Math.sin(t * 6) * 28})` });
+  q5.trail.forEach((g, i) => { const a = C.notthere + i * 0.25; set(g, { opacity: ramp(t, a, a + 0.3) * (1 - ramp(t, a + 0.6, a + 1.8)) * 0.7 }); });
+  pop(q5.road, t, C.notthere, 1e9, 960, 990, 0.8);
+});
+{
+  q5.name = G(p5); TT(q5.name, 0, 0, "THIÊN KIẾN KẺ SỐNG SÓT", { size: 110, w: 800, fill: MINT, attrs: { filter: "url(#glow)" } }, 1700);
+  q5.all = TT(p5, 0, 0, "chỉ nhìn người còn lại, rồi kết luận về tất cả", { serif: true, italic: true, size: 52, fill: GREY }, 1500);
+  q5.dropG = G(p5);
+  q5.star = G(q5.dropG); person(q5.star, 0, 0, 3, INK, false); mk("circle", { cx: 120, cy: -60, r: 16, fill: GOLD }, q5.star); mk("line", { x1: 120, y1: -44, x2: 120, y2: 20, stroke: GOLD, "stroke-width": 6 }, q5.star);
+  T(q5.star, 0, 220, "bỏ học → tỷ phú", { serif: true, italic: true, size: 46, fill: GOLD });
+  q5.crowd = []; { const r = E.rng(8); for (let i = 0; i < 1000; i++) q5.crowd.push({ el: mk("circle", { cx: 800 + (i % 50) * 21, cy: 260 + Math.floor(i / 50) * 28, r: 6, fill: GREY }, q5.dropG), a: r() * 1.5 }); }
+  TT(q5.dropG, 1320, 900, "hàng nghìn người bỏ học khác — không ai phỏng vấn", { serif: true, italic: true, size: 40, fill: GREY }, 1050);
+  q5.chatG = G(p5); mk("rect", { x: 560, y: 180, width: 800, height: 720, rx: 30, fill: "#0C0C0C", stroke: DIM, "stroke-width": 3 }, q5.chatG);
+  T(q5.chatG, 960, 240, "Hội chứng khoán đổi đời", { size: 34, w: 800, fill: GREY });
+  q5.msgs = [["Lãi 30% tuần này 🚀", 0, false, 330], ["Mã này x2 rồi anh em", 0.5, false, 430], ["Cắt lỗ 60%…", 0.9, true, 530], ["Cháy tài khoản", 1.3, true, 630], ["Về bờ, lãi 50%!", 1.7, false, 730]].map(([s, d, bad, y]) => {
+    const g = G(q5.chatG); mk("rect", { x: -320, y: -36, width: 640, height: 72, rx: 36, fill: bad ? "#2A1210" : "#0F2A1C", stroke: bad ? CORAL : MINT, "stroke-width": 3 }, g);
+    T(g, 0, 12, s, { size: 34, w: 700, fill: bad ? CORAL : MINT }); return { g, d, bad, y }; });
+  q5.left = TT(p5, 0, 0, "người lỗ nặng đã lặng lẽ rời nhóm", { serif: true, italic: true, size: 52, fill: CORAL }, 1500);
+  q5.roadG = G(p5); mk("line", { x1: 120, x2: 1800, y1: 640, y2: 640, stroke: DIM, "stroke-width": 6, "stroke-dasharray": "40 30" }, q5.roadG);
+  q5.bike = G(q5.roadG); mk("circle", { cx: -40, cy: 40, r: 26, fill: "none", stroke: INK, "stroke-width": 6 }, q5.bike); mk("circle", { cx: 50, cy: 40, r: 26, fill: "none", stroke: INK, "stroke-width": 6 }, q5.bike);
+  mk("path", { d: "M-40 40 L0 0 L50 40 M0 0 L30 -10 M-10 -10 h30", fill: "none", stroke: INK, "stroke-width": 6, "stroke-linecap": "round" }, q5.bike); mk("circle", { cx: 5, cy: -50, r: 18, fill: "none", stroke: INK, "stroke-width": 6 }, q5.bike);
+  q5.trail = [...Array(6)].map((_, i) => { const g = G(q5.roadG); g.setAttribute("transform", `translate(${260 + i * 240} 600)`); mk("circle", { r: 34, fill: "none", stroke: GREY, "stroke-width": 4, "stroke-dasharray": "7 8" }, g); return g; });
+  TT(q5.roadG, 960, 380, "chạy xe ẩu cả chục năm chưa sao?", { serif: true, italic: true, size: 54, fill: INK }, 1400);
+  q5.road = TT(p5, 0, 0, "người không may không còn đứng đó để so", { serif: true, italic: true, size: 50, fill: GREY }, 1500);
+  sfx(C.name - 0.8, "riser", 0.7); sfx(C.name, "boom", 0.9); sfx(C.dropout, "pop", 0.5); sfx(C.thousands, "shuffle", 0.5);
+  [0, 0.5, 0.9, 1.3, 1.7].forEach((d) => sfx(C.stocks + d, "pop", 0.35)); sfx(C.leave, "swish", 0.5); sfx(C.nohelmet, "whoosh", 0.5); sfx(C.notthere, "fall", 0.4);
+}
+
+/* =================================== PHẦN 6 — 3 CÂU HỎI =================================== */
+eyebrow("p6", "PHẦN 6 — CÁCH NHÌN THẤY PHẦN BỊ MẤT");
+const q6 = {};
+const p6 = section("p6", (t) => {
+  pop(q6.title, t, C.three, 1e9, 960, 220, 0.8);
+  q6.cards.forEach((c) => { pop(c.g, t, C[c.cue], 1e9, 960, c.y, 0.85); set(c.key, { fill: t >= C[c.k] ? (c.i === 2 ? CORAL : MINT) : INK }); });
+});
+{
+  q6.title = T(p6, 0, 0, "3 CÂU HỎI", { size: 80, w: 800, ls: 8 });
+  q6.cards = [["q1", "from", "Câu chuyện này đến từ ", "ai?"], ["q2", "in", "Muốn được kể, phải ", "vượt qua cái gì?"], ["q3", "vanished", "Ai không qua được — và ", "im lặng?"]].map(([cue, k, a, b], i) => {
+    const g = G(p6); mk("rect", { x: -700, y: -80, width: 1400, height: 160, rx: 30, fill: "#0E0E0E", stroke: i === 2 ? CORAL : DIM, "stroke-width": 3 }, g);
+    T(g, -620, 22, String(i + 1), { serif: true, size: 80, fill: i === 2 ? CORAL : MINT });
+    const tx = mk("text", { x: -540, y: 18, class: "sans", "font-size": 50, "font-weight": 700, fill: INK }, g); mk("tspan", { text: a }, tx); const key = mk("tspan", { text: b }, tx);
+    FITS.push([tx, 1180]); sfx(C[cue], "pop", 0.5); return { g, cue, k, key, i, y: 420 + i * 200 }; });
+}
+
+/* =================================== KẾT =================================== */
+eyebrow("rc", "KẾT");
+const q7 = {};
+const rc = section("rc", (t) => {
+  q7.gp.tick(t); set(q7.gp.g, { transform: `translate(620 600) scale(0.75)` });
+  posePlane(q7.plane, 1320, 520, 0.55, 0, 1);
+  pop(q7.t1, t, C.r1, C.r3 - 0.2, 960, 180, 0.8); pop(q7.t2, t, C.r2, C.r3 - 0.2, 960, 990, 0.8);
+  q7.rings.forEach((r, i) => set(r, { opacity: ramp(t, C.r4 + i * 0.03, C.r4 + 0.3 + i * 0.03) * (0.4 + 0.4 * Math.sin(t * 3 + i)) }));
+  pop(q7.t3, t, C.r3, C.end - 0.2, 960, 180, 0.8); pop(q7.t4, t, C.r4, C.end - 0.2, 960, 990, 0.8);
+  const ev = ramp(t, C.end - 0.3, C.end + 0.5); op(q7.scene, 1 - ev); pop(q7.end, t, C.end - 0.1, 1e9, 960, 540, 0.9);
+});
+{
+  q7.scene = G(rc); q7.gp = grandpa(q7.scene); q7.plane = Bomber.draw(q7.scene, mk); { const st = G(q7.plane.holes); SURV_HOLES.forEach((h) => hole(st, h.x, h.y, 8)); }
+  q7.rings = []; { const r = E.rng(6); for (let i = 0; i < 96; i++) { const a = r() * Math.PI * 2, rr = 380 + r() * 120;
+      q7.rings.push(mk("circle", { cx: 960 + Math.cos(a) * rr * 1.9, cy: 560 + Math.sin(a) * rr * 0.9, r: 12, fill: "none", stroke: MINT, "stroke-width": 3, "stroke-dasharray": "4 4", opacity: 0 }, q7.scene)); } }
+  q7.t1 = TT(rc, 0, 0, "ông không nói dối", { serif: true, size: 56, fill: INK }, 1500);
+  q7.t2 = TT(rc, 0, 0, "ông chỉ là chiếc máy bay trở về", { serif: true, italic: true, size: 60, fill: MINT }, 1500);
+  q7.t3 = TT(rc, 0, 0, "những chiếc không trở về không kể được", { serif: true, size: 52, fill: GREY }, 1500);
+  q7.t4 = TT(rc, 0, 0, "nên mình phải đếm giúp họ", { serif: true, italic: true, size: 60, fill: MINT }, 1500);
+  q7.end = G(rc); TT(q7.end, 0, 0, "Bạn đã nghe câu chuyện kiểu này ở đâu?", { serif: true, italic: true, size: 64, fill: INK, attrs: { filter: "url(#glow)" } }, 1600);
+  T(q7.end, 0, 80, "kể cho mình nghe ở phần bình luận", { size: 34, w: 600, fill: GREY, ls: 3 });
+  sfx(C.r1, "pop", 0.5); sfx(C.r2, "chime", 0.5); sfx(C.r4, "shuffle", 0.5); sfx(C.end - 0.8, "riser", 0.6); sfx(C.end, "boom", 0.8);
+}
+
+/* =================================== camera =================================== */
+K.camera({
+  pushes: [[C.ninety - 0.2, C.tet - 0.4, 700, 480, 1.08], [C.everywhere - 0.2, C.nevercame + 1.5, 960, 560, 1.08], [C.age90 - 0.3, C.tell - 0.2, 960, 560, 1.06]],
+  shakes: [[C.lying, 10], [C.backwards, 16], [C.down, 10], [C.onengines + 0.4, 12], [C.s4, 14], [C.silent, 8], [C.vn100k + 1.2, 10], [C.name, 10], [C.end, 8]],
+  flashes: [[C.lying, 0.12], [C.backwards, 0.25], [C.s4, 0.18], [C.name, 0.12], [C.end, 0.1]],
+});
+document.fonts.ready.then(() => { FITS.forEach(([el, w]) => fit(el, w)); SFX.sort((a, b) => a.t - b.t); E.start(); });
+</script>
+</body>
+</html>

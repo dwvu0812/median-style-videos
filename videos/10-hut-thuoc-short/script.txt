@@ -1,0 +1,10 @@
+# Video 10 — Lemora Short dọc 1080×1920, ~35 s, tiếng Việt, cặp với video 09. Giọng: Muse.
+# Frame 1 (cửa 1): "ÔNG TÔI HÚT THUỐC / VẪN SỐNG 90 TUỔI" + "?" — câu hứa nói trong 3 s đầu.
+# Nguồn: Doll & Peto, BMJ 2004 (bác sĩ Anh, 1951–2001). "4 vs 28 / 100" là ước tính ghép (xem video 09).
+# Câu cuối nối về câu đầu để Short lặp vòng.
+[grandpa]Ông tôi hút thuốc cả đời, vẫn sống [ninety]chín mươi tuổi. Vậy [question]thuốc lá có hại không? {pause=0.3}
+Lấy [hundred]một trăm người hút thuốc, và [hundred2]một trăm người không hút. {pause=0.2}
+Tới [age90]chín mươi tuổi, bên không hút còn khoảng [ns28]hai mươi tám người. Bên hút thuốc, còn [s4]bốn. {pause=0.5}
+[tell]Bốn ông này là thật, và họ kể chuyện. Còn [silent]chín mươi sáu người kia, không ai còn để kể. {pause=0.4}
+Đây là [name]thiên kiến kẻ sống sót. Bạn chỉ nghe được người [survive]còn sống. {pause=0.3}
+Nên lần sau có ai nói, [end]ông tôi hút thuốc cả đời...

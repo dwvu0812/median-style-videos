@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ông tôi hút thuốc vẫn sống 90 tuổi</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { height:100vh; width:auto; aspect-ratio:9/16; display:block; background:#000; }
+  html.render svg { width:100vw; height:100vh; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  .cap { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; font-weight:800;
+         paint-order:stroke; stroke:#000; stroke-width:12px; stroke-linejoin:round; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1080" height="1920" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  <g id="caps"></g>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit.js"></script>
+<script>
+const { $, mk, set, op, ramp, win, bump, lerp, clamp, ease, C } = E;
+const W = 1080, H = 1920;
+const { MINT, CORAL, INK, GREY, DIM, GOLD } = COL;
+const K = Kit({ W, H });
+const { T, G, sfx, pop, fit, END } = K;
+const world = $("world"), fixed = $("fixed");
+const R = E.rng(11);
+
+/* ---------- drifting background specks ---------- */
+const bg = []; for (let i = 0; i < 50; i++) { const g = G($("bg")); mk("circle", { r: 2.2, fill: "#fff" }, g); bg.push({ g, x: R() * W, y: R() * H, z: 0.3 + R() * 0.9, ph: R() * 6 }); }
+E.on((t) => bg.forEach((d) => { const y = ((d.y - t * 10 * d.z) % H + H) % H; set(d.g, { transform: `translate(${d.x + Math.sin(t * 0.3 + d.ph) * 8} ${y})`, opacity: 0.05 * d.z + 0.02 }); }));
+
+/* ---------- headlines (fixed layer) ---------- */
+const hook1 = T(fixed, 540, 300, "ÔNG TÔI HÚT THUỐC", { size: 92, w: 800 });
+const hook2 = mk("text", { x: 540, y: 420, class: "sans", "font-size": 92, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "VẪN SỐNG " }, hook2); mk("tspan", { text: "90", fill: CORAL }, hook2); mk("tspan", { text: " TUỔI?" }, hook2);
+const inLoop = (t) => 1 - ramp(t, C.hundred - 0.4, C.hundred) + ramp(t, C.end - 0.3, C.end + 0.2);
+E.on((t) => { const v = clamp(inLoop(t)); op(hook1, v); op(hook2, v); });
+
+/* ---------- grandpa (line art) ---------- */
+const gp = G(world);
+const GX = 540, GY = 930;
+mk("circle", { cx: 0, cy: -230, r: 78, fill: "none", stroke: INK, "stroke-width": 7 }, gp);
+mk("path", { d: "M-40 -228 h22 M18 -228 h22", stroke: INK, "stroke-width": 6, "stroke-linecap": "round" }, gp);          // closed eyes
+mk("path", { d: "M-26 -180 q26 14 52 0", fill: "none", stroke: INK, "stroke-width": 6, "stroke-linecap": "round" }, gp);  // smile
+mk("path", { d: "M-170 200 v-150 q0 -110 110 -110 h120 q110 0 110 110 v150", fill: "none", stroke: INK, "stroke-width": 7, "stroke-linejoin": "round" }, gp);
+mk("path", { d: "M172 120 L262 40 L212 -72", fill: "none", stroke: INK, "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, gp);  // arm up
+const cig = mk("line", { x1: 205, y1: -78, x2: 290, y2: -112, stroke: INK, "stroke-width": 12, "stroke-linecap": "round" }, gp);
+const ember = mk("circle", { cx: 292, cy: -113, r: 9, fill: CORAL, filter: "url(#glow)" }, gp);
+const smoke = [0, 1, 2].map((i) => mk("path", { d: "M0 0 q-22 -40 0 -80 q22 -40 0 -80", fill: "none", stroke: GREY, "stroke-width": 5, "stroke-linecap": "round" }, gp));
+const age90 = T(gp, 0, 0, "90", { size: 130, w: 800, fill: CORAL });
+E.on((t) => {
+  const shrink = ramp(t, C.hundred - 0.2, C.hundred + 0.9, ease.inOut) * (1 - ramp(t, C.end - 0.4, C.end + 0.6, ease.inOut));
+  const intro = ramp(t, 0, 0.5, ease.outBack);
+  const s = lerp(0.6, 1, intro) * lerp(1, 0.05, shrink);
+  set(gp, { transform: `translate(${GX} ${lerp(GY, 830, shrink)}) scale(${s})`, opacity: clamp(1 - shrink * 1.3 + 0.0) });
+  set(ember, { r: 8 + 3 * Math.sin(t * 5) });
+  smoke.forEach((p, i) => { const ph = ((t * 0.45 + i / 3) % 1); set(p, { transform: `translate(${296 + Math.sin(t + i) * 6} ${-125 - ph * 90}) scale(${0.6 + ph * 0.6})`, opacity: Math.sin(Math.PI * ph) * 0.6 }); });
+  pop(age90, t, C.ninety, 1e9, -260, -190, 0.4);
+});
+sfx(0.05, "pop", 0.35); sfx(C.ninety, "ping", 0.45);
+const q = T(fixed, 540, 1290, "CÓ HẠI KHÔNG?", { size: 70, w: 800, fill: GOLD });
+E.on((t) => pop(q, t, C.question, C.hundred - 0.2, 0, 0, 0.7));
+sfx(C.question, "pop", 0.4);
+
+/* ---------- two crowds of 100 ---------- */
+// death ages: smokers 43 die 35–70, 53 die 70–90, 4 live past 90  (57 alive at 70, 4 at 90)
+//             non-smokers 15 die 35–70, 57 die 70–90, 28 live past 90 (85 at 70, 28 at 90)
+function deaths(a, b, c) { const r = E.rng(a * 7 + b), out = [];
+  for (let i = 0; i < a; i++) out.push(35 + r() * 35); for (let i = 0; i < b; i++) out.push(70 + r() * 20); for (let i = 0; i < c; i++) out.push(99);
+  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out; }
+const SP = 42, CROWDS = [
+  { x0: 60, col: CORAL, label: "HÚT THUỐC", d: deaths(43, 53, 4), at: () => C.hundred, big: () => C.s4 },
+  { x0: 600, col: MINT, label: "KHÔNG HÚT", d: deaths(15, 57, 28), at: () => C.hundred2, big: () => C.ns28 },
+];
+const ageAt = (t) => lerp(35, 90, ramp(t, C.age90, C.age90 + 3.2, ease.inOut));
+const ageTxt = T(fixed, 540, 330, "", { size: 64, w: 800, fill: GREY });
+E.on((t) => { const v = win(t, C.hundred, C.name - 0.2, 0.4, 0.4); op(ageTxt, v); if (v > 0) ageTxt.textContent = `${Math.round(ageAt(t))} TUỔI`; });
+CROWDS.forEach((c, ci) => {
+  const g = G(world), x0 = c.x0 + 21, y0 = 520;
+  const lab = T(g, x0 + 4.5 * SP, y0 - 60, c.label, { size: 44, w: 800, fill: c.col });
+  const dots = c.d.map((age, i) => {
+    const x = x0 + (i % 10) * SP, y = y0 + Math.floor(i / 10) * SP;
+    const ring = mk("circle", { cx: x, cy: y, r: 14, fill: "none", stroke: GREY, "stroke-width": 2, "stroke-dasharray": "4 5", opacity: 0 }, g);
+    const dot = mk("circle", { cx: x, cy: y, r: 14, fill: c.col }, g);
+    return { dot, ring, age, x, y, at: Math.floor(i / 10) * 0.05 + (i % 10) * 0.02 };
+  });
+  const count = T(g, x0 + 4.5 * SP, y0 + 10 * SP + 60, "100", { size: 96, w: 800, fill: c.col });
+  E.on((t) => {
+    const show = win(t, c.at() - 0.1, C.name + 0.2, 0.3, 0.5) * (1 - ramp(t, C.end - 0.5, C.end));
+    op(g, show); if (show <= 0) return;
+    const age = ageAt(t); let alive = 0;
+    dots.forEach((d) => {
+      const born = ramp(t, c.at() + d.at, c.at() + d.at + 0.3, ease.outBack);
+      const dead = d.age <= age; if (!dead) alive++;
+      const fade = dead ? 1 : 0;
+      set(d.dot, { r: 14 * born * (dead ? 0.35 : 1), opacity: dead ? 0.12 : 1 });
+      const surv = !dead && t >= C.tell;
+      if (surv) set(d.dot, { r: 14 + 4 * Math.sin(t * 4 + d.x) , filter: "url(#glow)" });
+      set(d.ring, { opacity: dead && t >= C.silent ? 0.35 + 0.25 * Math.sin(t * 3 + d.x * 0.05) : 0 });
+    });
+    count.textContent = String(alive);
+    const k = bump(t, c.big(), 0.6);
+    set(count, { transform: `translate(${x0 + 4.5 * SP} ${y0 + 10 * SP + 60}) scale(${1 + 0.5 * k}) translate(${-(x0 + 4.5 * SP)} ${-(y0 + 10 * SP + 60)})` });
+  });
+  sfx(c.at(), "shuffle", 0.4); sfx(c.big(), ci ? "chime" : "stamp", ci ? 0.45 : 0.8);
+});
+for (let i = 0; i < 10; i++) sfx(C.age90 + 0.3 + i * 0.3, "tick", 0.25);
+const src = T(fixed, 540, 1200, "ước tính · Doll & Peto, BMJ 2004 (34.439 bác sĩ Anh)", { size: 26, w: 500, fill: GREY });
+E.on((t) => op(src, win(t, C.age90, C.name - 0.2, 0.4, 0.4) * 0.8));
+
+/* ---------- 4 tell, 96 silent ---------- */
+const tell = T(fixed, 540, 1290, "4 NGƯỜI KỂ CHUYỆN", { size: 66, w: 800, fill: CORAL });
+const silent = T(fixed, 540, 1290, "96 NGƯỜI KHÔNG CÒN ĐỂ KỂ", { size: 66, w: 800, fill: GREY });
+E.on((t) => { pop(tell, t, C.tell, C.silent - 0.1, 0, 0, 0.8); pop(silent, t, C.silent, C.name - 0.2, 0, 0, 0.8); });
+sfx(C.tell, "ping", 0.4); sfx(C.silent, "swish", 0.4);
+
+/* ---------- the name ---------- */
+const n1 = T(fixed, 540, 860, "THIÊN KIẾN", { size: 120, w: 800 });
+const n2 = T(fixed, 540, 1000, "KẺ SỐNG SÓT", { size: 120, w: 800, fill: MINT });
+const n3 = T(fixed, 540, 1110, "bạn chỉ nghe được người còn sống", { size: 46, w: 500, fill: GREY, serif: true, italic: true });
+E.on((t) => { pop(n1, t, C.name, C.end - 0.2, 0, 0, 1.4); pop(n2, t, C.name + 0.15, C.end - 0.2, 0, 0, 1.4); pop(n3, t, C.survive, C.end - 0.2, 0, 0, 0.9); });
+sfx(C.name - 0.8, "riser", 0.6); sfx(C.name, "boom", 0.8); sfx(C.end, "rise", 0.45);
+
+/* ---------- captions + camera ---------- */
+K.captions({ x: 540, y: 1480, size: 72, maxW: 980,
+  key: /^(ông|thuốc|chín|mươi|hai|tám|bốn|sáu|trăm|thiên|kiến|sống|kể)/i, hot: /^(bốn|thuốc|thiên|kiến)/i });
+K.camera({
+  breathe: 0.8, fadeFixed: false,
+  shakes: [[C.s4, 14], [C.name, 10]],
+  flashes: [[C.s4, 0.2], [C.name, 0.3]],
+});
+document.fonts.ready.then(() => {
+  [hook1, hook2, tell, silent, n1, n2, src].forEach((el) => fit(el, 980));
+  SFX.sort((a, b) => a.t - b.t); E.start();
+});
+</script>
+</body>
+</html>

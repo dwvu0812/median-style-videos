@@ -11,6 +11,7 @@
  *   eyebrow(key, "PART 1 — …")        chapter label top-left (+ whoosh)
  *   pop(el, t, a, b, x, y, s0)        pop element in at a (scale s0→1), fade out at b
  *   mixHex(a, b, p)                   blend two #rrggbb colours
+ *   fit(el, maxW)                     shrink a text's font-size until it is <= maxW wide (Vietnamese runs ~20% longer than English)
  *   captions({x, y, size, maxW, key, hot})   word-by-word burned captions (Shorts) into #caps
  *   camera({pushes, shakes, flashes, fadeFixed})   breathing camera on #world + push-ins + shakes + white flash (fadeFixed:false for looping Shorts)
  */
@@ -51,6 +52,11 @@
       const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
       return "#" + pa.map((v, i) => Math.round(v + (pb[i] - v) * clamp(p)).toString(16).padStart(2, "0")).join("");
     }
+    function fit(el, maxW) {
+      let fs = +el.getAttribute("font-size");
+      for (let i = 0; i < 30 && el.getComputedTextLength() > maxW; i++) { fs *= 0.95; el.setAttribute("font-size", fs.toFixed(1)); }
+      return el;
+    }
     /** word-by-word captions; key = regex of words to colour, hot = regex of key words shown in CORAL instead of MINT */
     function captions({ x = W / 2, y = H - 500, size = 76, maxW = W - 100, key = /^$/, hot = /^$/, words = 3 } = {}) {
       const groups = E.captionGroups(E.T.words, words);
@@ -83,6 +89,6 @@
         if (fadeFixed && $("fixed")) op($("fixed"), 1 - ramp(t, END - 0.8, END - 0.2));
       });
     }
-    return { T, G, sfx, SFX, section, eyebrow, pop, mixHex, captions, camera, partStart, partEnd, END, W, H };
+    return { T, G, sfx, SFX, section, eyebrow, pop, mixHex, fit, captions, camera, partStart, partEnd, END, W, H };
   };
 })();

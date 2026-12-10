@@ -42,6 +42,8 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 06 | One Digit Caught a $1.9 Million Thief — Benford's Law (bản dài, tiếng Anh) | 7:18 | chưa đăng — xem [videos/06-benford-long/](videos/06-benford-long/) (thumbnail + phụ đề + publish pack), pipeline v4, giọng nam trầm |
 | 07 | The Planes That Never Came Back — Survivorship Bias (bản dài, tiếng Anh) | 5:38 | chưa đăng — xem [videos/07-missing-holes-long/](videos/07-missing-holes-long/) (3 thumbnail cho Test & Compare, phụ đề, publish pack), dùng `template/kit.js` |
 | 08 | These Bullet Holes Are Lying to You (Short dọc, tiếng Anh) | 35 giây | chưa đăng — xem [videos/08-missing-holes-short/](videos/08-missing-holes-short/), cặp với 07 |
+| 09 | Ông Tôi Hút Thuốc Vẫn Sống 90 Tuổi - Thuốc Lá Có Hại Không? (kênh Lemora, tiếng Việt) | ~4:45 (nháp) | đang làm — hình xong, chờ giọng Muse — [videos/09-hut-thuoc-song-90/](videos/09-hut-thuoc-song-90/) |
+| 10–12 | 3 Short đi kèm 09: hút thuốc 90 tuổi · hội chứng khoán toàn người lãi · xe Cub 50 năm | ~35 giây mỗi cái | đang làm — hình xong, chờ giọng Muse — [10](videos/10-hut-thuoc-short/) · [11](videos/11-chung-khoan-short/) · [12](videos/12-xe-cub-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 

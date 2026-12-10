@@ -1,0 +1,9 @@
+# Video 11 — Lemora Short dọc ~35 s, tiếng Việt, cặp với video 09 (thiên kiến kẻ sống sót). Giọng: Muse.
+# Frame 1: "HỘI CHỨNG KHOÁN / TOÀN NGƯỜI LÃI?" trên khung chat. Số 100 / 40 / 60 là MINH HOẠ (ghi trên hình).
+# Câu cuối nối về câu đầu để lặp vòng.
+[chat]Hội chứng khoán của bạn, ai cũng [lai]khoe lãi. Vậy [question]chơi chứng khoán dễ ăn thật à? {pause=0.3}
+Thử nhé. [join]Một trăm người cùng vào nhóm. Thị trường lên, xuống, [year]một năm trôi qua. {pause=0.3}
+Người lãi thì [post]khoe ảnh lãi. Người lỗ nặng thì [mute]tắt thông báo, rồi [leave]lặng lẽ rời nhóm. {pause=0.4}
+Cuối năm, nhóm [left]chỉ còn người lãi. Không phải vì ai cũng lãi. Mà vì người lỗ, [gone]đã đi hết rồi. {pause=0.4}
+Đây là [name]thiên kiến kẻ sống sót. Bạn chỉ thấy người [stay]còn ở lại. {pause=0.3}
+Nên lần sau, [end]hội chứng khoán của bạn...

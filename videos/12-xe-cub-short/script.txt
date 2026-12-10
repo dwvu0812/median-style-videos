@@ -1,0 +1,9 @@
+# Video 12 — Lemora Short dọc ~35 s, tiếng Việt, cặp với video 09 (thiên kiến kẻ sống sót). Giọng: Muse.
+# Frame 1: "XE CUB 50 NĂM VẪN CHẠY / ĐỒ XƯA BỀN HƠN?" trên hình xe Cub nét trắng. Số 1.000 → 5 là MINH HOẠ (ghi trên hình).
+# "xe Cúp" viết theo cách đọc cho Muse. Câu cuối nối về câu đầu để lặp vòng.
+[cub]Xe Cúp đời bảy mươi, đến giờ [still]vẫn chạy ngon. Vậy [question]đồ ngày xưa bền hơn thật à? {pause=0.3}
+Thử nhé. Năm đó có [thousand]một nghìn chiếc xe ra đường. {pause=0.3}
+[years]Năm mươi năm trôi qua. Chiếc [broke]hỏng thì bán sắt vụn. Chiếc [crash]tai nạn thì nằm bãi. {pause=0.4}
+Hôm nay, bạn chỉ còn gặp [few]vài chiếc bền nhất, may nhất. Còn [gone]gần một nghìn chiếc kia, bạn không bao giờ thấy. {pause=0.4}
+Đây là [name]thiên kiến kẻ sống sót. Thời gian đã [filter]lọc hộ bạn rồi. {pause=0.3}
+Nên lần sau nghe ai nói, [end]xe Cúp đời bảy mươi...

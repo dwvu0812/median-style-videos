@@ -7,6 +7,9 @@ hands them the lines and turns their audio files into build/vo.wav + timing.json
     #    -> videos/NN/lines.txt  (read each line with Muse, save as audio/vo-01.mp3, vo-02.mp3, ...
     #       e.g. python3 scripts/render_voice.py videos/NN/lines.txt videos/NN/audio/  if `tts` is on PATH)
 
+    # 1b. (optional) draft timing with no audio, to build the animation while the voice is recorded
+    python3 scripts/voice_muse.py draft videos/NN/script.txt videos/NN/build/ [170]
+
     # 2. import: join the files with the script's pauses, estimate word times, write timing
     .venv/bin/python scripts/voice_muse.py import videos/NN/script.txt videos/NN/audio/ videos/NN/build/
 
@@ -174,9 +177,41 @@ def cmd_import(script, audio_dir, outdir):
     print("  cues:", ", ".join(f"{k}@{v}" for k, v in cues.items()))
 
 
+def cmd_draft(script, outdir, rate=170.0):
+    """timing WITHOUT audio, so the animation can be built while the voice is being recorded.
+    Each tiếng gets 60/rate s, punctuation adds a short breath. `import` later overwrites it with real times."""
+    beats = parse(script)
+    os.makedirs(outdir, exist_ok=True)
+    per = 60.0 / rate
+    t = LEAD
+    out_beats, out_words, cues = [], [], {}
+    for bi, b in enumerate(beats):
+        t0, k = t, 0.0
+        for wi, w in enumerate(b["words"]):
+            if not re.sub(r"[^\w]", "", w):
+                continue
+            d = per * weight(w) / 1.1
+            out_words.append({"w": w, "start": round(t0 + k, 3), "end": round(t0 + k + d, 3), "beat": bi})
+            if wi in b["cues"]:
+                cues[b["cues"][wi]] = round(t0 + k, 3)
+            k += d + (0.28 if re.search(r"[.,;:!?…—]$", w) else 0)
+        dur = k
+        out_beats.append({"i": bi, "start": round(t0, 3), "end": round(t0 + dur, 3), "text": b["text"]})
+        t = t0 + dur + (b["pause"] if bi < len(beats) - 1 else 0)
+    total = round(t + 0.6, 3)
+    data = {"voice": "draft", "speed": None, "total": total, "beats": out_beats, "words": out_words,
+            "cues": cues, "word_timing": "draft"}
+    json.dump(data, open(os.path.join(outdir, "timing.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    open(os.path.join(outdir, "timing.js"), "w", encoding="utf-8").write("window.TIMING = " + json.dumps(data, ensure_ascii=False) + ";\n")
+    print(f"DRAFT timing (no audio, {rate:.0f} tiếng/phút): total={total}s cues={len(cues)} -> {outdir}")
+    print("  re-run `import` once the Muse files exist — the page follows the new times by itself")
+
+
 if __name__ == "__main__":
     if len(sys.argv) >= 3 and sys.argv[1] == "export":
         cmd_export(sys.argv[2])
+    elif len(sys.argv) in (4, 5) and sys.argv[1] == "draft":
+        cmd_draft(sys.argv[2], sys.argv[3], *(float(x) for x in sys.argv[4:]))
     elif len(sys.argv) == 5 and sys.argv[1] == "import":
         cmd_import(*sys.argv[2:])
     else:

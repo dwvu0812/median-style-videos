@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hội chứng khoán toàn người lãi?</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { height:100vh; width:auto; aspect-ratio:9/16; display:block; background:#000; }
+  html.render svg { width:100vw; height:100vh; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  .cap { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; font-weight:800;
+         paint-order:stroke; stroke:#000; stroke-width:12px; stroke-linejoin:round; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1080" height="1920" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  <g id="caps"></g>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit.js"></script>
+<script>
+const { $, mk, set, op, ramp, win, bump, lerp, clamp, ease, C } = E;
+const W = 1080, H = 1920;
+const { MINT, CORAL, INK, GREY, DIM, GOLD } = COL;
+const K = Kit({ W, H });
+const { T, G, sfx, pop, fit, END } = K;
+const world = $("world"), fixed = $("fixed");
+const FITS = []; const TT = (p, x, y, s, o, w) => { const el = T(p, x, y, s, o); if (w) FITS.push([el, w]); return el; };
+const R = E.rng(11);
+const bg = []; for (let i = 0; i < 50; i++) { const g = G($("bg")); mk("circle", { r: 2.2, fill: "#fff" }, g); bg.push({ g, x: R() * W, y: R() * H, z: 0.3 + R() * 0.9, ph: R() * 6 }); }
+E.on((t) => bg.forEach((d) => { const y = ((d.y - t * 10 * d.z) % H + H) % H; set(d.g, { transform: `translate(${d.x + Math.sin(t * 0.3 + d.ph) * 8} ${y})`, opacity: 0.05 * d.z + 0.02 }); }));
+const inLoop = (t, a) => clamp(1 - ramp(t, a - 0.4, a) + ramp(t, C.end - 0.3, C.end + 0.2));
+function headline(l1, l2a, l2b, l2c, col, leaveAt) {
+  const h1 = T(fixed, 540, 270, l1, { size: 92, w: 800 });
+  const h2 = mk("text", { x: 540, y: 385, class: "sans", "font-size": 92, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+  mk("tspan", { text: l2a }, h2); mk("tspan", { text: l2b, fill: col }, h2); mk("tspan", { text: l2c }, h2);
+  FITS.push([h1, 980], [h2, 980]);
+  E.on((t) => { const v = inLoop(t, leaveAt()); op(h1, v); op(h2, v); });
+}
+function nameCard(sub) {
+  const n1 = T(fixed, 0, 0, "THIÊN KIẾN", { size: 120, w: 800 }), n2 = T(fixed, 0, 0, "KẺ SỐNG SÓT", { size: 120, w: 800, fill: MINT });
+  const n3 = T(fixed, 0, 0, sub, { size: 46, w: 500, fill: GREY, serif: true, italic: true }); FITS.push([n1, 980], [n2, 980], [n3, 980]);
+  const back = mk("rect", { x: 0, y: 700, width: W, height: 520, fill: "#000", opacity: 0 }, fixed); fixed.insertBefore(back, n1);
+  E.on((t) => { op(back, 0.85 * win(t, C.name - 0.1, C.end - 0.2, 0.3, 0.4));
+    pop(n1, t, C.name, C.end - 0.2, 540, 880, 1.4); pop(n2, t, C.name + 0.15, C.end - 0.2, 540, 1020, 1.4); pop(n3, t, Object.values(E.T.cues).sort((a, b) => a - b).find((v) => v > C.name + 0.3) || C.name + 1, C.end - 0.2, 540, 1130, 0.9); });
+  sfx(C.name - 0.8, "riser", 0.6); sfx(C.name, "boom", 0.8); sfx(C.end, "rise", 0.45);
+}
+
+headline("HỘI CHỨNG KHOÁN", "TOÀN NGƯỜI ", "LÃI", "?", MINT, () => C.join);
+/* phone */
+const ph = G(world), PX = 540, PY0 = 480, PW = 720, PH = 780;
+mk("rect", { x: PX - PW / 2, y: PY0, width: PW, height: PH, rx: 48, fill: "#0B0B0B", stroke: "#4A4A4A", "stroke-width": 4 }, ph);
+mk("rect", { x: PX - PW / 2, y: PY0, width: PW, height: 110, rx: 48, fill: "#141414" }, ph);
+const title = TT(ph, PX, PY0 + 56, "Hội chứng khoán đổi đời 🚀", { size: 36, w: 800 }, 620);
+const members = T(ph, PX, PY0 + 94, "100 thành viên", { size: 26, w: 600, fill: GREY });
+const prog = mk("rect", { x: PX - PW / 2 + 40, y: PY0 + 120, width: 0, height: 8, rx: 4, fill: GOLD }, ph);
+const progL = T(ph, PX + PW / 2 - 40, PY0 + 160, "", { size: 26, w: 700, fill: GOLD, anchor: "end" });
+/* hook bubbles */
+const hb = [["Lãi 30% tuần này 🚀", 0], ["Mã này x2 rồi anh em", 0.12], ["Về bờ, lãi 50%!", 0.24]].map(([s, d], i) => { const g = G(ph);
+  mk("rect", { x: -280, y: -38, width: 560, height: 76, rx: 38, fill: "#0F2A1C", stroke: MINT, "stroke-width": 3 }, g); T(g, 0, 12, s, { size: 36, w: 700, fill: MINT }); return { g, d, y: PY0 + 250 + i * 120 }; });
+E.on((t) => hb.forEach((b) => { const loopIn = ramp(t, C.end - 0.2 + b.d * 0.3, C.end + 0.2 + b.d * 0.3, ease.outBack);
+  const a = Math.max(ramp(t, b.d - 0.2, 0.2 + b.d, ease.outBack) * (1 - ramp(t, C.join - 0.4, C.join)), loopIn);
+  set(b.g, { transform: `translate(${PX} ${b.y + (1 - a) * 40})`, opacity: a, visibility: a <= 0 ? "hidden" : "visible" }); }));
+[0, 0.12, 0.24].forEach((d) => sfx(0.05 + d, "pop", 0.4));
+const q = TT(fixed, 540, 1340, "DỄ ĂN THẬT À?", { size: 70, w: 800, fill: GOLD }, 980);
+E.on((t) => pop(q, t, C.question, C.join - 0.2, 0, 0, 0.7)); sfx(C.question, "pop", 0.4);
+/* 100 members: 40 profit (stay), 60 loss (leave) — illustrative */
+const r = E.rng(5), SP = 56, GX0 = PX - 4.5 * SP, GY0 = PY0 + 230;
+const mem = []; for (let i = 0; i < 100; i++) mem.push({ i, win: false, ord: r() });
+[...mem].sort((a, b) => a.ord - b.ord).slice(0, 40).forEach((m) => (m.win = true));
+let lossK = 0; mem.forEach((m) => { if (!m.win) m.k = lossK++; });
+mem.forEach((m) => { const x = GX0 + (m.i % 10) * SP, y = GY0 + Math.floor(m.i / 10) * SP; m.x = x; m.y = y;
+  m.ring = mk("circle", { cx: x, cy: y, r: 18, fill: "none", stroke: GREY, "stroke-width": 2, "stroke-dasharray": "4 5", opacity: 0 }, ph);
+  m.dot = mk("circle", { cx: x, cy: y, r: 18, fill: "#6A6A6A" }, ph); m.at = Math.floor(m.i / 10) * 0.05 + (m.i % 10) * 0.02; });
+const plus = [...Array(8)].map((_, i) => T(ph, 0, 0, ["+30%", "+12%", "x2", "+50%", "+8%", "+21%", "x3", "+15%"][i], { size: 30, w: 800, fill: MINT }));
+E.on((t) => {
+  const show = win(t, C.join - 0.1, C.end - 0.3, 0.3, 0.3);
+  const yr = ramp(t, C.year - 0.3, C.year + 1.4, ease.inOut);
+  set(prog, { width: (PW - 80) * yr, opacity: show }); set(progL, { text: yr > 0 ? `${Math.round(yr * 12)} tháng` : "", opacity: show });
+  let n = 0;
+  mem.forEach((m) => {
+    const born = ramp(t, C.join + m.at, C.join + m.at + 0.3, ease.outBack);
+    const col = yr > m.ord ? (m.win ? MINT : CORAL) : "#6A6A6A";
+    const mute = !m.win && t > C.mute + m.k * 0.01 ? 0.45 : 1;
+    const out = m.win ? 0 : ramp(t, C.leave + m.k * 0.025, C.leave + 0.7 + m.k * 0.025, ease.in);
+    if (out < 0.99) n++;
+    set(m.dot, { r: 18 * born + (m.win && t > C.left ? 3 * Math.sin(t * 4 + m.i) : 0), fill: col, opacity: show * mute * (1 - out), transform: `translate(${out * 520} 0)`, filter: m.win && t > C.left ? "url(#glow)" : "none" });
+    set(m.ring, { opacity: !m.win && t > C.gone ? show * (0.35 + 0.25 * Math.sin(t * 3 + m.i)) : 0 });
+  });
+  set(members, { text: `${t < C.join ? 100 : n} thành viên` });
+  plus.forEach((p, i) => { const a = C.post + i * 0.25, ph2 = ramp(t, a, a + 1.6), wm = mem.filter((m) => m.win)[i * 4];
+    set(p, { transform: `translate(${wm.x} ${wm.y - 30 - ph2 * 90})`, opacity: show * Math.sin(Math.PI * ph2) }); });
+});
+const ill = T(fixed, 540, 1290, "minh hoạ", { size: 24, w: 500, fill: GREY });
+E.on((t) => op(ill, win(t, C.join, C.name - 0.2, 0.3, 0.3) * 0.8));
+const c1 = TT(fixed, 540, 1360, "NGƯỜI LỖ LẶNG LẼ RỜI NHÓM", { size: 60, w: 800, fill: CORAL }, 980);
+const c2 = TT(fixed, 540, 1360, "CHỈ CÒN NGƯỜI LÃI", { size: 64, w: 800, fill: MINT }, 980);
+const c3 = TT(fixed, 540, 1360, "60 NGƯỜI LỖ ĐÃ ĐI", { size: 64, w: 800, fill: GREY }, 980);
+E.on((t) => { pop(c1, t, C.leave, C.left - 0.1, 0, 0, 0.8); pop(c2, t, C.left, C.gone - 0.1, 0, 0, 0.8); pop(c3, t, C.gone, C.name - 0.2, 0, 0, 0.8); });
+sfx(C.join, "shuffle", 0.45); sfx(C.year - 0.3, "riser", 0.4); for (let i = 0; i < 8; i++) sfx(C.post + i * 0.25, "ping", 0.2);
+sfx(C.mute, "swish", 0.35); for (let i = 0; i < 10; i++) sfx(C.leave + i * 0.15, "flick", 0.25); sfx(C.left, "chime", 0.45); sfx(C.gone, "stamp", 0.7);
+nameCard("bạn chỉ thấy người còn ở lại");
+const KEY = /^(chứng|khoán|lãi|lỗ|một|trăm|rời|thiên|kiến|sống|sót|ở)/i, HOT = /^(lỗ|rời|thiên|kiến)/i;
+const SHAKES = [[C.gone, 12], [C.name, 10]], FLASHES = [[C.gone, 0.15], [C.name, 0.3]];
+
+K.captions({ x: 540, y: 1480, size: 72, maxW: 980, key: KEY, hot: HOT });
+K.camera({ breathe: 0.8, fadeFixed: false, shakes: SHAKES, flashes: FLASHES });
+document.fonts.ready.then(() => { FITS.forEach(([el, w]) => fit(el, w)); SFX.sort((a, b) => a.t - b.t); E.start(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+# Video 09 — Lemora, video dài 16:9, tiếng Việt. Giọng: Muse (chủ nhân đọc).
+# Câu hỏi đời thường: "Ông tôi hút thuốc cả đời vẫn sống 90 tuổi — vậy thuốc lá có hại thật không?"
+# Bên trong: thiên kiến kẻ sống sót, kể qua bài toán máy bay của Abraham Wald (dùng lại hình video 07).
+# Mỗi dòng = 1 nhịp = 1 file vo-NN. [cue]từ = sự kiện hình/âm. {pause=x} = lặng sau dòng.
+# NGUỒN:
+#  - Doll, Peto, Boreham, Sutherland. BMJ 2004;328:1519 — 34.439 bác sĩ nam ở Anh, theo dõi 1951–2001:
+#    người hút thuốc liên tục chết sớm hơn trung bình ~10 năm; chết trong tuổi 35–69: 43% vs 15% (sinh thập niên 1920);
+#    sống từ 70 tới 90: 7% vs 33% (tỉ lệ tử vong thập niên 1990).
+#    "100 người → 4 vs 28 người sống tới 90" = ước tính ghép hai số trên (57×7% ≈ 4; 85×33% ≈ 28) — ghi "ước tính" trên hình.
+#  - WHO Việt Nam: bệnh liên quan thuốc lá giết hơn 100.000 người Việt mỗi năm; ~41% nam giới hút thuốc (2021).
+#  - Wald / SRG Columbia 1943; mật độ lỗ đạn theo Ellenberg, "How Not to Be Wrong" (2014). Mô phỏng 200 máy bay là minh hoạ.
+# ---------------- MỞ ĐẦU
+[grandpa]Ông tôi hút thuốc cả đời, vẫn sống tới [ninety]chín mươi tuổi. {pause=0.4}
+Chắc bạn đã nghe câu này. Ở đám cưới, ở bàn nhậu, hay [tet]ngày Tết. Vậy, [question]thuốc lá có hại thật không? {pause=0.5}
+Câu chuyện của ông là [true]thật. Nhưng nó đang [lying]đánh lừa bạn. {pause=0.5}
+Để hiểu vì sao, mình phải kể bạn nghe về [planes]những chiếc máy bay, năm một nghìn chín trăm bốn mươi ba. {pause=1.0}
+# ---------------- PHẦN 1 — VÌ SAO CÂU CHUYỆN NGHE ĐÚNG
+Ông thì bạn [see]nhìn thấy. Ông ngồi đó, [cig]điếu thuốc trên tay, khoẻ mạnh, kể chuyện ngày xưa. {pause=0.5}
+Một bằng chứng [living]sống, ngay trước mắt. Không con số nào [beat]thắng được nó. {pause=0.5}
+Nhưng hãy hỏi một câu khác. [friends]Những người bạn hút thuốc cùng ông, năm mươi năm trước, [where]giờ ở đâu? {pause=1.0}
+# ---------------- PHẦN 2 — NHỮNG CHIẾC MÁY BAY
+Trong Thế chiến thứ hai, quân đội kiểm tra từng chiếc máy bay ném bom [return]quay về. Họ đếm [holes]lỗ đạn. Ở [wings]cánh. Ở [body]thân. Ở [tail]đuôi. {pause=0.4}
+[table]Lỗ dồn vào thân và cánh. Còn [engines]động cơ thì gần như [clean]sạch. {pause=0.4}
+Vậy kế hoạch rất rõ ràng. [armor]Bọc giáp vào chỗ có nhiều lỗ. {pause=0.5}
+Một nhà toán học tên [wald]Abraham Wald nhìn vào đó, và nói: [backwards]các anh làm ngược rồi. {pause=0.6}
+Ông hỏi: những lỗ đạn [missingq]bị thiếu ở đâu? {pause=0.8}
+Đạn bắn [random]ngẫu nhiên, khắp máy bay. Cho [two00]hai trăm chiếc xuất kích. Trúng cánh, máy bay [limps]lết về được. Trúng [engine]động cơ, rất nhiều chiếc [down]rơi luôn. {pause=0.6}
+Giờ chỉ đếm những chiếc quay về. Lỗ đạn [everywhere]ở khắp nơi, trừ động cơ. Không phải vì động cơ không bị bắn. Mà vì những chiếc trúng động cơ, [nevercame]không bao giờ về để được đếm. {pause=0.8}
+Lỗ đạn bạn thấy là chỗ máy bay có thể bị bắn, mà vẫn [survive]sống sót. Nên giáp phải bọc vào chỗ [onengines]không có lỗ. {pause=1.0}
+# ---------------- PHẦN 3 — ÔNG CHÍNH LÀ CHIẾC MÁY BAY TRỞ VỀ
+Bây giờ, quay lại với ông. Ông chính là [plane]chiếc máy bay trở về. {pause=0.6}
+Năm mươi năm, các bác sĩ ở Anh theo dõi [doctors]hơn ba mươi tư nghìn bác sĩ nam. Ai hút thuốc, ai không, và ai [died]mất lúc bao nhiêu tuổi. {pause=0.5}
+Mình thử làm giống bài toán máy bay. Lấy [hundred]một trăm người đàn ông hút thuốc. Và [hundred2]một trăm người không hút. Cho họ cùng sống tới tuổi ba mươi lăm. {pause=0.5}
+Tới [age70]bảy mươi tuổi. Bên không hút còn khoảng [ns85]tám mươi lăm người. Bên hút thuốc, chỉ còn [s57]năm mươi bảy. {pause=0.6}
+Tới [age90]chín mươi tuổi. Bên không hút còn khoảng [ns28]hai mươi tám người. Bên hút thuốc, còn [s4]bốn. {pause=1.0}
+Bốn ông. Bốn ông cụ này là thật. Họ khoẻ, họ vui, và [tell]họ kể chuyện. {pause=0.5}
+Còn [silent]chín mươi sáu người kia, không ai còn ở đây để kể rằng thuốc lá đã làm gì với họ. {pause=1.0}
+# ---------------- PHẦN 4 — ĐỌC KHOẢNG TRỐNG
+Giống như động cơ máy bay, [gap]khoảng trống mới là dữ liệu. {pause=0.4}
+Trong nghiên cứu đó, người hút thuốc cả đời mất sớm hơn trung bình [ten]khoảng mười năm. {pause=0.5}
+Ở Việt Nam, cứ khoảng [men41]mười người đàn ông thì bốn người hút thuốc. Và mỗi năm, bệnh liên quan tới thuốc lá lấy đi [vn100k]hơn một trăm nghìn người. {pause=0.6}
+Một trăm nghìn người đó, bạn [notseen]không gặp họ ở bàn nhậu. Họ là những [lostplanes]chiếc máy bay không trở về. {pause=1.0}
+# ---------------- PHẦN 5 — NÓ Ở KHẮP NƠI
+Sai lầm này có tên. [name]Thiên kiến kẻ sống sót. Chỉ nhìn những người còn lại, rồi kết luận về [all]tất cả. {pause=0.6}
+Người [dropout]bỏ học rồi thành tỷ phú? Cứ một người bạn được nghe kể, có [thousands]hàng nghìn người bỏ học khác, chẳng ai mời đi phỏng vấn. {pause=0.5}
+Hội nhóm [stocks]chứng khoán toàn người khoe lãi? Người lỗ nặng đã [leave]lặng lẽ rời nhóm từ lâu. {pause=0.5}
+Anh hàng xóm [nohelmet]chạy xe ẩu cả chục năm chưa sao? Những người chạy giống anh mà không may, [notthere]không còn đứng đó để so. {pause=1.0}
+# ---------------- PHẦN 6 — CÁCH NHÌN THẤY PHẦN BỊ MẤT
+Vậy lần sau nghe một câu chuyện thành công, hãy hỏi [three]ba câu. {pause=0.4}
+[q1]Một. Câu chuyện này [from]đến từ ai? {pause=0.3}
+[q2]Hai. Muốn được kể lại, người đó phải [in]vượt qua cái gì? {pause=0.3}
+[q3]Ba. Ai đã không qua được, và [vanished]im lặng? {pause=1.0}
+# ---------------- KẾT
+Ông của bạn [r1]không nói dối. Ông chỉ là chiếc máy bay [r2]trở về. {pause=0.6}
+Những chiếc không trở về, [r3]không kể được chuyện của mình. Nên mình phải [r4]đếm giúp họ. {pause=0.7}
+Còn bạn, đã từng nghe câu chuyện kiểu này ở đâu? [end]Kể cho mình nghe ở phần bình luận nhé.

@@ -11,7 +11,11 @@ nói khác Phần I thì **Phần I thắng** (ví dụ: tăng tốc 1.25x, Koko
 
 ## Quyết định kênh (2026-12-10) — tập trung kênh tiếng Việt
 
-- Chủ nhân chuyển trọng tâm sang **kênh tiếng Việt** từ 2026-12-10. Kênh tiếng Anh "The Maths Inside"
+- Chủ nhân chuyển trọng tâm sang **kênh tiếng Việt "Lemora" ([@lemoratv](https://www.youtube.com/@lemoratv))** từ 2026-12-10.
+  Định vị kênh: *"những câu hỏi tưởng nhỏ, đáp án thì không nhỏ chút nào"* — câu hỏi đời thường (muỗi,
+  cà phê, sạc pin, TikTok, chữ S), mỗi tuần một câu, trả lời bằng khoa học. **Chủ đề nào cũng phải mở
+  bằng một câu hỏi đời thường** — lịch sử / toán chỉ là phần giải thích bên trong.
+  Số đo 2026-12-10: 8 video, Short tốt nhất "Vì sao Việt Nam cong thành chữ S?" 1,1K view (32 s). Kênh tiếng Anh "The Maths Inside"
   dừng làm mới; video 03–08 ở lại repo làm mẫu kỹ thuật (quyết định 2026-12-03 giữ ở phụ lục làm lịch sử).
 - **Ai làm gì:** chủ nhân làm **giọng đọc bằng Muse** và đăng bài. Claude lo chủ đề, kịch bản,
   animation, nhạc + SFX, xuất video, kiểm tra, thumbnail, publish pack. Claude **không** dựng TTS khác
