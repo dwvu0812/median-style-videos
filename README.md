@@ -1,8 +1,34 @@
 # Median-Style Videos — Workflow làm video giải thích hoạt hình phong cách Median
 
-Workflow hoàn chỉnh để làm video giải thích theo phong cách kênh YouTube **Median** (@median-lab): nền đen, một vật thể ở giữa, chuyển động chậm gắn với lời thoại. Hai dạng đã làm xong: video ngắn ~1 phút tiếng Việt đăng Facebook Reels, và video dài 10–12 phút tiếng Anh cho kênh YouTube quốc tế.
+**Từ 2026-12-10: tập trung kênh YouTube tiếng Việt.** Nền đen, một vật thể ở giữa, chuyển động gắn với từng chữ của lời thoại. Giọng đọc làm bằng Muse; animation, âm thanh, xuất video, kiểm tra làm bằng pipeline v4.
 
-> English: a complete, reusable workflow for making Median-style animated explainer videos — short Vietnamese videos (~1 min) for Facebook Reels, and long-form English videos (10–20 min) for international YouTube. Four finished videos are included as examples.
+> English: a reusable workflow for Median-style animated explainers, now focused on a Vietnamese YouTube channel. Videos 01–08 are kept as examples.
+
+## Quy trình chuẩn (pipeline v4) — làm video mới
+
+Chi tiết từng bước: [WORKFLOW.md Phần I](WORKFLOW.md).
+
+```bash
+# 1. chủ đề + câu frame 1 + tiêu đề + 3 thumbnail TRƯỚC kịch bản
+python3 tools/youtube-packaging/yt-package/title.py --title "…" --thumb "…"
+# 2. kịch bản: videos/NN-ten/script.txt (1 dòng = 1 nhịp, [cue]từ, số viết ra chữ)
+# 3. giọng Muse
+python3 scripts/voice_muse.py export videos/NN-ten/script.txt            # -> lines.txt để đọc bằng Muse
+#    lưu audio/vo-01.mp3, vo-02.mp3, … rồi:
+.venv/bin/python scripts/voice_muse.py import videos/NN-ten/script.txt videos/NN-ten/audio/ videos/NN-ten/build/
+# 4. animation.html dùng template/engine.js + template/kit.js (mẫu: videos/08 Short, videos/07 dài)
+# 5. kiểm tra trước khi xuất
+.venv/bin/python scripts/check_frame1.py videos/NN-ten/animation.html
+.venv/bin/python scripts/check_hook.py videos/NN-ten/animation.html --payoff "…"
+# 6. âm thanh
+.venv/bin/python scripts/render_frames.py videos/NN-ten/animation.html x --dump-sfx videos/NN-ten/build/sfx.json
+.venv/bin/python scripts/mix_cinematic.py videos/NN-ten/build/
+# 7. xuất + đo
+.venv/bin/python scripts/render_frames.py videos/NN-ten/animation.html videos/NN-ten/final.mp4 --audio videos/NN-ten/build/mix.wav
+.venv/bin/python scripts/measure_framediff.py videos/NN-ten/final.mp4
+# 8. phụ đề + publish pack
+python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captions.srt
+```
 
 ## Video đã làm bằng workflow này
 
@@ -17,11 +43,7 @@ Workflow hoàn chỉnh để làm video giải thích theo phong cách kênh You
 | 07 | The Planes That Never Came Back — Survivorship Bias (bản dài, tiếng Anh) | 5:38 | chưa đăng — xem [videos/07-missing-holes-long/](videos/07-missing-holes-long/) (3 thumbnail cho Test & Compare, phụ đề, publish pack), dùng `template/kit.js` |
 | 08 | These Bullet Holes Are Lying to You (Short dọc, tiếng Anh) | 35 giây | chưa đăng — xem [videos/08-missing-holes-short/](videos/08-missing-holes-short/), cặp với 07 |
 
-## Pipeline v4 (mới, khuyên dùng)
-
-Video = hàm của thời gian, xuất từng khung hình, giọng Kokoro miễn phí có thời gian từng chữ, nhạc + SFX tự tổng hợp. 4 lệnh — xem [WORKFLOW.md §10](WORKFLOW.md).
-
-## Quickstart cũ (v3, ghi màn hình) — làm video mới trong 7 bước
+## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 
 ```bash
 # 0. Chuẩn bị: ffmpeg, python3, playwright + chromium, tts CLI
@@ -58,25 +80,28 @@ bash scripts/speedup.sh videos/03-ten-chu-de/video-1080p.mp4 videos/03-ten-chu-d
 
 ```
 ├── README.md                 <- bạn đang đọc
-├── WORKFLOW.md               <- workflow hoàn chỉnh, 1 tài liệu duy nhất
+├── WORKFLOW.md               <- Phần I: quy trình chuẩn · Phần II: luật chi tiết + bài học
 ├── template/
-│   └── player.html           <- khung animation (SVG + JS), chuyển cảnh crossfade mượt
+│   ├── engine.js             <- v4: hình = hàm của thời gian, cue theo từng chữ
+│   ├── kit.js                <- v4: chữ, chương, pop, SFX, phụ đề từng chữ, camera (dùng chung)
+│   └── player.html           <- cách cũ v3
 ├── scripts/
-│   ├── render_voice.py       <- lồng tiếng từng câu + đo nhịp
-│   ├── mix_audio.py          <- trộn giọng + SFX + nhạc nền
-│   ├── export_video.py       <- ghi màn hình -> mp4 1080p
-│   └── speedup.sh            <- tăng tốc 1.25x
-├── assets/sfx/               <- whoosh, pop, tick, thud, chime (wav)
-└── videos/
-    ├── 01-rag/               <- kịch bản, animation, audio mix, mp4
-    ├── 02-embedding/
-    ├── 03-gps/               <- video dài tiếng Anh: + thumbnail.png, youtube-publish-pack.md, shorts/, channel-branding/
-    └── 04-birthday/          <- video dài tiếng Anh thứ 2: + thumbnail.png, youtube-publish-pack.md, shorts/
+│   ├── voice_muse.py         <- v4: lines.txt cho Muse -> ghép audio + thời gian từng chữ
+│   ├── render_voice.py       <- gọi Muse CLI `tts` (nếu có)
+│   ├── render_frames.py      <- v4: xuất từng khung hình, ảnh kiểm tra, SFX
+│   ├── mix_cinematic.py      <- v4: giọng + SFX + nhạc, −14 LUFS
+│   ├── check_frame1.py       <- cửa 1: frame 1 / thumbnail (đọc được tiếng Việt)
+│   ├── check_hook.py         <- cửa 2: lời hứa ≤5 s, ≥6 sự kiện / 60 s
+│   ├── measure_framediff.py  <- đo nhịp đổi hình
+│   ├── make_srt.py           <- phụ đề YouTube
+│   └── voice_kokoro.py, mix_audio.py, export_video.py, speedup.sh   <- cách cũ / tiếng Anh
+├── tools/youtube-packaging/  <- chấm tiêu đề + thumbnail (đã vá cho tiếng Việt), retention, chapters
+├── assets/sfx/
+└── videos/                   <- 01–02 tiếng Việt (v3), 03–08 tiếng Anh (03–04 v3, 05–08 v4)
 ```
 
-Mỗi video gồm: `kich-ban-storyboard.md`, `lines.txt` (lời thoại), `animation.html`,
-`mix.json` (nhịp giọng + SFX), `audio-full.mp3`, `video-1080p.mp4`, `video-1080p-fast.mp4`
-(bản đăng). Video dài thêm `thumbnail.png` (1280x720) và `youtube-publish-pack.md`.
+Mỗi video v4 gồm: `script.txt`, `animation.html`, `build/` (timing, mix), video mp4,
+thumbnail(s), `captions.srt`, `youtube-publish-pack.md`, `BUILD-NOTE.md`.
 
 ## Phong cách Median — tóm tắt 5 dòng
 

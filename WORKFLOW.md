@@ -1,10 +1,149 @@
-# WORKFLOW — Làm video giải thích phong cách Median, từ ý tưởng tới Reel
+# WORKFLOW — Kênh tiếng Việt: video giải thích phong cách Median (pipeline v4)
 
-Một tài liệu duy nhất, đủ để làm lại video từ đầu. Đã kiểm chứng bằng 3 video thật:
-01 RAG và 02 Embedding (video ngắn ~60s, tiếng Việt, đã đăng lên page Facebook
-Bug 5h Chiều), 03 GPS (video dài tiếng Anh, cho kênh YouTube quốc tế — bản cuối v2.5 12:45 ở tốc độ 1.0x, kèm thumbnail) và 04 Birthday Paradox (video dài tiếng Anh 10:28, bản cuối v1.1, kèm thumbnail + 3 Shorts).
+Một tài liệu duy nhất. **Phần I là quy trình chuẩn — làm đúng theo nó.** Phần II (phụ lục) là luật
+chi tiết và bài học từ 8 video đã làm (01–02 tiếng Việt, 03–08 tiếng Anh): vẫn đúng, nhưng khi phụ lục
+nói khác Phần I thì **Phần I thắng** (ví dụ: tăng tốc 1.25x, Kokoro, giọng Quivering Oak, `scenes[]`,
+`check_density.py` — đều là cách cũ).
 
 ---
+
+# PHẦN I — QUY TRÌNH CHUẨN
+
+## Quyết định kênh (2026-12-10) — tập trung kênh tiếng Việt
+
+- Chủ nhân chuyển trọng tâm sang **kênh tiếng Việt** từ 2026-12-10. Kênh tiếng Anh "The Maths Inside"
+  dừng làm mới; video 03–08 ở lại repo làm mẫu kỹ thuật (quyết định 2026-12-03 giữ ở phụ lục làm lịch sử).
+- **Ai làm gì:** chủ nhân làm **giọng đọc bằng Muse** và đăng bài. Claude lo chủ đề, kịch bản,
+  animation, nhạc + SFX, xuất video, kiểm tra, thumbnail, publish pack. Claude **không** dựng TTS khác
+  cho tiếng Việt.
+- Mọi quy tắc giữ người xem (3 cửa viral, nhịp đổi hình, 5 giây đầu, Shorts 25–45 giây) áp dụng nguyên
+  vẹn — chúng không phụ thuộc ngôn ngữ.
+
+## 0. Môi trường (một lần)
+
+```bash
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python playwright numpy scipy pillow soundfile
+```
+Cần thêm `ffmpeg`. Chromium: dùng bản headless shell trong cache Playwright (script tự tìm) hoặc đặt
+`CHROMIUM_PATH`. Muse chạy ở phía chủ nhân (app hoặc CLI `tts`, xem `scripts/render_voice.py`).
+
+## 1. Chủ đề + cửa 1 TRƯỚC kịch bản
+
+- **Một ý duy nhất**, nói được trong 1 câu (luật cũ §1 phụ lục).
+- **Khán giả Việt:** gắn vào đời sống ở Việt Nam — tiền (lương, lãi suất, giá vàng, vay, xổ số),
+  thi cử, giao thông, điện thoại, chợ, ngân hàng. Người thật + rủi ro thật + kiến thức là cú lật
+  (công thức đã chạy tốt nhất: Benford, Survivorship). Số liệu thật phải có nguồn; số minh hoạ ghi
+  "minh hoạ" trên màn hình. Đổi đơn vị sang thứ người Việt cảm được (đồng, km, mét — không dặm, feet).
+- **Viết trước (cửa 1):** câu frame 1 của Short, tiêu đề, 3 thumbnail.
+  - Câu frame 1 / thumbnail: một **câu** người lạ hiểu trong 2 giây, có "cái giá" (tiền, người,
+    "bạn", con số) — không phải nhãn hay con số trơn. Thumbnail ≤6 tiếng.
+  - Tiêu đề ≤60 ký tự, và ~40 ký tự đầu (điện thoại) phải còn chủ đề; không lặp chữ của thumbnail;
+    có số / tên / năm.
+  - Chấm: `python3 tools/youtube-packaging/yt-package/title.py --title "…" --thumb "…"` (đã vá để
+    đếm tiếng Việt đúng).
+
+## 2. Kịch bản — `videos/NN-ten/script.txt`
+
+- Mỗi dòng = 1 nhịp (beat) = 1 file giọng Muse. `[cue]từ` = sự kiện hình/âm rơi đúng chữ đó.
+  `{pause=0.6}` cuối dòng = khoảng lặng sau dòng.
+- **Viết số ra chữ** cho Muse đọc: "bốn mươi ba tỷ", "một nghìn chín trăm bốn mươi ba", "ba mươi
+  phần trăm" — không chữ số, không ký hiệu.
+- **Đặt `[cue]` ở chữ ĐẦU của một cụm** (sau dấu phẩy/chấm) khi cần rơi chính xác: Muse không có
+  thời gian từng chữ, nên thời gian chữ được ước lượng (sai ~±0,15 s, đầu cụm thì gần như đúng).
+- Lời hứa của tiêu đề nói ra trong **5 giây đầu**. Câu ngắn, từ thường ngày.
+- Độ dài (giọng A Muse speed 90 đo được ~170 tiếng/phút): **Short 25–45 giây ≈ 70–130 tiếng**;
+  video dài 6–10 phút. Cấu trúc video dài: §9 phụ lục (mở vòng lặp ≤0:18, móc lại 2–3 phút,
+  hay nhất ở ~2/3, chương là chuỗi vòng lặp).
+
+## 3. Giọng đọc — chủ nhân làm bằng Muse
+
+```bash
+python3 scripts/voice_muse.py export videos/NN/script.txt          # -> videos/NN/lines.txt (bỏ [cue], {pause})
+# chủ nhân đọc từng dòng bằng Muse, lưu videos/NN/audio/vo-01.mp3, vo-02.mp3, … đúng thứ tự
+#   (có CLI tts: python3 scripts/render_voice.py videos/NN/lines.txt videos/NN/audio/ — giọng A, speed 90)
+.venv/bin/python scripts/voice_muse.py import videos/NN/script.txt videos/NN/audio/ videos/NN/build/
+```
+`import` ghép các file với khoảng lặng của script, ước lượng thời gian từng chữ (cắt câu theo chỗ
+im lặng trong audio, khớp với dấu câu), rồi ghi `build/vo.wav`, `timing.json`, `timing.js`.
+Dòng in ra "phrases pinned … N/N lines" — số dòng khớp được im lặng; thấp thì kiểm tra cue bằng mắt.
+**Không tăng tốc 1.25x sau khi xuất** (cách cũ): muốn nhanh thì đổi speed trong Muse.
+
+## 4. Animation — `videos/NN/animation.html`
+
+- `template/engine.js` (hình = hàm của thời gian) + `template/kit.js` (chữ, chương, eyebrow, pop,
+  SFX, phụ đề từng chữ, camera). **Không chép lại helper vào video** — thiếu gì thì thêm vào kit.
+  Mẫu: Short `videos/08-missing-holes-short/`, video dài `videos/07-missing-holes-long/`.
+- Xem thử: mở file trong trình duyệt (space phát, ←/→ tua, `?t=12`).
+- **Chữ tiếng Việt:** Avenir Next và Palatino hiển thị đủ dấu (đã kiểm). Chữ IN HOA có dấu chồng cao
+  (Ỗ, Ố, Ẫ) → khoảng cách dòng ≥1,25× cỡ chữ. Câu tiếng Việt dài hơn tiếng Anh ~20% → chừa chỗ, dùng
+  `K.captions({maxW})` để tự co. `key` của phụ đề viết bằng từ tiếng Việt (vd `/^(lỗ|đạn|sai|chết)/i`).
+- Luật hình: đổi hình mỗi 1–2 s (Short) / 2–5 s (dài), không cắt cảnh trong chương (biến hình),
+  một vật xuyên suốt, khoảng lặng trước cú đấm, mỗi giây có thứ đang chạy (§9, §10 phụ lục).
+- Shorts: 1080×1920, chữ trong vùng y 150–1330, phụ đề ~y 1420, giây cuối nối về frame 1
+  (`K.camera({fadeFixed:false})`).
+
+## 5. Kiểm TRƯỚC khi xuất (cửa 1 + 2)
+
+```bash
+.venv/bin/python scripts/render_frames.py videos/NN/animation.html out/ --stills 0,5,12      # xem ảnh, sửa chữ đè/cắt
+.venv/bin/python scripts/check_frame1.py videos/NN/animation.html                           # Short: frame 1
+.venv/bin/python scripts/check_frame1.py videos/NN/thumbnail-a.html --thumb                 # mỗi thumbnail
+.venv/bin/python scripts/check_hook.py videos/NN/animation.html --payoff "lỗ đạn|nói dối"   # lời hứa ≤5 s, ≥6 sự kiện/60 s
+```
+Cả hai đọc tiếng Việt (chữ có dấu, "bạn/người/tiền/tỷ" là "cái giá"). Máy chỉ kiểm phần đo được —
+đọc to dòng chữ to nhất và tự hỏi câu của người lạ.
+
+## 6. Âm thanh
+
+```bash
+.venv/bin/python scripts/render_frames.py videos/NN/animation.html x --dump-sfx videos/NN/build/sfx.json
+.venv/bin/python scripts/mix_cinematic.py videos/NN/build/
+```
+Đặt `build/score.json` `{"drops":[giây,…]}` theo cue của cú đấm (mặc định tìm cue tên `wrong`/`never`).
+Giọng phải ≥ +10 dB trên nền (script in ra); thấp thì giảm `fx_gain`/`music_gain` trong score.json.
+
+## 7. Xuất + đo
+
+```bash
+.venv/bin/python scripts/render_frames.py videos/NN/animation.html videos/NN/final.mp4 --audio videos/NN/build/mix.wav            # Short
+.venv/bin/python scripts/render_frames.py videos/NN/animation.html videos/NN/final.mp4 --w 1920 --h 1080 --workers 8 --audio …   # dài
+.venv/bin/python scripts/measure_framediff.py videos/NN/final.mp4
+```
+Ngưỡng: gần-đóng-băng cửa sổ hook ≤10%, burst ≥25, median ≥1.5 (Short 5 s đầu ≥1.0), −14 LUFS.
+
+## 8. Đóng gói + đăng
+
+- `python3 scripts/make_srt.py videos/NN/build/timing.json videos/NN/captions.srt` (phụ đề tiếng Việt).
+- `youtube-publish-pack.md`: tiêu đề, mô tả (1 câu hỏi cho bình luận), chapters (video dài), nguồn,
+  tags, bình luận ghim, end screen. 3 thumbnail → "Test & Compare".
+- `BUILD-NOTE.md`: số đo, các lần sửa, lỗi tệ nhất còn lại (nói thật).
+- Chủ nhân đăng. Sau 24–48 h: chẩn đoán theo 3 cửa (§9 phụ lục) trước khi sửa gì.
+
+## Checklist trước khi đăng
+
+**Cửa 1 — được chọn (làm TRƯỚC kịch bản):**
+- [ ] Câu frame 1 / tiêu đề / 3 thumbnail viết trước kịch bản; `title.py` không còn lỗi lặp chữ
+- [ ] `check_frame1.py` PASS (frame 1 Short, mỗi thumbnail); đọc to: người lạ biết video nói gì và vì sao phải xem?
+
+**Cửa 2 — ở lại xem:**
+- [ ] `check_hook.py --payoff` PASS; đọc từng WARN
+- [ ] `measure_framediff.py` đạt ngưỡng §7, ghi vào build note
+- [ ] Ảnh kiểm tra: không chữ đè, không chữ bị camera cắt, dấu tiếng Việt không bị cắt đầu dòng
+- [ ] Tắt tiếng vẫn hiểu ~80%; nghe không nhìn vẫn hiểu
+- [ ] Giọng ≥ +10 dB trên nền, ≈ −14 LUFS
+- [ ] Short 25–45 giây, lặp vòng được; video dài: kết ngay sau câu cuối, chừa 5–20 s cho end screen
+- [ ] Số thật đúng nguồn; số minh hoạ ghi "minh hoạ"
+
+**Cửa 3 — sau khi đăng:**
+- [ ] Hẹn xem Studio sau 24–48 h; ghi view / % ở lại / CTR / % giữ ở 0:30 vào build note; chẩn đoán trước khi sửa
+
+---
+
+# PHẦN II — PHỤ LỤC: luật chi tiết + bài học (video 01–08)
+
+> Viết trong lúc làm 8 video đầu. Luật về nhịp, kể chuyện, 3 cửa viral vẫn dùng. Chỗ nào nói về
+> giọng Kokoro/Quivering Oak, tăng tốc 1.25x, ghi màn hình, `scenes[]`, `check_density.py`,
+> page Facebook hay kênh tiếng Anh là lịch sử — Phần I đã thay.
 
 ## Quyết định kênh (2026-12-03) — GIỮ kênh "The Maths Inside", KHÔNG làm kênh mới
 
@@ -262,36 +401,9 @@ Dòng 3: ... — đó là <chủ đề>, <số giây> giây là hiểu.' \
 **Video dài tiếng Anh thì không đăng Facebook** — deliverable là MP4 + thumbnail
 (+ publish pack, xem §2b). Đăng YouTube bằng tay với publish pack.
 
-## Checklist trước khi đăng (pipeline v4 — sửa 2026-12-01)
+## Checklist cũ
 
-Áp dụng cho mọi video YouTube làm bằng pipeline v4 (§10). Video tiếng Việt 60s cho page
-Facebook (giọng Muse, tăng tốc 1.25x, §4–§7) giữ checklist riêng ở cuối mục này.
-
-**Cửa 1 — được chọn (làm TRƯỚC kịch bản):**
-- [ ] Câu frame 1 (Shorts) / tiêu đề + thumbnail (video dài) viết xong trước kịch bản
-- [ ] `scripts/check_frame1.py` PASS (frame 1 hoặc `thumbnail.html --thumb`), rồi đọc to dòng chữ to nhất: người lạ có biết video nói gì và tại sao phải xem không?
-- [ ] Tiêu đề ≤60 ký tự, không lặp chữ của thumbnail — hai cái nói 2 nửa của một lời hứa (§9 "Tiêu đề")
-- [ ] Video dài: 3 thumbnail khác nhau, đưa vào YouTube "Test & Compare"
-
-**Cửa 2 — ở lại xem:**
-- [ ] `scripts/check_hook.py --payoff "<regex>"` PASS: lời hứa của tiêu đề nói ra trước 5 giây, ≥6 sự kiện hình trong 60 giây đầu; đọc từng WARN
-- [ ] `scripts/measure_framediff.py` trên bản xuất: gần-đóng-băng hook ≤10%, burst ≥25, median ≥1.5 (Shorts 5 giây đầu ≥1.0) — ghi vào build note
-- [ ] Xem không bật tiếng vẫn hiểu ~80%; nghe không nhìn vẫn hiểu câu chuyện
-- [ ] Không cắt cảnh trong chương — biến hình; dissolve chỉ ở ranh giới chương
-- [ ] Giọng ≥ +10 dB trên nền (mix_cinematic.py in ra), mix ≈ −14 LUFS
-- [ ] Shorts: 25–45 giây (dài hơn phải có lý do), giây cuối nối về frame 1 để lặp vòng
-- [ ] Video dài: mốc 0:30 — trong 30 giây đầu đã có lời hứa, ví dụ cụ thể, và lý do người xem phải quan tâm (§9 "Mốc 0:30")
-- [ ] Video dài: kết ngay sau câu cuối — không chào kết, không "hẹn gặp lại"; 5–20 giây cuối để chỗ cho end screen trỏ sang video tiếp theo
-- [ ] Đã xem các ảnh kiểm tra (`--stills`): hook / giữa / số chính / cuối — không chữ tràn, không vật chạy qua chữ
-- [ ] Số thật đúng nguồn; số minh hoạ ghi "illustrative" trên màn hình
-
-**Cửa 3 — sau khi đăng:**
-- [ ] Hẹn xem Studio sau 24–48h; ghi view / % ở lại (Shorts) hoặc CTR / % giữ ở 0:30 / thời gian xem (video dài) vào build note, áp quy tắc chẩn đoán §9 trước khi sửa gì
-- [ ] Video dài: publish pack (tiêu đề, mô tả, chapters, tags, `captions.srt`) xong; không đăng lên page Bug 5h Chiều
-
-**Checklist riêng cho video tiếng Việt 60s (page Facebook, cách cũ §2–§7):** đọc thử
-55–65 giây (giọng A, speed 90); 9 câu / 9 cảnh; đã tăng tốc 1.25x và caption ghi đúng
-số giây mới; không dòng "Bài gốc", không credit AI, không hình AI-generated.
+Đã chuyển lên Phần I ("Checklist trước khi đăng").
 
 ## 2c. Bài học review + đo Median thật (video 03 v2.2–v2.5, video 04 v1.1)
 

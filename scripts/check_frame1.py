@@ -9,13 +9,13 @@ This script renders frame 1 (renderAt(0)) or the thumbnail page and checks:
 
   1. BIGGEST TEXT IS A SENTENCE, not a label.  The largest visible text block (stacked
      lines of similar size are joined: "THE HOLES / LIED" is one sentence) must
-     contain >= 2 words with letters (e.g. "HE STOLE $1.9M", "THE MOON IS LEAVING US").
+     contain >= 2 words with letters (e.g. "HE STOLE $1.9M", "HẮN LẤY 43 TỶ" — any language).
      A bare number / symbol ("$122,851", "400×", "50.7%") as the biggest thing = FAIL:
      a stranger cannot tell what it means in 2 s.
   2. THE SENTENCE IS BIG.  The biggest sentence-like line must be >= 4.5% of frame
      height (vertical) / >= 7% (16:9 thumbnail) — readable on a phone, muted.
   3. STAKES ARE ON SCREEN.  Some visible text must carry a concrete stake: a number,
-     money, a time, or a person ("he", "you", "your"…). Pure abstraction = WARN.
+     money, a time, or a person ("he", "you", "bạn", "người", "tiền"…). Pure abstraction = WARN.
   4. NO EMPTY THIRD.  No horizontal band of the usable area taller than 1/3 of it may
      be empty (Shorts usable area: y < 1420 of 1920, above YouTube's UI).
 
@@ -59,7 +59,8 @@ JS = r"""
 
 
 def words(s):
-    return re.findall(r"[A-Za-z][A-Za-z'’]+", s)
+    # any language: a word = a run of letters (Vietnamese syllables like "Họ", "ở" count)
+    return re.findall(r"[^\W\d_][^\W\d_'’]*", s)
 
 
 async def main():
@@ -112,7 +113,8 @@ async def main():
         if not sent or sent[0]["h"] / H < need:
             fails.append(f"no sentence is big enough (biggest {100 * (sent[0]['h'] / H if sent else 0):.1f}% "
                          f"of height, need ≥{100 * need:.1f}%) — readable on a phone, muted")
-        stake = re.compile(r"(\$|£|€|¥|\d|%|\b(he|she|you|your|they|we|i|man|woman|people|thief|killer|dead|lie|lied|lies|lying)\b)", re.I)
+        stake = re.compile(r"(\$|£|€|¥|₫|\d|%|\b(he|she|you|your|they|we|i|man|woman|people|thief|killer|dead|lie|lied|lies|lying"
+                           r"|bạn|tôi|họ|anh|chị|em|ông|bà|người|ai|chết|sống|tiền|triệu|tỷ|tỉ|nghìn|đồng|lừa|nói dối|mất|giết|tù|năm|ngày|giờ|phút)\b)", re.I)
         if not any(stake.search(l["txt"]) for l in lines[:6]):
             warns.append("no concrete stake visible (number, money, time or a person) — abstraction loses the feed")
     if empty_frac > 1 / 3:

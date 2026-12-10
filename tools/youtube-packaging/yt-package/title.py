@@ -18,9 +18,13 @@ DESKTOP, MOBILE, HARD = 60, 40, 100
 VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","best","powerful",
          "secret","revolutionary","mindblowing","epic","perfect","complete","everything"}
 STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","your","you","my","i",
-        "this","that","it","how","what","why"}
+        "this","that","it","how","what","why",
+        # Vietnamese (local patch 2026-12-10: the vendored tool split "ĐẠN" into "n")
+        "của","là","và","những","các","một","này","có","cho","với","thì","mà","được","đã","sẽ","ở","từ","khi","như","bạn"}
+VI = re.compile(r"[ăâđêôơưàáạảãằắặẳẵầấậẩẫèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]", re.I)
 
-def words(t): return re.findall(r"[a-z0-9']+", t.lower())
+def words(t): return re.findall(r"[^\W_]+(?:'[^\W_]+)?", t.lower())
+def thumb_max(t): return 6 if VI.search(t) else 4   # Vietnamese words are single syllables: ~6 tiếng ≈ 3 English words
 
 def check(title, thumb=None):
     t = title.strip()
@@ -51,8 +55,8 @@ def check(title, thumb=None):
                                         "the thumbnail should say what the title does not"))
         else:
             good.append("thumbnail and title carry different words")
-        if len(words(thumb)) > 4:
-            issues.append(("thumb-length", f"{len(words(thumb))} words on the thumbnail - three is the ceiling at feed size"))
+        if len(words(thumb)) > thumb_max(thumb):
+            issues.append(("thumb-length", f"{len(words(thumb))} words on the thumbnail - {'six syllables' if VI.search(thumb) else 'three words'} is the ceiling at feed size"))
     score = max(0, min(100, 100 - 14 * len(issues) + 4 * len(good)))
     return {"title": t, "chars": n, "score": score, "issues": issues, "good": good}
 
