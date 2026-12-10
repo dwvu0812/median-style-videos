@@ -19,6 +19,46 @@ nói khác Phần I thì **Phần I thắng** (ví dụ: tăng tốc 1.25x, Koko
 - Mọi quy tắc giữ người xem (3 cửa viral, nhịp đổi hình, 5 giây đầu, Shorts 25–45 giây) áp dụng nguyên
   vẹn — chúng không phụ thuộc ngôn ngữ.
 
+## Học từ Median (@median-lab) — đo trực tiếp 2026-12-10
+
+Median là **kênh tiếng Việt**: Toán, Lý, Hoá bằng animation; 100K người đăng ký, 37 video, 8 triệu+ view
+trong 7 tháng. Đây là mẫu gần nhất với kênh của mình — học cách làm, **không chép chủ đề** (họ giữ
+mảng kiến thức sách giáo khoa; mình giữ "con số trong đời sống / thống kê kể bằng chuyện thật").
+
+**Họ làm thế nào** (video "Median thực sự làm video như thế nào?", 2:21):
+1. Chốt kịch bản → **người phác thảo TỪNG khung hình** (Excalidraw), người vẽ phải hiểu 100% kịch bản.
+2. Đưa bản vẽ cho Claude Code viết code chuyển động **lần lượt từng câu** trên thư viện riêng (Clockwork).
+3. Chỉnh tay cho mượt → làm âm thanh **sau cùng**. SFX gắn thẳng vào từng chuyển động, tự khớp hình.
+4. Hiệu ứng nào thiếu thì code thêm vào thư viện → thư viện mạnh dần qua từng video.
+→ Giống hệt pipeline v4 + `kit.js` của mình. Bước mình còn thiếu là **bước 1**: phác thảo khung hình
+  trước khi code (xem §2: `storyboard.md`, mỗi câu 1 dòng mô tả hình).
+
+**Số liệu kênh (37 video):**
+- Chỉ video dài **9–20 phút**, ~1 video/tuần. **Không có tab Shorts.** Nội dung evergreen, view lên đều.
+- Top view là câu hỏi "tại sao" sách giáo khoa không giải thích: "Toán Học Sau 30,000 Năm" 664K,
+  "Tại Sao 0 Mũ 0 Bằng 1" 622K, "PEMDAS… 6 ÷ 2(1 + 2) = 1 Hay 9?" 607K, "Âm Nhân Âm Bằng Dương" 545K,
+  "Bản chất thật của số Pi" 459K.
+- Gần mình nhất: **"Khi con số tố cáo gian lận thi cử" — 5:28, 256K view** (thống kê bắt gian lận,
+  giống Benford). Chứng minh format của mình chạy được ở thị trường Việt.
+
+**Tiêu đề:** câu hỏi ngắn hoặc "Bản chất của X" / "X là gì?" / "Vì sao…". Hay kèm vế phụ sau dấu "-":
+"Trật tự sinh ra từ hỗn loạn - Vì sao nhà cái luôn thắng".
+
+**Thumbnail (một khuôn cho cả kênh):** nền đen–xám chuyển màu, **một vật thể trắng/xám 3D** ở giữa
+hoặc bên phải, logo nhỏ góc trên phải, chữ IN HOA góc dưới trái **2 dòng**: dòng nhỏ dẫn ("BẢN CHẤT",
+"CẠM BẪY", "LẬP LUẬN") + dòng to đậm ("CỦA SỐ E", "NGÀY TẬN THẾ", "VÌ SAO BÃO XOÁY?"). ≤6 tiếng, không
+màu. Chữ thumbnail của họ thường là nhãn chủ đề — chạy được vì chủ đề có người tìm. Video kể chuyện của
+mình vẫn dùng câu có "cái giá" (cửa 1), nhưng theo khuôn 2 dòng + vật thể này.
+
+**Mở đầu:** vào thẳng chuyện thật của Việt Nam trong câu đầu ("Năm 2018, khi Bộ Giáo dục công bố phổ
+điểm… Hà Giang…") hoặc đặt mâu thuẫn người xem tự kiểm được ("Bạn thử bấm máy tính xem. Một số máy ra 1,
+một số báo lỗi. Google ra 1, Excel ra lỗi"). Xưng "mình – bạn", giọng nói chuyện.
+
+**Kết:** một câu đúc kết ("Con người có thể nói dối, nhưng dữ liệu thì rất khó") + một câu hỏi cho bình
+luận. Không outro dài.
+
+**Hình:** nền đen, chữ/công thức trắng ở giữa, một vật xuyên suốt, ít màu — đúng bảng phong cách §3.
+
 ## 0. Môi trường (một lần)
 
 ```bash
@@ -44,6 +84,8 @@ Cần thêm `ffmpeg`. Chromium: dùng bản headless shell trong cache Playwrigh
 
 ## 2. Kịch bản — `videos/NN-ten/script.txt`
 
+- **Phác thảo trước khi code** (cách của Median): `storyboard.md`, mỗi dòng của script.txt có 1 dòng
+  mô tả khung hình (vật gì, ở đâu, biến thành gì). Chủ nhân duyệt storyboard trước, rồi mới code từng câu.
 - Mỗi dòng = 1 nhịp (beat) = 1 file giọng Muse. `[cue]từ` = sự kiện hình/âm rơi đúng chữ đó.
   `{pause=0.6}` cuối dòng = khoảng lặng sau dòng.
 - **Viết số ra chữ** cho Muse đọc: "bốn mươi ba tỷ", "một nghìn chín trăm bốn mươi ba", "ba mươi
@@ -52,7 +94,7 @@ Cần thêm `ffmpeg`. Chromium: dùng bản headless shell trong cache Playwrigh
   thời gian từng chữ, nên thời gian chữ được ước lượng (sai ~±0,15 s, đầu cụm thì gần như đúng).
 - Lời hứa của tiêu đề nói ra trong **5 giây đầu**. Câu ngắn, từ thường ngày.
 - Độ dài (giọng A Muse speed 90 đo được ~170 tiếng/phút): **Short 25–45 giây ≈ 70–130 tiếng**;
-  video dài 6–10 phút. Cấu trúc video dài: §9 phụ lục (mở vòng lặp ≤0:18, móc lại 2–3 phút,
+  video dài 6–10 phút (Median: 9–20 phút). Ưu tiên video dài; Short chỉ là phụ (Median không làm Short). Cấu trúc video dài: §9 phụ lục (mở vòng lặp ≤0:18, móc lại 2–3 phút,
   hay nhất ở ~2/3, chương là chuỗi vòng lặp).
 
 ## 3. Giọng đọc — chủ nhân làm bằng Muse
@@ -126,6 +168,7 @@ Ngưỡng: gần-đóng-băng cửa sổ hook ≤10%, burst ≥25, median ≥1.5
 - [ ] `check_frame1.py` PASS (frame 1 Short, mỗi thumbnail); đọc to: người lạ biết video nói gì và vì sao phải xem?
 
 **Cửa 2 — ở lại xem:**
+- [ ] `storyboard.md` (1 dòng hình / 1 câu) đã được chủ nhân duyệt trước khi code
 - [ ] `check_hook.py --payoff` PASS; đọc từng WARN
 - [ ] `measure_framediff.py` đạt ngưỡng §7, ghi vào build note
 - [ ] Ảnh kiểm tra: không chữ đè, không chữ bị camera cắt, dấu tiếng Việt không bị cắt đầu dòng
