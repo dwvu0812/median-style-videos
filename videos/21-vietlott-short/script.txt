@@ -1,0 +1,9 @@
+# Video 21 — Lemora Short dọc, chủ đề riêng. Giọng Muse smoky_teacup speed 95, xuất xong tăng tốc 1.25x.
+# Frame 1: một người (chấm xanh) cầm vé + "MUA VÉ MỌI KỲ? / CHỜ 52.000 NĂM". Câu cuối nối về câu đầu.
+# Nguồn: Mega 6/45 Jackpot = C(45,6) = 1/8.145.060 (chogia.vn, Tuổi Trẻ 22/10/2025, lotteryguru); quay 3 kỳ/tuần (T4, T6, CN — MoMo). 8.145.060 / (3 × 52,18) ≈ 52.000 năm. Kim tự tháp Giza ~4.500 năm tuổi. Chỉ giải thích toán, không khuyên mua hay không.
+[ticket]Mua Mega sáu bốn lăm mọi kỳ, trung bình bạn chờ [years]năm mươi hai nghìn năm mới trúng. {pause=0.3}
+Chọn sáu số trong bốn mươi lăm. Có [combos]tám triệu một trăm bốn mươi lăm nghìn cách chọn. Chỉ [one]một cách trúng. {pause=0.3}
+Mỗi tuần quay [three]ba kỳ. Một năm, khoảng [year]một trăm năm mươi sáu kỳ. {pause=0.3}
+Tám triệu chia một trăm năm mươi sáu: [result]năm mươi hai nghìn năm. Lâu hơn [pyramid]mười lần tuổi kim tự tháp. {pause=0.3}
+Vậy sao vẫn có người trúng? Vì [many]mỗi kỳ có rất nhiều vé. Chắc chắn có người trúng, [notyou]chỉ là gần như không phải bạn. {pause=0.3}
+[share]Gửi cho ông chú hay mua vé. Vì nếu [end]mua Mega mọi kỳ...

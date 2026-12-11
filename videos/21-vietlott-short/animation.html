@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mua Vietlott mọi kỳ, chờ 52 nghìn năm</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { height:100vh; width:auto; aspect-ratio:9/16; display:block; background:#000; }
+  html.render svg { width:100vw; height:100vh; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  .cap { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; font-weight:800;
+         paint-order:stroke; stroke:#000; stroke-width:12px; stroke-linejoin:round; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1080" height="1920" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  <g id="caps"></g>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit.js"></script>
+<script src="../17-lan-ben-kia/duong.js"></script>
+<script>
+const { $, mk, set, op, ramp, win, bump, lerp, clamp, ease, C } = E;
+const W = 1080, H = 1920;
+const { MINT, CORAL, INK, GREY, DIM, GOLD } = COL;
+const K = Kit({ W, H });
+const { T, G, sfx, pop, fit, END } = K;
+const B = E.B;
+const world = $("world"), fixed = $("fixed");
+const FITS = []; const TT = (p, x, y, s, o, w) => { const el = T(p, x, y, s, o); if (w) FITS.push([el, w]); return el; };
+const R = E.rng(21);
+const bg = []; for (let i = 0; i < 50; i++) { const g = G($("bg")); mk("circle", { r: 2.2, fill: "#fff" }, g); bg.push({ g, x: R() * W, y: R() * H, z: 0.3 + R() * 0.9, ph: R() * 6 }); }
+E.on((t) => bg.forEach((d) => { const y = ((d.y - t * 10 * d.z) % H + H) % H; set(d.g, { transform: `translate(${d.x + Math.sin(t * 0.3 + d.ph) * 8} ${y})`, opacity: 0.05 * d.z + 0.02 }); }));
+const inLoop = (t, a) => clamp(1 - ramp(t, a - 0.4, a) + ramp(t, C.end - 0.3, C.end + 0.2));
+const fmt = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+Duong.init({ T }); const { person } = Duong;
+const ball = (parent, n, r = 34) => { const g = G(parent); const c = mk("circle", { r, fill: "#1C1C1C", stroke: "#5A5A5A", "stroke-width": 3 }, g);
+  const tx = T(g, 0, r * 0.36, String(n).padStart(2, "0"), { size: r * 0.95, w: 800, fill: GREY }); return { g, c, tx }; };
+const lit = (b, on, col = MINT) => { set(b.c, { fill: on ? col : "#1C1C1C", stroke: on ? col : "#5A5A5A" }); set(b.tx, { fill: on ? "#0B0B0B" : GREY }); };
+
+// ── 0. hook: headline + a person holding a ticket (also the loop's last frame) ──
+const h1 = T(fixed, 540, 270, "MUA VÉ MỌI KỲ?", { size: 96, w: 800 });
+const h2 = mk("text", { x: 540, y: 390, class: "sans", "font-size": 96, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "CHỜ " }, h2); mk("tspan", { text: "52.000 NĂM", fill: CORAL }, h2);
+FITS.push([h1, 980], [h2, 980]);
+const hook = G(world);
+const me = G(hook); set(me, { filter: "url(#glow)" });
+mk("circle", { cx: 540, cy: 560, r: 78, fill: MINT }, me);
+mk("path", { d: "M380 920 L380 760 Q380 670 470 670 L610 670 Q700 670 700 760 L700 920 Z", fill: MINT, opacity: 0.85 }, me);
+const tk = G(hook); set(tk, { transform: "translate(540 960)" });
+mk("rect", { x: -330, y: -110, width: 660, height: 220, rx: 22, fill: "#151515", stroke: GOLD, "stroke-width": 4 }, tk);
+T(tk, -300, -62, "MEGA 6/45", { size: 32, w: 800, fill: GOLD, anchor: "start", ls: 4 });
+const TB = [7, 12, 19, 23, 34, 41].map((n, i) => { const b = ball(tk, n, 40); set(b.g, { transform: `translate(${-250 + i * 100} 28)` }); return b; });
+const yrs = T(fixed, 540, 1240, "", { size: 64, w: 800, fill: CORAL });
+E.on((t) => {
+  const v = inLoop(t, B[1].start); op(h1, v); op(h2, v); op(hook, v);
+  TB.forEach((b, i) => lit(b, t > C.ticket + 0.3 + i * 0.18 || t > C.end - 0.3, GOLD));
+  const k = ease.out(ramp(t, C.years, C.years + 1.6));
+  set(yrs, { text: `năm thứ ${fmt(52000 * k)}…`, opacity: (t < C.end - 0.3 ? 1 : 0) * win(t, C.years - 0.1, B[1].start, 0.2, 0.3) });
+});
+
+// ── 1. 45 balls → 8.145.060 dots → one dot ──
+const s1 = G(world);
+const BL = [...Array(45)].map((_, i) => { const b = ball(s1, i + 1, 38); set(b.g, { transform: `translate(${140 + (i % 9) * 100} ${560 + Math.floor(i / 9) * 100})` }); return b; });
+const PICK = [6, 11, 18, 22, 33, 40];
+const s1T = TT(fixed, 540, 300, "CHỌN 6 TRONG 45", { size: 84, w: 800 }, 980);
+const defs = $("defs");
+const pat = mk("pattern", { id: "dots", width: 12, height: 12, patternUnits: "userSpaceOnUse", x: 90, y: 520 }, defs);
+mk("circle", { cx: 6, cy: 6, r: 3, fill: GREY }, pat);
+const clip = mk("clipPath", { id: "dclip" }, defs); const cr = mk("rect", { x: 90, y: 520, width: 900, height: 0 }, clip);
+const field = mk("rect", { x: 90, y: 520, width: 900, height: 660, fill: "url(#dots)", "clip-path": "url(#dclip)" }, s1);
+const cnt = TT(fixed, 540, 300, "", { size: 110, w: 800, fill: INK }, 980);
+const cnt2 = TT(fixed, 540, 380, "cách chọn", { size: 50, w: 600, fill: GREY, serif: true, italic: true }, 980);
+const note = TT(fixed, 540, 1250, "mỗi chấm ≈ 2.000 cách", { size: 40, fill: GREY, serif: true, italic: true }, 980);
+const one = G(s1); mk("circle", { r: 9, fill: MINT, filter: "url(#glow)" }, one); const ring = mk("circle", { r: 46, fill: "none", stroke: MINT, "stroke-width": 5 }, one);
+set(one, { transform: "translate(606 846)" });
+const oneT = TT(fixed, 540, 1250, "CHỈ 1 CÁCH TRÚNG", { size: 70, w: 800, fill: MINT }, 980);
+E.on((t) => {
+  const a = B[1].start - 0.3, b = C.three - 0.4;
+  op(s1, win(t, a, b, 0.4, 0.4));
+  const balls = 1 - ramp(t, C.combos - 0.3, C.combos + 0.1);
+  BL.forEach((bb, i) => { const k = PICK.indexOf(i); lit(bb, k >= 0 && t > B[1].start + 0.5 + k * 0.2); op(bb.g, balls); });
+  op(s1T, win(t, a, C.combos - 0.2, 0.3, 0.3));
+  set(cr, { height: 660 * ease.inOut(ramp(t, C.combos, C.combos + 1.4)) });
+  op(field, (1 - balls) * (t > C.one ? lerp(1, 0.22, ramp(t, C.one, C.one + 0.4)) : 1));
+  const cv = win(t, C.combos - 0.1, b, 0.2, 0.4);
+  set(cnt, { text: fmt(8145060 * ease.out(ramp(t, C.combos, C.combos + 1.6))), opacity: cv }); op(cnt2, cv);
+  op(note, win(t, C.combos + 0.8, C.one - 0.1, 0.3, 0.2));
+  pop(one, t, C.one, b, 606, 846, 0.2); set(ring, { r: 46 + 10 * Math.sin(t * 6) });
+  pop(oneT, t, C.one + 0.15, b, 0, 0, 0.8);
+});
+
+// ── 2. 3 draws a week → 156 a year ──
+const s2 = G(world);
+const DAYS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"], ON = [2, 4, 6];
+const chips = DAYS.map((d, i) => { const g = G(s2); set(g, { transform: `translate(${144 + i * 132} 600)` });
+  const r = mk("rect", { x: -56, y: -56, width: 112, height: 112, rx: 20, fill: "#151515", stroke: "#4A4A4A", "stroke-width": 3 }, g);
+  const tx = T(g, 0, 15, d, { size: 42, w: 800, fill: GREY }); return { r, tx, i }; });
+const s2T = TT(fixed, 540, 300, "3 KỲ / TUẦN", { size: 96, w: 800, fill: MINT }, 980);
+const SQ = [...Array(156)].map((_, i) => mk("rect", { x: -13, y: -13, width: 26, height: 26, rx: 5, fill: MINT }, s2));
+const yT = TT(fixed, 540, 1250, "", { size: 70, w: 800, fill: INK }, 980);
+E.on((t) => {
+  const a = C.three - 0.4, b = C.result - 0.4;
+  op(s2, win(t, a, b, 0.4, 0.4)); op(s2T, win(t, a, C.year - 0.2, 0.3, 0.3));
+  chips.forEach((c) => { const k = ON.indexOf(c.i), on = k >= 0 && t > C.three + k * 0.22;
+    set(c.r, { fill: on ? MINT : "#151515", stroke: on ? MINT : "#4A4A4A" }); set(c.tx, { fill: on ? "#0B0B0B" : GREY }); });
+  let n = 0; SQ.forEach((s, i) => { const ti = C.year + i * 0.012; const k = ramp(t, ti, ti + 0.15, ease.outBack); if (t > ti) n++;
+    set(s, { transform: `translate(${115 + (i % 26) * 34} ${800 + Math.floor(i / 26) * 50}) scale(${k})` }); });
+  set(yT, { text: `${n} kỳ / năm`, opacity: win(t, C.year, b, 0.2, 0.3) });
+});
+
+// ── 3. 8.145.060 ÷ 156 ≈ 52.000 years, vs the pyramids ──
+const s3 = G(world);
+const d1 = TT(fixed, 540, 330, "8.145.060 ÷ 156", { size: 92, w: 800 }, 980);
+const d2 = TT(fixed, 540, 490, "≈ 52.000 NĂM", { size: 130, w: 800, fill: CORAL, attrs: { filter: "url(#glow)" } }, 980);
+const X0 = 100, WID = 880, PY = 4500 / 52000 * WID;
+const pyr = (p, x, y, s, col) => mk("path", { d: `M${x - s} ${y} L${x} ${y - s * 1.1} L${x + s} ${y} Z`, fill: col }, p);
+const barA = mk("rect", { x: X0, y: 820, width: PY, height: 50, rx: 8, fill: GOLD }, s3);
+pyr(s3, X0 + PY / 2, 800, 30, GOLD);
+const lA = T(s3, X0 + PY + 24, 860, "kim tự tháp · 4.500 năm", { size: 40, fill: GOLD, anchor: "start" });
+const barB = mk("rect", { x: X0, y: 1000, width: 0, height: 50, rx: 8, fill: CORAL }, s3);
+const PS = [...Array(11)].map((_, i) => pyr(s3, X0 + PY * (i + 0.5), 980, 26, CORAL));
+const lB = T(s3, X0, 1120, "chờ trúng · 52.000 năm", { size: 44, w: 700, fill: CORAL, anchor: "start" });
+const x11 = TT(fixed, 540, 1260, "LÂU HƠN 10 LẦN", { size: 76, w: 800, fill: INK }, 980);
+E.on((t) => {
+  const a = C.result - 0.4, b = C.many - 0.4 - 1.2;
+  const v = win(t, a, B[4].start - 0.2, 0.3, 0.4);
+  op(d1, v); pop(d2, t, C.result, B[4].start - 0.2, 0, 0, 0.6);
+  op(s3, win(t, C.pyramid - 0.3, B[4].start - 0.2, 0.3, 0.4));
+  const g = ease.inOut(ramp(t, C.pyramid + 0.1, C.pyramid + 1.0));
+  set(barB, { width: WID * g }); PS.forEach((p, i) => op(p, ramp(t, C.pyramid + 0.1 + i * 0.08, C.pyramid + 0.2 + i * 0.08)));
+  op(lB, ramp(t, C.pyramid + 0.8, C.pyramid + 1.0)); pop(x11, t, C.pyramid + 1.0, B[4].start - 0.2, 0, 0, 0.8);
+});
+
+// ── 4. a crowd: someone wins, almost never you ──
+const s4 = G(world);
+const q = TT(fixed, 540, 300, "VẬY SAO VẪN CÓ NGƯỜI TRÚNG?", { size: 72, w: 800 }, 980);
+const CR = []; for (let r = 0; r < 14; r++) for (let c = 0; c < 18; c++) { const k = CR.length, isMe = r === 10 && c === 4, isWin = r === 3 && c === 13;
+  const p = person(s4, isMe ? MINT : GREY, 16); CR.push({ p, x: 90 + c * 53 + (r % 2) * 22 + (R() - 0.5) * 10, y: 520 + r * 50 + (R() - 0.5) * 10, k, isMe, isWin, d: R() }); }
+const WIN = CR.find((c) => c.isWin), ME = CR.find((c) => c.isMe);
+const wRing = mk("circle", { r: 34, fill: "none", stroke: GOLD, "stroke-width": 5 }, s4);
+const mRing = mk("circle", { r: 34, fill: "none", stroke: CORAL, "stroke-width": 5 }, s4);
+const wT = TT(fixed, 540, 420, "CÓ NGƯỜI TRÚNG", { size: 64, w: 800, fill: GOLD }, 980);
+const mT = TT(fixed, 540, 1260, "KHÔNG PHẢI BẠN", { size: 84, w: 800, fill: CORAL }, 980);
+E.on((t) => {
+  const a = B[4].start - 0.3, b = C.share - 0.4;
+  op(q, win(t, a, C.many + 1.0, 0.3, 0.3));
+  op(s4, win(t, a, b, 0.4, 0.4));
+  CR.forEach((c) => { const t0 = lerp(B[4].start + 0.2, C.many, c.d), s = ramp(t, t0, t0 + 0.2, ease.outBack);
+    set(c.p, { transform: `translate(${c.x} ${c.y}) scale(${s})`, opacity: c.isMe || c.isWin ? 1 : t > C.notyou ? lerp(1, 0.35, ramp(t, C.notyou, C.notyou + 0.4)) : 1 }); });
+  const wOn = t > C.many + 1.2; set(WIN.p.children[0], { fill: wOn ? GOLD : GREY }); set(WIN.p.children[1], { fill: wOn ? GOLD : GREY });
+  set(wRing, { cx: WIN.x, cy: WIN.y, opacity: wOn ? 1 : 0, r: 34 + 6 * Math.sin(t * 6) });
+  pop(wT, t, C.many + 1.3, b, 0, 0, 0.8);
+  set(mRing, { cx: ME.x, cy: ME.y, opacity: t > C.notyou ? 1 : 0, r: 34 + 6 * Math.sin(t * 6 + 1) });
+  pop(mT, t, C.notyou + 0.2, b, 0, 0, 0.8);
+});
+
+// ── 5. share card, then back to the hook ──
+const sc = G(fixed);
+mk("rect", { x: -440, y: -170, width: 880, height: 340, rx: 34, fill: "#0F1A14", stroke: MINT, "stroke-width": 5, filter: "url(#glow)" }, sc);
+const c1 = T(sc, 0, -30, "GỬI CHO ÔNG CHÚ", { size: 84, w: 800 }), c2 = T(sc, 0, 90, "HAY MUA VÉ", { size: 84, w: 800, fill: MINT });
+FITS.push([c1, 800], [c2, 800]);
+const arrow = mk("path", { d: "M-40 0 L40 0 M10 -30 L40 0 L10 30", stroke: MINT, "stroke-width": 10, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, fixed);
+E.on((t) => { pop(sc, t, C.share, C.end - 0.3, 540, 820, 0.7);
+  set(arrow, { transform: `translate(${540 + 30 * Math.sin(t * 5)} 1110)`, opacity: win(t, C.share + 0.3, C.end - 0.3, 0.2, 0.2) }); });
+
+sfx(0.05, "shuffle", 0.4); TB.forEach((_, i) => sfx(C.ticket + 0.3 + i * 0.18, "tick", 0.3)); sfx(C.years, "riser", 0.4); sfx(C.years + 1.6, "hit", 0.5);
+PICK.forEach((_, k) => sfx(B[1].start + 0.5 + k * 0.2, "tick", 0.3)); sfx(C.combos, "whoosh", 0.5); sfx(C.one, "ping", 0.6);
+ON.forEach((_, k) => sfx(C.three + k * 0.22, "pop", 0.4)); sfx(C.year, "shuffle", 0.4); sfx(C.result, "stamp", 0.6); sfx(C.pyramid + 0.1, "riser", 0.4); sfx(C.pyramid + 1.0, "hit", 0.5);
+sfx(B[4].start + 0.2, "shuffle", 0.4); sfx(C.many + 1.2, "chime", 0.5); sfx(C.notyou, "hit", 0.6); sfx(C.share, "whoosh", 0.5); sfx(C.end, "rise", 0.45);
+const KEY = /^(mega|nghìn|triệu|một|sáu|ba|trúng|vé|kim|lần)/i, HOT = /^(nghìn|trúng|bạn)/i;
+const SHAKES = [[C.result, 10], [C.notyou, 10]], FLASHES = [[C.result, 0.15], [C.notyou, 0.12]];
+
+K.captions({ x: 540, y: 1480, size: 72, maxW: 980, key: KEY, hot: HOT });
+K.camera({ breathe: 0.8, fadeFixed: false, shakes: SHAKES, flashes: FLASHES });
+document.fonts.ready.then(() => { FITS.forEach(([el, w]) => fit(el, w)); SFX.sort((a, b) => a.t - b.t); E.start(); });
+</script>
+</body>
+</html>

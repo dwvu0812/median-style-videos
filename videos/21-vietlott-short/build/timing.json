@@ -1,0 +1,738 @@
+{
+ "voice": "draft",
+ "speed": null,
+ "total": 39.159,
+ "beats": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "end": 5.965,
+   "text": "Mua Mega sáu bốn lăm mọi kỳ, trung bình bạn chờ năm mươi hai nghìn năm mới trúng."
+  },
+  {
+   "i": 1,
+   "start": 6.265,
+   "end": 13.515,
+   "text": "Chọn sáu số trong bốn mươi lăm. Có tám triệu một trăm bốn mươi lăm nghìn cách chọn. Chỉ một cách trúng."
+  },
+  {
+   "i": 2,
+   "start": 13.815,
+   "end": 18.589,
+   "text": "Mỗi tuần quay ba kỳ. Một năm, khoảng một trăm năm mươi sáu kỳ."
+  },
+  {
+   "i": 3,
+   "start": 18.889,
+   "end": 25.766,
+   "text": "Tám triệu chia một trăm năm mươi sáu: năm mươi hai nghìn năm. Lâu hơn mười lần tuổi kim tự tháp."
+  },
+  {
+   "i": 4,
+   "start": 26.066,
+   "end": 34.24,
+   "text": "Vậy sao vẫn có người trúng? Vì mỗi kỳ có rất nhiều vé. Chắc chắn có người trúng, chỉ là gần như không phải bạn."
+  },
+  {
+   "i": 5,
+   "start": 34.54,
+   "end": 38.559,
+   "text": "Gửi cho ông chú hay mua vé. Vì nếu mua Mega mọi kỳ..."
+  }
+ ],
+ "words": [
+  {
+   "w": "Mua",
+   "start": 0.25,
+   "end": 0.521,
+   "beat": 0
+  },
+  {
+   "w": "Mega",
+   "start": 0.521,
+   "end": 0.827,
+   "beat": 0
+  },
+  {
+   "w": "sáu",
+   "start": 0.827,
+   "end": 1.098,
+   "beat": 0
+  },
+  {
+   "w": "bốn",
+   "start": 1.098,
+   "end": 1.369,
+   "beat": 0
+  },
+  {
+   "w": "lăm",
+   "start": 1.369,
+   "end": 1.64,
+   "beat": 0
+  },
+  {
+   "w": "mọi",
+   "start": 1.64,
+   "end": 1.912,
+   "beat": 0
+  },
+  {
+   "w": "kỳ,",
+   "start": 1.912,
+   "end": 2.149,
+   "beat": 0
+  },
+  {
+   "w": "trung",
+   "start": 2.429,
+   "end": 2.768,
+   "beat": 0
+  },
+  {
+   "w": "bình",
+   "start": 2.768,
+   "end": 3.074,
+   "beat": 0
+  },
+  {
+   "w": "bạn",
+   "start": 3.074,
+   "end": 3.345,
+   "beat": 0
+  },
+  {
+   "w": "chờ",
+   "start": 3.345,
+   "end": 3.616,
+   "beat": 0
+  },
+  {
+   "w": "năm",
+   "start": 3.616,
+   "end": 3.888,
+   "beat": 0
+  },
+  {
+   "w": "mươi",
+   "start": 3.888,
+   "end": 4.193,
+   "beat": 0
+  },
+  {
+   "w": "hai",
+   "start": 4.193,
+   "end": 4.464,
+   "beat": 0
+  },
+  {
+   "w": "nghìn",
+   "start": 4.464,
+   "end": 4.803,
+   "beat": 0
+  },
+  {
+   "w": "năm",
+   "start": 4.803,
+   "end": 5.075,
+   "beat": 0
+  },
+  {
+   "w": "mới",
+   "start": 5.075,
+   "end": 5.346,
+   "beat": 0
+  },
+  {
+   "w": "trúng.",
+   "start": 5.346,
+   "end": 5.685,
+   "beat": 0
+  },
+  {
+   "w": "Chọn",
+   "start": 6.265,
+   "end": 6.57,
+   "beat": 1
+  },
+  {
+   "w": "sáu",
+   "start": 6.57,
+   "end": 6.842,
+   "beat": 1
+  },
+  {
+   "w": "số",
+   "start": 6.842,
+   "end": 7.079,
+   "beat": 1
+  },
+  {
+   "w": "trong",
+   "start": 7.079,
+   "end": 7.418,
+   "beat": 1
+  },
+  {
+   "w": "bốn",
+   "start": 7.418,
+   "end": 7.689,
+   "beat": 1
+  },
+  {
+   "w": "mươi",
+   "start": 7.689,
+   "end": 7.995,
+   "beat": 1
+  },
+  {
+   "w": "lăm.",
+   "start": 7.995,
+   "end": 8.266,
+   "beat": 1
+  },
+  {
+   "w": "Có",
+   "start": 8.546,
+   "end": 8.783,
+   "beat": 1
+  },
+  {
+   "w": "tám",
+   "start": 8.783,
+   "end": 9.055,
+   "beat": 1
+  },
+  {
+   "w": "triệu",
+   "start": 9.055,
+   "end": 9.394,
+   "beat": 1
+  },
+  {
+   "w": "một",
+   "start": 9.394,
+   "end": 9.665,
+   "beat": 1
+  },
+  {
+   "w": "trăm",
+   "start": 9.665,
+   "end": 9.97,
+   "beat": 1
+  },
+  {
+   "w": "bốn",
+   "start": 9.97,
+   "end": 10.242,
+   "beat": 1
+  },
+  {
+   "w": "mươi",
+   "start": 10.242,
+   "end": 10.547,
+   "beat": 1
+  },
+  {
+   "w": "lăm",
+   "start": 10.547,
+   "end": 10.818,
+   "beat": 1
+  },
+  {
+   "w": "nghìn",
+   "start": 10.818,
+   "end": 11.157,
+   "beat": 1
+  },
+  {
+   "w": "cách",
+   "start": 11.157,
+   "end": 11.463,
+   "beat": 1
+  },
+  {
+   "w": "chọn.",
+   "start": 11.463,
+   "end": 11.768,
+   "beat": 1
+  },
+  {
+   "w": "Chỉ",
+   "start": 12.048,
+   "end": 12.319,
+   "beat": 1
+  },
+  {
+   "w": "một",
+   "start": 12.319,
+   "end": 12.59,
+   "beat": 1
+  },
+  {
+   "w": "cách",
+   "start": 12.59,
+   "end": 12.896,
+   "beat": 1
+  },
+  {
+   "w": "trúng.",
+   "start": 12.896,
+   "end": 13.235,
+   "beat": 1
+  },
+  {
+   "w": "Mỗi",
+   "start": 13.815,
+   "end": 14.086,
+   "beat": 2
+  },
+  {
+   "w": "tuần",
+   "start": 14.086,
+   "end": 14.391,
+   "beat": 2
+  },
+  {
+   "w": "quay",
+   "start": 14.391,
+   "end": 14.697,
+   "beat": 2
+  },
+  {
+   "w": "ba",
+   "start": 14.697,
+   "end": 14.934,
+   "beat": 2
+  },
+  {
+   "w": "kỳ.",
+   "start": 14.934,
+   "end": 15.171,
+   "beat": 2
+  },
+  {
+   "w": "Một",
+   "start": 15.451,
+   "end": 15.723,
+   "beat": 2
+  },
+  {
+   "w": "năm,",
+   "start": 15.723,
+   "end": 15.994,
+   "beat": 2
+  },
+  {
+   "w": "khoảng",
+   "start": 16.274,
+   "end": 16.647,
+   "beat": 2
+  },
+  {
+   "w": "một",
+   "start": 16.647,
+   "end": 16.918,
+   "beat": 2
+  },
+  {
+   "w": "trăm",
+   "start": 16.918,
+   "end": 17.224,
+   "beat": 2
+  },
+  {
+   "w": "năm",
+   "start": 17.224,
+   "end": 17.495,
+   "beat": 2
+  },
+  {
+   "w": "mươi",
+   "start": 17.495,
+   "end": 17.8,
+   "beat": 2
+  },
+  {
+   "w": "sáu",
+   "start": 17.8,
+   "end": 18.071,
+   "beat": 2
+  },
+  {
+   "w": "kỳ.",
+   "start": 18.071,
+   "end": 18.309,
+   "beat": 2
+  },
+  {
+   "w": "Tám",
+   "start": 18.889,
+   "end": 19.16,
+   "beat": 3
+  },
+  {
+   "w": "triệu",
+   "start": 19.16,
+   "end": 19.499,
+   "beat": 3
+  },
+  {
+   "w": "chia",
+   "start": 19.499,
+   "end": 19.805,
+   "beat": 3
+  },
+  {
+   "w": "một",
+   "start": 19.805,
+   "end": 20.076,
+   "beat": 3
+  },
+  {
+   "w": "trăm",
+   "start": 20.076,
+   "end": 20.381,
+   "beat": 3
+  },
+  {
+   "w": "năm",
+   "start": 20.381,
+   "end": 20.652,
+   "beat": 3
+  },
+  {
+   "w": "mươi",
+   "start": 20.652,
+   "end": 20.958,
+   "beat": 3
+  },
+  {
+   "w": "sáu:",
+   "start": 20.958,
+   "end": 21.229,
+   "beat": 3
+  },
+  {
+   "w": "năm",
+   "start": 21.509,
+   "end": 21.78,
+   "beat": 3
+  },
+  {
+   "w": "mươi",
+   "start": 21.78,
+   "end": 22.085,
+   "beat": 3
+  },
+  {
+   "w": "hai",
+   "start": 22.085,
+   "end": 22.357,
+   "beat": 3
+  },
+  {
+   "w": "nghìn",
+   "start": 22.357,
+   "end": 22.696,
+   "beat": 3
+  },
+  {
+   "w": "năm.",
+   "start": 22.696,
+   "end": 22.967,
+   "beat": 3
+  },
+  {
+   "w": "Lâu",
+   "start": 23.247,
+   "end": 23.519,
+   "beat": 3
+  },
+  {
+   "w": "hơn",
+   "start": 23.519,
+   "end": 23.79,
+   "beat": 3
+  },
+  {
+   "w": "mười",
+   "start": 23.79,
+   "end": 24.095,
+   "beat": 3
+  },
+  {
+   "w": "lần",
+   "start": 24.095,
+   "end": 24.366,
+   "beat": 3
+  },
+  {
+   "w": "tuổi",
+   "start": 24.366,
+   "end": 24.672,
+   "beat": 3
+  },
+  {
+   "w": "kim",
+   "start": 24.672,
+   "end": 24.943,
+   "beat": 3
+  },
+  {
+   "w": "tự",
+   "start": 24.943,
+   "end": 25.18,
+   "beat": 3
+  },
+  {
+   "w": "tháp.",
+   "start": 25.18,
+   "end": 25.486,
+   "beat": 3
+  },
+  {
+   "w": "Vậy",
+   "start": 26.066,
+   "end": 26.337,
+   "beat": 4
+  },
+  {
+   "w": "sao",
+   "start": 26.337,
+   "end": 26.608,
+   "beat": 4
+  },
+  {
+   "w": "vẫn",
+   "start": 26.608,
+   "end": 26.88,
+   "beat": 4
+  },
+  {
+   "w": "có",
+   "start": 26.88,
+   "end": 27.117,
+   "beat": 4
+  },
+  {
+   "w": "người",
+   "start": 27.117,
+   "end": 27.456,
+   "beat": 4
+  },
+  {
+   "w": "trúng?",
+   "start": 27.456,
+   "end": 27.795,
+   "beat": 4
+  },
+  {
+   "w": "Vì",
+   "start": 28.075,
+   "end": 28.313,
+   "beat": 4
+  },
+  {
+   "w": "mỗi",
+   "start": 28.313,
+   "end": 28.584,
+   "beat": 4
+  },
+  {
+   "w": "kỳ",
+   "start": 28.584,
+   "end": 28.821,
+   "beat": 4
+  },
+  {
+   "w": "có",
+   "start": 28.821,
+   "end": 29.059,
+   "beat": 4
+  },
+  {
+   "w": "rất",
+   "start": 29.059,
+   "end": 29.33,
+   "beat": 4
+  },
+  {
+   "w": "nhiều",
+   "start": 29.33,
+   "end": 29.669,
+   "beat": 4
+  },
+  {
+   "w": "vé.",
+   "start": 29.669,
+   "end": 29.907,
+   "beat": 4
+  },
+  {
+   "w": "Chắc",
+   "start": 30.187,
+   "end": 30.492,
+   "beat": 4
+  },
+  {
+   "w": "chắn",
+   "start": 30.492,
+   "end": 30.797,
+   "beat": 4
+  },
+  {
+   "w": "có",
+   "start": 30.797,
+   "end": 31.034,
+   "beat": 4
+  },
+  {
+   "w": "người",
+   "start": 31.034,
+   "end": 31.374,
+   "beat": 4
+  },
+  {
+   "w": "trúng,",
+   "start": 31.374,
+   "end": 31.713,
+   "beat": 4
+  },
+  {
+   "w": "chỉ",
+   "start": 31.993,
+   "end": 32.264,
+   "beat": 4
+  },
+  {
+   "w": "là",
+   "start": 32.264,
+   "end": 32.501,
+   "beat": 4
+  },
+  {
+   "w": "gần",
+   "start": 32.501,
+   "end": 32.773,
+   "beat": 4
+  },
+  {
+   "w": "như",
+   "start": 32.773,
+   "end": 33.044,
+   "beat": 4
+  },
+  {
+   "w": "không",
+   "start": 33.044,
+   "end": 33.383,
+   "beat": 4
+  },
+  {
+   "w": "phải",
+   "start": 33.383,
+   "end": 33.688,
+   "beat": 4
+  },
+  {
+   "w": "bạn.",
+   "start": 33.688,
+   "end": 33.96,
+   "beat": 4
+  },
+  {
+   "w": "Gửi",
+   "start": 34.54,
+   "end": 34.811,
+   "beat": 5
+  },
+  {
+   "w": "cho",
+   "start": 34.811,
+   "end": 35.082,
+   "beat": 5
+  },
+  {
+   "w": "ông",
+   "start": 35.082,
+   "end": 35.354,
+   "beat": 5
+  },
+  {
+   "w": "chú",
+   "start": 35.354,
+   "end": 35.625,
+   "beat": 5
+  },
+  {
+   "w": "hay",
+   "start": 35.625,
+   "end": 35.896,
+   "beat": 5
+  },
+  {
+   "w": "mua",
+   "start": 35.896,
+   "end": 36.168,
+   "beat": 5
+  },
+  {
+   "w": "vé.",
+   "start": 36.168,
+   "end": 36.405,
+   "beat": 5
+  },
+  {
+   "w": "Vì",
+   "start": 36.685,
+   "end": 36.922,
+   "beat": 5
+  },
+  {
+   "w": "nếu",
+   "start": 36.922,
+   "end": 37.194,
+   "beat": 5
+  },
+  {
+   "w": "mua",
+   "start": 37.194,
+   "end": 37.465,
+   "beat": 5
+  },
+  {
+   "w": "Mega",
+   "start": 37.465,
+   "end": 37.77,
+   "beat": 5
+  },
+  {
+   "w": "mọi",
+   "start": 37.77,
+   "end": 38.042,
+   "beat": 5
+  },
+  {
+   "w": "kỳ...",
+   "start": 38.042,
+   "end": 38.279,
+   "beat": 5
+  }
+ ],
+ "cues": {
+  "ticket": 0.25,
+  "years": 3.616,
+  "combos": 8.783,
+  "one": 12.319,
+  "three": 14.697,
+  "year": 16.647,
+  "result": 21.509,
+  "pyramid": 23.79,
+  "many": 28.313,
+  "notyou": 31.993,
+  "share": 34.54,
+  "end": 37.194
+ },
+ "word_timing": "draft"
+}
