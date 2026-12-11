@@ -123,6 +123,24 @@ sau khi xuất** — `bash scripts/speedup.sh videos/NN/video.mp4 videos/NN/vide
 cùng nhanh, vẫn khớp). Vì thế mốc giây của Short tính theo bản cuối: lời hứa trước 5 s cuối = trước
 **6,25 s** giọng gốc; check_hook đo trên bản gốc nên chia 1.25 khi đọc số.
 
+### Đồng bộ timing Muse ↔ Claude — 1 lần đẩy/kéo, không vòng 2 (chốt 11/12)
+
+- **Timing nháp hiệu chỉnh ×0,88.** Giọng thật avocado_v2 speed 95 luôn nhanh hơn timing nháp
+  khoảng 12% (đo được: video 09 nháp 284,8 s → giọng thật 250,0 s = 0,878; Shorts 10–12:
+  0,867 / 0,896 / 0,892). Tool tạo timing nháp nhân mọi ước lượng với 0,88 để lệch hệ thống
+  biến mất, chỉ còn lệch lặt vặt từng câu. Không dùng hệ số nào khác.
+- **LEAD / gap / pause khóa chung một chỗ — tại đây.** LEAD = 0,25 (giá trị animation nháp dựng
+  theo); tool tạo nháp và tool nhập timing thật (`voice_muse.py import`) đều đọc cùng các số này.
+  Không dùng lead 0,8 / gap 1,2 của `build_timing.py` — nó làm lệch hook.
+- **Animation bám theo beat trong `timing.json`, không ghi giờ tuyệt đối.** Nhập timing thật vào
+  thì beat tự khớp, không sửa animation.
+- **Chia việc:** Claude giữ kịch bản, lời thoại, storyboard, animation. Muse giữ giọng, timing thật,
+  render, kiểm tra, gói đăng. Muse không sửa chữ nào trong kịch bản/lời thoại; lỗi hình nhỏ trong
+  animation (chữ đè nhau, thiếu khoảng trống) thì Muse sửa cơ học, ghi vào BUILD-NOTE và đẩy fix
+  về git để máy Mac đồng bộ.
+- **Đồng bộ duy nhất qua git, 1 vòng:** Claude đẩy script + animation → Muse kéo về, tạo giọng,
+  nhập timing thật, render, đăng. Không đẩy/kéo thêm vòng nào.
+
 ## 4. Animation — `videos/NN/animation.html`
 
 - `template/engine.js` (hình = hàm của thời gian) + `template/kit.js` (chữ, chương, eyebrow, pop,
