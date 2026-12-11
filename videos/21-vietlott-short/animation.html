@@ -160,7 +160,7 @@ const WIN = CR.find((c) => c.isWin), ME = CR.find((c) => c.isMe);
 const wRing = mk("circle", { r: 34, fill: "none", stroke: GOLD, "stroke-width": 5 }, s4);
 const mRing = mk("circle", { r: 34, fill: "none", stroke: CORAL, "stroke-width": 5 }, s4);
 const wT = TT(fixed, 540, 420, "CÓ NGƯỜI TRÚNG", { size: 64, w: 800, fill: GOLD }, 980);
-const mT = TT(fixed, 540, 1260, "KHÔNG PHẢI BẠN", { size: 84, w: 800, fill: CORAL }, 980);
+const mT = TT(fixed, 540, 1295, "KHÔNG PHẢI BẠN", { size: 84, w: 800, fill: CORAL }, 980);
 E.on((t) => {
   const a = B[4].start - 0.3, b = C.share - 0.4;
   op(q, win(t, a, C.many + 1.0, 0.3, 0.3));
