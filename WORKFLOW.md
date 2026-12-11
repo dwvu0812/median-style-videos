@@ -23,8 +23,15 @@ nói khác Phần I thì **Phần I thắng** (ví dụ: Kokoro, giọng Quiveri
   TTS nào khác (Kokoro, Edge…) cho tiếng Việt.
 - **Ai làm gì:** giọng tạo bằng Muse theo bước 3 (máy có CLI Muse `tts`); chủ nhân đăng bài. Claude lo
   chủ đề, kịch bản, animation, nhạc + SFX, xuất video, kiểm tra, thumbnail, publish pack.
-- **Nhịp đăng:** mỗi tuần 1 video dài (8–12 phút, không kéo dài cho đủ) + 2–3 Short cắt từ nó. Không
-  bao giờ chỉ đăng Short. Các Short cùng chủ đề **đăng cùng lúc** để nằm cạnh nhau trong playlist.
+- **Nhịp đăng — ĐỔI 11/12 (chủ nhân chọn "Short trước"):** **mỗi ngày 1 Short** (7 Short/tuần), video
+  dài **2 tuần 1 cái** (8–12 phút, không kéo dài cho đủ). Vòng lặp hằng ngày: đăng 1 Short → chờ 24 giờ
+  đọc % ở lại → Short hôm sau sửa theo số đó. Khi có kiểu Short nào giữ ≥60% thì mới tăng lên 2 Short/ngày.
+  Không làm video dài mỗi ngày (tốn công gấp nhiều lần, mỗi cái chỉ 3–9 view). Lý do: video dài chỉ được 3–9 view, Short đều được ~1k view
+  (mỗi Short = 1 lần YouTube thử), và Short gần như không kéo người sang video dài (~3.200 view Short →
+  1 view video dài 17). Short có thể là chủ đề riêng, không bắt buộc cắt từ video dài. Short cùng chủ đề
+  đăng mỗi ngày 1 cái, cùng playlist. Video dài giữ để tích lũy tìm kiếm — chấm ở
+  30 ngày, không chấm theo giờ.
+- **5 luật Short viral (chốt 11/12)** — xem mục *Luật Short viral* ngay dưới; mọi Short mới phải qua.
 - Mọi quy tắc giữ người xem (3 cửa viral, nhịp đổi hình, 5 giây đầu, Shorts 25–45 giây) áp dụng nguyên
   vẹn — chúng không phụ thuộc ngôn ngữ.
 
@@ -68,6 +75,28 @@ luận. Không outro dài.
 
 **Hình:** nền đen, chữ/công thức trắng ở giữa, một vật xuyên suốt, ít màu — đúng bảng phong cách §3.
 
+## Luật Short viral — 5 việc (chốt 11/12, từ số liệu Short 10–20)
+
+Vì sao: mỗi Short được YouTube cho ~1k người xem thử rồi dừng, vì tỉ lệ ở lại chỉ 41–57%, like <1%,
+share = 0. (Con số ~1k và ngưỡng "65–80%" là cách giới làm video đọc số liệu — YouTube không công
+bố ngưỡng. Dùng làm giả thuyết, đo lại bằng số của kênh.)
+
+1. **Frame 1 = một người, trong cảnh ai cũng từng gặp.** Không mở bằng đồ vật, khung chat, con số
+   trơn. Tốt: Short 19 "bạn đứng hàng siêu thị" (ở lại 53,9%), Short 10 "ông tôi" (56,7%). Dở: Short 11
+   khung chat chứng khoán (6,9%), Short 12 xe Cub (19,7%).
+2. **Câu đầu ≤1,5 giây (bản đã tăng tốc), làm người xem thấy "ủa, sai à?".** Nói ngược điều họ đang
+   tin, có chữ "bạn". Ví dụ: "Làn bên kia không nhanh hơn. Bạn đang bị mắt lừa."
+3. **Cho người xem lý do để gửi đi.** Câu cuối nhắm tới một kiểu người cụ thể ("Gửi cho đứa bạn hay
+   chuyển làn"). Câu này vẫn phải nối lại câu đầu để Short lặp được.
+4. **Chủ đề đời thường ở Việt Nam:** xe máy, đèn đỏ, Grab, tiền điện mùa hè, chợ, quán cơm, xếp hàng…
+   Người xem thấy chính mình thì ít lướt. Số liệu vẫn phải có nguồn **của Việt Nam** khi nói về Việt
+   Nam (không mượn số nước khác — vd điều tra Grab của PCIJ là ở Philippines).
+5. **Đo bằng "ở lại" (viewed vs swiped) trong Studio, sau 24 giờ:**
+   - ≥60%: làm tiếp kiểu mở đầu / chủ đề đó.
+   - 45–60%: sửa câu đầu, thử lại kiểu đó 1 lần.
+   - <45%: bỏ kiểu đó.
+   Ghi số mỗi Short vào `CHANNEL-HISTORY-LEMORA.md`.
+
 ## 0. Môi trường (một lần)
 
 ```bash
@@ -104,7 +133,7 @@ Cần thêm `ffmpeg`. Chromium: dùng bản headless shell trong cache Playwrigh
 - Lời hứa của tiêu đề nói ra trong **5 giây đầu**. Câu ngắn, từ thường ngày.
 - Độ dài (Muse ~170 tiếng/phút ở 1.0x; đo lại ở speed 95 khi có số): **Short 25–45 giây SAU khi tăng
   tốc 1.25x** = 31–56 giây giọng gốc ≈ 90–160 tiếng;
-  video dài 6–10 phút (Median: 9–20 phút). Ưu tiên video dài; Short chỉ là phụ (Median không làm Short). Cấu trúc video dài: §9 phụ lục (mở vòng lặp ≤0:18, móc lại 2–3 phút,
+  video dài 6–10 phút (Median: 9–20 phút). Từ 11/12 ưu tiên Short (xem *Nhịp đăng*); video dài 2 tuần 1 cái. Cấu trúc video dài: §9 phụ lục (mở vòng lặp ≤0:18, móc lại 2–3 phút,
   hay nhất ở ~2/3, chương là chuỗi vòng lặp).
 
 ## 3. Giọng đọc — Muse smoky_teacup, speed 95 (đã khoá)
