@@ -1,0 +1,542 @@
+{
+ "voice": "draft",
+ "speed": null,
+ "total": 32.506,
+ "beats": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "end": 4.622,
+   "text": "Tối nào bạn cũng sạc qua đêm? Vậy pin có chai không?"
+  },
+  {
+   "i": 1,
+   "start": 4.922,
+   "end": 9.343,
+   "text": "Không phải vì sạc quá. Pin đầy, mạch sạc ngắt ngay."
+  },
+  {
+   "i": 2,
+   "start": 9.643,
+   "end": 16.73,
+   "text": "Mà vì pin nằm ở một trăm phần trăm suốt sáu tiếng, dưới gối, trong ốp, ấm dần lên."
+  },
+  {
+   "i": 3,
+   "start": 17.03,
+   "end": 23.53,
+   "text": "Đầy và nóng là hai thứ pin sợ nhất. Mỗi đêm, vài hạt lithium kẹt lại mãi mãi."
+  },
+  {
+   "i": 4,
+   "start": 23.93,
+   "end": 28.505,
+   "text": "Cách chữa: bật sạc tối ưu, và đừng để máy dưới gối."
+  },
+  {
+   "i": 5,
+   "start": 28.805,
+   "end": 31.906,
+   "text": "Nên tối nay, trước khi sạc qua đêm..."
+  }
+ ],
+ "words": [
+  {
+   "w": "Tối",
+   "start": 0.25,
+   "end": 0.558,
+   "beat": 0
+  },
+  {
+   "w": "nào",
+   "start": 0.558,
+   "end": 0.866,
+   "beat": 0
+  },
+  {
+   "w": "bạn",
+   "start": 0.866,
+   "end": 1.174,
+   "beat": 0
+  },
+  {
+   "w": "cũng",
+   "start": 1.174,
+   "end": 1.521,
+   "beat": 0
+  },
+  {
+   "w": "sạc",
+   "start": 1.521,
+   "end": 1.829,
+   "beat": 0
+  },
+  {
+   "w": "qua",
+   "start": 1.829,
+   "end": 2.137,
+   "beat": 0
+  },
+  {
+   "w": "đêm?",
+   "start": 2.137,
+   "end": 2.445,
+   "beat": 0
+  },
+  {
+   "w": "Vậy",
+   "start": 2.725,
+   "end": 3.033,
+   "beat": 0
+  },
+  {
+   "w": "pin",
+   "start": 3.033,
+   "end": 3.341,
+   "beat": 0
+  },
+  {
+   "w": "có",
+   "start": 3.341,
+   "end": 3.61,
+   "beat": 0
+  },
+  {
+   "w": "chai",
+   "start": 3.61,
+   "end": 3.957,
+   "beat": 0
+  },
+  {
+   "w": "không?",
+   "start": 3.957,
+   "end": 4.342,
+   "beat": 0
+  },
+  {
+   "w": "Không",
+   "start": 4.922,
+   "end": 5.307,
+   "beat": 1
+  },
+  {
+   "w": "phải",
+   "start": 5.307,
+   "end": 5.653,
+   "beat": 1
+  },
+  {
+   "w": "vì",
+   "start": 5.653,
+   "end": 5.923,
+   "beat": 1
+  },
+  {
+   "w": "sạc",
+   "start": 5.923,
+   "end": 6.231,
+   "beat": 1
+  },
+  {
+   "w": "quá.",
+   "start": 6.231,
+   "end": 6.539,
+   "beat": 1
+  },
+  {
+   "w": "Pin",
+   "start": 6.819,
+   "end": 7.127,
+   "beat": 1
+  },
+  {
+   "w": "đầy,",
+   "start": 7.127,
+   "end": 7.435,
+   "beat": 1
+  },
+  {
+   "w": "mạch",
+   "start": 7.715,
+   "end": 8.061,
+   "beat": 1
+  },
+  {
+   "w": "sạc",
+   "start": 8.061,
+   "end": 8.369,
+   "beat": 1
+  },
+  {
+   "w": "ngắt",
+   "start": 8.369,
+   "end": 8.716,
+   "beat": 1
+  },
+  {
+   "w": "ngay.",
+   "start": 8.716,
+   "end": 9.063,
+   "beat": 1
+  },
+  {
+   "w": "Mà",
+   "start": 9.643,
+   "end": 9.912,
+   "beat": 2
+  },
+  {
+   "w": "vì",
+   "start": 9.912,
+   "end": 10.182,
+   "beat": 2
+  },
+  {
+   "w": "pin",
+   "start": 10.182,
+   "end": 10.49,
+   "beat": 2
+  },
+  {
+   "w": "nằm",
+   "start": 10.49,
+   "end": 10.798,
+   "beat": 2
+  },
+  {
+   "w": "ở",
+   "start": 10.798,
+   "end": 11.029,
+   "beat": 2
+  },
+  {
+   "w": "một",
+   "start": 11.029,
+   "end": 11.337,
+   "beat": 2
+  },
+  {
+   "w": "trăm",
+   "start": 11.337,
+   "end": 11.683,
+   "beat": 2
+  },
+  {
+   "w": "phần",
+   "start": 11.683,
+   "end": 12.03,
+   "beat": 2
+  },
+  {
+   "w": "trăm",
+   "start": 12.03,
+   "end": 12.376,
+   "beat": 2
+  },
+  {
+   "w": "suốt",
+   "start": 12.376,
+   "end": 12.723,
+   "beat": 2
+  },
+  {
+   "w": "sáu",
+   "start": 12.723,
+   "end": 13.031,
+   "beat": 2
+  },
+  {
+   "w": "tiếng,",
+   "start": 13.031,
+   "end": 13.416,
+   "beat": 2
+  },
+  {
+   "w": "dưới",
+   "start": 13.696,
+   "end": 14.042,
+   "beat": 2
+  },
+  {
+   "w": "gối,",
+   "start": 14.042,
+   "end": 14.35,
+   "beat": 2
+  },
+  {
+   "w": "trong",
+   "start": 14.63,
+   "end": 15.015,
+   "beat": 2
+  },
+  {
+   "w": "ốp,",
+   "start": 15.015,
+   "end": 15.285,
+   "beat": 2
+  },
+  {
+   "w": "ấm",
+   "start": 15.565,
+   "end": 15.834,
+   "beat": 2
+  },
+  {
+   "w": "dần",
+   "start": 15.834,
+   "end": 16.142,
+   "beat": 2
+  },
+  {
+   "w": "lên.",
+   "start": 16.142,
+   "end": 16.45,
+   "beat": 2
+  },
+  {
+   "w": "Đầy",
+   "start": 17.03,
+   "end": 17.338,
+   "beat": 3
+  },
+  {
+   "w": "và",
+   "start": 17.338,
+   "end": 17.608,
+   "beat": 3
+  },
+  {
+   "w": "nóng",
+   "start": 17.608,
+   "end": 17.954,
+   "beat": 3
+  },
+  {
+   "w": "là",
+   "start": 17.954,
+   "end": 18.224,
+   "beat": 3
+  },
+  {
+   "w": "hai",
+   "start": 18.224,
+   "end": 18.532,
+   "beat": 3
+  },
+  {
+   "w": "thứ",
+   "start": 18.532,
+   "end": 18.84,
+   "beat": 3
+  },
+  {
+   "w": "pin",
+   "start": 18.84,
+   "end": 19.148,
+   "beat": 3
+  },
+  {
+   "w": "sợ",
+   "start": 19.148,
+   "end": 19.418,
+   "beat": 3
+  },
+  {
+   "w": "nhất.",
+   "start": 19.418,
+   "end": 19.764,
+   "beat": 3
+  },
+  {
+   "w": "Mỗi",
+   "start": 20.044,
+   "end": 20.352,
+   "beat": 3
+  },
+  {
+   "w": "đêm,",
+   "start": 20.352,
+   "end": 20.66,
+   "beat": 3
+  },
+  {
+   "w": "vài",
+   "start": 20.94,
+   "end": 21.248,
+   "beat": 3
+  },
+  {
+   "w": "hạt",
+   "start": 21.248,
+   "end": 21.556,
+   "beat": 3
+  },
+  {
+   "w": "lithium",
+   "start": 21.556,
+   "end": 22.018,
+   "beat": 3
+  },
+  {
+   "w": "kẹt",
+   "start": 22.018,
+   "end": 22.326,
+   "beat": 3
+  },
+  {
+   "w": "lại",
+   "start": 22.326,
+   "end": 22.634,
+   "beat": 3
+  },
+  {
+   "w": "mãi",
+   "start": 22.634,
+   "end": 22.942,
+   "beat": 3
+  },
+  {
+   "w": "mãi.",
+   "start": 22.942,
+   "end": 23.25,
+   "beat": 3
+  },
+  {
+   "w": "Cách",
+   "start": 23.93,
+   "end": 24.277,
+   "beat": 4
+  },
+  {
+   "w": "chữa:",
+   "start": 24.277,
+   "end": 24.623,
+   "beat": 4
+  },
+  {
+   "w": "bật",
+   "start": 24.903,
+   "end": 25.211,
+   "beat": 4
+  },
+  {
+   "w": "sạc",
+   "start": 25.211,
+   "end": 25.519,
+   "beat": 4
+  },
+  {
+   "w": "tối",
+   "start": 25.519,
+   "end": 25.827,
+   "beat": 4
+  },
+  {
+   "w": "ưu,",
+   "start": 25.827,
+   "end": 26.097,
+   "beat": 4
+  },
+  {
+   "w": "và",
+   "start": 26.377,
+   "end": 26.646,
+   "beat": 4
+  },
+  {
+   "w": "đừng",
+   "start": 26.646,
+   "end": 26.993,
+   "beat": 4
+  },
+  {
+   "w": "để",
+   "start": 26.993,
+   "end": 27.263,
+   "beat": 4
+  },
+  {
+   "w": "máy",
+   "start": 27.263,
+   "end": 27.571,
+   "beat": 4
+  },
+  {
+   "w": "dưới",
+   "start": 27.571,
+   "end": 27.917,
+   "beat": 4
+  },
+  {
+   "w": "gối.",
+   "start": 27.917,
+   "end": 28.225,
+   "beat": 4
+  },
+  {
+   "w": "Nên",
+   "start": 28.805,
+   "end": 29.113,
+   "beat": 5
+  },
+  {
+   "w": "tối",
+   "start": 29.113,
+   "end": 29.421,
+   "beat": 5
+  },
+  {
+   "w": "nay,",
+   "start": 29.421,
+   "end": 29.729,
+   "beat": 5
+  },
+  {
+   "w": "trước",
+   "start": 30.009,
+   "end": 30.394,
+   "beat": 5
+  },
+  {
+   "w": "khi",
+   "start": 30.394,
+   "end": 30.702,
+   "beat": 5
+  },
+  {
+   "w": "sạc",
+   "start": 30.702,
+   "end": 31.01,
+   "beat": 5
+  },
+  {
+   "w": "qua",
+   "start": 31.01,
+   "end": 31.318,
+   "beat": 5
+  },
+  {
+   "w": "đêm...",
+   "start": 31.318,
+   "end": 31.626,
+   "beat": 5
+  }
+ ],
+ "cues": {
+  "phone": 0.25,
+  "question": 3.033,
+  "over": 5.923,
+  "cut": 8.369,
+  "sits": 10.49,
+  "six": 12.723,
+  "pillow": 14.042,
+  "case": 15.015,
+  "warm": 15.565,
+  "enemy": 18.224,
+  "stuck": 22.018,
+  "fix": 24.903,
+  "nopillow": 26.646,
+  "end": 30.702
+ },
+ "word_timing": "draft"
+}

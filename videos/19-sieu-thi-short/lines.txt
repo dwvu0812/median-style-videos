@@ -1,0 +1,6 @@
+Xếp hàng siêu thị, sao lần nào cũng chọn sai hàng?
+Ba quầy, ba hàng dài như nhau. Người quên mã giảm giá, máy quẹt thẻ lỗi. Hàng nào nhanh, gần như may rủi.
+Vậy hàng của bạn nhanh nhất, chỉ một phần ba số lần. Hai phần ba còn lại, có hàng khác nhanh hơn.
+Và bạn chỉ nhớ lần thua. Không ai kể, hôm nay mình chọn đúng hàng.
+Cách công bằng nhất: một hàng chung, quầy nào trống thì gọi người tiếp theo.
+Còn không, thì lần sau xếp hàng siêu thị...

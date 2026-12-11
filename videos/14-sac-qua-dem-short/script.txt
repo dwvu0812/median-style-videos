@@ -1,0 +1,9 @@
+# Video 14 — Lemora Short dọc, cắt từ video 13. Giọng Muse smoky_teacup speed 95, xuất xong tăng tốc 1.25x.
+# Frame 1: "TỐI NÀO CŨNG SẠC QUA ĐÊM? / PIN BẠN ĐANG CHAI" + điện thoại 100% dưới gối. Câu cuối nối về câu đầu.
+# Nguồn: như video 13 (Apple: nhiệt, ốp, sạc tối ưu; BU-808).
+[phone]Tối nào bạn cũng sạc qua đêm? Vậy [question]pin có chai không? {pause=0.3}
+Không phải vì [over]sạc quá. Pin đầy, mạch sạc [cut]ngắt ngay. {pause=0.3}
+Mà vì pin [sits]nằm ở một trăm phần trăm suốt [six]sáu tiếng, dưới [pillow]gối, trong [case]ốp, [warm]ấm dần lên. {pause=0.3}
+Đầy và nóng là [enemy]hai thứ pin sợ nhất. Mỗi đêm, vài hạt lithium [stuck]kẹt lại mãi mãi. {pause=0.4}
+Cách chữa: [fix]bật sạc tối ưu, và [nopillow]đừng để máy dưới gối. {pause=0.3}
+Nên tối nay, trước khi [end]sạc qua đêm...

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sao làn bên kia luôn nhanh hơn?</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { height:100vh; width:auto; aspect-ratio:9/16; display:block; background:#000; }
+  html.render svg { width:100vw; height:100vh; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  .cap { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; font-weight:800;
+         paint-order:stroke; stroke:#000; stroke-width:12px; stroke-linejoin:round; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1080" height="1920" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  <g id="caps"></g>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit.js"></script>
+<script src="../17-lan-ben-kia/duong.js"></script>
+<script>
+const { $, mk, set, op, ramp, win, bump, lerp, clamp, ease, C } = E;
+const W = 1080, H = 1920;
+const { MINT, CORAL, INK, GREY, DIM, GOLD } = COL;
+const K = Kit({ W, H });
+const { T, G, sfx, pop, fit, END } = K;
+const world = $("world"), fixed = $("fixed");
+const FITS = []; const TT = (p, x, y, s, o, w) => { const el = T(p, x, y, s, o); if (w) FITS.push([el, w]); return el; };
+const R = E.rng(11);
+const bg = []; for (let i = 0; i < 50; i++) { const g = G($("bg")); mk("circle", { r: 2.2, fill: "#fff" }, g); bg.push({ g, x: R() * W, y: R() * H, z: 0.3 + R() * 0.9, ph: R() * 6 }); }
+E.on((t) => bg.forEach((d) => { const y = ((d.y - t * 10 * d.z) % H + H) % H; set(d.g, { transform: `translate(${d.x + Math.sin(t * 0.3 + d.ph) * 8} ${y})`, opacity: 0.05 * d.z + 0.02 }); }));
+const inLoop = (t, a) => clamp(1 - ramp(t, a - 0.4, a) + ramp(t, C.end - 0.3, C.end + 0.2));
+function headline(l1, l2a, l2b, l2c, col, leaveAt) {
+  const h1 = T(fixed, 540, 270, l1, { size: 92, w: 800 });
+  const h2 = mk("text", { x: 540, y: 385, class: "sans", "font-size": 92, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+  mk("tspan", { text: l2a }, h2); mk("tspan", { text: l2b, fill: col }, h2); mk("tspan", { text: l2c }, h2);
+  FITS.push([h1, 980], [h2, 980]);
+  E.on((t) => { const v = inLoop(t, leaveAt()); op(h1, v); op(h2, v); });
+}
+function nameCard(sub) {
+  const n1 = T(fixed, 0, 0, "THIÊN KIẾN", { size: 120, w: 800 }), n2 = T(fixed, 0, 0, "KẺ SỐNG SÓT", { size: 120, w: 800, fill: MINT });
+  const n3 = T(fixed, 0, 0, sub, { size: 46, w: 500, fill: GREY, serif: true, italic: true }); FITS.push([n1, 980], [n2, 980], [n3, 980]);
+  const back = mk("rect", { x: 0, y: 700, width: W, height: 520, fill: "#000", opacity: 0 }, fixed); fixed.insertBefore(back, n1);
+  E.on((t) => { op(back, 0.85 * win(t, C.name - 0.1, C.end - 0.2, 0.3, 0.4));
+    pop(n1, t, C.name, C.end - 0.2, 540, 880, 1.4); pop(n2, t, C.name + 0.15, C.end - 0.2, 540, 1020, 1.4); pop(n3, t, Object.values(E.T.cues).sort((a, b) => a - b).find((v) => v > C.name + 0.3) || C.name + 1, C.end - 0.2, 540, 1130, 0.9); });
+  sfx(C.name - 0.8, "riser", 0.6); sfx(C.name, "boom", 0.8); sfx(C.end, "rise", 0.45);
+}
+
+Duong.init({ T }); const { car, road, person, counter, cum, wrap } = Duong; const { SLATE } = COL;
+const placeCar = (c, x, y, o = 1, rot = 0, s = 1) => set(c, { transform: `translate(${x} ${y}) rotate(${rot}) scale(${s})`, opacity: o, visibility: o <= 0.001 ? "hidden" : "visible" });
+function queues(parent, cfg, y0, dy) {
+  return cfg.map((q) => {
+    const ctr = counter(parent, ""); set(ctr.g, { transform: `translate(${q.x} ${y0 - 90})` });
+    const ppl = [...Array(q.n)].map((_, k) => person(parent, k === q.you ? MINT : GREY, 20));
+    return { ...q, ctr, ppl, update(t, o = 1) {
+      const x = Math.max(0, (t - q.start) / q.period), prog = Math.floor(x) + ease.inOut(clamp((x % 1) * 2.5));
+      set(ctr.g, { opacity: o });
+      ppl.forEach((p, k) => { const idx = k - prog, out = clamp(-idx);
+        set(p, { transform: `translate(${q.x + out * 120} ${y0 + Math.max(idx, 0) * dy})`, opacity: o * (1 - out), filter: k === q.you ? "url(#glow)" : "none" }); });
+      set(ctr.light, { fill: (x % 1) < 0.4 && x > 0 ? MINT : "#333" });
+    } };
+  });
+}
+function card(parent, a, b, col) { const g = G(parent); const n1 = T(g, 0, 0, a, { size: 104, w: 800 }), n2 = T(g, 0, 130, b, { size: 104, w: 800, fill: col }); FITS.push([n1, 980], [n2, 980]); return g; }
+
+headline("SAO LÀN BÊN KIA", "LUÔN ", "NHANH HƠN", "?", MINT, () => C.dense);
+const rd = G(world), LS2 = 960, LF2 = 760;
+road(rd, -400, 1480, [LF2, LS2], 150);
+const slow = [...Array(30)].map((_, k) => ({ b: 30 + k * 34, g: car(rd, "#6A6A6A"), you: k === 9 }));
+const fast = [...Array(15)].map((_, k) => ({ b: 20 + k * 68, g: car(rd, SLATE) }));
+const lS = T(rd, 40, LS2 + 110, "LÀN CHẬM", { size: 30, w: 800, fill: GREY, ls: 3, anchor: "start" }), lF = T(rd, 40, LF2 - 92, "LÀN NHANH", { size: 30, w: 800, fill: SLATE, ls: 3, anchor: "start" });
+const nS = T(fixed, 1040, LS2 + 112, "", { size: 40, w: 800, fill: GOLD, anchor: "end" }), nF = T(fixed, 1040, LF2 - 90, "", { size: 40, w: 800, fill: GOLD, anchor: "end" });
+const ill = T(fixed, 540, 1110, "minh hoạ", { size: 24, w: 500, fill: GREY });
+const two3 = G(fixed); T(two3, 0, 0, "2 / 3", { size: 150, w: 800, fill: GOLD, attrs: { filter: "url(#glow)" } }); T(two3, 0, 74, "người lái đang ở làn chậm", { size: 44, w: 700, fill: INK });
+const real = G(fixed); const r1 = T(real, 0, 0, "LÀN BÊN KIA", { size: 84, w: 800, fill: MINT }), r2 = T(real, 0, 100, "NHANH HƠN THẬT", { size: 84, w: 800, fill: MINT, attrs: { filter: "url(#glow)" } }); FITS.push([r1, 980], [r2, 980]);
+const crowdT = TT(fixed, 540, 1300, "vì làn chậm đông người nhất", { serif: true, italic: true, size: 54, fill: INK }, 980);
+const sp = (t) => t * 20, you = slow.find((c) => c.you);
+E.on((t) => {
+  const z = lerp(2.0, 1, ramp(t, C.dense - 0.4, C.dense + 0.8, ease.inOut)) * (1 + ramp(t, C.end - 0.4, C.end + 0.5, ease.inOut) * 1.0) ;
+  const yx = wrap(you.b + sp(t), -60, 1140);
+  const cx = lerp(yx, 540, ramp(t, C.dense - 0.4, C.dense + 0.8, ease.inOut) * (1 - ramp(t, C.end - 0.4, C.end + 0.5, ease.inOut)));
+  set(rd, { transform: `translate(540 ${lerp(900, 860, ramp(t, C.dense - 0.4, C.dense + 0.8))}) scale(${z}) translate(${-cx} -860)` });
+  const cs = ramp(t, C.count30, C.count30 + 1.4), cf = ramp(t, C.count15, C.count15 + 0.9);
+  slow.forEach((c, k) => { placeCar(c.g, wrap(c.b + sp(t), -60, 1140), LS2, 1, 0, 0.42); set(c.g.firstChild, { fill: c.you ? MINT : cs * 30 > k ? GOLD : "#6A6A6A", filter: c.you ? "url(#glow)" : "none" }); });
+  fast.forEach((c, k) => { placeCar(c.g, wrap(c.b + 2 * sp(t), -60, 1140), LF2, 1, 0, 0.42); set(c.g.firstChild, { fill: cf * 15 > k ? GOLD : SLATE }); });
+  const lab = win(t, C.dense - 0.2, C.end - 0.3, 0.3, 0.3); op(lS, lab); op(lF, lab); op(ill, lab * 0.8);
+  set(nS, { text: `${Math.round(cs * 30)} xe`, opacity: cs > 0 ? lab : 0 }); set(nF, { text: `${Math.round(cf * 15)} xe`, opacity: cf > 0 ? lab : 0 });
+  pop(two3, t, C.twoof3, C.really - 0.1, 540, 1260, 1.3); pop(real, t, C.really, C.end - 0.3, 540, 470, 1.2); pop(crowdT, t, C.crowd, C.end - 0.3, 0, 0, 0.8);
+});
+sfx(0.05, "whoosh", 0.4); sfx(C.other, "whoosh", 0.5); sfx(C.dense, "shuffle", 0.5); sfx(C.sparse, "swish", 0.4);
+for (let i = 0; i < 10; i++) sfx(C.count30 + i * 0.14, "tick", 0.2); for (let i = 0; i < 5; i++) sfx(C.count15 + i * 0.18, "tick", 0.2);
+sfx(C.twoof3 - 0.6, "riser", 0.6); sfx(C.twoof3, "boom", 0.8); sfx(C.really, "stamp", 0.7); sfx(C.crowd, "chime", 0.5); sfx(C.end, "rise", 0.45);
+const KEY = /^(làn|nhanh|chậm|ba|mươi|hai|người|thật|đông)/i, HOT = /^(nhanh|thật|đông)/i;
+const SHAKES = [[C.twoof3, 12], [C.really, 10]], FLASHES = [[C.twoof3, 0.2], [C.really, 0.12]];
+
+K.captions({ x: 540, y: 1480, size: 72, maxW: 980, key: KEY, hot: HOT });
+K.camera({ breathe: 0.8, fadeFixed: false, shakes: SHAKES, flashes: FLASHES });
+document.fonts.ready.then(() => { FITS.forEach(([el, w]) => fit(el, w)); SFX.sort((a, b) => a.t - b.t); E.start(); });
+</script>
+</body>
+</html>

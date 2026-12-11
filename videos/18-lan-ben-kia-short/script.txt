@@ -1,0 +1,8 @@
+# Video 18 — Lemora Short dọc, cắt từ video 17. Giọng Muse smoky_teacup speed 95, xuất xong tăng tốc 1.25x.
+# Frame 1: "SAO LÀN BÊN KIA / LUÔN NHANH HƠN?" + đường kẹt xe nhìn từ trên. Nguồn: Bostrom, Plus Magazine 2000. Số xe 30/15 minh hoạ.
+[jam]Kẹt xe, làn bên kia [other]lúc nào cũng nhanh hơn? {pause=0.3}
+Không phải bạn xui. Nhìn từ trên cao, làn chậm thì xe [dense]dồn sát nhau, làn nhanh thì [sparse]thưa ra. {pause=0.3}
+Đếm thử. Làn chậm [count30]ba mươi xe, làn nhanh [count15]mười lăm. {pause=0.3}
+Chọn bừa một người lái xe. Cứ ba người, thì [twoof3]hai người đang ở làn chậm. {pause=0.3}
+Nên với đa số chúng ta, làn bên kia [really]nhanh hơn thật. Vì làn chậm là nơi [crowd]đông người nhất. {pause=0.3}
+Nên lần sau, khi [end]kẹt xe...

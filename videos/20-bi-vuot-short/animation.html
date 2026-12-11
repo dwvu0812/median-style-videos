@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>70% người nhìn nhầm làn nào nhanh hơn</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { height:100vh; width:auto; aspect-ratio:9/16; display:block; background:#000; }
+  html.render svg { width:100vw; height:100vh; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  .cap { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; font-weight:800;
+         paint-order:stroke; stroke:#000; stroke-width:12px; stroke-linejoin:round; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1080" height="1920" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  <g id="caps"></g>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit.js"></script>
+<script src="../17-lan-ben-kia/duong.js"></script>
+<script>
+const { $, mk, set, op, ramp, win, bump, lerp, clamp, ease, C } = E;
+const W = 1080, H = 1920;
+const { MINT, CORAL, INK, GREY, DIM, GOLD } = COL;
+const K = Kit({ W, H });
+const { T, G, sfx, pop, fit, END } = K;
+const world = $("world"), fixed = $("fixed");
+const FITS = []; const TT = (p, x, y, s, o, w) => { const el = T(p, x, y, s, o); if (w) FITS.push([el, w]); return el; };
+const R = E.rng(11);
+const bg = []; for (let i = 0; i < 50; i++) { const g = G($("bg")); mk("circle", { r: 2.2, fill: "#fff" }, g); bg.push({ g, x: R() * W, y: R() * H, z: 0.3 + R() * 0.9, ph: R() * 6 }); }
+E.on((t) => bg.forEach((d) => { const y = ((d.y - t * 10 * d.z) % H + H) % H; set(d.g, { transform: `translate(${d.x + Math.sin(t * 0.3 + d.ph) * 8} ${y})`, opacity: 0.05 * d.z + 0.02 }); }));
+const inLoop = (t, a) => clamp(1 - ramp(t, a - 0.4, a) + ramp(t, C.end - 0.3, C.end + 0.2));
+function headline(l1, l2a, l2b, l2c, col, leaveAt) {
+  const h1 = T(fixed, 540, 270, l1, { size: 92, w: 800 });
+  const h2 = mk("text", { x: 540, y: 385, class: "sans", "font-size": 92, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+  mk("tspan", { text: l2a }, h2); mk("tspan", { text: l2b, fill: col }, h2); mk("tspan", { text: l2c }, h2);
+  FITS.push([h1, 980], [h2, 980]);
+  E.on((t) => { const v = inLoop(t, leaveAt()); op(h1, v); op(h2, v); });
+}
+function nameCard(sub) {
+  const n1 = T(fixed, 0, 0, "THIÊN KIẾN", { size: 120, w: 800 }), n2 = T(fixed, 0, 0, "KẺ SỐNG SÓT", { size: 120, w: 800, fill: MINT });
+  const n3 = T(fixed, 0, 0, sub, { size: 46, w: 500, fill: GREY, serif: true, italic: true }); FITS.push([n1, 980], [n2, 980], [n3, 980]);
+  const back = mk("rect", { x: 0, y: 700, width: W, height: 520, fill: "#000", opacity: 0 }, fixed); fixed.insertBefore(back, n1);
+  E.on((t) => { op(back, 0.85 * win(t, C.name - 0.1, C.end - 0.2, 0.3, 0.4));
+    pop(n1, t, C.name, C.end - 0.2, 540, 880, 1.4); pop(n2, t, C.name + 0.15, C.end - 0.2, 540, 1020, 1.4); pop(n3, t, Object.values(E.T.cues).sort((a, b) => a - b).find((v) => v > C.name + 0.3) || C.name + 1, C.end - 0.2, 540, 1130, 0.9); });
+  sfx(C.name - 0.8, "riser", 0.6); sfx(C.name, "boom", 0.8); sfx(C.end, "rise", 0.45);
+}
+
+Duong.init({ T }); const { car, road, person, counter, cum, wrap } = Duong; const { SLATE } = COL;
+const placeCar = (c, x, y, o = 1, rot = 0, s = 1) => set(c, { transform: `translate(${x} ${y}) rotate(${rot}) scale(${s})`, opacity: o, visibility: o <= 0.001 ? "hidden" : "visible" });
+function queues(parent, cfg, y0, dy) {
+  return cfg.map((q) => {
+    const ctr = counter(parent, ""); set(ctr.g, { transform: `translate(${q.x} ${y0 - 90})` });
+    const ppl = [...Array(q.n)].map((_, k) => person(parent, k === q.you ? MINT : GREY, 20));
+    return { ...q, ctr, ppl, update(t, o = 1) {
+      const x = Math.max(0, (t - q.start) / q.period), prog = Math.floor(x) + ease.inOut(clamp((x % 1) * 2.5));
+      set(ctr.g, { opacity: o });
+      ppl.forEach((p, k) => { const idx = k - prog, out = clamp(-idx);
+        set(p, { transform: `translate(${q.x + out * 120} ${y0 + Math.max(idx, 0) * dy})`, opacity: o * (1 - out), filter: k === q.you ? "url(#glow)" : "none" }); });
+      set(ctr.light, { fill: (x % 1) < 0.4 && x > 0 ? MINT : "#333" });
+    } };
+  });
+}
+function card(parent, a, b, col) { const g = G(parent); const n1 = T(g, 0, 0, a, { size: 104, w: 800 }), n2 = T(g, 0, 130, b, { size: 104, w: 800, fill: col }); FITS.push([n1, 980], [n2, 980]); return g; }
+
+headline("70% NGƯỜI NHÌN NHẦM", "LÀN NÀO ", "NHANH HƠN", "?", CORAL, () => C.pass);
+/* film frame with a mini road */
+const film = G(world); mk("rect", { x: -480, y: -280, width: 960, height: 560, rx: 12, fill: "#0A0A0A", stroke: INK, "stroke-width": 5 }, film);
+for (let k = 0; k < 12; k++) { mk("rect", { x: -455 + k * 78, y: -266, width: 40, height: 24, rx: 4, fill: "#2A2A2A" }, film); mk("rect", { x: -455 + k * 78, y: 242, width: 40, height: 24, rx: 4, fill: "#2A2A2A" }, film); }
+const fr = G(film); road(fr, -440, 440, [-70, 70], 130); const clip = mk("clipPath", { id: "filmclip" }, $("defs")); mk("rect", { x: -440, y: -230, width: 880, height: 460 }, clip); set(fr, { "clip-path": "url(#filmclip)" });
+const fc = [...Array(12)].map((_, i) => ({ lane: i % 2, b: -440 + Math.floor(i / 2) * 150 + (i % 2) * 70, g: car(fr, i === 6 ? MINT : i % 2 ? SLATE : "#5A5A5A") }));
+const tag = T(fixed, 540, 470, "Toronto · 1999", { size: 40, w: 700, fill: GREY, ls: 3 });
+const bars = [["xe quay phim", MINT, 380], ["làn bên", SLATE, 340]].map(([s, col, w], i) => { const g = G(fixed); T(g, -60, 12, s, { size: 34, w: 700, fill: col, anchor: "end" }); const b = mk("rect", { x: -40, y: -18, width: 0, height: 36, rx: 8, fill: col }, g); return { g, b, w }; });
+const p70 = G(fixed); T(p70, 0, 0, "70%", { size: 220, w: 800, fill: CORAL, attrs: { filter: "url(#glow)" } }); T(p70, 0, 80, "nói làn bên nhanh hơn", { size: 48, w: 700, fill: INK });
+/* your-frame road */
+const PS = () => C.pass, PE = () => C.quick + 0.9, QS = () => C.passed, QE = () => C.timeT - 0.2, DIST = 6 * 200;
+const rel = (t) => (t >= PS() && t < PE()) ? -DIST / (PE() - PS()) : (t >= QS() && t < QE()) ? DIST / (QE() - QS()) : 0;
+const posR = cum(rel, E.duration);
+const rd = G(world); road(rd, -40, 1120, [760, 920], 150);
+const other = [...Array(7)].map((_, i) => ({ b: i * 200, g: car(rd, SLATE) }));
+const mine = [180, 540, 900].map((x) => ({ x, g: car(rd, x === 540 ? MINT : "#5A5A5A") }));
+const spT = T(fixed, 540, 560, "", { size: 56, w: 800 });
+const nP = T(fixed, 90, 1110, "", { size: 42, w: 800, fill: MINT, anchor: "start" }), nQ = T(fixed, 90, 1210, "", { size: 42, w: 800, fill: CORAL, anchor: "start" });
+const tP = mk("rect", { x: 480, y: 1082, width: 0, height: 36, rx: 8, fill: MINT }, fixed), tQ = mk("rect", { x: 480, y: 1182, width: 0, height: 36, rx: 8, fill: CORAL }, fixed);
+const concl = TT(fixed, 540, 1320, "→ não kết luận SAI", { serif: true, italic: true, size: 60, fill: GOLD }, 980);
+E.on((t) => {
+  const fo = (1 - ramp(t, C.pass - 0.4, C.pass)) ;
+  set(film, { transform: `translate(540 860) scale(${lerp(0.9, 1, ramp(t, 0, 0.5, ease.outBack)) * lerp(1, 0.7, ramp(t, C.seventy - 0.3, C.seventy + 0.3, ease.inOut) * (1 - ramp(t, C.end - 0.3, C.end + 0.3)))})`, opacity: fo + ramp(t, C.end - 0.3, C.end + 0.3) });
+  fc.forEach((c) => placeCar(c.g, wrap(c.b + t * (c.lane ? 52 : 46), -440, 440), c.lane ? 70 : -70, 1));
+  op(tag, win(t, 0.3, C.seventy - 0.1, 0.3, 0.3));
+  bars.forEach((b, i) => { pop(b.g, t, C.faster + i * 0.2, C.seventy - 0.2, 540, 1220 + i * 70, 0.8); set(b.b, { width: b.w * ramp(t, C.faster + i * 0.2, C.faster + 0.8 + i * 0.2, ease.out) }); });
+  pop(p70, t, C.seventy, C.pass - 0.3, 540, 1240, 1.3);
+  const ro = win(t, C.pass - 0.2, C.end - 0.3, 0.4, 0.3); op(rd, ro);
+  other.forEach((c) => placeCar(c.g, wrap(c.b + posR(t), -200, 1280), 760, 1)); mine.forEach((c) => placeCar(c.g, c.x, 920, 1));
+  const fastNow = t >= PS() && t < PE(), slowNow = t >= QS() && t < QE();
+  set(spT, { text: fastNow ? "bạn đang chạy NHANH" : slowNow ? "bạn gần như ĐỨNG YÊN" : "", fill: fastNow ? MINT : CORAL, opacity: ro * (1 - ramp(t, C.conclude - 0.2, C.conclude)) });
+  const cnt = ro * ramp(t, C.pass, C.pass + 0.3);
+  set(nP, { text: `vượt: ${Math.round(6 * ramp(t, PS(), PE()))} xe`, opacity: cnt }); set(nQ, { text: `bị vượt: ${Math.round(6 * ramp(t, QS(), QE()))} xe`, opacity: cnt * ramp(t, C.passed - 0.1, C.passed + 0.2) });
+  set(tP, { width: 60 * clamp(t - PS(), 0, PE() - PS()), opacity: cnt }); set(tQ, { width: 60 * clamp(t - QS(), 0, QE() - QS()), opacity: cnt });
+  pop(concl, t, C.conclude, C.end - 0.3, 0, 0, 0.8);
+});
+sfx(0.05, "tick", 0.4); sfx(C.faster, "rise", 0.4); sfx(C.seventy - 0.6, "riser", 0.6); sfx(C.seventy, "boom", 0.8); sfx(C.pass, "whoosh", 0.6);
+[0, 0.3, 0.6].forEach((d) => sfx(C.quick + d - 0.4, "swish", 0.25)); sfx(C.passed, "fall", 0.4); for (let i = 0; i < 6; i++) sfx(QS() + (i + 0.5) * (QE() - QS()) / 6, "tick", 0.3);
+sfx(C.timeT, "stamp", 0.6); sfx(C.conclude, "hit", 0.6); sfx(C.end, "rise", 0.45);
+const KEY = /^(bảy|mươi|phần|vượt|nhanh|yên|lâu|sai)/i, HOT = /^(sai|lâu|bị)/i;
+const SHAKES = [[C.seventy, 12], [C.conclude, 8]], FLASHES = [[C.seventy, 0.2]];
+
+K.captions({ x: 540, y: 1480, size: 72, maxW: 980, key: KEY, hot: HOT });
+K.camera({ breathe: 0.8, fadeFixed: false, shakes: SHAKES, flashes: FLASHES });
+document.fonts.ready.then(() => { FITS.forEach(([el, w]) => fit(el, w)); SFX.sort((a, b) => a.t - b.t); E.start(); });
+</script>
+</body>
+</html>

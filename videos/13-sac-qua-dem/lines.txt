@@ -1,0 +1,45 @@
+Tối nào bạn cũng cắm sạc điện thoại, rồi đi ngủ.
+Một giờ sáng, pin đã đầy. Nhưng máy vẫn cắm thêm sáu tiếng nữa.
+Vậy, sạc qua đêm có làm chai pin không?
+Câu trả lời là có. Nhưng không phải vì lý do bạn nghĩ.
+Nhiều người nghĩ, cắm lâu thì điện cứ bơm vào mãi, pin căng phồng, rồi nổ.
+Thật ra, trong máy có một mạch nhỏ, chuyên canh pin.
+Pin gần đầy, nó giảm dòng sạc. Pin đầy, nó ngắt hẳn.
+Nên không có chuyện sạc quá. Điện không bơm thêm vào được nữa.
+Vậy sao pin vẫn chai? Muốn hiểu, mình phải mở cục pin ra xem.
+Pin điện thoại là pin lithium. Bên trong có hai bờ.
+Một bờ là than chì. Bờ kia là một lớp kim loại.
+Ở giữa là rất nhiều hạt lithium nhỏ, chạy qua chạy lại.
+Khi bạn sạc, điện đẩy các hạt sang bờ than chì.
+Khi bạn dùng máy, các hạt chạy về, và tạo ra dòng điện.
+Số hạt chạy được càng nhiều, pin càng trâu.
+Nhưng mỗi ngày, có vài hạt bị kẹt lại. Chúng dính vào một lớp vỏ mỏng trên than chì, và không bao giờ chạy nữa.
+Hạt kẹt càng nhiều, pin càng chai. Vì vậy, sau vài năm, pin chỉ còn tám mươi phần trăm.
+Vậy cái gì làm hạt kẹt nhanh hơn? Có hai thứ.
+Thứ nhất, đầy quá. Pin ở một trăm phần trăm thì căng nhất. Hạt dồn hết sang một bờ, và phản ứng phụ chạy nhanh hơn.
+Thứ hai, nóng quá. Nóng thì mọi phản ứng đều nhanh hơn, kể cả phản ứng làm hỏng pin.
+Có một thí nghiệm đo đúng chuyện này. Người ta để pin nằm yên một năm, không dùng.
+Ở hai mươi lăm độ, pin để bốn mươi phần trăm, còn chín mươi sáu phần trăm.
+Cũng pin đó, nhưng để đầy một trăm phần trăm, chỉ còn tám mươi.
+Mất bốn phần trăm, so với mất hai mươi. Gấp năm lần. Chỉ vì để đầy.
+Giờ thêm nóng. Ở bốn mươi độ, pin đầy chỉ còn sáu mươi lăm phần trăm.
+Một năm, mất hơn một phần ba. Mà nó không hề được dùng.
+Giờ quay lại chiếc giường của bạn.
+Nửa đêm, pin đầy, mạch sạc ngắt. Nhưng pin nằm ở một trăm phần trăm, suốt sáu tiếng.
+Pin tụt xuống chín mươi chín, mạch lại sạc bù. Đầy, tụt, sạc bù. Cả đêm.
+Còn điện thoại thì nằm dưới gối, trong ốp, cạnh chăn. Sạc làm máy ấm lên, mà nhiệt không có chỗ thoát.
+Mùa hè ở Việt Nam, phòng đã ba mươi độ.
+Apple khuyên để máy ở khoảng mười sáu đến hai mươi hai độ. Trên ba mươi lăm độ, pin có thể hỏng vĩnh viễn.
+Vậy sạc qua đêm hại pin, không phải vì sạc lâu. Mà vì pin vừa đầy, vừa nóng, cùng một lúc, suốt nhiều giờ.
+Các hãng điện thoại biết rõ chuyện này.
+iPhone có sạc tối ưu. Máy học giờ bạn thức dậy, dừng ở tám mươi phần trăm, rồi sạc nốt ngay trước khi bạn dậy.
+Từ iPhone mười lăm, còn có lựa chọn không bao giờ sạc quá tám mươi. Nhiều máy Android cũng có chế độ tương tự.
+Họ làm vậy vì bớt giờ nằm ở một trăm phần trăm, là bớt hạt bị kẹt.
+Thêm hai lời đồn. Một, phải xả cạn pin rồi mới sạc.
+Sai. Lời khuyên đó dành cho pin đời cũ, loại có hiệu ứng nhớ. Pin lithium thì ghét bị cạn. Xuống không phần trăm chỉ làm nó mệt hơn.
+Hai, sạc nhanh làm hỏng pin.
+Sạc nhanh có nóng hơn. Nhưng máy chỉ sạc nhanh lúc pin còn thấp, rồi tự chậm lại khi gần đầy. Cái đáng lo, vẫn là nhiệt độ.
+Vậy, ba việc nhỏ. Bật sạc tối ưu. Đừng sạc dưới gối, và tháo ốp nếu máy nóng. Không cần lúc nào cũng sạc đầy.
+Và đừng quá lo. Pin là đồ tiêu hao. Dùng vài năm, chai một chút, là bình thường.
+Pin không sợ sạc lâu. Pin sợ đầy và nóng, cùng một lúc.
+Điện thoại của bạn còn bao nhiêu phần trăm pin? Vào Cài đặt, mục Pin, xem tình trạng pin, rồi kể cho mình nghe nhé.

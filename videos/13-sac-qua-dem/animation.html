@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sạc qua đêm có chai pin không — video dài</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { width:100vw; height:auto; max-height:100vh; aspect-ratio:16/9; display:block; background:#000; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1920" height="1080" fill="#fff" opacity="0"/>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit.js"></script>
+<script src="pin.js"></script>
+<script>
+const { $, mk, set, op, ramp, win, bump, lerp, clamp, ease, C } = E;
+const W = 1920, H = 1080;
+const { MINT, CORAL, INK, GREY, DIM, SLATE, GOLD } = COL;
+const PARTS_AT = { hook: 0, p1: 4, p2: 9, p3: 17, p4: 26, p5: 33, p6: 37, rc: 41 };
+const K = Kit({ W, H, parts: PARTS_AT });
+const { T, G, sfx, section, eyebrow, pop, fit, END } = K;
+Pin.init({ T });
+const FITS = [];
+const TT = (parent, x, y, text, o = {}, maxW = 0) => { const el = T(parent, x, y, text, o); if (maxW) FITS.push([el, maxW]); return el; };
+T($("fixed"), 1800, 1040, "lemora", { size: 22, w: 700, fill: DIM, anchor: "end", ls: 4 });
+const SRC = (parent, text) => T(parent, 960, 1035, text, { size: 22, w: 500, fill: GREY });
+const fmtClock = (h) => { const hh = Math.floor(((h % 24) + 24) % 24), mm = Math.floor((h - Math.floor(h)) * 60); return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`; };
+const strike = (parent, w) => mk("line", { x1: -w / 2, x2: -w / 2, y1: 0, y2: 0, stroke: CORAL, "stroke-width": 12, "stroke-linecap": "round" }, parent);
+const setStrike = (ln, w, p) => set(ln, { x2: -w / 2 + w * p, opacity: p > 0 ? 1 : 0 });
+
+/* ---------- background ---------- */
+const bgD = []; { const r = E.rng(3); for (let i = 0; i < 70; i++) { const g = G($("bg")); mk("circle", { r: 2.2, fill: "#fff" }, g); bgD.push({ g, x: r() * W, y: r() * H, z: 0.3 + r() * 0.9, ph: r() * 6 }); } }
+E.on((t) => bgD.forEach((d) => { const y = ((d.y - t * 8 * d.z) % H + H) % H; set(d.g, { transform: `translate(${d.x + Math.sin(t * 0.2 + d.ph) * 12} ${y})`, opacity: 0.05 * d.z + 0.02 }); }));
+
+/* =================================== MỞ ĐẦU =================================== */
+const h0 = {};
+const hook = section("hook", (t) => {
+  const pct = t < C.plug ? 34 : lerp(34, 100, ramp(t, C.plug, C.full, ease.inOut));
+  const clock = t < C.plug ? 23 : t < C.six ? lerp(23, 25, ramp(t, C.plug, C.full, ease.inOut)) : lerp(25, 31, ramp(t, C.six, C.six + 2.2, ease.inOut));
+  const s = lerp(0.6, 1, ramp(t, 0, 0.5, ease.outBack)), shrink = ramp(t, C.question - 0.3, C.question + 0.6, ease.inOut);
+  set(h0.scene, { transform: `translate(${lerp(760, 520, shrink)} ${560}) scale(${s * lerp(1, 0.78, shrink)})` });
+  h0.ph.update({ pct, charging: ramp(t, C.plug, C.plug + 0.3), t, heat: 0.35 * ramp(t, C.six, C.six + 2) });
+  set(h0.clock, { text: fmtClock(clock) }); op(h0.clockG, ramp(t, 0.1, 0.5) * (1 - shrink));
+  pop(h0.six, t, C.six, C.question - 0.2, 1400, 600, 0.5);
+  pop(h0.q, t, C.question, 1e9, 1340, 330, 0.85);
+  pop(h0.yes, t, C.yes, 1e9, 1340, 640, 1.6);
+  pop(h0.not, t, C.notwhy, 1e9, 1340 + E.shake(t, C.notwhy, 10, 0.5, 2)[0], 780, 1.2);
+});
+{
+  h0.scene = G(hook); const pl = Pin.pillow(h0.scene); set(pl, { transform: "scale(0.95)" });
+  h0.ph = Pin.phone(h0.scene); set(h0.ph.g, { transform: "rotate(-8) scale(0.72)" });
+  h0.clockG = G(hook); set(h0.clockG, { transform: "translate(1500 300)" });
+  T(h0.clockG, 0, -70, "BÂY GIỜ", { size: 26, w: 700, fill: GREY, ls: 6 }); h0.clock = T(h0.clockG, 0, 20, "23:00", { size: 110, w: 800, fill: INK });
+  h0.six = G(hook); T(h0.six, 0, 0, "+6 TIẾNG", { size: 96, w: 800, fill: GOLD }); T(h0.six, 0, 64, "ở 100%, vẫn cắm sạc", { serif: true, italic: true, size: 40, fill: GREY });
+  h0.q = G(hook); TT(h0.q, 0, 0, "Sạc qua đêm", { serif: true, italic: true, size: 80, fill: GOLD }); TT(h0.q, 0, 96, "có làm chai pin?", { serif: true, italic: true, size: 80, fill: GOLD });
+  h0.yes = TT(hook, 0, 0, "CÓ", { size: 150, w: 800, fill: MINT, attrs: { filter: "url(#glow)" } });
+  h0.not = TT(hook, 0, 0, "nhưng không phải vì lý do bạn nghĩ", { size: 46, w: 700, fill: CORAL }, 760);
+  sfx(0.05, "pop", 0.4); sfx(C.plug, "tick", 0.5); sfx(C.full, "chime", 0.5); sfx(C.six, "stamp", 0.6);
+  for (let i = 0; i < 8; i++) sfx(C.six + 0.2 + i * 0.25, "tick", 0.18);
+  sfx(C.question, "whoosh", 0.4); sfx(C.yes, "boom", 0.7); sfx(C.notwhy - 0.6, "riser", 0.6); sfx(C.notwhy, "hit", 0.6);
+}
+
+/* =================================== PHẦN 1 — LỜI ĐỒN SẠC QUÁ =================================== */
+eyebrow("p1", "PHẦN 1 — LỜI ĐỒN “SẠC QUÁ”");
+const q1 = {};
+const p1 = section("p1", (t) => {
+  const sw = ramp(t, C.swell, C.swell + 0.8, ease.inOut) * (1 - ramp(t, C.chip - 0.3, C.chip + 0.3));
+  const boom = ramp(t, C.boom, C.boom + 0.5) * (1 - ramp(t, C.chip - 0.3, C.chip + 0.3));
+  set(q1.bat.g, { transform: `translate(1240 520) scale(${1.6 + sw * 0.35 + E.shake(t, C.boom, 0.06, 0.5, 3)[0]} ${1.6 + sw * 0.9})` });
+  q1.bat.update(lerp(70, 100, ramp(t, C.pump, C.swell + 0.5)), sw > 0.3 ? CORAL : MINT);
+  set(q1.star, { transform: `translate(1240 520) scale(${boom * 1.4})`, opacity: boom * (1 - ramp(t, C.boom + 0.6, C.boom + 1.2)) });
+  // current arrows into the battery
+  const cur = t < C.slow ? 1 : t < C.cut ? lerp(1, 0.25, ramp(t, C.slow, C.slow + 0.8)) : 0;
+  q1.arrows.forEach((a, i) => { const ph = ((t * 1.2 * Math.max(cur, 0.15)) + i / 6) % 1; set(a, { transform: `translate(${lerp(300, 880, ph)} 520)`, opacity: ramp(t, C.pump - 0.2, C.pump + 0.2) * Math.sin(Math.PI * ph) * (cur > 0 ? 1 : 0) }); });
+  set(q1.wire, { opacity: ramp(t, C.pump - 0.2, C.pump + 0.2) });
+  pop(q1.myth, t, C.pump, C.chip - 0.1, 960, 230, 0.8); setStrike(q1.mStrike, 760, ramp(t, C.boom + 0.6, C.boom + 1.0, ease.out));
+  pop(q1.chip, t, C.chip, 1e9, 640, 520, 0.6);
+  const sw2 = ramp(t, C.cut, C.cut + 0.3, ease.outBack); set(q1.sw, { transform: `translate(780 520) rotate(${-sw2 * 35})` });
+  pop(q1.curLab, t, C.slow, C.nooc - 0.1, 640, 790, 0.8); set(q1.curBar, { width: 260 * cur });
+  pop(q1.cutT, t, C.cut, C.nooc - 0.1, 780, 400, 0.6);
+  pop(q1.nooc, t, C.nooc, C.still - 0.1, 960, 230, 1.3);
+  pop(q1.still, t, C.still, 1e9, 960, 230, 0.8);
+  const dive = ramp(t, C.inside, C.inside + 1.2, ease.in); set(p1, { transform: `translate(${-1240 * dive * 3} ${-520 * dive * 3}) scale(${1 + dive * 3})` });
+});
+{
+  q1.wire = mk("line", { x1: 220, x2: 1080, y1: 520, y2: 520, stroke: "#3A3A3A", "stroke-width": 8 }, p1);
+  mk("rect", { x: 160, y: 470, width: 60, height: 100, rx: 10, fill: "#222", stroke: GREY, "stroke-width": 4 }, q1.wire.parentNode);
+  q1.arrows = [...Array(6)].map(() => { const a = mk("path", { d: "M-22 -18 L10 0 L-22 18", fill: "none", stroke: GOLD, "stroke-width": 8, "stroke-linecap": "round", "stroke-linejoin": "round" }, p1); return a; });
+  q1.bat = Pin.icon(p1, 220, 100); set(q1.bat.txt, { y: 52 + 40 });
+  q1.star = mk("path", { d: "M0 -200 L40 -60 L180 -90 L70 10 L160 140 L10 70 L-60 190 L-60 40 L-190 30 L-80 -50 L-150 -160 L-20 -80Z", fill: CORAL, filter: "url(#glow)", opacity: 0 }, p1);
+  q1.myth = G(p1); TT(q1.myth, 0, 0, "cắm lâu → điện bơm mãi → phồng → nổ", { serif: true, italic: true, size: 56, fill: INK }, 1400); q1.mStrike = strike(q1.myth, 760); set(q1.mStrike, { transform: "translate(0 -16)" });
+  q1.chip = G(p1); mk("rect", { x: -90, y: -60, width: 180, height: 120, rx: 14, fill: "#0E1A14", stroke: MINT, "stroke-width": 5 }, q1.chip);
+  for (let k = 0; k < 5; k++) { mk("line", { x1: -70 + k * 35, x2: -70 + k * 35, y1: -60, y2: -80, stroke: MINT, "stroke-width": 5 }, q1.chip); mk("line", { x1: -70 + k * 35, x2: -70 + k * 35, y1: 60, y2: 80, stroke: MINT, "stroke-width": 5 }, q1.chip); }
+  T(q1.chip, 0, 12, "MẠCH", { size: 34, w: 800, fill: MINT }); T(q1.chip, 0, 130, "canh pin", { serif: true, italic: true, size: 36, fill: GREY });
+  q1.sw = G(p1); mk("line", { x1: 0, y1: 0, x2: 90, y2: 0, stroke: INK, "stroke-width": 10, "stroke-linecap": "round" }, q1.sw); mk("circle", { r: 12, fill: INK }, q1.sw);
+  q1.cutT = T(p1, 0, 0, "NGẮT", { size: 56, w: 800, fill: CORAL });
+  q1.curLab = G(p1); T(q1.curLab, -130, -16, "dòng sạc", { size: 28, w: 600, fill: GREY, anchor: "start" }); mk("rect", { x: -130, y: 0, width: 260, height: 22, rx: 11, fill: "none", stroke: "#444", "stroke-width": 3 }, q1.curLab);
+  q1.curBar = mk("rect", { x: -130, y: 0, width: 260, height: 22, rx: 11, fill: GOLD }, q1.curLab);
+  q1.nooc = TT(p1, 0, 0, "KHÔNG CÓ CHUYỆN “SẠC QUÁ”", { size: 76, w: 800, fill: MINT }, 1500);
+  q1.still = TT(p1, 0, 0, "Vậy sao pin vẫn chai?", { serif: true, italic: true, size: 72, fill: GOLD }, 1400);
+  sfx(C.pump, "rise", 0.4); sfx(C.swell, "riser", 0.5); sfx(C.boom, "boom", 0.8); sfx(C.boom + 0.7, "swish", 0.4); sfx(C.chip, "pop", 0.5);
+  sfx(C.slow, "fall", 0.3); sfx(C.cut, "stamp", 0.6); sfx(C.nooc, "chime", 0.5); sfx(C.still, "pop", 0.4); sfx(C.inside - 0.2, "whoosh", 0.7);
+}
+
+/* =================================== PHẦN 2 — BÊN TRONG CỤC PIN =================================== */
+eyebrow("p2", "PHẦN 2 — BÊN TRONG CỤC PIN");
+const q2 = {};
+const fill2 = (t) => {
+  let f = 0.0;
+  if (t >= C.charge) f = ramp(t, C.charge, C.toG + 1.0, ease.inOut);
+  if (t >= C.use) f = 1 - ramp(t, C.use, C.back + 1.2, ease.inOut);
+  if (t >= C.cap) f = 0.5 + 0.5 * Math.sin((t - C.cap) * 1.3 - Math.PI / 2) * -1;
+  return f;
+};
+const stuck2 = (t) => t < C.stuck ? 0 : t < C.aging ? 3 * ramp(t, C.stuck, C.stuck + 1.2) : lerp(3, 12, ramp(t, C.aging, C.eighty + 0.4, ease.inOut));
+const p2 = section("p2", (t) => {
+  const s = lerp(0.3, 0.92, ramp(t, C.liion - 0.2, C.liion + 0.7, ease.outBack));
+  set(q2.cell.g, { transform: `translate(${lerp(960, 820, ramp(t, C.cap - 0.3, C.cap + 0.6, ease.inOut))} 560) scale(${s * lerp(1, 0.86, ramp(t, C.cap - 0.3, C.cap + 0.6, ease.inOut))})` });
+  q2.cell.update(t, { fill: fill2(t), stuck: stuck2(t), glowCrust: win(t, C.crust - 0.1, C.never + 0.6, 0.2, 0.4) });
+  op(q2.cell.labG, ramp(t, C.graphite, C.graphite + 0.4)); op(q2.cell.labO, ramp(t, C.oxide, C.oxide + 0.4));
+  pop(q2.title, t, C.liion, C.two - 0.1, 960, 200, 0.8); pop(q2.two, t, C.two, C.ions - 0.1, 960, 200, 0.8);
+  pop(q2.ions, t, C.ions, C.charge - 0.1, 960, 200, 0.8);
+  pop(q2.plug, t, C.charge, C.use - 0.1, 960, 200, 0.8); pop(q2.bulb, t, C.use, C.cap - 0.1, 960, 200, 0.8);
+  set(q2.bulbG, { opacity: win(t, C.use, C.cap - 0.1, 0.3, 0.3) * (0.4 + 0.6 * ramp(t, C.back, C.back + 0.4)) });
+  pop(q2.meter, t, C.cap, 1e9, 1640, 500, 0.8);
+  const st = stuck2(t); set(q2.free, { text: `${60 - Math.round(st)} / 60` }); set(q2.health, { text: `${Math.round(100 * (60 - st) / 60)}%`, fill: st > 6 ? GOLD : MINT });
+  set(q2.hbar, { height: 300 * (60 - st) / 60, y: 520 - 300 * (60 - st) / 60 + 150 });
+  pop(q2.stuckT, t, C.stuck, C.aging - 0.1, 960, 200, 0.8); pop(q2.never, t, C.never, C.aging - 0.1, 820, 900, 0.8);
+  pop(q2.eighty, t, C.eighty, 1e9, 960, 200, 0.8);
+  op(q2.ill, 0.8);
+});
+{
+  q2.cell = Pin.cell(p2);
+  q2.title = TT(p2, 0, 0, "PIN LITHIUM", { size: 70, w: 800, ls: 6 });
+  q2.two = TT(p2, 0, 0, "hai bờ", { serif: true, italic: true, size: 70, fill: INK });
+  q2.ions = TT(p2, 0, 0, "hạt lithium chạy qua lại", { serif: true, italic: true, size: 64, fill: MINT }, 1200);
+  q2.plug = TT(p2, 0, 0, "SẠC → hạt sang than chì", { size: 60, w: 800, fill: GOLD }, 1300);
+  q2.bulb = TT(p2, 0, 0, "DÙNG → hạt chạy về, sinh điện", { size: 60, w: 800, fill: MINT }, 1300);
+  q2.bulbG = G(p2); set(q2.bulbG, { transform: "translate(1700 760)" }); mk("circle", { r: 46, fill: GOLD, filter: "url(#glow)" }, q2.bulbG); mk("rect", { x: -20, y: 44, width: 40, height: 30, rx: 6, fill: GREY }, q2.bulbG);
+  q2.meter = G(p2); T(q2.meter, 0, -230, "HẠT CÒN CHẠY", { size: 26, w: 700, fill: GREY, ls: 4 }); q2.free = T(q2.meter, 0, -180, "60 / 60", { size: 48, w: 800 });
+  mk("rect", { x: -60, y: -150, width: 120, height: 300, rx: 16, fill: "none", stroke: INK, "stroke-width": 5 }, q2.meter);
+  q2.hbar = mk("rect", { x: -50, y: -140, width: 100, height: 280, rx: 10, fill: MINT, opacity: 0.85 }, q2.meter); set(q2.hbar, { transform: "translate(0 -520)" });
+  q2.health = T(q2.meter, 0, 230, "100%", { size: 72, w: 800, fill: MINT }); T(q2.meter, 0, 280, "tình trạng pin", { serif: true, italic: true, size: 32, fill: GREY });
+  q2.stuckT = TT(p2, 0, 0, "vài hạt bị kẹt lại", { serif: true, italic: true, size: 64, fill: "#D08A4A" }, 1200);
+  q2.never = TT(p2, 0, 0, "kẹt vào lớp vỏ — không chạy nữa", { size: 40, w: 700, fill: GREY }, 1000);
+  q2.eighty = TT(p2, 0, 0, "vài năm sau: còn 80%", { size: 66, w: 800, fill: GOLD }, 1300);
+  q2.ill = T(p2, 960, 1035, "minh hoạ — 60 hạt", { size: 22, w: 500, fill: GREY });
+  sfx(C.liion, "whoosh", 0.5); sfx(C.graphite, "pop", 0.4); sfx(C.oxide, "pop", 0.4); sfx(C.ions, "shuffle", 0.5);
+  sfx(C.charge, "rise", 0.5); sfx(C.use, "swish", 0.4); sfx(C.back + 0.3, "chime", 0.4); sfx(C.cap, "ping", 0.4);
+  [0, 0.4, 0.8].forEach((d) => sfx(C.stuck + d, "hit", 0.3)); sfx(C.crust, "ping", 0.4); sfx(C.never, "stamp", 0.5); sfx(C.aging, "fall", 0.4); sfx(C.eighty, "stamp", 0.6);
+}
+
+/* =================================== PHẦN 3 — HAI KẺ THÙ =================================== */
+eyebrow("p3", "PHẦN 3 — HAI KẺ THÙ CỦA PIN");
+const q3 = {};
+const BU = [ // [row temp, col hold, kept after 1 year] — Battery University BU-808
+  { r: 0, c: 0, keep: 96, cue: "r96", hold: "h40" }, { r: 0, c: 1, keep: 80, cue: "r80", hold: "h100" },
+  { r: 1, c: 0, keep: 85, cue: "t40", hold: "t40" }, { r: 1, c: 1, keep: 65, cue: "r65", hold: "t40" }];
+const p3 = section("p3", (t) => {
+  const tbl = ramp(t, C.store - 0.4, C.store + 0.4, ease.inOut);
+  // the cell: full + hot demo, then shrinks away for the table
+  const full = ramp(t, C.fullE, C.fullE + 1.2, ease.inOut), heat = ramp(t, C.hot, C.hot + 0.8);
+  const stk = 2 + ramp(t, C.react, C.react + 2) * 4 + ramp(t, C.faster, C.faster + 2) * 6;
+  set(q3.cell.g, { transform: `translate(960 ${lerp(600, 560, tbl)}) scale(${lerp(0.78, 0.2, tbl)})`, opacity: 1 - tbl });
+  q3.cell.update(t, { fill: full, stuck: stk, heat, crowd: ramp(t, C.tense, C.tense + 0.6), glowCrust: ramp(t, C.react, C.react + 0.4) * (1 - tbl) });
+  pop(q3.c1, t, C.twoenemy + 0.1, C.store - 0.3, 700, 210, 0.7); pop(q3.c2, t, C.twoenemy + 0.5, C.store - 0.3, 1220, 210, 0.7);
+  set(q3.c1b, { stroke: t > C.fullE && t < C.hot ? GOLD : DIM }); set(q3.c2b, { stroke: t > C.hot ? CORAL : DIM });
+  pop(q3.tense, t, C.tense, C.hot - 0.1, 960, 950, 0.8); pop(q3.faster, t, C.faster, C.store - 0.3, 960, 950, 0.8);
+  // the 2x2 table
+  op(q3.tbl, tbl);
+  pop(q3.yr, t, C.year, 1e9, 960, 175, 0.8);
+  pop(q3.row[0], t, C.t25, 1e9, 330, 430, 0.8); pop(q3.row[1], t, C.t40, 1e9, 330, 760, 0.8);
+  pop(q3.col[0], t, C.h40, 1e9, 760, 270, 0.8); pop(q3.col[1], t, C.h100, 1e9, 1240, 270, 0.8);
+  q3.cells.forEach((c) => {
+    const appear = c.r === 0 ? (c.c === 0 ? C.h40 : C.h100) : C.t40;
+    pop(c.ic.g, t, appear, 1e9, c.x, c.y, 0.6);
+    const drain = ramp(t, C[c.cue] - (c.r === 1 && c.c === 0 ? 0 : 0.6), C[c.cue] + 0.4, ease.inOut);
+    const start = c.c === 0 ? 40 : 100;
+    c.ic.update(lerp(start, start * c.keep / 100, drain), drain > 0.5 ? (c.keep >= 90 ? MINT : c.keep >= 80 ? GOLD : CORAL) : INK, drain > 0.5 ? `còn ${c.keep}%` : `để ${start}%`);
+  });
+  pop(q3.x5, t, C.x5, 1e9, 1640, 430, 1.3);
+  pop(q3.l35, t, C.lost35, 1e9, 1640, 760, 1.3);
+  pop(q3.idle, t, C.idle, 1e9, 960, 960, 0.8);
+  op(q3.src, ramp(t, C.store, C.store + 0.5));
+});
+{
+  q3.cell = Pin.cell(p3);
+  const card = (txt, col) => { const g = G(p3); const b = mk("rect", { x: -230, y: -55, width: 460, height: 100, rx: 22, fill: "#0E0E0E", stroke: DIM, "stroke-width": 4 }, g); T(g, 0, 16, txt, { size: 50, w: 800, fill: col }); return [g, b]; };
+  [q3.c1, q3.c1b] = card("1 · ĐẦY QUÁ", GOLD); [q3.c2, q3.c2b] = card("2 · NÓNG QUÁ", CORAL);
+  q3.tense = TT(p3, 0, 0, "100%: hạt dồn một bờ, phản ứng phụ chạy nhanh", { size: 40, w: 700, fill: GOLD }, 1500);
+  q3.faster = TT(p3, 0, 0, "nóng: mọi phản ứng nhanh hơn — kể cả phản ứng hỏng pin", { size: 40, w: 700, fill: CORAL }, 1500);
+  q3.tbl = G(p3);
+  q3.yr = TT(p3, 0, 0, "ĐỂ YÊN 1 NĂM, KHÔNG DÙNG", { size: 54, w: 800, ls: 4 }, 1300);
+  q3.row = ["25°C", "40°C"].map((s, i) => T(p3, 0, 0, s, { size: 76, w: 800, fill: i ? CORAL : INK }));
+  q3.col = ["để 40%", "để đầy 100%"].map((s, i) => T(p3, 0, 0, s, { size: 44, w: 700, fill: i ? GOLD : GREY }));
+  q3.cells = BU.map((b) => ({ ...b, x: b.c ? 1240 : 760, y: b.r ? 740 : 410, ic: Pin.icon(p3, 260, 110) }));
+  q3.x5 = G(p3); T(q3.x5, 0, -20, "GẤP 5 LẦN", { size: 64, w: 800, fill: GOLD, attrs: { filter: "url(#glow)" } }); T(q3.x5, 0, 40, "mất 4% vs mất 20%", { size: 34, w: 600, fill: GREY });
+  q3.l35 = G(p3); T(q3.l35, 0, -10, "−35%", { size: 110, w: 800, fill: CORAL, attrs: { filter: "url(#glow)" } }); T(q3.l35, 0, 50, "mất hơn 1/3", { size: 36, w: 600, fill: GREY });
+  q3.idle = TT(p3, 0, 0, "…mà không hề được dùng", { serif: true, italic: true, size: 48, fill: INK }, 1200);
+  q3.src = SRC(p3, "Nguồn: Battery University, BU-808 — dung lượng còn lại sau 1 năm lưu kho");
+  sfx(C.twoenemy, "pop", 0.4); sfx(C.twoenemy + 0.5, "pop", 0.4); sfx(C.fullE, "rise", 0.5); sfx(C.tense, "shuffle", 0.4); sfx(C.react, "hit", 0.4);
+  sfx(C.hot, "riser", 0.5); sfx(C.faster, "hit", 0.5); sfx(C.store, "whoosh", 0.5); sfx(C.h40, "pop", 0.4); sfx(C.r96, "chime", 0.4);
+  sfx(C.h100, "pop", 0.4); sfx(C.r80, "fall", 0.5); sfx(C.x5 - 0.6, "riser", 0.6); sfx(C.x5, "boom", 0.8); sfx(C.t40, "pop", 0.4); sfx(C.r65, "fall", 0.6); sfx(C.lost35, "stamp", 0.7);
+}
+
+/* =================================== PHẦN 4 — QUAY LẠI CHIẾC GIƯỜNG =================================== */
+eyebrow("p4", "PHẦN 4 — CHUYỆN GÌ XẢY RA TRÊN GIƯỜNG");
+const q4 = {};
+const CX0 = 260, CX1 = 1400, CY0 = 760, CY1 = 320;         // chart: x = hour 23→31(07:00), y = % 0→100
+const hx = (h) => lerp(CX0, CX1, (h - 23) / 8), py = (p) => lerp(CY0, CY1, p / 100);
+const pctAt = (h) => h < 25 ? lerp(34, 100, (h - 23) / 2) : 100 - ((h * 3) % 1 < 0.5 ? (h * 3) % 1 * 2 : 0);
+const tempAt = (h) => h < 23.3 ? 30 : Math.min(37, 30 + (h - 23.3) * 2.2);
+const p4 = section("p4", (t) => {
+  const prog = ramp(t, C.mid - 0.6, C.drop + 1.4, ease.inOut);            // chart draws 23:00 → 07:00
+  const hNow = lerp(23, 31, prog);
+  let d = ""; for (let h = 23; h <= hNow; h += 0.04) d += (d ? " L" : "M") + `${hx(h).toFixed(1)} ${py(pctAt(h)).toFixed(1)}`;
+  set(q4.line, { d: d || "M0 0" });
+  const tp = ramp(t, C.pillow, C.room + 0.6, ease.inOut);
+  let d2 = ""; for (let h = 23; h <= lerp(23, 31, tp); h += 0.05) d2 += (d2 ? " L" : "M") + `${hx(h).toFixed(1)} ${py(lerp(0, 100, (tempAt(h) - 20) / 20)).toFixed(1)}`;
+  set(q4.tline, { d: d2 || "M0 0" }); op(q4.tlab, tp > 0.05 ? 1 : 0); set(q4.tlab, { x: hx(lerp(23, 31, tp)) + 14, y: py(lerp(0, 100, (tempAt(lerp(23, 31, tp)) - 20) / 20)) + 12, text: `${Math.round(tempAt(lerp(23, 31, tp)))}°C` });
+  set(q4.band, { width: (hx(31) - hx(25)) * ramp(t, C.sits, C.sits + 1.0, ease.inOut), opacity: 0.18 * ramp(t, C.sits, C.sits + 0.3) });
+  pop(q4.bandT, t, C.sits + 0.3, C.notlong - 0.2, (hx(25) + hx(31)) / 2, py(100) - 50, 0.8);
+  pop(q4.topT, t, C.topup, C.pillow - 0.1, 960, 880, 0.8);
+  [["pillow", 0], ["case", 1], ["blanket", 2]].forEach(([k, i]) => pop(q4.icons[i], t, C[k], C.room - 0.1, 600 + i * 360, 900, 0.6));
+  // thermometer side
+  const th = ramp(t, C.room - 0.3, C.room + 0.3);
+  op(q4.thG, th); q4.th.update(t < C.ideal ? lerp(22, 30, ramp(t, C.room, C.room + 0.8)) : t < C.over35 ? lerp(30, 19, ramp(t, C.ideal, C.ideal + 0.6)) : lerp(19, 37, ramp(t, C.over35, C.over35 + 0.8)), t >= C.ideal && t < C.over35 ? MINT : CORAL);
+  set(q4.ideal, { opacity: ramp(t, C.ideal, C.ideal + 0.4) }); set(q4.red, { opacity: ramp(t, C.over35, C.over35 + 0.4) });
+  pop(q4.perm, t, C.perm, C.notlong - 0.2, 1730, 880, 0.8);
+  const fin = ramp(t, C.notlong - 0.3, C.notlong + 0.4, ease.inOut);
+  op(q4.chart, 1 - fin); op(q4.thG, th * (1 - fin));
+  pop(q4.long, t, C.notlong, 1e9, 960, 420, 0.8); setStrike(q4.lStrike, 520, ramp(t, C.notlong + 0.6, C.notlong + 1.0, ease.out));
+  pop(q4.both, t, C.both, 1e9, 960, 640, 1.4);
+});
+{
+  q4.chart = G(p4);
+  mk("line", { x1: CX0, x2: CX1, y1: CY0, y2: CY0, stroke: DIM, "stroke-width": 3 }, q4.chart); mk("line", { x1: CX0, x2: CX0, y1: CY0, y2: CY1 - 30, stroke: DIM, "stroke-width": 3 }, q4.chart);
+  [23, 25, 27, 29, 31].forEach((h) => T(q4.chart, hx(h), CY0 + 44, fmtClock(h), { size: 28, w: 600, fill: GREY }));
+  [0, 50, 100].forEach((p) => T(q4.chart, CX0 - 20, py(p) + 10, `${p}%`, { size: 26, w: 600, fill: GREY, anchor: "end" }));
+  q4.band = mk("rect", { x: hx(25), y: py(100) - 20, width: 0, height: CY0 - py(100) + 20, fill: GOLD, opacity: 0 }, q4.chart);
+  q4.line = mk("path", { d: "M0 0", fill: "none", stroke: MINT, "stroke-width": 7, "stroke-linejoin": "round" }, q4.chart);
+  q4.tline = mk("path", { d: "M0 0", fill: "none", stroke: CORAL, "stroke-width": 5, "stroke-dasharray": "10 8" }, q4.chart);
+  q4.tlab = T(q4.chart, 0, 0, "", { size: 34, w: 800, fill: CORAL, anchor: "start" });
+  q4.bandT = T(p4, 0, 0, "6 TIẾNG Ở 100%", { size: 46, w: 800, fill: GOLD });
+  q4.topT = TT(p4, 0, 0, "đầy → tụt 99% → sạc bù → đầy … cả đêm", { serif: true, italic: true, size: 44, fill: INK }, 1300);
+  q4.icons = ["dưới gối", "trong ốp", "cạnh chăn"].map((s) => { const g = G(p4); mk("rect", { x: -150, y: -40, width: 300, height: 76, rx: 38, fill: "#1A0E0C", stroke: CORAL, "stroke-width": 3 }, g); T(g, 0, 12, s, { size: 38, w: 700, fill: CORAL }); return g; });
+  q4.thG = G(p4); set(q4.thG, { transform: "translate(1730 470)" }); q4.th = Pin.thermo(q4.thG, 420);
+  q4.ideal = mk("rect", { x: -40, y: q4.th.yOf(22), width: 80, height: q4.th.yOf(16) - q4.th.yOf(22), fill: MINT, opacity: 0 }, q4.thG); q4.thG.insertBefore(q4.ideal, q4.thG.firstChild);
+  T(q4.ideal.parentNode, -60, q4.th.yOf(19) + 10, "16–22°C", { size: 28, w: 700, fill: MINT, anchor: "end" }).setAttribute("opacity", "1");
+  q4.red = mk("line", { x1: -70, x2: 70, y1: q4.th.yOf(35), y2: q4.th.yOf(35), stroke: CORAL, "stroke-width": 6, opacity: 0 }, q4.thG);
+  T(q4.thG, -80, q4.th.yOf(35) + 10, "35°C", { size: 28, w: 700, fill: CORAL, anchor: "end" });
+  q4.perm = T(p4, 0, 0, "hỏng vĩnh viễn", { size: 40, w: 800, fill: CORAL });
+  q4.long = G(p4); TT(q4.long, 0, 0, "SẠC LÂU", { size: 96, w: 800, fill: GREY }); q4.lStrike = strike(q4.long, 520); set(q4.lStrike, { transform: "translate(0 -32)" });
+  q4.both = G(p4); const bt = mk("text", { x: 0, y: 0, class: "sans", "font-size": 130, "font-weight": 800, "text-anchor": "middle", fill: INK, filter: "url(#glow)" }, q4.both);
+  mk("tspan", { text: "ĐẦY", fill: GOLD }, bt); mk("tspan", { text: " + " }, bt); mk("tspan", { text: "NÓNG", fill: CORAL }, bt);
+  T(q4.both, 0, 80, "cùng một lúc, suốt nhiều giờ", { serif: true, italic: true, size: 44, fill: GREY });
+  SRC(p4, "Nguồn: Apple — Maximizing Battery Life and Lifespan (16–22°C lý tưởng; trên 35°C có thể hỏng vĩnh viễn)");
+  sfx(C.bed, "whoosh", 0.4); sfx(C.mid, "chime", 0.4); sfx(C.sits, "stamp", 0.5); [0, 0.5, 1.0, 1.5].forEach((d) => sfx(C.topup + d, "tick", 0.3));
+  sfx(C.pillow, "pop", 0.4); sfx(C.case, "pop", 0.4); sfx(C.blanket, "pop", 0.4); sfx(C.room, "rise", 0.4); sfx(C.ideal, "chime", 0.4); sfx(C.over35, "hit", 0.5); sfx(C.perm, "stamp", 0.6);
+  sfx(C.notlong + 0.6, "swish", 0.5); sfx(C.both - 0.7, "riser", 0.7); sfx(C.both, "boom", 0.9);
+}
+
+/* =================================== PHẦN 5 — HÃNG ĐÃ BIẾT =================================== */
+eyebrow("p5", "PHẦN 5 — CÁC HÃNG ĐIỆN THOẠI ĐÃ BIẾT");
+const q5 = {};
+const optPct = (h) => h < 24.2 ? lerp(34, 80, (h - 23) / 1.2) : h < 29.8 ? 80 : Math.min(100, lerp(80, 100, (h - 29.8) / 1.0));
+const p5 = section("p5", (t) => {
+  pop(q5.know, t, C.know, C.optim - 0.1, 960, 230, 0.8);
+  pop(q5.opt, t, C.optim, 1e9, 960, 200, 0.8);
+  const prog = ramp(t, C.hold80 - 0.4, C.finish + 1.2, ease.inOut), hNow = lerp(23, 31, prog);
+  op(q5.chart, ramp(t, C.optim, C.optim + 0.4));
+  let d = "", d0 = ""; for (let h = 23; h <= hNow; h += 0.04) { d += (d ? " L" : "M") + `${hx(h).toFixed(1)} ${py(optPct(h)).toFixed(1)}`; d0 += (d0 ? " L" : "M") + `${hx(h).toFixed(1)} ${py(Math.min(100, pctAt(h))).toFixed(1)}`; }
+  set(q5.line, { d: d || "M0 0" }); set(q5.ghost, { d: d0 || "M0 0" });
+  pop(q5.l80, t, C.hold80, 1e9, hx(27), py(80) + 60, 0.8); pop(q5.wake, t, C.finish, 1e9, hx(31), py(100) - 60, 0.8);
+  pop(q5.toggle, t, C.limit, 1e9, 1660, 420, 0.8); set(q5.knob, { cx: lerp(-30, 30, ramp(t, C.limit + 0.4, C.limit + 0.7, ease.outBack)) }); set(q5.track, { fill: t > C.limit + 0.5 ? MINT : "#333" });
+  pop(q5.and, t, C.android, 1e9, 1660, 620, 0.8);
+  pop(q5.less, t, C.less, 1e9, 960, 920, 0.8);
+  set(q5.b6, { width: 420 * ramp(t, C.less, C.less + 0.6) }); set(q5.b1, { width: 70 * ramp(t, C.less + 0.4, C.less + 1.0) });
+});
+{
+  q5.know = TT(p5, 0, 0, "Các hãng điện thoại biết rõ chuyện này", { serif: true, italic: true, size: 64, fill: INK }, 1500);
+  q5.opt = TT(p5, 0, 0, "SẠC TỐI ƯU", { size: 66, w: 800, fill: MINT, ls: 4 });
+  q5.chart = G(p5);
+  mk("line", { x1: CX0, x2: CX1, y1: CY0, y2: CY0, stroke: DIM, "stroke-width": 3 }, q5.chart);
+  [23, 25, 27, 29, 31].forEach((h) => T(q5.chart, hx(h), CY0 + 44, fmtClock(h), { size: 28, w: 600, fill: GREY }));
+  [0, 80, 100].forEach((p) => T(q5.chart, CX0 - 20, py(p) + 10, `${p}%`, { size: 26, w: 600, fill: GREY, anchor: "end" }));
+  q5.ghost = mk("path", { d: "M0 0", fill: "none", stroke: "#444", "stroke-width": 5, "stroke-dasharray": "8 8" }, q5.chart);
+  q5.line = mk("path", { d: "M0 0", fill: "none", stroke: MINT, "stroke-width": 8, "stroke-linejoin": "round", filter: "url(#glow)" }, q5.chart);
+  q5.l80 = T(p5, 0, 0, "giữ 80%", { size: 40, w: 800, fill: MINT });
+  q5.wake = T(p5, 0, 0, "đầy lúc bạn dậy", { size: 34, w: 700, fill: GOLD });
+  q5.toggle = G(p5); T(q5.toggle, 0, -60, "Giới hạn 80%", { size: 40, w: 700, fill: INK }); q5.track = mk("rect", { x: -60, y: -30, width: 120, height: 60, rx: 30, fill: "#333" }, q5.toggle); q5.knob = mk("circle", { cx: -30, cy: 0, r: 24, fill: INK }, q5.toggle);
+  T(q5.toggle, 0, 70, "iPhone 15 trở đi", { size: 28, w: 600, fill: GREY });
+  q5.and = G(p5); mk("rect", { x: -160, y: -36, width: 320, height: 72, rx: 36, fill: "#0E0E0E", stroke: DIM, "stroke-width": 3 }, q5.and); T(q5.and, 0, 12, "Android: tương tự", { size: 34, w: 700, fill: GREY });
+  q5.less = G(p5);
+  T(q5.less, -440, -14, "thường", { size: 30, w: 600, fill: GREY, anchor: "end" }); q5.b6 = mk("rect", { x: -420, y: -40, width: 0, height: 34, rx: 8, fill: GOLD }, q5.less);
+  T(q5.less, -440, 40, "tối ưu", { size: 30, w: 600, fill: MINT, anchor: "end" }); q5.b1 = mk("rect", { x: -420, y: 14, width: 0, height: 34, rx: 8, fill: MINT }, q5.less);
+  T(q5.less, 300, 14, "giờ nằm ở 100%", { size: 34, w: 700, fill: INK, anchor: "start" });
+  SRC(p5, "Nguồn: Apple — About Optimized Battery Charging; iPhone 15: tuỳ chọn giới hạn 80%");
+  sfx(C.know, "pop", 0.4); sfx(C.optim, "chime", 0.5); sfx(C.hold80, "stamp", 0.4); sfx(C.finish, "rise", 0.4); sfx(C.limit + 0.5, "tick", 0.6); sfx(C.android, "pop", 0.4); sfx(C.less, "whoosh", 0.4);
+}
+
+/* =================================== PHẦN 6 — HAI LỜI ĐỒN KHÁC =================================== */
+eyebrow("p6", "PHẦN 6 — HAI LỜI ĐỒN KHÁC");
+const q6 = {};
+const p6 = section("p6", (t) => {
+  const m2 = ramp(t, C.fast - 0.3, C.fast + 0.4, ease.inOut);
+  pop(q6.m1, t, C.drain, C.fast - 0.2, 960, 200, 0.8); setStrike(q6.s1, 900, ramp(t, C.nicad - 0.5, C.nicad - 0.1, ease.out));
+  pop(q6.old.g, t, C.nicad, C.fast - 0.2, 560, 560, 0.6); q6.old.update(lerp(100, 55, ramp(t, C.memory, C.memory + 1.0, ease.inOut)), GREY, "pin niken");
+  pop(q6.mem, t, C.memory, C.fast - 0.2, 560, 780, 0.8);
+  pop(q6.li.g, t, C.hate0, C.fast - 0.2, 1360 + E.shake(t, C.hate0 + 0.6, 12, 0.6, 3)[0], 560, 0.6); q6.li.update(lerp(60, 0, ramp(t, C.hate0, C.hate0 + 0.6)), CORAL, t > C.hate0 + 0.6 ? "0% — mệt" : "lithium");
+  pop(q6.hate, t, C.hate0, C.fast - 0.2, 1360, 780, 0.8);
+  pop(q6.m2, t, C.fast, 1e9, 960, 200, 0.8);
+  op(q6.curve, ramp(t, C.warm - 0.2, C.warm + 0.3));
+  const cp = ramp(t, C.taper - 1.2, C.taper + 0.8, ease.inOut); let d = ""; for (let p = 0; p <= 100 * cp; p += 2) d += (d ? " L" : "M") + `${lerp(460, 1460, p / 100)} ${lerp(820, 380, p < 55 ? 1 : Math.max(0.12, 1 - (p - 55) / 50))}`;
+  set(q6.cl, { d: d || "M0 0" });
+  pop(q6.th.g, t, C.heat2, 1e9, 1680, 560, 0.6); q6.th.update(lerp(25, 38, ramp(t, C.heat2, C.heat2 + 0.8)));
+});
+{
+  q6.m1 = G(p6); TT(q6.m1, 0, 0, "“Xả cạn pin rồi mới sạc”", { serif: true, italic: true, size: 70, fill: INK }, 1300); q6.s1 = strike(q6.m1, 900); set(q6.s1, { transform: "translate(0 -22)" });
+  q6.old = Pin.icon(p6, 240, 100); q6.li = Pin.icon(p6, 240, 100);
+  q6.mem = TT(p6, 0, 0, "đời cũ: có hiệu ứng nhớ", { size: 40, w: 700, fill: GREY }, 620);
+  q6.hate = TT(p6, 0, 0, "lithium: ghét bị cạn", { size: 40, w: 700, fill: CORAL }, 620);
+  q6.m2 = TT(p6, 0, 0, "“Sạc nhanh làm hỏng pin”", { serif: true, italic: true, size: 70, fill: INK }, 1300);
+  q6.curve = G(p6);
+  mk("line", { x1: 460, x2: 1460, y1: 860, y2: 860, stroke: DIM, "stroke-width": 3 }, q6.curve); T(q6.curve, 460, 910, "0%", { size: 28, w: 600, fill: GREY }); T(q6.curve, 1460, 910, "100%", { size: 28, w: 600, fill: GREY });
+  T(q6.curve, 420, 380, "dòng sạc", { size: 28, w: 600, fill: GOLD, anchor: "end" });
+  q6.cl = mk("path", { d: "M0 0", fill: "none", stroke: GOLD, "stroke-width": 8, "stroke-linejoin": "round" }, q6.curve);
+  T(q6.curve, 760, 470, "gần đầy: tự chậm lại", { serif: true, italic: true, size: 38, fill: INK });
+  q6.th = Pin.thermo(p6, 300);
+  sfx(C.drain, "pop", 0.4); sfx(C.nicad - 0.3, "swish", 0.5); sfx(C.nicad, "pop", 0.4); sfx(C.memory, "fall", 0.4); sfx(C.hate0, "pop", 0.4); sfx(C.hate0 + 0.6, "hit", 0.6);
+  sfx(C.fast, "whoosh", 0.5); sfx(C.warm, "rise", 0.4); sfx(C.taper, "fall", 0.4); sfx(C.heat2, "stamp", 0.6);
+}
+
+/* =================================== KẾT =================================== */
+eyebrow("rc", "KẾT");
+const q7 = {};
+const rc = section("rc", (t) => {
+  const fade = ramp(t, C.consum - 0.3, C.consum + 0.3);
+  q7.cards.forEach((c) => { pop(c.g, t, C[c.cue], C.consum - 0.2, 960, c.y, 0.85); });
+  pop(q7.icon.g, t, C.consum, C.nlong - 0.2, 960, 480, 0.7); q7.icon.update(lerp(100, 80, ramp(t, C.consum + 0.3, C.normal, ease.inOut)), t > C.normal ? MINT : GOLD, t > C.normal ? "80% sau vài năm ✓" : undefined);
+  pop(q7.normal, t, C.normal, C.nlong - 0.2, 960, 720, 0.8);
+  pop(q7.l1, t, C.nlong, C.settings - 0.2, 960, 420, 0.8); pop(q7.l2, t, C.fullhot, C.settings - 0.2, 960, 600, 1.2);
+  pop(q7.set, t, C.settings, 1e9, 960, 470, 0.8); pop(q7.end, t, C.end - 0.3, 1e9, 960, 820, 0.9);
+});
+{
+  q7.cards = [["r1", "Bật sạc tối ưu"], ["r2", "Đừng sạc dưới gối — tháo ốp nếu máy nóng"], ["r3", "Không cần lúc nào cũng sạc đầy"]].map(([cue, s], i) => {
+    const g = G(rc); mk("rect", { x: -700, y: -70, width: 1400, height: 140, rx: 30, fill: "#0E0E0E", stroke: DIM, "stroke-width": 3 }, g);
+    T(g, -620, 24, String(i + 1), { serif: true, size: 76, fill: MINT }); const tx = T(g, -540, 18, s, { size: 50, w: 700, anchor: "start" }); FITS.push([tx, 1180]); sfx(C[cue], "pop", 0.5);
+    return { g, cue, y: 330 + i * 190 }; });
+  q7.icon = Pin.icon(rc, 360, 140);
+  q7.normal = TT(rc, 0, 0, "pin là đồ tiêu hao — chai một chút là bình thường", { serif: true, italic: true, size: 48, fill: GREY }, 1500);
+  q7.l1 = TT(rc, 0, 0, "Pin không sợ sạc lâu.", { serif: true, size: 72, fill: GREY }, 1500);
+  q7.l2 = G(rc); const lt = mk("text", { x: 0, y: 0, class: "sans", "font-size": 92, "font-weight": 800, "text-anchor": "middle", fill: INK, filter: "url(#glow)" }, q7.l2);
+  mk("tspan", { text: "Pin sợ " }, lt); mk("tspan", { text: "ĐẦY", fill: GOLD }, lt); mk("tspan", { text: " và " }, lt); mk("tspan", { text: "NÓNG", fill: CORAL }, lt); FITS.push([lt, 1600]);
+  T(q7.l2, 0, 80, "cùng một lúc", { serif: true, italic: true, size: 48, fill: GREY });
+  q7.set = G(rc); mk("rect", { x: -420, y: -150, width: 840, height: 250, rx: 30, fill: "#0E0E0E", stroke: DIM, "stroke-width": 3 }, q7.set);
+  T(q7.set, -370, -80, "Cài đặt  ›  Pin  ›  Tình trạng pin", { size: 36, w: 600, fill: GREY, anchor: "start" });
+  T(q7.set, -370, 10, "Dung lượng tối đa", { size: 44, w: 700, anchor: "start" }); T(q7.set, 370, 10, "??%", { size: 56, w: 800, fill: MINT, anchor: "end" });
+  q7.end = G(rc); TT(q7.end, 0, 0, "Máy bạn còn bao nhiêu phần trăm?", { serif: true, italic: true, size: 60, fill: INK, attrs: { filter: "url(#glow)" } }, 1600);
+  T(q7.end, 0, 70, "kể cho mình nghe ở phần bình luận", { size: 32, w: 600, fill: GREY, ls: 3 });
+  sfx(C.consum, "whoosh", 0.4); sfx(C.normal, "chime", 0.5); sfx(C.nlong, "pop", 0.4); sfx(C.fullhot - 0.7, "riser", 0.6); sfx(C.fullhot, "boom", 0.8); sfx(C.settings, "pop", 0.4); sfx(C.end, "chime", 0.5);
+}
+
+/* =================================== camera =================================== */
+K.camera({
+  pushes: [[C.six - 0.2, C.question - 0.3, 800, 560, 1.06], [C.react - 0.3, C.hot + 1.5, 960, 560, 1.08], [C.both - 0.2, C.know - 0.6, 960, 600, 1.07]],
+  shakes: [[C.yes, 10], [C.boom, 16], [C.cut, 8], [C.x5, 12], [C.lost35, 12], [C.both, 14], [C.hate0 + 0.6, 8], [C.fullhot, 10]],
+  flashes: [[C.yes, 0.12], [C.boom, 0.3], [C.x5, 0.15], [C.both, 0.2], [C.fullhot, 0.12]],
+});
+document.fonts.ready.then(() => { FITS.forEach(([el, w]) => fit(el, w)); SFX.sort((a, b) => a.t - b.t); E.start(); });
+</script>
+</body>
+</html>

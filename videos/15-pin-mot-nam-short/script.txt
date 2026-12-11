@@ -1,0 +1,8 @@
+# Video 15 — Lemora Short dọc, cắt từ video 13. Giọng Muse smoky_teacup speed 95, xuất xong tăng tốc 1.25x.
+# Frame 1: "HAI CỤC PIN ĐỂ YÊN 1 NĂM / MỘT CÁI CHAI GẤP 5 LẦN" + hai cục pin. Số liệu: Battery University BU-808.
+[two]Hai cục pin giống hệt nhau, để yên [year]một năm, không ai dùng. {pause=0.3}
+Cuối năm, [a]một cục còn chín mươi sáu phần trăm. [b]Cục kia chỉ còn tám mươi. {pause=0.3}
+Khác nhau đúng [one]một điều. Cục này [h40]để bốn mươi phần trăm. Cục kia [h100]để đầy. {pause=0.4}
+Pin đầy thì [tense]căng nhất. Phản ứng phụ chạy nhanh, hạt lithium [stuck]kẹt dần. Mất [x5]gấp năm lần. {pause=0.3}
+Thêm nóng [t40]bốn mươi độ, cục pin đầy chỉ còn [r65]sáu mươi lăm. {pause=0.3}
+Vì vậy điện thoại mới có chế độ [phone]dừng ở tám mươi phần trăm. Vì [end]hai cục pin giống hệt nhau...

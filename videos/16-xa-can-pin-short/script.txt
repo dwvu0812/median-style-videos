@@ -1,0 +1,8 @@
+# Video 16 — Lemora Short dọc, cắt từ video 13. Giọng Muse smoky_teacup speed 95, xuất xong tăng tốc 1.25x.
+# Frame 1: "XẢ CẠN PIN RỒI MỚI SẠC? / SAI RỒI" + pin 0%. Nguồn: Battery University BU-808 (Li-ion không có hiệu ứng nhớ; xả một phần tốt hơn).
+[drain]Xả cạn pin rồi mới sạc, cho pin [better]bền hơn? {pause=0.3}
+[wrong]Sai rồi. Lời khuyên đó có thật, nhưng dành cho [old]pin đời cũ, pin niken, loại có [memory]hiệu ứng nhớ. {pause=0.3}
+Pin đó mà sạc khi chưa cạn, nó [remember]nhớ mức cũ, và dung lượng [shrink]co lại. {pause=0.3}
+Điện thoại bây giờ dùng [liion]pin lithium. Nó không có hiệu ứng nhớ, và [hate]ghét bị cạn. Xuống không phần trăm, pin [tired]mệt hơn. {pause=0.4}
+Pin lithium thích [mid]ở giữa: không cạn quá, không đầy quá. {pause=0.3}
+Nên lần sau, đừng [end]xả cạn pin rồi mới sạc...

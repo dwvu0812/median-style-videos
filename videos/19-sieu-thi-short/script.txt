@@ -1,0 +1,8 @@
+# Video 19 — Lemora Short dọc, cắt từ video 17. Giọng Muse smoky_teacup speed 95, xuất xong tăng tốc 1.25x.
+# Frame 1: "XẾP HÀNG SIÊU THỊ / SAO TOÀN CHỌN SAI?" + 3 hàng tính tiền. Toán: 3 hàng như nhau → nhanh nhất 1/3 số lần.
+[shop]Xếp hàng siêu thị, sao [wrong]lần nào cũng chọn sai hàng? {pause=0.3}
+Ba quầy, [three]ba hàng dài như nhau. Người [coupon]quên mã giảm giá, máy [card]quẹt thẻ lỗi. Hàng nào nhanh, [luck]gần như may rủi. {pause=0.3}
+Vậy hàng của bạn nhanh nhất, chỉ [onethird]một phần ba số lần. [twothird]Hai phần ba còn lại, có hàng khác nhanh hơn. {pause=0.3}
+Và bạn chỉ [lose]nhớ lần thua. Không ai kể, hôm nay mình chọn đúng hàng. {pause=0.3}
+Cách công bằng nhất: [snake]một hàng chung, quầy nào trống thì [next]gọi người tiếp theo. {pause=0.3}
+Còn không, thì lần sau [end]xếp hàng siêu thị...

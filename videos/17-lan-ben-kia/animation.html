@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vì sao làn bên kia luôn nhanh hơn — video dài</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { width:100vw; height:auto; max-height:100vh; aspect-ratio:16/9; display:block; background:#000; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1920" height="1080" fill="#fff" opacity="0"/>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit.js"></script>
+<script src="duong.js"></script>
+<script>
+const { $, mk, set, op, ramp, win, bump, lerp, clamp, ease, C, B } = E;
+const W = 1920, H = 1080;
+const { MINT, CORAL, INK, GREY, DIM, SLATE, GOLD } = COL;
+const PARTS_AT = { hook: 0, p1: 4, p2: 10, p3: 19, p4: 27, rc: 33 };
+const K = Kit({ W, H, parts: PARTS_AT });
+const { T, G, sfx, section, eyebrow, pop, fit, END } = K;
+Duong.init({ T });
+const { car, road, person, counter, cum, wrap } = Duong;
+const FITS = [];
+const TT = (parent, x, y, text, o = {}, maxW = 0) => { const el = T(parent, x, y, text, o); if (maxW) FITS.push([el, maxW]); return el; };
+T($("fixed"), 1800, 1040, "lemora", { size: 22, w: 700, fill: DIM, anchor: "end", ls: 4 });
+const SRC = (parent, text) => T(parent, 960, 1035, text, { size: 22, w: 500, fill: GREY });
+const ILL = (parent, y = 1000) => T(parent, 960, y, "minh hoạ", { size: 22, w: 500, fill: GREY });
+const placeCar = (c, x, y, o = 1, rot = 0) => set(c, { transform: `translate(${x} ${y}) rotate(${rot})`, opacity: o, visibility: o <= 0.001 ? "hidden" : "visible" });
+const strike = (parent, w) => mk("line", { x1: -w / 2, x2: -w / 2, y1: 0, y2: 0, stroke: CORAL, "stroke-width": 10, "stroke-linecap": "round" }, parent);
+const setStrike = (ln, w, p) => set(ln, { x2: -w / 2 + w * p, opacity: p > 0 ? 1 : 0 });
+/** queues: cfg = [{x, n, you, period, start}] ; people walk up toward a counter at y0, step dy */
+function queues(parent, cfg, y0, dy, labels) {
+  return cfg.map((q, j) => {
+    const ctr = counter(parent, labels ? labels[j] : ""); set(ctr.g, { transform: `translate(${q.x} ${y0 - 80})` });
+    const ppl = [...Array(q.n)].map((_, k) => person(parent, k === q.you ? MINT : GREY));
+    return { ...q, ctr, ppl, update(t, o = 1) {
+      const x = Math.max(0, (t - q.start) / q.period), prog = Math.floor(x) + ease.inOut(clamp((x % 1) * 2.5));
+      set(ctr.g, { opacity: o });
+      ppl.forEach((p, k) => { const idx = k - prog, out = clamp(-idx);
+        set(p, { transform: `translate(${q.x + out * 120} ${y0 + Math.max(idx, 0) * dy})`, opacity: o * (1 - out), filter: k === q.you ? "url(#glow)" : "none" }); });
+      set(ctr.light, { fill: (x % 1) < 0.4 && x > 0 ? MINT : "#333" });
+    } };
+  });
+}
+
+/* ---------- background ---------- */
+const bgD = []; { const r = E.rng(3); for (let i = 0; i < 70; i++) { const g = G($("bg")); mk("circle", { r: 2.2, fill: "#fff" }, g); bgD.push({ g, x: r() * W, y: r() * H, z: 0.3 + r() * 0.9, ph: r() * 6 }); } }
+E.on((t) => bgD.forEach((d) => { const y = ((d.y - t * 8 * d.z) % H + H) % H; set(d.g, { transform: `translate(${d.x + Math.sin(t * 0.2 + d.ph) * 12} ${y})`, opacity: 0.05 * d.z + 0.02 }); }));
+
+/* =================================== MỞ ĐẦU =================================== */
+const h0 = {};
+const YB = 400, YA = 560, YOUX = 900;
+const vA = (t) => lerp(25, 230, ramp(t, C.oldgo - 0.3, C.oldgo + 0.4)), vB = (t) => lerp(230, 18, ramp(t, C.stop - 0.2, C.stop + 0.4));
+const lc = (t) => ease.inOut(ramp(t, C.switch, C.switch + 0.9));
+const posA = cum(vA, END), posB = cum(vB, END), posY = cum((t) => lerp(vA(t), vB(t), lc(t)), END);
+const TC = () => C.switch + 0.45;
+const hook = section("hook", (t) => {
+  const roadO = 1 - ramp(t, C.shop - 0.4, C.shop + 0.2);
+  op(h0.roadG, roadO);
+  h0.A.forEach((c) => placeCar(c.g, wrap(c.b + posA(t) - posY(t), -120, 2040), YA, roadO));
+  h0.Bc.forEach((c) => placeCar(c.g, wrap(c.b + posB(t) - posY(t) - (posB(TC()) - posY(TC())), -120, 2040), YB, roadO));
+  placeCar(h0.you, YOUX, lerp(YA, YB, lc(t)), roadO, -Math.sin(Math.PI * lc(t)) * 14);
+  pop(h0.other, t, C.other, C.switch - 0.1, 1500, YB - 110, 0.8); pop(h0.stopT, t, C.stop, C.shop - 0.4, 1500, YB - 110, 0.8);
+  pop(h0.oldT, t, C.oldgo, C.shop - 0.4, 1500, YA + 120, 0.8);
+  const qo = win(t, C.shop - 0.2, C.question - 0.1, 0.4, 0.3); h0.Q.forEach((q) => q.update(t, qo));
+  pop(h0.q, t, C.question, 1e9, 960, 380, 0.85); pop(h0.no, t, C.no, 1e9, 960, 560, 1.5);
+  h0.boxes.forEach((b, i) => pop(b, t, C.no + 0.5 + i * 0.25, 1e9, 760 + i * 200, 780, 0.6));
+  set(h0.q3, { fill: t > C.third ? GOLD : GREY }); set(h0.b3, { stroke: t > C.third ? GOLD : DIM, filter: t > C.third ? "url(#glow)" : "none" });
+});
+{
+  h0.roadG = road(hook, -40, 1960, [YB, YA], 150);
+  T(h0.roadG, 40, YB - 90, "LÀN BÊN KIA", { size: 26, w: 700, fill: SLATE, ls: 4, anchor: "start" }); T(h0.roadG, 40, YA + 110, "LÀN CỦA BẠN", { size: 26, w: 700, fill: MINT, ls: 4, anchor: "start" });
+  h0.A = [...Array(20)].map((_, i) => ({ b: YOUX + 105 + i * 105, g: car(hook, "#5A5A5A") })).filter((c) => wrap(c.b, -120, 2040) < YOUX - 100 || wrap(c.b, -120, 2040) > YOUX + 100);
+  h0.Bc = [...Array(8)].map((_, i) => ({ b: YOUX + 130 + i * 260, g: car(hook, SLATE) }));
+  h0.you = car(hook, MINT); set(h0.you.firstChild, { filter: "url(#glow)" });
+  h0.other = TT(hook, 0, 0, "cứ thế chạy", { serif: true, italic: true, size: 50, fill: SLATE });
+  h0.stopT = TT(hook, 0, 0, "…vừa sang là đứng im", { serif: true, italic: true, size: 50, fill: CORAL }, 700);
+  h0.oldT = TT(hook, 0, 0, "làn cũ lại chạy", { serif: true, italic: true, size: 50, fill: GREY });
+  const st = C.shop - 0.2; h0.Q = queues(hook, [{ x: 560, n: 6, you: -1, period: 0.9, start: st }, { x: 960, n: 6, you: 5, period: 3.2, start: st + 1 }, { x: 1360, n: 6, you: -1, period: 1.1, start: st + 0.3 }], 380, 90);
+  h0.q = TT(hook, 0, 0, "Có phải bạn xui?", { serif: true, italic: true, size: 80, fill: GOLD });
+  h0.no = TT(hook, 0, 0, "KHÔNG", { size: 140, w: 800, fill: MINT, attrs: { filter: "url(#glow)" } });
+  h0.boxes = ["1", "2", "3?"].map((s, i) => { const g = G(hook); const r = mk("rect", { x: -80, y: -60, width: 160, height: 120, rx: 22, fill: "#0E0E0E", stroke: DIM, "stroke-width": 4 }, g); const tx = T(g, 0, 24, s, { size: 64, w: 800, fill: GREY }); if (i === 2) { h0.b3 = r; h0.q3 = tx; } return g; });
+  sfx(0.05, "whoosh", 0.4); sfx(C.other, "whoosh", 0.5); sfx(C.switch, "swish", 0.5); sfx(C.stop, "stamp", 0.6); sfx(C.oldgo, "whoosh", 0.5);
+  sfx(C.shop - 0.2, "shuffle", 0.4); sfx(C.question, "pop", 0.4); sfx(C.no, "boom", 0.7); [0, 1, 2].forEach((i) => sfx(C.no + 0.5 + i * 0.25, "pop", 0.35)); sfx(C.third - 0.6, "riser", 0.5); sfx(C.third, "chime", 0.5);
+}
+
+/* =================================== PHẦN 1 — TOÁN XẾP HÀNG =================================== */
+eyebrow("p1", "PHẦN 1 — TOÁN XẾP HÀNG");
+const q1 = {};
+const TRI = (() => { const r = E.rng(21), a = [...Array(30)].map((_, i) => ({ i, o: r() })); [...a].sort((x, y) => x.o - y.o).slice(0, 10).forEach((x) => (x.win = true)); return a; })();
+const p1 = section("p1", (t) => {
+  const qo = 1 - ramp(t, C.remember - 0.3, C.remember + 0.2);
+  q1.Q.forEach((q) => q.update(t < C.luck ? 0 : t, qo * ramp(t, C.three - 0.2, C.three + 0.4)));
+  q1.chips.forEach((c) => pop(c.g, t, C[c.cue], C.luck + 1.5, c.x, 136, 0.7));
+  const roll = ramp(t, C.luck - 0.1, C.luck + 1.1, ease.out);
+  set(q1.dice, { transform: `translate(${580 + Math.sin(roll * 9) * 20} 900) rotate(${roll * 540}) scale(${win(t, C.luck - 0.1, B[7].start + 0.5, 0.3, 0.3)})` });
+  const rev = (i) => B[7].start + 0.3 + i * ((C.twothird + 0.6 - B[7].start - 0.3) / 30);
+  let w = 0, l = 0;
+  TRI.forEach((s) => { const a = ramp(t, rev(s.i), rev(s.i) + 0.15, ease.outBack); if (t >= rev(s.i)) s.win ? w++ : l++;
+    set(s.el, { transform: `translate(${1180 + (s.i % 6) * 100} ${300 + Math.floor(s.i / 6) * 100}) scale(${a})`, fill: s.win ? MINT : CORAL, opacity: qo }); });
+  pop(q1.trTitle, t, B[7].start, C.remember - 0.2, 1430, 220, 0.8);
+  set(q1.wT, { text: `hàng bạn nhanh nhất: ${w} lần` }); set(q1.lT, { text: `hàng khác nhanh hơn: ${l} lần` });
+  pop(q1.wG, t, C.onethird, C.remember - 0.2, 1430, 860, 0.8); pop(q1.lG, t, C.twothird, C.remember - 0.2, 1430, 930, 0.8);
+  pop(q1.rem, t, C.remember, 1e9, 960, 260, 0.8);
+  const fade = ramp(t, C.lose, C.lose + 1.0, ease.inOut);
+  pop(q1.winC, t, C.win, 1e9, 620, 560, 0.7); set(q1.winC, { opacity: lerp(1, 0.25, fade) * ramp(t, C.win, C.win + 0.3) });
+  set(q1.winS, { transform: `scale(${lerp(1, 0.7, fade)})` });
+  pop(q1.loseC, t, C.lose, 1e9, 1300, 560, 0.7); set(q1.loseS, { transform: `scale(${lerp(0.8, 1.2, fade)})` });
+});
+{
+  q1.Q = queues(p1, [{ x: 280, n: 6, you: -1, period: 1.6, start: 0 }, { x: 580, n: 6, you: 5, period: 2.4, start: 0 }, { x: 880, n: 6, you: -1, period: 1.9, start: 0 }].map((q) => ({ ...q, start: 0 })), 330, 80);
+  q1.Q.forEach((q, j) => (q.start = [0, 0, 0][j])); // queues move only once luck is spoken (see update)
+  q1.chips = [["coupon", "quên mã giảm giá", 280], ["card", "quẹt thẻ lỗi", 580], ["change", "đổi món", 880]].map(([cue, s, x]) => { const g = G(p1);
+    mk("rect", { x: -135, y: -32, width: 270, height: 60, rx: 30, fill: "#1A0E0C", stroke: CORAL, "stroke-width": 3 }, g); const tx = T(g, 0, 10, s, { size: 28, w: 700, fill: CORAL }); FITS.push([tx, 240]); sfx(C[cue], "pop", 0.4); return { g, cue, x }; });
+  q1.dice = G(p1); mk("rect", { x: -50, y: -50, width: 100, height: 100, rx: 18, fill: INK }, q1.dice); [[-24, -24], [0, 0], [24, 24], [24, -24], [-24, 24]].forEach(([x, y]) => mk("circle", { cx: x, cy: y, r: 9, fill: "#000" }, q1.dice));
+  q1.trTitle = T(p1, 0, 0, "30 LẦN XẾP HÀNG", { size: 40, w: 800, ls: 4 });
+  TRI.forEach((s) => (s.el = mk("rect", { x: -38, y: -38, width: 76, height: 76, rx: 14, fill: GREY }, p1)));
+  q1.wG = G(p1); q1.wT = T(q1.wG, 0, 0, "", { size: 40, w: 800, fill: MINT }); q1.lG = G(p1); q1.lT = T(q1.lG, 0, 0, "", { size: 40, w: 800, fill: CORAL });
+  q1.rem = TT(p1, 0, 0, "Bạn nhớ lần nào?", { serif: true, italic: true, size: 70, fill: GOLD });
+  q1.winC = G(p1); q1.winS = G(q1.winC); mk("rect", { x: -240, y: -110, width: 480, height: 220, rx: 26, fill: "#0E0E0E", stroke: DIM, "stroke-width": 3 }, q1.winS); T(q1.winS, 0, -10, "chọn đúng hàng", { size: 44, w: 700, fill: GREY }); T(q1.winS, 0, 50, "(chẳng ai kể)", { serif: true, italic: true, size: 34, fill: DIM });
+  q1.loseC = G(p1); q1.loseS = G(q1.loseC); mk("rect", { x: -260, y: -120, width: 520, height: 240, rx: 26, fill: "#1A0E0C", stroke: CORAL, "stroke-width": 4, filter: "url(#glow)" }, q1.loseS); T(q1.loseS, 0, -6, "LẠI CHỌN SAI!", { size: 56, w: 800, fill: CORAL }); T(q1.loseS, 0, 56, "(nhớ mãi)", { serif: true, italic: true, size: 36, fill: GREY });
+  sfx(C.three, "shuffle", 0.4); sfx(C.luck, "shuffle", 0.5); for (let i = 0; i < 30; i += 3) sfx(B[7].start + 0.3 + i * ((C.twothird + 0.6 - B[7].start - 0.3) / 30), "tick", 0.2);
+  sfx(C.onethird, "chime", 0.5); sfx(C.twothird, "stamp", 0.6); sfx(C.remember, "whoosh", 0.4); sfx(C.win, "pop", 0.3); sfx(C.lose, "hit", 0.6);
+}
+// queues in part 1 start moving when "may rủi" is spoken
+E.on(() => {}); q1.Q.forEach((q, j) => { const base = q.update; q.update = (t, o) => base(t < C.luck ? -1e3 : t - C.luck + [0.2, 0.9, 0.5][j] * 0, o); });
+
+/* =================================== PHẦN 2 — ẢO GIÁC =================================== */
+eyebrow("p2", "PHẦN 2 — ẢO GIÁC TRÊN ĐƯỜNG");
+const q2 = {};
+const PS = () => C.pass, PE = () => C.quick + 0.9, QS = () => C.passed, QE = () => C.timeT - 0.2, DIST = 6 * 200;
+const rel2 = (t) => (t >= PS() && t < PE()) ? -DIST / (PE() - PS()) : (t >= QS() && t < QE()) ? DIST / (QE() - QS()) : 0;
+const you2 = (t) => (t >= PS() && t < PE()) ? 320 : (t >= QS() && t < QE()) ? 15 : 160;
+const posR = cum(rel2, END), posU = cum(you2, END);
+const p2 = section("p2", (t) => {
+  const film = 1 - ramp(t, C.equal - 0.4, C.equal + 0.1);
+  set(q2.film, { transform: `translate(${lerp(960, 600, ramp(t, C.seventy - 0.3, C.seventy + 0.4, ease.inOut))} 520) scale(${lerp(1, 0.62, ramp(t, C.seventy - 0.3, C.seventy + 0.4, ease.inOut)) * lerp(0.6, 1, ramp(t, C.toronto - 0.2, C.toronto + 0.5, ease.outBack))})`, opacity: film * ramp(t, C.toronto - 0.2, C.toronto + 0.3) });
+  q2.fc.forEach((c, i) => placeCar(c.g, wrap(c.b + t * (c.lane ? 52 : 46), -500, 500), c.lane ? 50 : -50, 1));
+  pop(q2.eyes, t, C.eyes, C.toronto - 0.1, 960, 520, 0.8);
+  pop(q2.tag, t, C.toronto, C.equal - 0.4, 960, 190, 0.8);
+  [q2.bY, q2.bO].forEach((b, i) => { pop(b.g, t, C.faster + i * 0.2, C.seventy - 0.2, 960, 850 + i * 60, 0.8); set(b.bar, { width: (i ? 470 : 520) * ramp(t, C.faster + i * 0.2, C.faster + 0.8 + i * 0.2, ease.out) }); });
+  pop(q2.p70, t, C.seventy, C.equal - 0.4, 1400, 470, 1.3); pop(q2.p65, t, C.sixtyfive, C.equal - 0.4, 1400, 760, 1.3);
+  // your-frame road
+  const ro = ramp(t, C.equal - 0.2, C.equal + 0.4) * (1 - ramp(t, C.feel - 0.4, C.feel));
+  op(q2.road, ro); set(q2.dash, { "stroke-dashoffset": posU(t) });
+  q2.other.forEach((c) => placeCar(c.g, wrap(c.b + posR(t), -200, 2120), 420, ro));
+  q2.mine.forEach((c) => placeCar(c.g, c.x, 580, ro));
+  pop(q2.sp, t, C.pass, C.conclude - 0.1, 960, 230, 0.8); set(q2.spT, { text: you2(t) > 200 ? "bạn đang chạy NHANH" : you2(t) < 50 ? "bạn gần như ĐỨNG YÊN" : "hai làn chạy đều", fill: you2(t) > 200 ? MINT : you2(t) < 50 ? CORAL : GREY });
+  const np = Math.round(6 * ramp(t, PS(), PE())), nq = Math.round(6 * ramp(t, QS(), QE()));
+  set(q2.nP, { text: `bạn vượt: ${np} xe` }); set(q2.nQ, { text: `bị vượt: ${nq} xe` });
+  set(q2.tP, { width: 70 * clamp(t - PS(), 0, PE() - PS()) }); set(q2.tQ, { width: 70 * clamp(t - QS(), 0, QE() - QS()) });
+  op(q2.cnt, ro * ramp(t, C.pass, C.pass + 0.3)); op(q2.qRow, ramp(t, C.passed - 0.1, C.passed + 0.2));
+  pop(q2.longer, t, C.timeT, C.feel - 0.4, 780 + 70 * (QE() - QS()), 884, 0.8); pop(q2.concl, t, C.conclude, C.feel - 0.4, 960, 300, 0.8);
+  // feel: the scale
+  const sc = ramp(t, C.feel - 0.1, C.feel + 0.5, ease.outBack); op(q2.scale, sc * ramp(t, C.feel - 0.2, C.feel + 0.2)); set(q2.beam, { transform: `rotate(${-13 * sc})` });
+  set(q2.panL, { transform: `translate(${-300 * Math.cos(0.227 * sc)} ${300 * Math.sin(0.227 * sc)})` }); set(q2.panR, { transform: `translate(${300 * Math.cos(0.227 * sc)} ${-300 * Math.sin(0.227 * sc)})` });
+});
+{
+  q2.eyes = TT(p2, 0, 0, "Lý do 2: mắt bạn", { serif: true, italic: true, size: 80, fill: GOLD });
+  q2.film = G(p2); mk("rect", { x: -560, y: -270, width: 1120, height: 540, rx: 12, fill: "#0A0A0A", stroke: INK, "stroke-width": 5 }, q2.film);
+  for (let k = 0; k < 14; k++) { mk("rect", { x: -530 + k * 78, y: -256, width: 40, height: 24, rx: 4, fill: "#2A2A2A" }, q2.film); mk("rect", { x: -530 + k * 78, y: 232, width: 40, height: 24, rx: 4, fill: "#2A2A2A" }, q2.film); }
+  const fr = G(q2.film); road(fr, -500, 500, [-50, 50], 100); const clip = mk("clipPath", { id: "filmclip" }, $("defs")); mk("rect", { x: -500, y: -200, width: 1000, height: 400 }, clip); set(fr, { "clip-path": "url(#filmclip)" });
+  q2.fc = [...Array(14)].map((_, i) => ({ lane: i % 2, b: -500 + Math.floor(i / 2) * 150 + (i % 2) * 70, g: car(fr, i === 7 ? MINT : i % 2 ? SLATE : "#5A5A5A") }));
+  q2.tag = TT(p2, 0, 0, "Toronto, Canada · 1999 · phim giờ cao điểm", { size: 40, w: 700, fill: INK, ls: 2 }, 1500);
+  q2.bY = { g: G(p2) }; T(q2.bY.g, -300, 12, "xe quay phim", { size: 30, w: 700, fill: MINT, anchor: "end" }); q2.bY.bar = mk("rect", { x: -280, y: -16, width: 0, height: 32, rx: 8, fill: MINT }, q2.bY.g);
+  q2.bO = { g: G(p2) }; T(q2.bO.g, -300, 12, "làn bên", { size: 30, w: 700, fill: SLATE, anchor: "end" }); q2.bO.bar = mk("rect", { x: -280, y: -16, width: 0, height: 32, rx: 8, fill: SLATE }, q2.bO.g);
+  q2.p70 = G(p2); T(q2.p70, 0, 0, "70%", { size: 160, w: 800, fill: CORAL, attrs: { filter: "url(#glow)" } }); TT(q2.p70, 0, 64, "nói làn bên nhanh hơn", { size: 38, w: 700, fill: INK }, 620);
+  q2.p65 = G(p2); T(q2.p65, 0, 0, "65%", { size: 120, w: 800, fill: GOLD }); TT(q2.p65, 0, 54, "muốn chuyển làn", { size: 36, w: 700, fill: INK }, 620);
+  q2.road = G(p2); road(q2.road, -40, 1960, [420, 580], 150);
+  q2.dash = mk("line", { x1: -40, x2: 1960, y1: 660, y2: 660, stroke: "#3A3A3A", "stroke-width": 4, "stroke-dasharray": "40 40" }, q2.road);
+  q2.other = [...Array(10)].map((_, i) => ({ b: i * 200, g: car(q2.road, SLATE) }));
+  q2.mine = [380, 640, 960, 1280, 1540].map((x) => ({ x, g: car(q2.road, x === 960 ? MINT : "#5A5A5A") }));
+  q2.sp = G(p2); q2.spT = T(q2.sp, 0, 0, "", { size: 48, w: 800 });
+  q2.cnt = G(p2);
+  q2.nP = T(q2.cnt, 300, 800, "", { size: 36, w: 700, fill: MINT, anchor: "start" }); q2.tP = mk("rect", { x: 760, y: 776, width: 0, height: 30, rx: 8, fill: MINT }, q2.cnt);
+  q2.qRow = G(q2.cnt); q2.nQ = T(q2.qRow, 300, 880, "", { size: 36, w: 700, fill: CORAL, anchor: "start" }); q2.tQ = mk("rect", { x: 760, y: 856, width: 0, height: 30, rx: 8, fill: CORAL }, q2.qRow);
+  T(q2.cnt, 760, 750, "thời gian", { size: 24, w: 600, fill: GREY, anchor: "start" });
+  q2.longer = T(p2, 0, 0, "dài hơn hẳn", { size: 40, w: 800, fill: CORAL, anchor: "start" });
+  q2.concl = TT(p2, 0, 0, "→ não: “làn kia nhanh hơn”", { serif: true, italic: true, size: 56, fill: GOLD }, 1400);
+  q2.scale = G(p2); set(q2.scale, { transform: "translate(960 520)" });
+  mk("path", { d: "M0 0 L-60 300 H60Z", fill: "#222", stroke: GREY, "stroke-width": 4 }, q2.scale);
+  q2.beam = mk("line", { x1: -300, x2: 300, y1: 0, y2: 0, stroke: INK, "stroke-width": 10, "stroke-linecap": "round" }, q2.scale);
+  q2.panL = G(q2.scale); mk("rect", { x: -150, y: 20, width: 300, height: 110, rx: 20, fill: "#1A0E0C", stroke: CORAL, "stroke-width": 4 }, q2.panL); T(q2.panL, 0, 90, "BỊ VƯỢT", { size: 46, w: 800, fill: CORAL });
+  q2.panR = G(q2.scale); mk("rect", { x: -120, y: 20, width: 240, height: 90, rx: 20, fill: "#0E1A14", stroke: MINT, "stroke-width": 4 }, q2.panR); T(q2.panR, 0, 78, "vượt", { size: 40, w: 700, fill: MINT });
+  T(q2.scale, 0, 390, "bị vượt khó chịu hơn nhiều", { serif: true, italic: true, size: 44, fill: GREY });
+  SRC(p2, "Nguồn: Redelmeier & Tibshirani, Nature 401:35 (1999) — phần đường mô phỏng là minh hoạ");
+  sfx(C.eyes, "pop", 0.4); sfx(C.toronto, "whoosh", 0.5); sfx(C.film, "tick", 0.4); sfx(C.faster, "rise", 0.4); sfx(C.seventy, "boom", 0.7); sfx(C.sixtyfive, "stamp", 0.5);
+  sfx(C.equal, "whoosh", 0.4); sfx(C.pass, "whoosh", 0.6); [0, 0.3, 0.6, 0.9].forEach((d) => sfx(C.quick + d - 0.6, "swish", 0.25)); sfx(C.passed, "fall", 0.4);
+  for (let i = 0; i < 6; i++) sfx(QS() + (i + 0.5) * (QE() - QS()) / 6, "tick", 0.3); sfx(C.timeT, "stamp", 0.6); sfx(C.conclude, "hit", 0.5); sfx(C.feel, "fall", 0.6);
+}
+
+/* =================================== PHẦN 3 — CÚ LẬT =================================== */
+eyebrow("p3", "PHẦN 3 — CÚ LẬT");
+const q3 = {};
+const LS = 420, LF = 640, RX0 = 60, RX1 = 1860;
+const sSlow = (t) => 30 * t, sFast = (t) => 60 * t;   // same flow: 30 cars × 30 px/s = 15 cars × 60 px/s
+const PICKS = (() => { const r = E.rng(8), a = []; for (let i = 0; i < 8; i++) a.push(r() < 2 / 3 ? { lane: 0, k: Math.floor(r() * 30) } : { lane: 1, k: Math.floor(r() * 15) }); a[7] = { lane: 0, k: 12 }; return a; })();
+const p3 = section("p3", (t) => {
+  pop(q3.ill, t, C.illusion, C.dense - 0.2, 960, 470, 0.8);
+  const fl = ramp(t, C.twist, C.twist + 0.5, ease.inOut); set(q3.illS, { transform: `scale(1 ${Math.cos(Math.PI * fl)})` }); set(q3.illT, { fill: fl > 0.5 ? CORAL : INK });
+  pop(q3.bos, t, C.bostrom, C.dense - 0.2, 960, 650, 0.8);
+  const ro = ramp(t, C.dense - 0.3, C.dense + 0.3) * (1 - ramp(t, C.mostppl - 0.4, C.mostppl));
+  op(q3.road, ro);
+  const cs = ramp(t, C.count30, C.count30 + 1.6), cf = ramp(t, C.count15, C.count15 + 1.0);
+  q3.slow.forEach((c, k) => { set(c.g, { transform: `translate(${wrap(RX0 + k * 60 + sSlow(t), RX0 - 30, RX1 - 30)} ${LS}) scale(0.68)`, opacity: ro * ramp(t, C.dense - 0.2 + k * 0.01, C.dense + 0.3) }); set(c.g.firstChild, { fill: c.you && t > C.crowd ? MINT : cs * 30 > k ? GOLD : "#6A6A6A", filter: c.you && t > C.crowd ? "url(#glow)" : "none" }); });
+  q3.fast.forEach((c, k) => { set(c.g, { transform: `translate(${wrap(RX0 + k * 120 + sFast(t), RX0 - 30, RX1 - 30)} ${LF}) scale(0.68)`, opacity: ro * ramp(t, C.sparse - 0.2, C.sparse + 0.3) }); set(c.g.firstChild, { fill: cf * 15 > k ? GOLD : SLATE }); });
+  set(q3.nS, { text: `${Math.round(cs * 30)} xe`, opacity: cs > 0 ? 1 : 0 }); set(q3.nF, { text: `${Math.round(cf * 15)} xe`, opacity: cf > 0 ? 1 : 0 });
+  // random picks
+  const span = (C.inslow - C.random) / PICKS.length; let ps = 0, pf = 0, cur = null;
+  PICKS.forEach((p, i) => { if (t >= C.random + i * span) { cur = p; p.lane ? pf++ : ps++; } });
+  if (cur && t < C.really) { const k = cur.k, x = cur.lane ? wrap(RX0 + k * 120 + sFast(t), RX0 - 30, RX1 - 30) : wrap(RX0 + k * 60 + sSlow(t), RX0 - 30, RX1 - 30);
+    set(q3.ring, { cx: x, cy: cur.lane ? LF : LS, opacity: ro }); } else set(q3.ring, { opacity: 0 });
+  set(q3.tally, { text: t >= C.random ? `chọn bừa: ${ps} người ở làn chậm · ${pf} ở làn nhanh` : "", opacity: ro * (1 - ramp(t, C.twoof3 - 0.2, C.twoof3)) });
+  pop(q3.two3, t, C.twoof3, C.mostppl - 0.4, 960, 880, 1.2);
+  pop(q3.real, t, C.really, C.mostppl - 0.4, 960, 230, 1.3);
+  const qo = ramp(t, C.mostppl - 0.2, C.mostppl + 0.3); q3.Q.forEach((q) => q.update(t, qo));
+  q3.Q[0].ppl.forEach((p) => set(p.firstChild.nextSibling, { fill: t > C.inslowq ? GOLD : GREY }));
+  pop(q3.qT, t, C.inslowq, 1e9, 960, 900, 0.8);
+});
+{
+  q3.ill = G(p3); q3.illS = G(q3.ill); q3.illT = TT(q3.illS, 0, 20, "chỉ là ảo giác?", { serif: true, italic: true, size: 90, fill: INK });
+  q3.bos = TT(p3, 0, 0, "Nick Bostrom — nhà triết học, 2000", { size: 44, w: 700, fill: GREY }, 1300);
+  q3.road = G(p3); road(q3.road, -40, 1960, [LS, LF], 150);
+  T(q3.road, 70, LS - 92, "LÀN CHẬM", { size: 28, w: 800, fill: GREY, ls: 4, anchor: "start" }); T(q3.road, 70, LF + 112, "LÀN NHANH", { size: 28, w: 800, fill: SLATE, ls: 4, anchor: "start" });
+  q3.slow = [...Array(30)].map((_, k) => ({ g: car(q3.road, "#6A6A6A"), you: k === 12 }));
+  q3.fast = [...Array(15)].map(() => ({ g: car(q3.road, SLATE) }));
+  q3.ring = mk("circle", { r: 46, fill: "none", stroke: INK, "stroke-width": 6, opacity: 0 }, q3.road);
+  q3.nS = T(q3.road, 1860, LS - 92, "", { size: 40, w: 800, fill: GOLD, anchor: "end" }); q3.nF = T(q3.road, 1860, LF + 112, "", { size: 40, w: 800, fill: GOLD, anchor: "end" });
+  q3.tally = T(q3.road, 960, 860, "", { size: 36, w: 700, fill: INK });
+  q3.two3 = G(p3); T(q3.two3, 0, 0, "2 / 3", { size: 120, w: 800, fill: GOLD, attrs: { filter: "url(#glow)" } }); T(q3.two3, 0, 60, "người lái đang ở làn chậm", { size: 36, w: 700, fill: INK });
+  q3.real = TT(p3, 0, 0, "LÀN BÊN KIA NHANH HƠN THẬT", { size: 76, w: 800, fill: MINT, attrs: { filter: "url(#glow)" } }, 1600);
+  ILL(q3.road, 1000);
+  q3.Q = queues(p3, [{ x: 560, n: 9, you: -1, period: 1e9, start: 0 }, { x: 960, n: 4, you: -1, period: 1e9, start: 0 }, { x: 1360, n: 3, you: -1, period: 1e9, start: 0 }], 300, 62, ["hàng chậm", "", ""]);
+  q3.qT = TT(p3, 0, 0, "9 / 16 người mua đang đứng ở hàng chậm", { size: 44, w: 800, fill: GOLD }, 1500);
+  sfx(C.illusion, "pop", 0.4); sfx(C.twist, "swish", 0.6); sfx(C.bostrom, "pop", 0.4); sfx(C.dense, "shuffle", 0.5); sfx(C.sparse, "whoosh", 0.4);
+  for (let i = 0; i < 10; i++) sfx(C.count30 + i * 0.16, "tick", 0.2); for (let i = 0; i < 5; i++) sfx(C.count15 + i * 0.2, "tick", 0.2);
+  PICKS.forEach((p, i) => sfx(C.random + i * (C.inslow - C.random) / PICKS.length, "ping", 0.25)); sfx(C.twoof3 - 0.6, "riser", 0.6); sfx(C.twoof3, "boom", 0.8);
+  sfx(C.really, "stamp", 0.7); sfx(C.crowd, "chime", 0.5); sfx(C.mostppl, "shuffle", 0.4); sfx(C.inslowq, "ping", 0.5);
+}
+
+/* =================================== PHẦN 4 — CÓ NÊN ĐỔI? =================================== */
+eyebrow("p4", "PHẦN 4 — VẬY CÓ NÊN ĐỔI LÀN?");
+const q4 = {};
+const s45 = (t) => 45 * t;
+const p4 = section("p4", (t) => {
+  pop(q4.ask, t, C.shouldswitch, C.rush - 0.1, 960, 230, 0.8);
+  const ro = ramp(t, C.shouldswitch - 0.2, C.shouldswitch + 0.4) * (1 - ramp(t, C.fix - 0.4, C.fix));
+  op(q4.road, ro);
+  q4.cars.forEach((c) => { const m = ease.inOut(ramp(t, C.rush + c.d, C.even + 0.6 + c.d));
+    const xb = wrap(c.bx + (c.lb ? sFast(t) : sSlow(t)), RX0 - 30, RX1 - 30), xa = wrap(c.ax + s45(t), RX0 - 30, RX1 - 30);
+    const x = Math.abs(xa - xb) > 900 ? (m < 0.5 ? xb : xa) : lerp(xb, xa, m);
+    set(c.g, { transform: `translate(${x} ${lerp(c.lb ? LF : LS, c.la ? LF : LS, m)}) rotate(${(c.la - c.lb) * Math.sin(Math.PI * m) * 16}) scale(0.68)` }); });
+  pop(q4.evenT, t, C.even, C.cut - 0.2, 960, 230, 0.8);
+  pop(q4.gain, t, C.gain, C.cut - 0.2, 960, 880, 1.2);
+  const sw = ramp(t, C.cut, C.cut + 1.0, ease.inOut); placeCar(q4.cutter, lerp(600, 1100, sw), lerp(LS, LF, ease.inOut(ramp(t, C.cut + 0.2, C.cut + 0.9))), ro * ramp(t, C.cut - 0.3, C.cut), 18 * Math.sin(Math.PI * sw));
+  set(q4.star, { transform: `translate(1000 ${(LS + LF) / 2}) scale(${bump(t, C.risk - 0.1, C.risk + 0.7) * 1.2})` });
+  pop(q4.risk, t, C.risk, C.fix - 0.3, 960, 880, 0.8); pop(q4.warn, t, C.warn, C.fix - 0.3, 960, 950, 0.8);
+  // snake queue
+  const so = ramp(t, C.fix - 0.2, C.fix + 0.4); op(q4.snake, so);
+  pop(q4.fixT, t, C.fix, 1e9, 960, 200, 0.8);
+  const run = Math.max(0, t - C.snake);
+  q4.sp.forEach((p, k) => { const u = k * 0.045 - run * 0.03; if (u < 0) { const done = -u / 0.03, ctr = Math.floor(done) % 3; const j = (k + 3) % 3;
+      set(p, { transform: `translate(${lerp(1180, 1520, clamp(-u * 8))} ${[360, 540, 720][j]})`, opacity: so * (1 - clamp(-u * 8 - 1)) }); }
+    else { const [x, y] = q4.pt(clamp(u)); set(p, { transform: `translate(${x} ${y})`, opacity: so * (u <= 1 ? 1 : 0) }); } });
+  q4.ctrs.forEach((c, j) => set(c.light, { fill: t > C.next && ((t * 1.3 + j * 0.33) % 1) < 0.35 ? MINT : "#333" }));
+  pop(q4.nonext, t, C.nonext, 1e9, 960, 960, 0.8);
+});
+{
+  q4.ask = TT(p4, 0, 0, "Có nên đổi làn?", { serif: true, italic: true, size: 72, fill: GOLD });
+  q4.road = G(p4); road(q4.road, -40, 1960, [LS, LF], 150);
+  q4.cars = []; { const r = E.rng(4); let ia = 0, ib = 0;
+    for (let k = 0; k < 30; k++) { const la = r() < 0.27 ? 1 : 0; q4.cars.push({ lb: 0, bx: RX0 + k * 60, la, ax: 0, d: r() * 0.8, g: car(q4.road, "#6A6A6A") }); }
+    for (let k = 0; k < 15; k++) q4.cars.push({ lb: 1, bx: RX0 + k * 120, la: 1, ax: 0, d: r() * 0.8, g: car(q4.road, SLATE) });
+    const A0 = q4.cars.filter((c) => !c.la), A1 = q4.cars.filter((c) => c.la);
+    A0.sort((a, b) => a.bx - b.bx).forEach((c, i) => (c.ax = RX0 + i * (RX1 - RX0) / A0.length)); A1.sort((a, b) => a.bx - b.bx).forEach((c, i) => (c.ax = RX0 + i * (RX1 - RX0) / A1.length + 20)); }
+  q4.evenT = TT(p4, 0, 0, "hai làn cân bằng rất nhanh", { serif: true, italic: true, size: 60, fill: INK }, 1400);
+  q4.gain = T(p4, 0, 0, "đổi làn: + vài giây", { size: 60, w: 800, fill: MINT });
+  q4.cutter = car(q4.road, CORAL);
+  q4.star = mk("path", { d: "M0 -70 L16 -20 L66 -26 L26 8 L50 54 L4 28 L-26 68 L-24 18 L-70 6 L-26 -16 L-46 -60 L-8 -28Z", fill: CORAL, filter: "url(#glow)" }, q4.road);
+  q4.risk = T(p4, 0, 0, "mỗi lần chen = thêm một lần có thể va chạm", { size: 42, w: 800, fill: CORAL }); FITS.push([q4.risk, 1500]);
+  q4.warn = TT(p4, 0, 0, "chính Redelmeier & Tibshirani cũng lưu ý", { serif: true, italic: true, size: 36, fill: GREY }, 1300);
+  q4.fixT = TT(p4, 0, 0, "MỘT HÀNG CHUNG", { size: 66, w: 800, fill: MINT, ls: 4 });
+  q4.snake = G(p4);
+  const P = [[260, 860], [1080, 860], [1080, 720], [260, 720], [260, 580], [1080, 580], [1080, 440], [260, 440], [260, 360], [1180, 360]];
+  const segL = []; let tot = 0; for (let i = 1; i < P.length; i++) { const l = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); segL.push(l); tot += l; }
+  q4.pt = (u) => { let d = (1 - u) * tot; for (let i = 0; i < segL.length; i++) { if (d <= segL[i]) { const f = d / segL[i]; return [lerp(P[i][0], P[i + 1][0], f), lerp(P[i][1], P[i + 1][1], f)]; } d -= segL[i]; } return P[P.length - 1]; };
+  mk("path", { d: "M" + P.map((p) => p.join(" ")).join(" L"), fill: "none", stroke: "#2A2A2A", "stroke-width": 70, "stroke-linejoin": "round", "stroke-linecap": "round" }, q4.snake);
+  q4.ctrs = [360, 540, 720].map((y) => { const c = counter(q4.snake, ""); set(c.g, { transform: `translate(1620 ${y})` }); set(c.light, { cx: 120, cy: 0 }); return c; });
+  q4.sp = [...Array(24)].map((_, k) => person(q4.snake, k === 14 ? MINT : GREY));
+  q4.nonext = TT(p4, 0, 0, "không còn “làn bên kia” để ghen tị", { serif: true, italic: true, size: 50, fill: GOLD }, 1500);
+  sfx(C.shouldswitch, "pop", 0.4); sfx(C.rush, "shuffle", 0.5); sfx(C.fills, "rise", 0.4); sfx(C.even, "chime", 0.5); sfx(C.gain, "ping", 0.4);
+  sfx(C.cut, "swish", 0.5); sfx(C.risk, "hit", 0.7); sfx(C.warn, "pop", 0.3); sfx(C.fix, "whoosh", 0.5); sfx(C.snake, "shuffle", 0.4); sfx(C.next, "chime", 0.4); sfx(C.nonext, "stamp", 0.5);
+}
+
+/* =================================== KẾT =================================== */
+eyebrow("rc", "KẾT");
+const q7 = {};
+const rc = section("rc", (t) => {
+  const fade = 1 - ramp(t, C.stay - 0.4, C.stay);
+  q7.cards.forEach((c) => pop(c.g, t, C[c.cue], C.stay - 0.3, 960, c.y, 0.85));
+  op(q7.road, ramp(t, C.stay - 0.2, C.stay + 0.4));
+  q7.cars.forEach((c, k) => placeCar(c.g, wrap(c.b + t * (c.lane ? 40 : 34), -100, 2020), c.lane ? 400 : 560, 1));
+  placeCar(q7.you, 960, 560, 1);
+  pop(q7.stayT, t, C.notfaster, C.last - 0.2, 960, 220, 0.8);
+  pop(q7.end, t, C.last, 1e9, 960, 820, 0.85);
+});
+{
+  q7.cards = [["r1", "TOÁN", "hàng của bạn chỉ nhanh nhất 1/3 số lần"], ["r2", "MẮT", "bị vượt thì lâu, vượt người thì nhanh"], ["r3", "ĐẾM", "làn chậm luôn đông người nhất"]].map(([cue, k, s], i) => {
+    const g = G(rc); mk("rect", { x: -700, y: -80, width: 1400, height: 160, rx: 30, fill: "#0E0E0E", stroke: i === 2 ? GOLD : DIM, "stroke-width": 3 }, g);
+    T(g, -620, 22, String(i + 1), { serif: true, size: 80, fill: i === 2 ? GOLD : MINT }); T(g, -540, 20, k, { size: 52, w: 800, fill: i === 2 ? GOLD : MINT, anchor: "start" });
+    const tx = T(g, -340, 18, s, { size: 44, w: 600, fill: INK, anchor: "start" }); FITS.push([tx, 960]); sfx(C[cue], "pop", 0.5); return { g, cue, y: 300 + i * 200 }; });
+  q7.road = G(rc); road(q7.road, -40, 1960, [400, 560], 150);
+  q7.cars = [...Array(16)].map((_, i) => ({ lane: i % 2, b: Math.floor(i / 2) * 250 + (i % 2) * 120, g: car(q7.road, i % 2 ? SLATE : "#5A5A5A") })).filter((c) => c.lane || Math.abs(wrap(c.b, -100, 2020) - 960) > 160);
+  q7.you = car(q7.road, MINT); set(q7.you.firstChild, { filter: "url(#glow)" });
+  q7.stayT = TT(rc, 0, 0, "làn bên kia không nhanh như bạn tưởng", { serif: true, italic: true, size: 56, fill: INK }, 1500);
+  q7.end = G(rc); TT(q7.end, 0, 0, "Lần gần nhất bạn đổi làn — có được lợi không?", { serif: true, italic: true, size: 58, fill: INK, attrs: { filter: "url(#glow)" } }, 1600);
+  T(q7.end, 0, 70, "kể cho mình nghe ở phần bình luận", { size: 32, w: 600, fill: GREY, ls: 3 });
+  sfx(C.stay, "whoosh", 0.4); sfx(C.notfaster, "chime", 0.5); sfx(C.last, "pop", 0.4); sfx(C.end - 0.7, "riser", 0.5); sfx(C.end, "boom", 0.7);
+}
+
+/* =================================== camera =================================== */
+K.camera({
+  pushes: [[C.stop - 0.2, C.shop - 0.4, 900, 480, 1.06], [C.timeT - 0.3, C.feel - 0.5, 960, 620, 1.05], [C.twoof3 - 0.3, C.mostppl - 0.5, 960, 560, 1.05]],
+  shakes: [[C.stop, 10], [C.no, 10], [C.twothird, 8], [C.seventy, 12], [C.twoof3, 12], [C.really, 10], [C.risk, 14]],
+  flashes: [[C.no, 0.12], [C.seventy, 0.15], [C.twoof3, 0.2], [C.risk, 0.2]],
+});
+document.fonts.ready.then(() => { FITS.forEach(([el, w]) => fit(el, w)); SFX.sort((a, b) => a.t - b.t); E.start(); });
+</script>
+</body>
+</html>

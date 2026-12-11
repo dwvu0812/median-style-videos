@@ -1,0 +1,598 @@
+{
+ "voice": "draft",
+ "speed": null,
+ "total": 35.761,
+ "beats": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "end": 5.661,
+   "text": "Một đoạn phim kẹt xe. Chiếc xe quay phim thật ra nhanh hơn làn bên."
+  },
+  {
+   "i": 1,
+   "start": 5.961,
+   "end": 10.872,
+   "text": "Nhưng bảy mươi phần trăm người xem nói, làn bên kia nhanh hơn."
+  },
+  {
+   "i": 2,
+   "start": 11.172,
+   "end": 17.403,
+   "text": "Vì khi bạn vượt xe khác, bạn đang chạy nhanh. Họ lướt qua vài giây là hết."
+  },
+  {
+   "i": 3,
+   "start": 17.603,
+   "end": 24.228,
+   "text": "Khi bạn bị vượt, bạn gần như đứng yên, ngồi nhìn từng chiếc trôi qua, rất lâu."
+  },
+  {
+   "i": 4,
+   "start": 24.528,
+   "end": 30.72,
+   "text": "Cùng số xe, nhưng thời gian bị vượt dài hơn hẳn. Thế là não kết luận sai."
+  },
+  {
+   "i": 5,
+   "start": 31.02,
+   "end": 35.161,
+   "text": "Lần sau trước khi chen sang, nhớ đoạn phim kẹt xe..."
+  }
+ ],
+ "words": [
+  {
+   "w": "Một",
+   "start": 0.25,
+   "end": 0.558,
+   "beat": 0
+  },
+  {
+   "w": "đoạn",
+   "start": 0.558,
+   "end": 0.905,
+   "beat": 0
+  },
+  {
+   "w": "phim",
+   "start": 0.905,
+   "end": 1.251,
+   "beat": 0
+  },
+  {
+   "w": "kẹt",
+   "start": 1.251,
+   "end": 1.559,
+   "beat": 0
+  },
+  {
+   "w": "xe.",
+   "start": 1.559,
+   "end": 1.829,
+   "beat": 0
+  },
+  {
+   "w": "Chiếc",
+   "start": 2.109,
+   "end": 2.494,
+   "beat": 0
+  },
+  {
+   "w": "xe",
+   "start": 2.494,
+   "end": 2.763,
+   "beat": 0
+  },
+  {
+   "w": "quay",
+   "start": 2.763,
+   "end": 3.11,
+   "beat": 0
+  },
+  {
+   "w": "phim",
+   "start": 3.11,
+   "end": 3.456,
+   "beat": 0
+  },
+  {
+   "w": "thật",
+   "start": 3.456,
+   "end": 3.803,
+   "beat": 0
+  },
+  {
+   "w": "ra",
+   "start": 3.803,
+   "end": 4.072,
+   "beat": 0
+  },
+  {
+   "w": "nhanh",
+   "start": 4.072,
+   "end": 4.457,
+   "beat": 0
+  },
+  {
+   "w": "hơn",
+   "start": 4.457,
+   "end": 4.765,
+   "beat": 0
+  },
+  {
+   "w": "làn",
+   "start": 4.765,
+   "end": 5.073,
+   "beat": 0
+  },
+  {
+   "w": "bên.",
+   "start": 5.073,
+   "end": 5.381,
+   "beat": 0
+  },
+  {
+   "w": "Nhưng",
+   "start": 5.961,
+   "end": 6.346,
+   "beat": 1
+  },
+  {
+   "w": "bảy",
+   "start": 6.346,
+   "end": 6.654,
+   "beat": 1
+  },
+  {
+   "w": "mươi",
+   "start": 6.654,
+   "end": 7.001,
+   "beat": 1
+  },
+  {
+   "w": "phần",
+   "start": 7.001,
+   "end": 7.347,
+   "beat": 1
+  },
+  {
+   "w": "trăm",
+   "start": 7.347,
+   "end": 7.694,
+   "beat": 1
+  },
+  {
+   "w": "người",
+   "start": 7.694,
+   "end": 8.079,
+   "beat": 1
+  },
+  {
+   "w": "xem",
+   "start": 8.079,
+   "end": 8.387,
+   "beat": 1
+  },
+  {
+   "w": "nói,",
+   "start": 8.387,
+   "end": 8.695,
+   "beat": 1
+  },
+  {
+   "w": "làn",
+   "start": 8.975,
+   "end": 9.283,
+   "beat": 1
+  },
+  {
+   "w": "bên",
+   "start": 9.283,
+   "end": 9.591,
+   "beat": 1
+  },
+  {
+   "w": "kia",
+   "start": 9.591,
+   "end": 9.899,
+   "beat": 1
+  },
+  {
+   "w": "nhanh",
+   "start": 9.899,
+   "end": 10.284,
+   "beat": 1
+  },
+  {
+   "w": "hơn.",
+   "start": 10.284,
+   "end": 10.592,
+   "beat": 1
+  },
+  {
+   "w": "Vì",
+   "start": 11.172,
+   "end": 11.442,
+   "beat": 2
+  },
+  {
+   "w": "khi",
+   "start": 11.442,
+   "end": 11.75,
+   "beat": 2
+  },
+  {
+   "w": "bạn",
+   "start": 11.75,
+   "end": 12.058,
+   "beat": 2
+  },
+  {
+   "w": "vượt",
+   "start": 12.058,
+   "end": 12.404,
+   "beat": 2
+  },
+  {
+   "w": "xe",
+   "start": 12.404,
+   "end": 12.674,
+   "beat": 2
+  },
+  {
+   "w": "khác,",
+   "start": 12.674,
+   "end": 13.02,
+   "beat": 2
+  },
+  {
+   "w": "bạn",
+   "start": 13.3,
+   "end": 13.608,
+   "beat": 2
+  },
+  {
+   "w": "đang",
+   "start": 13.608,
+   "end": 13.955,
+   "beat": 2
+  },
+  {
+   "w": "chạy",
+   "start": 13.955,
+   "end": 14.301,
+   "beat": 2
+  },
+  {
+   "w": "nhanh.",
+   "start": 14.301,
+   "end": 14.686,
+   "beat": 2
+  },
+  {
+   "w": "Họ",
+   "start": 14.966,
+   "end": 15.236,
+   "beat": 2
+  },
+  {
+   "w": "lướt",
+   "start": 15.236,
+   "end": 15.582,
+   "beat": 2
+  },
+  {
+   "w": "qua",
+   "start": 15.582,
+   "end": 15.89,
+   "beat": 2
+  },
+  {
+   "w": "vài",
+   "start": 15.89,
+   "end": 16.198,
+   "beat": 2
+  },
+  {
+   "w": "giây",
+   "start": 16.198,
+   "end": 16.545,
+   "beat": 2
+  },
+  {
+   "w": "là",
+   "start": 16.545,
+   "end": 16.814,
+   "beat": 2
+  },
+  {
+   "w": "hết.",
+   "start": 16.814,
+   "end": 17.123,
+   "beat": 2
+  },
+  {
+   "w": "Khi",
+   "start": 17.603,
+   "end": 17.911,
+   "beat": 3
+  },
+  {
+   "w": "bạn",
+   "start": 17.911,
+   "end": 18.219,
+   "beat": 3
+  },
+  {
+   "w": "bị",
+   "start": 18.219,
+   "end": 18.488,
+   "beat": 3
+  },
+  {
+   "w": "vượt,",
+   "start": 18.488,
+   "end": 18.835,
+   "beat": 3
+  },
+  {
+   "w": "bạn",
+   "start": 19.115,
+   "end": 19.423,
+   "beat": 3
+  },
+  {
+   "w": "gần",
+   "start": 19.423,
+   "end": 19.731,
+   "beat": 3
+  },
+  {
+   "w": "như",
+   "start": 19.731,
+   "end": 20.039,
+   "beat": 3
+  },
+  {
+   "w": "đứng",
+   "start": 20.039,
+   "end": 20.385,
+   "beat": 3
+  },
+  {
+   "w": "yên,",
+   "start": 20.385,
+   "end": 20.693,
+   "beat": 3
+  },
+  {
+   "w": "ngồi",
+   "start": 20.973,
+   "end": 21.32,
+   "beat": 3
+  },
+  {
+   "w": "nhìn",
+   "start": 21.32,
+   "end": 21.666,
+   "beat": 3
+  },
+  {
+   "w": "từng",
+   "start": 21.666,
+   "end": 22.013,
+   "beat": 3
+  },
+  {
+   "w": "chiếc",
+   "start": 22.013,
+   "end": 22.398,
+   "beat": 3
+  },
+  {
+   "w": "trôi",
+   "start": 22.398,
+   "end": 22.744,
+   "beat": 3
+  },
+  {
+   "w": "qua,",
+   "start": 22.744,
+   "end": 23.052,
+   "beat": 3
+  },
+  {
+   "w": "rất",
+   "start": 23.332,
+   "end": 23.64,
+   "beat": 3
+  },
+  {
+   "w": "lâu.",
+   "start": 23.64,
+   "end": 23.948,
+   "beat": 3
+  },
+  {
+   "w": "Cùng",
+   "start": 24.528,
+   "end": 24.875,
+   "beat": 4
+  },
+  {
+   "w": "số",
+   "start": 24.875,
+   "end": 25.144,
+   "beat": 4
+  },
+  {
+   "w": "xe,",
+   "start": 25.144,
+   "end": 25.414,
+   "beat": 4
+  },
+  {
+   "w": "nhưng",
+   "start": 25.694,
+   "end": 26.079,
+   "beat": 4
+  },
+  {
+   "w": "thời",
+   "start": 26.079,
+   "end": 26.426,
+   "beat": 4
+  },
+  {
+   "w": "gian",
+   "start": 26.426,
+   "end": 26.772,
+   "beat": 4
+  },
+  {
+   "w": "bị",
+   "start": 26.772,
+   "end": 27.042,
+   "beat": 4
+  },
+  {
+   "w": "vượt",
+   "start": 27.042,
+   "end": 27.388,
+   "beat": 4
+  },
+  {
+   "w": "dài",
+   "start": 27.388,
+   "end": 27.696,
+   "beat": 4
+  },
+  {
+   "w": "hơn",
+   "start": 27.696,
+   "end": 28.004,
+   "beat": 4
+  },
+  {
+   "w": "hẳn.",
+   "start": 28.004,
+   "end": 28.312,
+   "beat": 4
+  },
+  {
+   "w": "Thế",
+   "start": 28.592,
+   "end": 28.9,
+   "beat": 4
+  },
+  {
+   "w": "là",
+   "start": 28.9,
+   "end": 29.17,
+   "beat": 4
+  },
+  {
+   "w": "não",
+   "start": 29.17,
+   "end": 29.478,
+   "beat": 4
+  },
+  {
+   "w": "kết",
+   "start": 29.478,
+   "end": 29.786,
+   "beat": 4
+  },
+  {
+   "w": "luận",
+   "start": 29.786,
+   "end": 30.132,
+   "beat": 4
+  },
+  {
+   "w": "sai.",
+   "start": 30.132,
+   "end": 30.44,
+   "beat": 4
+  },
+  {
+   "w": "Lần",
+   "start": 31.02,
+   "end": 31.328,
+   "beat": 5
+  },
+  {
+   "w": "sau",
+   "start": 31.328,
+   "end": 31.636,
+   "beat": 5
+  },
+  {
+   "w": "trước",
+   "start": 31.636,
+   "end": 32.021,
+   "beat": 5
+  },
+  {
+   "w": "khi",
+   "start": 32.021,
+   "end": 32.329,
+   "beat": 5
+  },
+  {
+   "w": "chen",
+   "start": 32.329,
+   "end": 32.676,
+   "beat": 5
+  },
+  {
+   "w": "sang,",
+   "start": 32.676,
+   "end": 33.022,
+   "beat": 5
+  },
+  {
+   "w": "nhớ",
+   "start": 33.302,
+   "end": 33.61,
+   "beat": 5
+  },
+  {
+   "w": "đoạn",
+   "start": 33.61,
+   "end": 33.957,
+   "beat": 5
+  },
+  {
+   "w": "phim",
+   "start": 33.957,
+   "end": 34.303,
+   "beat": 5
+  },
+  {
+   "w": "kẹt",
+   "start": 34.303,
+   "end": 34.611,
+   "beat": 5
+  },
+  {
+   "w": "xe...",
+   "start": 34.611,
+   "end": 34.881,
+   "beat": 5
+  }
+ ],
+ "cues": {
+  "film": 0.25,
+  "faster": 3.456,
+  "seventy": 6.346,
+  "pass": 12.058,
+  "quick": 15.89,
+  "passed": 18.219,
+  "stare": 21.32,
+  "timeT": 26.772,
+  "conclude": 30.132,
+  "end": 33.61
+ },
+ "word_timing": "draft"
+}

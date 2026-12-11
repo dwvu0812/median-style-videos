@@ -1,0 +1,8 @@
+# Video 20 — Lemora Short dọc, cắt từ video 17. Giọng Muse smoky_teacup speed 95, xuất xong tăng tốc 1.25x.
+# Frame 1: "70% NGƯỜI NHÌN NHẦM / LÀN NÀO NHANH HƠN" + xe nhìn từ trên. Nguồn: Redelmeier & Tibshirani, Nature 1999.
+[film]Một đoạn phim kẹt xe. Chiếc xe quay phim [faster]thật ra nhanh hơn làn bên. {pause=0.3}
+Nhưng [seventy]bảy mươi phần trăm người xem nói, làn bên kia nhanh hơn. {pause=0.3}
+Vì khi bạn [pass]vượt xe khác, bạn đang chạy nhanh. Họ lướt qua [quick]vài giây là hết. {pause=0.2}
+Khi bạn [passed]bị vượt, bạn gần như đứng yên, ngồi [stare]nhìn từng chiếc trôi qua, rất lâu. {pause=0.3}
+Cùng số xe, nhưng thời gian [timeT]bị vượt dài hơn hẳn. Thế là não kết luận [conclude]sai. {pause=0.3}
+Lần sau trước khi chen sang, nhớ [end]đoạn phim kẹt xe...
