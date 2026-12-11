@@ -2,8 +2,8 @@
 
 Một tài liệu duy nhất. **Phần I là quy trình chuẩn — làm đúng theo nó.** Phần II (phụ lục) là luật
 chi tiết và bài học từ 8 video đã làm (01–02 tiếng Việt, 03–08 tiếng Anh): vẫn đúng, nhưng khi phụ lục
-nói khác Phần I thì **Phần I thắng** (ví dụ: tăng tốc 1.25x, Kokoro, giọng Quivering Oak, `scenes[]`,
-`check_density.py` — đều là cách cũ).
+nói khác Phần I thì **Phần I thắng** (ví dụ: Kokoro, giọng Quivering Oak, `scenes[]`,
+`check_density.py` — đều là cách cũ). Quyết định kênh đã khoá + số liệu từng video: `CHANNEL-HISTORY-LEMORA.md`.
 
 ---
 
@@ -17,9 +17,14 @@ nói khác Phần I thì **Phần I thắng** (ví dụ: tăng tốc 1.25x, Koko
   bằng một câu hỏi đời thường** — lịch sử / toán chỉ là phần giải thích bên trong.
   Số đo 2026-12-10: 8 video, Short tốt nhất "Vì sao Việt Nam cong thành chữ S?" 1,1K view (32 s). Kênh tiếng Anh "The Maths Inside"
   dừng làm mới; video 03–08 ở lại repo làm mẫu kỹ thuật (quyết định 2026-12-03 giữ ở phụ lục làm lịch sử).
-- **Ai làm gì:** chủ nhân làm **giọng đọc bằng Muse** và đăng bài. Claude lo chủ đề, kịch bản,
-  animation, nhạc + SFX, xuất video, kiểm tra, thumbnail, publish pack. Claude **không** dựng TTS khác
-  cho tiếng Việt.
+- **Giọng đọc — ĐÃ KHOÁ (chủ nhân, 10/12):** Muse TTS `avocado_v2:vd2_smoky_teacup`, **speed 95**, cho
+  **mọi** video Lemora. Video dài xuất **1.0x**, Short **tăng tốc 1.25x** sau khi xuất. Một giọng duy nhất —
+  không trộn nam/nữ, Bắc/Nam. **Không đổi giọng hay tốc độ khi chưa được chủ nhân duyệt.** Không dùng
+  TTS nào khác (Kokoro, Edge…) cho tiếng Việt.
+- **Ai làm gì:** giọng tạo bằng Muse theo bước 3 (máy có CLI Muse `tts`); chủ nhân đăng bài. Claude lo
+  chủ đề, kịch bản, animation, nhạc + SFX, xuất video, kiểm tra, thumbnail, publish pack.
+- **Nhịp đăng:** mỗi tuần 1 video dài (8–12 phút, không kéo dài cho đủ) + 2–3 Short cắt từ nó. Không
+  bao giờ chỉ đăng Short. Các Short cùng chủ đề **đăng cùng lúc** để nằm cạnh nhau trong playlist.
 - Mọi quy tắc giữ người xem (3 cửa viral, nhịp đổi hình, 5 giây đầu, Shorts 25–45 giây) áp dụng nguyên
   vẹn — chúng không phụ thuộc ngôn ngữ.
 
@@ -69,7 +74,7 @@ luận. Không outro dài.
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python playwright numpy scipy pillow soundfile
 ```
 Cần thêm `ffmpeg`. Chromium: dùng bản headless shell trong cache Playwright (script tự tìm) hoặc đặt
-`CHROMIUM_PATH`. Muse chạy ở phía chủ nhân (app hoặc CLI `tts`, xem `scripts/render_voice.py`).
+`CHROMIUM_PATH`. Giọng Muse cần CLI `tts` (`/opt/hatch/bin/tts` hoặc trên PATH) — xem bước 3.
 
 ## 1. Chủ đề + cửa 1 TRƯỚC kịch bản
 
@@ -97,22 +102,26 @@ Cần thêm `ffmpeg`. Chromium: dùng bản headless shell trong cache Playwrigh
 - **Đặt `[cue]` ở chữ ĐẦU của một cụm** (sau dấu phẩy/chấm) khi cần rơi chính xác: Muse không có
   thời gian từng chữ, nên thời gian chữ được ước lượng (sai ~±0,15 s, đầu cụm thì gần như đúng).
 - Lời hứa của tiêu đề nói ra trong **5 giây đầu**. Câu ngắn, từ thường ngày.
-- Độ dài (giọng A Muse speed 90 đo được ~170 tiếng/phút): **Short 25–45 giây ≈ 70–130 tiếng**;
+- Độ dài (Muse ~170 tiếng/phút ở 1.0x; đo lại ở speed 95 khi có số): **Short 25–45 giây SAU khi tăng
+  tốc 1.25x** = 31–56 giây giọng gốc ≈ 90–160 tiếng;
   video dài 6–10 phút (Median: 9–20 phút). Ưu tiên video dài; Short chỉ là phụ (Median không làm Short). Cấu trúc video dài: §9 phụ lục (mở vòng lặp ≤0:18, móc lại 2–3 phút,
   hay nhất ở ~2/3, chương là chuỗi vòng lặp).
 
-## 3. Giọng đọc — chủ nhân làm bằng Muse
+## 3. Giọng đọc — Muse smoky_teacup, speed 95 (đã khoá)
 
 ```bash
 python3 scripts/voice_muse.py export videos/NN/script.txt          # -> videos/NN/lines.txt (bỏ [cue], {pause})
-# chủ nhân đọc từng dòng bằng Muse, lưu videos/NN/audio/vo-01.mp3, vo-02.mp3, … đúng thứ tự
-#   (có CLI tts: python3 scripts/render_voice.py videos/NN/lines.txt videos/NN/audio/ — giọng A, speed 90)
+python3 scripts/render_voice.py videos/NN/lines.txt videos/NN/audio/      # Muse smoky_teacup speed 95 -> vo-01.mp3, vo-02.mp3, …
+#   (không có CLI tts: tạo từng dòng trong app Muse, cùng giọng + speed 95, lưu đúng tên và thứ tự)
 .venv/bin/python scripts/voice_muse.py import videos/NN/script.txt videos/NN/audio/ videos/NN/build/
 ```
 `import` ghép các file với khoảng lặng của script, ước lượng thời gian từng chữ (cắt câu theo chỗ
 im lặng trong audio, khớp với dấu câu), rồi ghi `build/vo.wav`, `timing.json`, `timing.js`.
 Dòng in ra "phrases pinned … N/N lines" — số dòng khớp được im lặng; thấp thì kiểm tra cue bằng mắt.
-**Không tăng tốc 1.25x sau khi xuất** (cách cũ): muốn nhanh thì đổi speed trong Muse.
+**Tốc độ:** dựng animation + timing ở giọng gốc (1.0x). Video dài xuất như vậy. **Short: tăng tốc 1.25x
+sau khi xuất** — `bash scripts/speedup.sh videos/NN/video.mp4 videos/NN/video-fast.mp4` (hình + giọng
+cùng nhanh, vẫn khớp). Vì thế mốc giây của Short tính theo bản cuối: lời hứa trước 5 s cuối = trước
+**6,25 s** giọng gốc; check_hook đo trên bản gốc nên chia 1.25 khi đọc số.
 
 ## 4. Animation — `videos/NN/animation.html`
 
@@ -189,7 +198,7 @@ Ngưỡng: gần-đóng-băng cửa sổ hook ≤10%, burst ≥25, median ≥1.5
 # PHẦN II — PHỤ LỤC: luật chi tiết + bài học (video 01–08)
 
 > Viết trong lúc làm 8 video đầu. Luật về nhịp, kể chuyện, 3 cửa viral vẫn dùng. Chỗ nào nói về
-> giọng Kokoro/Quivering Oak, tăng tốc 1.25x, ghi màn hình, `scenes[]`, `check_density.py`,
+> giọng Kokoro/Quivering Oak, ghi màn hình, `scenes[]`, `check_density.py`,
 > page Facebook hay kênh tiếng Anh là lịch sử — Phần I đã thay.
 
 ## Quyết định kênh (2026-12-03) — GIỮ kênh "The Maths Inside", KHÔNG làm kênh mới

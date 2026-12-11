@@ -10,16 +10,20 @@ into the output dir, then prints durations and the suggested scene starts
 (first line at 0.8s, 1.2s pause after each line) as JSON — copy those numbers
 into the animation.html scenes[] array and into mix.json.
 
-Voice: avocado_v2:vd2_smoky_teacup (Vietnamese male, mid-range, clear/crisp),
-speed 90. Requires the `tts` CLI on PATH.
+Voice LOCKED for Lemora (user, 2026-12-10): avocado_v2:vd2_smoky_teacup, speed 95,
+for every video. Longs ship at 1.0x; Shorts are sped up 1.25x after export
+(scripts/speedup.sh). Do not change voice or speed without the user's approval.
+Requires the Muse `tts` CLI (/opt/hatch/bin/tts or on PATH).
 """
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 VOICE = "avocado_v2:vd2_smoky_teacup"
-SPEED = 90
+SPEED = 95
+TTS = shutil.which("tts") or "/opt/hatch/bin/tts"
 LEAD = 0.8
 GAP = 1.2
 
@@ -42,7 +46,7 @@ def main(lines_file: str, outdir: str) -> None:
     for i, line in enumerate(lines, 1):
         target = out / f"vo-{i:02d}.mp3"
         subprocess.run(
-            ["tts", "--text", line, "--voice", VOICE,
+            [TTS, "--text", line, "--voice", VOICE,
              "--speed", str(SPEED), "--output", str(target)],
             check=True)
         durations.append(round(duration(target), 3))
