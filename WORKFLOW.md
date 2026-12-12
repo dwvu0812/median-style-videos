@@ -23,14 +23,14 @@ nói khác Phần I thì **Phần I thắng** (ví dụ: Kokoro, giọng Quiveri
   TTS nào khác (Kokoro, Edge…) cho tiếng Việt.
 - **Ai làm gì:** giọng tạo bằng Muse theo bước 3 (máy có CLI Muse `tts`); chủ nhân đăng bài. Claude lo
   chủ đề, kịch bản, animation, nhạc + SFX, xuất video, kiểm tra, thumbnail, publish pack.
-- **Nhịp đăng — CHỈ LÀM SHORT (chủ nhân chốt 11/12 tối):** **mỗi ngày 1 Short**, **không làm video dài
-  nữa**. Lý do: video dài chỉ được 3–9 view, Short đều được ~1k view, và Short gần như không kéo người
-  sang video dài (~3.200 view Short → 1 view video dài 17). Vòng lặp hằng ngày: đăng 1 Short → chờ 24 giờ
-  đọc % ở lại → Short hôm sau sửa theo số đó. Kiểu Short nào giữ ≥60% thì mới tăng lên 2 Short/ngày.
-  Mỗi Short là một chủ đề riêng. Video dài cũ (01–17) giữ nguyên trên kênh; các mục về video dài trong
-  file này chỉ còn là tài liệu tham khảo.
-- **Kênh khoa học (chủ nhân nhắc 11/12):** chủ đề phải là **khoa học thật** — vật lý, thiên văn, sinh học,
-  hoá học, cơ thể người — có cảnh "wow" vẽ được. Không lệch sang tâm lý, lịch sử, xổ số, chuyện người.
+- **Nhịp đăng — ĐỔI 11/12 (chủ nhân chọn "Short trước"):** **mỗi ngày 1 Short** (7 Short/tuần), video
+  dài **2 tuần 1 cái** (8–12 phút, không kéo dài cho đủ). Vòng lặp hằng ngày: đăng 1 Short → chờ 24 giờ
+  đọc % ở lại → Short hôm sau sửa theo số đó. Khi có kiểu Short nào giữ ≥60% thì mới tăng lên 2 Short/ngày.
+  Không làm video dài mỗi ngày (tốn công gấp nhiều lần, mỗi cái chỉ 3–9 view). Lý do: video dài chỉ được 3–9 view, Short đều được ~1k view
+  (mỗi Short = 1 lần YouTube thử), và Short gần như không kéo người sang video dài (~3.200 view Short →
+  1 view video dài 17). Short có thể là chủ đề riêng, không bắt buộc cắt từ video dài. Short cùng chủ đề
+  đăng mỗi ngày 1 cái, cùng playlist. Video dài giữ để tích lũy tìm kiếm — chấm ở
+  30 ngày, không chấm theo giờ.
 - **5 luật Short viral (chốt 11/12)** — xem mục *Luật Short viral* ngay dưới; mọi Short mới phải qua.
 - Mọi quy tắc giữ người xem (3 cửa viral, nhịp đổi hình, 5 giây đầu, Shorts 25–45 giây) áp dụng nguyên
   vẹn — chúng không phụ thuộc ngôn ngữ.
@@ -86,11 +86,9 @@ bố ngưỡng. Dùng làm giả thuyết, đo lại bằng số của kênh.)
    khung chat chứng khoán (6,9%), Short 12 xe Cub (19,7%).
 2. **Câu đầu ≤1,5 giây (bản đã tăng tốc), làm người xem thấy "ủa, sai à?".** Nói ngược điều họ đang
    tin, có chữ "bạn". Ví dụ: "Làn bên kia không nhanh hơn. Bạn đang bị mắt lừa."
-   **Không nói đáp án ở câu đầu** — câu đầu mở câu hỏi, đáp án để gần cuối. Bài học Short 21 Vietlott:
-   câu đầu nói luôn "chờ 52 nghìn năm" → chỉ 12,6% ở lại (Short 18–20 mở bằng câu hỏi: 41–54%).
 3. **Cho người xem lý do để gửi đi.** Câu cuối nhắm tới một kiểu người cụ thể ("Gửi cho đứa bạn hay
    chuyển làn"). Câu này vẫn phải nối lại câu đầu để Short lặp được.
-4. **Chủ đề khoa học gắn với chỗ người xem đang đứng:** vd "ở Hà Nội bạn đang lao đi 1.560 km/giờ". (Bản cũ: xe máy, đèn đỏ, Grab, tiền điện mùa hè, chợ, quán cơm, xếp hàng… — chỉ dùng khi có khoa học thật bên trong.)
+4. **Chủ đề đời thường ở Việt Nam:** xe máy, đèn đỏ, Grab, tiền điện mùa hè, chợ, quán cơm, xếp hàng…
    Người xem thấy chính mình thì ít lướt. Số liệu vẫn phải có nguồn **của Việt Nam** khi nói về Việt
    Nam (không mượn số nước khác — vd điều tra Grab của PCIJ là ở Philippines).
 5. **Đo bằng "ở lại" (viewed vs swiped) trong Studio, sau 24 giờ:**
@@ -98,6 +96,15 @@ bố ngưỡng. Dùng làm giả thuyết, đo lại bằng số của kênh.)
    - 45–60%: sửa câu đầu, thử lại kiểu đó 1 lần.
    - <45%: bỏ kiểu đó.
    Ghi số mỗi Short vào `CHANNEL-HISTORY-LEMORA.md`.
+
+### Desire Hook — áp từ 12/12 (chủ nhân gửi video Anh Sắc Ánh @anhsacanh.vn, "Phương pháp Desire Hook cho video Viral")
+
+Phương pháp gốc (video chỉ dạy 2/3 bước, bước 3 bị khóa): **(1) dẫn dắt bằng kết quả mong muốn** — mở đầu bằng kết quả cụ thể người xem khao khát, có con số + mốc thời gian, thay vì mở bằng thông tin/chủ đề; **(2) gắn kết quả với nhân vật đồng cảm** — mình / người xem / người thứ ba, để kết quả thành câu chuyện của một người thật. Gốc của nó là bán hàng ("nhiều view ≠ ra đơn") — Lemora là kênh khoa học, áp theo cách dịch sau, không hứa kết quả không có bằng chứng:
+
+- **"Kết quả mong muốn" của Lemora = sự nhẹ nhõm / danh tính người xem muốn có**: không lười, không hại thận, không chọn sai hàng, ngủ ngon mà không cần cố. Short 22 (61,1% ở lại) và 23 đã vô tình làm đúng nửa này: mở bằng tội lỗi của người xem rồi giải tội bằng khoa học.
+- **Câu đầu viết theo mẫu Desire**: [nhân vật = bạn, trong cảnh đời thường] + [kết quả mong muốn, có con số nếu khoa học cho phép] — vd thay vì "8 ly nước từ đâu ra?" (hook thông tin) thì "Uống 3 ly nước là hại thận?" (kết quả/sợ hãi gắn với bạn). Vẫn giấu đáp án khỏi câu đầu (bài học Vietlott 12,6%).
+- **Không gắn điều kiện bất công** (giá tiền, công cụ đặc biệt, "chỉ cần...") vào kết quả — người xem thấy không giống mình là vuốt.
+- **Đo như luật 5**: ở lại ≥60% thì giữ kiểu mở đầu kết-quả-trước; so sánh trực tiếp với kiểu câu-hỏi-tội-lỗi của Short 22/23 bằng số của kênh, không tin ngưỡng của người khác.
 
 ## 0. Môi trường (một lần)
 
@@ -135,7 +142,7 @@ Cần thêm `ffmpeg`. Chromium: dùng bản headless shell trong cache Playwrigh
 - Lời hứa của tiêu đề nói ra trong **5 giây đầu**. Câu ngắn, từ thường ngày.
 - Độ dài (Muse ~170 tiếng/phút ở 1.0x; đo lại ở speed 95 khi có số): **Short 25–45 giây SAU khi tăng
   tốc 1.25x** = 31–56 giây giọng gốc ≈ 90–160 tiếng;
-  video dài 6–10 phút (Median: 9–20 phút). Từ 11/12 tối chỉ làm Short (xem *Nhịp đăng*); phần video dài dưới đây chỉ để tham khảo. Cấu trúc video dài: §9 phụ lục (mở vòng lặp ≤0:18, móc lại 2–3 phút,
+  video dài 6–10 phút (Median: 9–20 phút). Từ 11/12 ưu tiên Short (xem *Nhịp đăng*); video dài 2 tuần 1 cái. Cấu trúc video dài: §9 phụ lục (mở vòng lặp ≤0:18, móc lại 2–3 phút,
   hay nhất ở ~2/3, chương là chuỗi vòng lặp).
 
 ## 3. Giọng đọc — Muse smoky_teacup, speed 95 (đã khoá)
