@@ -103,3 +103,24 @@ Full per-video history, stats and decisions for the Vietnamese channel. MEMORY.m
 - **Desire Hook vs guilt hook answer:** stayed 40.8% at ~10.5h is **well below Short 22's 61.1% at ~11.6h** — outcome-first opening did NOT hold the swipe better; it sits in the same ~40% band as Short 23 (39.3%) and Short 18 (41.3% at 4h). Caveat: Short 24 is ~1h younger than Short 22's measurement and stayed% can drift, but a ~20-point gap will not close from age alone. The offsetting signal: AVD 0:39/0:43 (91% viewed) and +4 subs mean those who stayed watched nearly the whole thing and subscribed — hook fails Gate 1 (stop the swipe), content passes Gate 2 for stayers. Per the <45% rule the Desire Hook opening style as executed is in the drop band; do not repeat it unchanged.
 - Short 24 on TikTok: 126 views, 3 likes, 0 comments/shares/saves/followers, avg watch 13.22s of 0:42, 9.2% watched full, most stopped at 0:01, For You 99.0%. Better than Short 23's TikTok (8 views) but still weak; first-second drop is the problem there too.
 - Honest read: two misconception Shorts in a row landed ~39–41% stayed — Short 22's 61.1% now looks like topic-specific (steps = daily guilt everyone feels) rather than a genre formula. Shares are 0 again on both platforms for both videos; the share line still produces nothing. Bright spot is subs: 8 → 12, with Short 24 alone +4.
+
+## Check 13/12 ~11:20 (Studio) — Short 24 Desire Hook first night, Short 23, Short 22
+
+- Short 24 (published 12/12 21:56, ~13.4h): 998 views, **stayed 40.9%** (below 45% rule), AVD 0:29-0:39 (75% viewed), 10 likes, 0 shares, **+4 subs** (best sub gain yet), 0 views last hour — test batch done. Desire outcome-first hook did NOT beat Short 22's guilt hook on stayed%; but those who stayed watched deep and subscribed. Topic confound: phone-eavesdropping is well-trodden.
+- Short 23 (published 12/12 10:00, ~25h): 902 views, **stayed 39.3%**, AVD 0:21-0:24 (44%), 3 likes, 0 shares, 0 subs. Guilt hook did not repeat Short 22 — genre alone is not the driver; topic/identity charge matters (steps = daily self-judgment; water = weaker).
+- Short 22: 1,440 views, stayed 62.3% (up from 61.1%), 14 likes, 2 shares, +1 sub. Still channel best.
+- Channel: **12 subs** (was 8 on 12/12), 9,341 views/48h.
+- Lesson so far: stayed% leader remains misconception + personal identity/guilt + withheld answer (22). Desire Hook needs a topic with real craving, not just relief framing. Next Short: combine both — identity charge topic, outcome-first line.
+
+## Short 25 "Cơm nguội để qua đêm, hâm kỹ có hết độc?" published 13/12 ~21:07
+
+- Topic path 13/12: user rejected phone-in-rice, force-quit apps, blue-light glasses ("Đổi sang chủ đề khác", "Tìm hướng khác mạnh hơn"), chose leftover rice from 5-topic list, approved script 20:22, approved built video, ordered publish both platforms.
+- YouTube https://youtube.com/shorts/nIuZVBhSsgI (playlist 25, VN subtitles, 46.0s fast, frame-diff median 4.71, burst 25.52 first ≥25 in 20-25 batch, title 66/100 user-approved verbatim). TikTok https://www.tiktok.com/@vk.duontiktok/video/7718789201189260596 (Everyone).
+- Facts: Bacillus cereus spores survive boiling; cereulide heat-stable 121°C/30min (FDA); UK FSA cool within 1h, eat within 24h, reheat once; USDA >2h out discard.
+- Judge 14/12 morning stayed% vs 22 (62.3%) / 24 (40.9%) / 23 (39.3%): guilt+identity+Desire combo test.
+
+## Check 14/12 ~10:27 (Studio) — Short 25 first night: shares breakout
+
+- Short 25 (published 13/12 21:07, ~13.3h): **1,241 views, stayed 57.4%**, AVD 0:47 = **101.2% viewed (looping)**, 14 likes, **15 shares** (channel record; previous best 2), 0 subs, still 21 views last hour. Guilt+identity+Desire combo + share-to-family line works: second-best stayed% after Short 22 (62.3%), best shares/looping by far.
+- Short 24: 1,022 views, stayed 40.8%, +4 subs. Channel subs 11 (was 12 on 13/12, -1 somewhere).
+- Formula update: everyday family-risk topic + false-reassurance guilt line 1 + withheld danger + share to specific family member. Repeat this shape.

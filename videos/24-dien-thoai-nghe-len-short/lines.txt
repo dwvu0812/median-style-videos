@@ -1,0 +1,7 @@
+Bạn vừa nói muốn mua đôi giày mới. Tối mở Facebook, quảng cáo giày hiện ngay. Nhưng điện thoại không nghe lén bạn đâu.
+Các nhà nghiên cứu ở Đại học Northeastern từng kiểm tra hơn mười bảy nghìn ứng dụng Android, theo dõi mọi dữ liệu chúng gửi đi.
+Kết quả: không ứng dụng nào bật micro ghi âm lén. Không một lần nào.
+Vậy sao quảng cáo đúng thế? Vì bạn đã tự kể hết rồi: tìm kiếm, video đã xem, nơi bạn đến, món bạn bỏ vào giỏ hàng.
+Thuật toán ghép những dấu vết đó thành hồ sơ về bạn, rồi đoán món bạn sắp muốn, trước cả khi bạn nói ra.
+Nói cách khác, nó không cần nghe bạn nói. Nó đã xem bạn làm gì suốt nhiều năm.
+Gửi cho đứa bạn hay úp điện thoại xuống bàn vì sợ bị nghe lén. Vì bạn vừa nói muốn mua đôi giày mới...

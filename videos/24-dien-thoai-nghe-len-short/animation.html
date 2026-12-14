@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điện thoại có nghe lén bạn không?</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { height:100vh; width:auto; aspect-ratio:9/16; display:block; background:#000; }
+  html.render svg { width:100vw; height:100vh; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  .cap { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; font-weight:800;
+         paint-order:stroke; stroke:#000; stroke-width:12px; stroke-linejoin:round; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1080" height="1920" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  <g id="caps"></g>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit.js"></script>
+<script>
+const { $, mk, set, op, ramp, win, bump, lerp, clamp, ease, C } = E;
+const W = 1080, H = 1920;
+const { MINT, PERI, CORAL, INK, GREY, DIM, GOLD } = COL;
+const K = Kit({ W, H });
+const { T, G, sfx, pop, fit, END } = K;
+const B = E.B;
+const world = $("world"), fixed = $("fixed");
+const FITS = []; const TT = (p, x, y, s, o, w) => { const el = T(p, x, y, s, o); if (w) FITS.push([el, w]); return el; };
+const R = E.rng(24);
+const bg = []; for (let i = 0; i < 60; i++) { const g = G($("bg")); mk("circle", { r: 2.2, fill: "#fff" }, g); bg.push({ g, x: R() * W, y: R() * H, z: 0.3 + R() * 0.9, ph: R() * 6 }); }
+E.on((t) => bg.forEach((d) => { const y = ((d.y - t * 10 * d.z) % H + H) % H; set(d.g, { transform: `translate(${d.x + Math.sin(t * 0.3 + d.ph) * 8} ${y})`, opacity: 0.05 * d.z + 0.02 }); }));
+const inLoop = (t, a) => clamp(1 - ramp(t, a - 0.4, a) + ramp(t, C.end - 0.3, C.end + 0.2));
+const popT = (el, t, a, b, cx, cy) => { const p = ramp(t, a, a + 0.45, ease.outBack);
+  const o = ramp(t, a, a + 0.25) * (1 - ramp(t, b - 0.35, b));
+  set(el, { transform: `translate(${cx} ${cy}) scale(${lerp(0.8, 1, p)}) translate(${-cx} ${-cy})`,
+    opacity: o, visibility: o <= 0.001 ? "hidden" : "visible" }); };
+
+// sneaker silhouette, origin at centre, ~300 wide
+function shoe(parent, col = INK) {
+  const g = G(parent);
+  mk("path", { d: "M-150 58 L-152 -34 Q-152 -58 -126 -58 L-96 -58 Q-88 -30 -58 -34 Q6 -44 58 -16 Q118 12 152 30 Q170 40 166 58 Z",
+    fill: "#161616", stroke: col, "stroke-width": 7, "stroke-linejoin": "round" }, g);
+  mk("line", { x1: -156, y1: 62, x2: 168, y2: 62, stroke: col, "stroke-width": 12, "stroke-linecap": "round" }, g);
+  [-70, -34, 2].forEach((x, i) => mk("line", { x1: x, y1: -52 + i * 10, x2: x + 30, y2: -34 + i * 10,
+    stroke: CORAL, "stroke-width": 7, "stroke-linecap": "round" }, g));
+  return g;
+}
+// seated person at a cafe table, facing dir (+1 right, -1 left). Origin at table surface under torso.
+function cafePerson(parent, col, dir = 1) {
+  const g = G(parent);
+  const limb = (w = 17, o = 1) => mk("line", { stroke: col, "stroke-width": w, "stroke-linecap": "round", opacity: o }, g);
+  const torso = limb(22), arm1 = limb(15), arm2 = limb(15), leg = limb(17), shin = limb(15);
+  const head = mk("circle", { r: 46, fill: col }, g);
+  return { g, update(t, talk = 1) {
+    const bob = Math.sin(t * 2.1) * 5 * talk, gest = Math.sin(t * 3.4) * 16 * talk;
+    set(torso, { x1: 0, y1: 60, x2: dir * 14, y2: -190 + bob });
+    set(head, { cx: dir * 30, cy: -258 + bob });
+    set(arm1, { x1: dir * 10, y1: -168 + bob, x2: dir * 96, y2: -104 + gest });
+    set(arm2, { x1: dir * 96, y1: -104 + gest, x2: dir * 168, y2: -150 + gest * 1.4 });
+    set(leg, { x1: 0, y1: 60, x2: dir * 104, y2: 74 });
+    set(shin, { x1: dir * 104, y1: 74, x2: dir * 110, y2: 220 });
+  } };
+}
+
+// ── 0. hook: cafe talk, phone on the table, shoe ad pops (also the loop's last frame) ──
+const h1 = T(fixed, 540, 270, "ĐIỆN THOẠI", { size: 118, w: 800 });
+const h2 = mk("text", { x: 540, y: 402, class: "sans", "font-size": 118, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "NGHE LÉN ", fill: CORAL }, h2); mk("tspan", { text: "BẠN?" }, h2);
+FITS.push([h1, 980], [h2, 980]);
+const hook = G(world);
+mk("line", { x1: 80, y1: 1100, x2: 1000, y2: 1100, stroke: "#4A4A4A", "stroke-width": 10, "stroke-linecap": "round" }, hook);
+mk("line", { x1: 170, y1: 1100, x2: 170, y2: 1330, stroke: "#333", "stroke-width": 8 }, hook);
+mk("line", { x1: 910, y1: 1100, x2: 910, y2: 1330, stroke: "#333", "stroke-width": 8 }, hook);
+[258, 822].forEach((x) => { mk("path", { d: `M${x - 78} 842 L${x - 78} 1160 L${x + 66} 1160 M${x - 58} 1160 L${x - 58} 1330 M${x + 46} 1160 L${x + 46} 1330`,
+  fill: "none", stroke: "#3A3A3A", "stroke-width": 12, "stroke-linecap": "round" }, hook); });
+const me = cafePerson(hook, MINT, 1); set(me.g, { transform: "translate(258 1100)", filter: "url(#glow)" });
+const friend = cafePerson(hook, PERI, -1); set(friend.g, { transform: "translate(822 1100)" });
+// coffee cups
+[430, 650].forEach((x) => { const cup = G(hook); set(cup, { transform: `translate(${x} 1100)` });
+  mk("path", { d: "M-34 -44 L34 -44 L26 0 L-26 0 Z", fill: "#161616", stroke: GREY, "stroke-width": 5, "stroke-linejoin": "round" }, cup);
+  mk("path", { d: "M-10 -62 q8 -16 0 -30 M14 -62 q8 -16 0 -30", fill: "none", stroke: DIM, "stroke-width": 5, "stroke-linecap": "round" }, cup); });
+// speech arcs from me toward the phone
+const arcs = [0, 1, 2].map((i) => mk("path", { d: `M0 ${-70 - i * 44} A ${120 + i * 52} ${120 + i * 52} 0 0 1 0 ${70 + i * 44}`,
+  fill: "none", stroke: MINT, "stroke-width": 7, "stroke-linecap": "round" }, hook));
+set(arcs[0], {}); arcs.forEach((a) => set(a, { transform: "translate(392 846)" }));
+// phone lying on the table
+const phone = G(hook); set(phone, { transform: "translate(540 1078) rotate(-72) scale(0.82)" });
+mk("rect", { x: -62, y: -118, width: 124, height: 236, rx: 18, fill: "#101418", stroke: GREY, "stroke-width": 6 }, phone);
+mk("rect", { x: -48, y: -100, width: 96, height: 196, rx: 8, fill: "#0B1220" }, phone);
+const phoneShoe = shoe(phone, INK); set(phoneShoe, { transform: "translate(0 -6) scale(0.3)" });
+// listening ring around the phone + slash at the end of the line
+const ring = mk("circle", { cx: 540, cy: 1078, r: 150, fill: "none", stroke: CORAL, "stroke-width": 6, "stroke-dasharray": "14 16" }, hook);
+const slash = mk("line", { x1: 432, y1: 1186, x2: 648, y2: 970, stroke: CORAL, "stroke-width": 14, "stroke-linecap": "round" }, hook);
+// shoe ad card popping from the phone
+const ad = G(hook); set(ad, { transform: "translate(540 742)" });
+mk("rect", { x: -250, y: -150, width: 500, height: 300, rx: 26, fill: "#101418", stroke: GOLD, "stroke-width": 5, filter: "url(#glow)" }, ad);
+const adTag = T(ad, -228, -96, "QUẢNG CÁO", { size: 38, w: 800, fill: GOLD }); set(adTag, { "text-anchor": "start" });
+const adShoe = shoe(ad, INK); set(adShoe, { transform: "translate(0 6) scale(0.95)" });
+const adPrice = T(ad, 0, 122, "GIÀY MỚI −30%", { size: 46, w: 800, fill: MINT });
+FITS.push([adPrice, 440]);
+E.on((t) => {
+  const v = inLoop(t, B[1].start); op(h1, v); op(h2, v); op(hook, v);
+  me.update(t, 1); friend.update(t + 2.2, 0.45);
+  arcs.forEach((a, i) => { const ph = (t * 0.9 + i / 3) % 1;
+    set(a, { transform: `translate(${392 + ph * 26} 846)`, opacity: v * (1 - ph) * 0.85 * (1 - ramp(t, C.ad + 0.4, C.ad + 1.0)) }); });
+  const adk = ramp(t, C.ad - 0.25, C.ad + 0.3, ease.outBack);
+  const adOut = 1 - ramp(t, B[1].start - 0.45, B[1].start - 0.05);
+  set(ad, { transform: `translate(540 ${lerp(1010, 742, ease.out(adk))}) scale(${Math.max(0.001, adk)})`, opacity: adk * adOut });
+  const noListen = B[0].end - 2.6;
+  const pulse = t > C.shoes ? 0.4 + 0.35 * Math.sin((t - C.shoes) * 5) : 0.18;
+  set(ring, { opacity: v * pulse * (1 - ramp(t, noListen, noListen + 0.4)), transform: `rotate(${t * 16} 540 1078)` });
+  const sk = ramp(t, noListen, noListen + 0.35, ease.outBack);
+  set(slash, { opacity: v * sk * (1 - ramp(t, B[1].start - 0.4, B[1].start)) });
+  set(phoneShoe, { transform: `translate(0 -6) scale(${0.3 * (0.4 + 0.6 * adk)})`, opacity: 0.25 + 0.75 * adk });
+});
+
+// ── 1. Northeastern 2018: 17,260 apps under the scanner ──
+const s1 = G(world);
+const s1T = TT(fixed, 540, 300, "17.260 ỨNG DỤNG", { size: 104, w: 800, fill: PERI }, 980);
+const s1Sub = TT(fixed, 540, 392, "ĐẠI HỌC NORTHEASTERN · 2018", { size: 46, w: 700, fill: GREY }, 980);
+const appCols = [MINT, PERI, GOLD, CORAL, GREY];
+const apps = [...Array(30)].map((_, i) => { const g = G(s1);
+  const x = 180 + (i % 6) * 144, y = 620 + Math.floor(i / 6) * 150;
+  mk("rect", { x: -52, y: -52, width: 104, height: 104, rx: 24, fill: "#141414", stroke: appCols[i % 5], "stroke-width": 5 }, g);
+  mk("circle", { r: 17, fill: appCols[i % 5], opacity: 0.85 }, g);
+  return { g, x, y }; });
+const scan = mk("rect", { x: 96, y: 540, width: 14, height: 760, fill: MINT, filter: "url(#glow)" }, s1);
+const packets = [...Array(10)].map((_, i) => { const g = G(s1);
+  mk("circle", { r: 9, fill: GOLD }, g); return { g, i }; });
+const s1b = TT(fixed, 540, 1362, "theo dõi mọi dữ liệu chúng gửi đi", { size: 46, w: 600, fill: GREY, serif: true, italic: true }, 980);
+E.on((t) => {
+  const a = B[1].start - 0.3, b = B[2].start - 0.3;
+  op(s1, win(t, a, b, 0.4, 0.4));
+  popT(s1T, t, B[1].start + 0.35, b, 540, 300);
+  popT(s1Sub, t, B[1].start + 0.75, b, 540, 392);
+  apps.forEach((ap, i) => { const k = ramp(t, a + 0.15 + i * 0.09, a + 0.5 + i * 0.09, ease.outBack);
+    set(ap.g, { transform: `translate(${ap.x} ${ap.y}) scale(${Math.max(0.001, k)})`, opacity: k }); });
+  const sx = lerp(110, 970, ease.inOut(ramp(t, C.apps + 0.4, b - 0.5)));
+  set(scan, { x: sx, opacity: win(t, C.apps + 0.3, b - 0.3, 0.3, 0.3) * 0.9 });
+  packets.forEach((p) => { const ph = (t * 0.55 + p.i / 10) % 1;
+    const from = apps[(p.i * 3) % 30];
+    set(p.g, { transform: `translate(${lerp(from.x, 540, ph)} ${lerp(from.y, 470, ph) - Math.sin(ph * Math.PI) * 60})`,
+      opacity: win(t, C.apps + 0.6, b - 0.2, 0.3, 0.3) * (1 - ph) }); });
+  popT(s1b, t, C.apps + 1.8, b, 540, 1362);
+});
+
+// ── 2. result: the mic never turned on ──
+const s2 = G(world);
+const s2T = TT(fixed, 540, 300, "0 LẦN BẬT MICRO LÉN", { size: 92, w: 800, fill: MINT }, 980);
+const micG = G(s2); set(micG, { transform: "translate(540 820)" });
+mk("rect", { x: -72, y: -210, width: 144, height: 270, rx: 72, fill: "#161616", stroke: GREY, "stroke-width": 8 }, micG);
+[-130, -70, -10].forEach((y) => mk("line", { x1: -44, y1: y, x2: 44, y2: y, stroke: DIM, "stroke-width": 8, "stroke-linecap": "round" }, micG));
+mk("path", { d: "M-138 -40 A138 138 0 0 0 138 -40", fill: "none", stroke: GREY, "stroke-width": 9, "stroke-linecap": "round" }, micG);
+mk("line", { x1: 0, y1: 98, x2: 0, y2: 196, stroke: GREY, "stroke-width": 10, "stroke-linecap": "round" }, micG);
+mk("line", { x1: -86, y1: 200, x2: 86, y2: 200, stroke: GREY, "stroke-width": 10, "stroke-linecap": "round" }, micG);
+const micBan = G(s2); set(micBan, { transform: "translate(540 820)" });
+mk("circle", { r: 262, fill: "none", stroke: CORAL, "stroke-width": 16 }, micBan);
+mk("line", { x1: -185, y1: 185, x2: 185, y2: -185, stroke: CORAL, "stroke-width": 16, "stroke-linecap": "round" }, micBan);
+const flat = mk("line", { x1: 190, y1: 1230, x2: 890, y2: 1230, stroke: DIM, "stroke-width": 6, "stroke-dasharray": "4 14", "stroke-linecap": "round" }, s2);
+const s2b = TT(fixed, 540, 1360, "KHÔNG MỘT LẦN NÀO", { size: 72, w: 800, fill: CORAL }, 980);
+E.on((t) => {
+  const a = B[2].start - 0.3, b = B[3].start - 0.3;
+  op(s2, win(t, a, b, 0.4, 0.4));
+  popT(s2T, t, a + 0.25, b, 540, 300);
+  const mk2 = ramp(t, a + 0.2, a + 0.8, ease.outBack);
+  set(micG, { transform: `translate(540 820) scale(${Math.max(0.001, mk2)})`, opacity: mk2 });
+  const bk = ramp(t, C.mic - 0.3, C.mic + 0.25, ease.outBack);
+  set(micBan, { transform: `translate(540 820) scale(${lerp(1.35, 1, bk)})`, opacity: bk });
+  set(flat, { opacity: ramp(t, C.mic + 0.3, C.mic + 0.8) });
+  popT(s2b, t, B[2].end - 1.7, b, 540, 1360);
+});
+
+// ── 3. you told it everything yourself: four traces ──
+const s3 = G(world);
+const s3T = TT(fixed, 540, 300, "BẠN ĐÃ TỰ KỂ HẾT", { size: 92, w: 800, fill: GOLD }, 980);
+const traceAt = (x, y, label, draw) => { const g = G(s3);
+  mk("rect", { x: -168, y: -168, width: 336, height: 336, rx: 30, fill: "#101418", stroke: DIM, "stroke-width": 4 }, g);
+  const inner = G(g); set(inner, { transform: "translate(0 -34)" }); draw(inner);
+  const lb = T(g, 0, 122, label, { size: 48, w: 700, fill: INK }); FITS.push([lb, 300]);
+  return { g, x, y }; };
+const traces = [
+  traceAt(300, 660, "tìm kiếm", (g) => { mk("circle", { cx: -16, cy: -16, r: 62, fill: "none", stroke: PERI, "stroke-width": 11 }, g);
+    mk("line", { x1: 30, y1: 30, x2: 84, y2: 84, stroke: PERI, "stroke-width": 14, "stroke-linecap": "round" }, g); }),
+  traceAt(780, 660, "video đã xem", (g) => { mk("rect", { x: -92, y: -64, width: 184, height: 128, rx: 16, fill: "#161616", stroke: CORAL, "stroke-width": 6 }, g);
+    mk("path", { d: "M-26 -38 L44 0 L-26 38 Z", fill: CORAL }, g); }),
+  traceAt(300, 1060, "nơi bạn đến", (g) => { mk("path", { d: "M0 92 C-66 22 -78 -12 -78 -40 A78 78 0 1 1 78 -40 C78 -12 66 22 0 92 Z",
+      fill: "#161616", stroke: MINT, "stroke-width": 7, "stroke-linejoin": "round" }, g);
+    mk("circle", { cy: -40, r: 28, fill: MINT }, g); }),
+  traceAt(780, 1060, "giỏ hàng", (g) => { mk("path", { d: "M-96 -64 L-70 -64 L-44 44 L74 44 L96 -40 L-58 -40", fill: "none", stroke: GOLD, "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+    mk("circle", { cx: -30, cy: 82, r: 15, fill: GOLD }, g); mk("circle", { cx: 62, cy: 82, r: 15, fill: GOLD }, g); }),
+];
+const qCard = G(s3); set(qCard, { transform: "translate(540 860)" });
+mk("rect", { x: -260, y: -170, width: 520, height: 340, rx: 28, fill: "#101418", stroke: GOLD, "stroke-width": 5 }, qCard);
+const qShoe = shoe(qCard, INK); set(qShoe, { transform: "translate(0 -30) scale(1.05)" });
+const qT = T(qCard, 0, 118, "SAO ĐÚNG THẾ?", { size: 56, w: 800, fill: GOLD }); FITS.push([qT, 460]);
+E.on((t) => {
+  const a = B[3].start - 0.3, b = B[4].start - 0.3;
+  const qk = ramp(t, a + 0.25, a + 0.8, ease.outBack) * (1 - ramp(t, C.search - 0.75, C.search - 0.25));
+  set(qCard, { transform: `translate(540 ${860 + Math.sin(t * 2.2) * 8}) scale(${Math.max(0.001, qk)})`, opacity: qk });
+  op(s3, win(t, a, b, 0.4, 0.4));
+  popT(s3T, t, B[3].start + 0.35, b, 540, 300);
+  traces.forEach((tr, i) => { const t0 = C.search - 0.15 + i * 1.15;
+    const k = ramp(t, t0, t0 + 0.45, ease.outBack);
+    const bob = Math.sin(t * 2 + i * 1.7) * 6;
+    set(tr.g, { transform: `translate(${tr.x} ${tr.y + bob}) scale(${Math.max(0.001, k)})`, opacity: k }); });
+});
+
+// ── 4. traces assemble into a profile; the ad is predicted before you speak ──
+const s4 = G(world);
+const s4T = TT(fixed, 540, 300, "HỒ SƠ VỀ BẠN", { size: 96, w: 800, fill: PERI }, 980);
+const prof = G(s4); set(prof, { transform: "translate(540 860)" });
+mk("circle", { cy: -190, r: 118, fill: "#101418", stroke: PERI, "stroke-width": 7 }, prof);
+mk("rect", { x: -46, y: -96, width: 92, height: 150, fill: "#101418" }, prof);
+mk("path", { d: "M-210 260 Q-200 40 0 30 Q200 40 210 260 Z", fill: "#101418", stroke: PERI, "stroke-width": 7, "stroke-linejoin": "round" }, prof);
+const dots = [...Array(78)].map(() => { const g = G(prof);
+  const inHead = R() < 0.45, ang = R() * Math.PI * 2, rr = Math.sqrt(R());
+  const x = inHead ? Math.cos(ang) * rr * 96 : (R() * 2 - 1) * 168;
+  const y = inHead ? -190 + Math.sin(ang) * rr * 96 : 70 + R() * 170;
+  mk("circle", { r: 8 + R() * 6, fill: [MINT, PERI, GOLD][Math.floor(R() * 3)] }, g);
+  return { g, x, y }; });
+const flyTraces = traces.map((tr) => tr); // positions reused for flight start points
+const flyDots = [...Array(4)].map((_, i) => { const g = G(s4); mk("circle", { r: 20, fill: [PERI, CORAL, MINT, GOLD][i], filter: "url(#glow)" }, g); return g; });
+const pred = G(s4); set(pred, { transform: "translate(540 1290)" });
+mk("rect", { x: -300, y: -104, width: 600, height: 208, rx: 26, fill: "#101418", stroke: GOLD, "stroke-width": 5, filter: "url(#glow)" }, pred);
+const predShoe = shoe(pred, INK); set(predShoe, { transform: "translate(-120 6) scale(0.72)" });
+const predT = T(pred, 150, -16, "SẮP MUỐN", { size: 52, w: 800, fill: GOLD });
+const predT2 = T(pred, 150, 52, "mua giày", { size: 44, w: 600, fill: GREY, serif: true, italic: true });
+FITS.push([predT, 260], [predT2, 260]);
+const bubble = G(s4); set(bubble, { transform: "translate(838 560)" });
+mk("rect", { x: -108, y: -62, width: 216, height: 124, rx: 34, fill: "#161616", stroke: DIM, "stroke-width": 5 }, bubble);
+mk("path", { d: "M-40 62 L-66 108 L6 62 Z", fill: "#161616", stroke: DIM, "stroke-width": 5, "stroke-linejoin": "round" }, bubble);
+[0, 1, 2].forEach((i) => mk("circle", { cx: -44 + i * 44, r: 10, fill: DIM }, bubble));
+E.on((t) => {
+  const a = B[4].start - 0.3, b = B[5].start - 0.3;
+  op(s4, win(t, a, b, 0.4, 0.4));
+  popT(s4T, t, C.profile - 0.4, b, 540, 300);
+  const pk = ramp(t, a + 0.2, a + 0.8, ease.outBack);
+  set(prof, { transform: `translate(540 860) scale(${Math.max(0.001, pk)})`, opacity: pk });
+  flyDots.forEach((g, i) => { const t0 = B[4].start + 0.35 + i * 0.55;
+    const fly = ease.inOut(ramp(t, t0, t0 + 1.15));
+    const from = flyTraces[i];
+    set(g, { transform: `translate(${lerp(from.x, 540, fly)} ${lerp(from.y, 800, fly) - Math.sin(fly * Math.PI) * 120}) scale(${1 - fly * 0.4})`,
+      opacity: ramp(t, t0, t0 + 0.2) * (1 - ramp(t, t0 + 1.0, t0 + 1.2)) }); });
+  dots.forEach((d, i) => { const k = ramp(t, C.profile - 0.5 + i * 0.045, C.profile + 0.1 + i * 0.045, ease.outBack);
+    set(d.g, { transform: `translate(${d.x} ${d.y}) scale(${Math.max(0.001, k)})`, opacity: k }); });
+  const dk = ramp(t, B[4].end - 2.9, B[4].end - 2.35, ease.outBack);
+  set(pred, { transform: `translate(540 1290) scale(${Math.max(0.001, dk)})`, opacity: dk });
+  const bubk = ramp(t, B[4].end - 1.9, B[4].end - 1.4, ease.outBack);
+  set(bubble, { transform: `translate(838 ${560 + Math.sin(t * 2.4) * 7}) scale(${Math.max(0.001, bubk)})`, opacity: bubk * 0.9 });
+});
+
+// ── 5. it doesn't listen — it watches, for years ──
+const s5 = G(world);
+const s5T = mk("text", { x: 540, y: 300, class: "sans", "font-size": 92, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "KHÔNG NGHE — " }, s5T); mk("tspan", { text: "NÓ XEM", fill: MINT }, s5T);
+FITS.push([s5T, 980]);
+// crossed ear, small, left
+const ear = G(s5); set(ear, { transform: "translate(268 720)" });
+mk("path", { d: "M-58 78 C-96 30 -92 -62 -30 -96 C34 -130 96 -84 92 -16 C89 34 44 44 40 84 C37 122 -6 140 -34 116",
+  fill: "none", stroke: GREY, "stroke-width": 11, "stroke-linecap": "round" }, ear);
+mk("path", { d: "M-30 -52 C6 -74 44 -50 42 -6 C40 26 8 34 6 62", fill: "none", stroke: GREY, "stroke-width": 9, "stroke-linecap": "round" }, ear);
+mk("circle", { r: 152, fill: "none", stroke: CORAL, "stroke-width": 13 }, ear);
+mk("line", { x1: -107, y1: 107, x2: 107, y2: -107, stroke: CORAL, "stroke-width": 13, "stroke-linecap": "round" }, ear);
+// big eye, right, pupil follows the walker
+const eye = G(s5); set(eye, { transform: "translate(700 720)" });
+mk("path", { d: "M-240 0 Q0 -190 240 0 Q0 190 -240 0 Z", fill: "#0B1410", stroke: MINT, "stroke-width": 8, "stroke-linejoin": "round" }, eye);
+const iris = G(eye);
+mk("circle", { r: 86, fill: "none", stroke: MINT, "stroke-width": 7 }, iris);
+mk("circle", { r: 40, fill: MINT }, iris);
+mk("circle", { cx: 16, cy: -16, r: 12, fill: "#000" }, iris);
+// timeline with a walker
+mk("line", { x1: 120, y1: 1220, x2: 960, y2: 1220, stroke: "#3A3A3A", "stroke-width": 7, "stroke-linecap": "round" }, s5);
+[0, 1, 2, 3, 4].forEach((i) => { const x = 160 + i * 190;
+  mk("line", { x1: x, y1: 1196, x2: x, y2: 1244, stroke: DIM, "stroke-width": 6 }, s5); });
+const s5b = TT(fixed, 540, 1340, "NHIỀU NĂM", { size: 64, w: 800, fill: GOLD }, 980);
+const walker = G(s5);
+const wLimb = (w = 15, o = 1) => mk("line", { stroke: INK, "stroke-width": w, "stroke-linecap": "round", opacity: o }, walker);
+const wLeg1 = wLimb(16), wLeg2 = wLimb(16, 0.55), wTorso = wLimb(19), wArm1 = wLimb(13), wArm2 = wLimb(13, 0.55);
+const wHead = mk("circle", { r: 36, fill: INK }, walker);
+const trail = [...Array(14)].map((_, i) => { const g = G(s5); mk("circle", { r: 7, fill: GOLD }, g); return { g, i }; });
+E.on((t) => {
+  const a = B[5].start - 0.3, b = B[6].start - 0.3;
+  op(s5, win(t, a, b, 0.4, 0.4));
+  popT(s5T, t, C.watch - 2.2, b, 540, 300);
+  const ek = ramp(t, a + 0.3, a + 0.9, ease.outBack);
+  set(ear, { transform: `translate(258 740) scale(${Math.max(0.001, ek * 1.18)})`, opacity: ek * 0.9 });
+  set(eye, { transform: `translate(738 740) scale(${Math.max(0.001, ek * 1.12)})`, opacity: ek });
+  const walk = ease.inOut(ramp(t, C.watch - 0.6, b - 0.4));
+  const wx = lerp(190, 890, walk), ph = t * 7, sw = Math.sin(ph), bob = Math.abs(Math.cos(ph)) * 10;
+  set(iris, { transform: `translate(${(walk - 0.5) * 130} ${26 + Math.sin(t * 1.8) * 8})` });
+  set(walker, { transform: `translate(${wx} 1220)`, opacity: ramp(t, C.watch - 0.8, C.watch - 0.3) });
+  set(wLeg1, { x1: 0, y1: -140 - bob, x2: 62 * sw, y2: -4 - 34 * Math.max(0, Math.cos(ph)) });
+  set(wLeg2, { x1: 0, y1: -140 - bob, x2: -62 * sw, y2: -4 - 34 * Math.max(0, -Math.cos(ph)) });
+  set(wTorso, { x1: 0, y1: -140 - bob, x2: 16, y2: -262 - bob });
+  set(wHead, { cx: 28, cy: -314 - bob });
+  set(wArm1, { x1: 16, y1: -248 - bob, x2: 16 - 46 * sw, y2: -166 - bob });
+  set(wArm2, { x1: 16, y1: -248 - bob, x2: 16 + 46 * sw, y2: -166 - bob });
+  trail.forEach((tr) => { const tx = 190 + (890 - 190) * (tr.i / 13);
+    set(tr.g, { transform: `translate(${tx} 1220)`, opacity: wx > tx ? 0.75 : 0 }); });
+  popT(s5b, t, B[5].end - 1.5, b, 540, 1340);
+});
+
+// ── 6. share card, back to the hook ──
+const sc = G(fixed);
+mk("rect", { x: -450, y: -230, width: 900, height: 460, rx: 34, fill: "#0F1A14", stroke: MINT, "stroke-width": 5, filter: "url(#glow)" }, sc);
+const c1 = T(sc, 0, -108, "GỬI CHO ĐỨA BẠN", { size: 76, w: 800 }),
+      c2 = T(sc, 0, 4, "ÚP ĐIỆN THOẠI", { size: 76, w: 800, fill: MINT }),
+      c3 = T(sc, 0, 116, "XUỐNG BÀN", { size: 76, w: 800 });
+FITS.push([c1, 820], [c2, 820], [c3, 820]);
+const arrow = mk("path", { d: "M-40 0 L40 0 M10 -30 L40 0 L10 30", stroke: MINT, "stroke-width": 10, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, fixed);
+E.on((t) => {
+  pop(sc, t, C.share + 0.15, C.end - 0.3, 540, 700, 0.7);
+  const ov = win(t, C.share + 0.5, C.end - 0.3, 0.2, 0.2);
+  set(arrow, { transform: `translate(${540 + 30 * Math.sin(t * 5)} 1060)`, opacity: ov });
+});
+
+sfx(0.3, "tick", 0.3); sfx(C.shoes, "pop", 0.35); sfx(C.ad, "ping", 0.55);
+sfx(B[0].end - 2.6, "hit", 0.5);
+for (let i = 0; i < 6; i++) sfx(B[1].start + 0.3 + i * 0.45, "pop", 0.26);
+sfx(C.apps - 0.4, "stamp", 0.5); sfx(C.apps + 0.5, "swish", 0.45);
+sfx(C.mic - 0.3, "hit", 0.6); sfx(B[2].end - 1.7, "ping", 0.5);
+for (let i = 0; i < 4; i++) sfx(C.search - 0.15 + i * 1.15, "pop", 0.38);
+sfx(C.profile - 0.4, "chime", 0.5); sfx(B[4].end - 2.9, "ping", 0.55);
+sfx(C.watch - 2.2, "whoosh", 0.45); sfx(C.watch, "tick", 0.35);
+sfx(C.share + 0.15, "whoosh", 0.5); sfx(C.end, "rise", 0.45);
+const KEY = /^(giày|nghe|lén|micro|ứng|dụng|quảng|cáo|hồ|sơ|đoán|xem)/i, HOT = /^(lén|micro)/i;
+const SHAKES = [[C.mic - 0.3, 9]], FLASHES = [[C.ad, 0.1]];
+
+K.captions({ x: 540, y: 1480, size: 72, maxW: 980, key: KEY, hot: HOT });
+K.camera({ breathe: 0.8, fadeFixed: false, shakes: SHAKES, flashes: FLASHES });
+document.fonts.ready.then(() => { FITS.forEach(([el, w]) => fit(el, w)); SFX.sort((a, b) => a.t - b.t); E.start(); });
+</script>
+</body>
+</html>

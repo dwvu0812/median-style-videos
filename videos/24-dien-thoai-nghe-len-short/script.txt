@@ -1,0 +1,13 @@
+# Video 24 — Lemora Short dọc. Short ĐẦU TIÊN áp Desire Hook (WORKFLOW 12/12): kết quả mong muốn (nhẹ nhõm: điện thoại không nghe lén) gắn nhân vật "bạn" ngay câu đầu, cơ chế giấu phía sau. Giọng Muse smoky_teacup speed 95, xuất xong tăng tốc 1.25x.
+# Kịch bản chủ nhân duyệt nguyên văn 12/12/2026 (số viết ra chữ cho TTS). Lemora là kênh KHOA HỌC.
+# Frame 1: bạn nói chuyện với bạn bè ở quán, điện thoại trên bàn, quảng cáo giày bật lên trên điện thoại + "ĐIỆN THOẠI / NGHE LÉN BẠN?". Câu cuối nối về câu đầu.
+# Nguồn: Pan et al., Northeastern University 2018: kiểm tra 17.260 ứng dụng Android, không ứng dụng nào tự bật micro ghi âm lén gửi đi.
+# Quảng cáo đến từ dữ liệu hành vi: tìm kiếm, video đã xem, vị trí, giỏ hàng. Chuyên gia Ngô Minh Hiếu (Dân trí): không có bằng chứng đáng tin nền tảng nghe lén để chạy quảng cáo.
+# Lưu ý trung thực: không nghiên cứu nào chứng minh phủ định tuyệt đối; ứng dụng có quyền micro dùng được micro khi đang dùng. Thông tin khoa học tham khảo.
+[hook]Bạn vừa nói muốn mua đôi [shoes]giày mới. Tối mở Facebook, quảng cáo giày hiện [ad]ngay. Nhưng điện thoại không nghe lén bạn đâu. {pause=0.3}
+Các nhà nghiên cứu ở Đại học Northeastern từng kiểm tra hơn [apps]mười bảy nghìn ứng dụng Android, theo dõi mọi dữ liệu chúng gửi đi. {pause=0.3}
+Kết quả: không ứng dụng nào bật [mic]micro ghi âm lén. Không một lần nào. {pause=0.3}
+Vậy sao quảng cáo đúng thế? Vì bạn đã tự kể hết rồi: [search]tìm kiếm, video đã xem, nơi bạn đến, món bạn bỏ vào giỏ hàng. {pause=0.3}
+Thuật toán ghép những dấu vết đó thành [profile]hồ sơ về bạn, rồi đoán món bạn sắp muốn, trước cả khi bạn nói ra. {pause=0.3}
+Nói cách khác, nó không cần nghe bạn nói. Nó đã [watch]xem bạn làm gì suốt nhiều năm. {pause=0.3}
+[share]Gửi cho đứa bạn hay úp điện thoại xuống bàn vì sợ bị nghe lén. Vì [end]bạn vừa nói muốn mua đôi giày mới...

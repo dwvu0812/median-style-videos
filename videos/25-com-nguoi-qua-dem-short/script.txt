@@ -1,0 +1,14 @@
+# Video 25 — Lemora Short dọc. Desire Hook + guilt/identity (bài học 13/12: Short 22 guilt 62,3% ở lại tốt nhất; Short 24 outcome-first 40,9% nhưng +4 subs; Short 23 39,3%).
+# Kịch bản chủ nhân duyệt nguyên văn 13/12/2026 (số viết ra chữ cho TTS). Lemora là kênh KHOA HỌC.
+# Frame 1: bạn xới cơm hâm nóng dọn cho cả nhà, nồi cơm điện mở nắp trên bếp + "CƠM QUA ĐÊM / HÂM KỸ LÀ YÊN TÂM?". Câu cuối nối về câu đầu.
+# Nguồn: FDA — cereulide chịu nhiệt 121°C trong 30 phút; UK FSA — làm lạnh cơm trong 1 giờ, ăn trong 24 giờ; USDA — đồ chín để ngoài >2 giờ thì bỏ.
+# Lưu ý: cơm để quá lâu thì bỏ đi; thông tin khoa học tham khảo, không phải tư vấn y tế.
+[hook]Bạn để cơm trong nồi qua đêm, sáng hâm thật kỹ rồi dọn cho cả nhà, và nghĩ nóng thế là yên tâm. {pause=0.3}
+Nhưng thứ [danger]nguy hiểm trong nồi cơm đó không chết vì nóng. {pause=0.3}
+Trong hạt gạo có [spore]bào tử Bacillus cereus, nấu sôi vẫn sống sót. {pause=0.3}
+Cơm nguội chậm ở nhiệt độ phòng, bào tử [germ]nảy mầm và sinh độc tố cereulide. {pause=0.3}
+FDA ghi độc tố này chịu được [heat]một trăm hai mươi mốt độ trong ba mươi phút, rang cơm hay quay vi sóng đều không phá nổi. {pause=0.3}
+Hâm nóng chỉ giết [kill]vi khuẩn đang sống, còn độc tố đã sinh ra từ đêm qua thì ở lại. {pause=0.3}
+Cơ quan an toàn thực phẩm Anh khuyên làm lạnh cơm trong [fridge]một giờ, ăn trong hai mươi bốn giờ. {pause=0.3}
+Cách đúng: chia cơm vào hộp nông, cất tủ lạnh sớm, hâm [once]một lần duy nhất. {pause=0.3}
+[share]Gửi cho người nhà bạn vẫn để nồi cơm qua đêm, vì [end]lần sau thứ cứu bữa sáng là tủ lạnh, không phải lửa hâm.
