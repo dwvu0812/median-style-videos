@@ -1,0 +1,14 @@
+# Video 26 — Lemora Short dọc. Công thức Short 25 thắng (57,4% ở lại, 101,2% xem, 15 share): rủi ro gia đình + tội lỗi/yên tâm sai dòng 1, nguy hiểm giấu, share cho người nhà cụ thể, vòng lặp.
+# Kịch bản chủ nhân duyệt 14/12/2026 (số viết ra chữ cho TTS). Lemora là kênh KHOA HỌC.
+# Frame 1: người đứng cạnh nồi canh còn bốc khói trên bếp, tủ lạnh hé mở phía sau + "CHỜ NGUỘI HẴN / MỚI CẤT TỦ?". Câu cuối nối về câu đầu.
+# Nguồn: USDA FSIS — vùng nguy hiểm 4–60°C, vi khuẩn nhân đôi nhanh nhất 20 phút, cất tủ trong 2 giờ (1 giờ khi trên 32°C), hộp nông. 64 lần = 2^6 phép tính từ tốc độ nhân đôi, kịch bản nói "có thể".
+# Lưu ý: thông tin khoa học tham khảo, không phải tư vấn y tế.
+[hook]Bạn chờ nồi canh nguội hẳn mới dám cất vào tủ lạnh, vì sợ đồ nóng làm hỏng tủ. {pause=0.3}
+Nhưng chính lúc [danger]chờ đó mới là lúc nguy hiểm nhất. {pause=0.3}
+USDA gọi khoảng bốn đến sáu mươi độ là [zone]vùng nguy hiểm của vi khuẩn. {pause=0.3}
+Trong vùng này, vi khuẩn gây ngộ độc có thể [double]nhân đôi chỉ sau hai mươi phút. {pause=0.3}
+Chờ hai tiếng cho nguội hẳn, chúng có thể đông gấp [x64]sáu mươi bốn lần lúc đầu. {pause=0.3}
+Nên cơ quan an toàn thực phẩm khuyên cất đồ ăn vào tủ trong vòng [fridge]hai tiếng, không chờ nguội hẳn. {pause=0.3}
+Nồi to thì chia vào [shallow]hộp nông cho nguội nhanh, đừng cho cả nồi nóng vào tủ. {pause=0.3}
+Tủ lạnh hiện đại chịu được [warm]đồ ấm, cái nó không cứu được là hai tiếng để ngoài bếp. {pause=0.3}
+[share]Gửi cho người nhà bạn vẫn chờ đồ ăn nguội hẳn mới cất tủ, vì [end]lần sau thứ bảo vệ bữa ăn là cất sớm, không phải chờ nguội.

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chờ nguội mới cất tủ, vi khuẩn nhân 64 lần?</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { height:100vh; width:auto; aspect-ratio:9/16; display:block; background:#000; }
+  html.render svg { width:100vw; height:100vh; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  .cap { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; font-weight:800;
+         paint-order:stroke; stroke:#000; stroke-width:12px; stroke-linejoin:round; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1080" height="1920" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  <g id="caps"></g>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit.js"></script>
+<script>
+const { $, mk, set, op, ramp, win, lerp, clamp, ease, C } = E;
+const W = 1080, H = 1920;
+const { MINT, PERI, CORAL, INK, GREY, DIM, GOLD } = COL;
+const K = Kit({ W, H });
+const { T, G, sfx, pop, fit } = K;
+const B = E.B;
+const world = $("world"), fixed = $("fixed");
+const FITS = []; const TT = (p, x, y, s, o, w) => { const el = T(p, x, y, s, o); if (w) FITS.push([el, w]); return el; };
+const R = E.rng(26);
+const bg = []; for (let i = 0; i < 60; i++) { const g = G($("bg")); mk("circle", { r: 2.2, fill: "#fff" }, g); bg.push({ g, x: R() * W, y: R() * H, z: 0.3 + R() * 0.9, ph: R() * 6 }); }
+E.on((t) => bg.forEach((d) => { const y = ((d.y - t * 10 * d.z) % H + H) % H; set(d.g, { transform: `translate(${d.x + Math.sin(t * 0.3 + d.ph) * 8} ${y})`, opacity: 0.05 * d.z + 0.02 }); }));
+const inLoop = (t, a) => clamp(1 - ramp(t, a - 0.4, a) + ramp(t, C.end - 0.3, C.end + 0.2));
+const popT = (el, t, a, b, cx, cy) => { const p = ramp(t, a, a + 0.45, ease.outBack);
+  const o = ramp(t, a, a + 0.25) * (1 - ramp(t, b - 0.35, b));
+  set(el, { transform: `translate(${cx} ${cy}) scale(${lerp(0.8, 1, p)}) translate(${-cx} ${-cy})`,
+    opacity: o, visibility: o <= 0.001 ? "hidden" : "visible" }); };
+
+// soup pot, origin at counter surface centre
+function pot(parent) {
+  const g = G(parent);
+  mk("path", { d: "M-200 -300 L200 -300 L178 -34 Q174 0 132 0 L-132 0 Q-174 0 -178 -34 Z",
+    fill: "#141414", stroke: INK, "stroke-width": 8, "stroke-linejoin": "round" }, g);
+  mk("ellipse", { cx: 0, cy: -300, rx: 200, ry: 42, fill: "#0E0E0E", stroke: GREY, "stroke-width": 6 }, g);
+  const soup = G(g);
+  mk("ellipse", { cx: 0, cy: -306, rx: 172, ry: 36, fill: "#3A2A16" }, soup);
+  mk("ellipse", { cx: 0, cy: -310, rx: 150, ry: 29, fill: "#8A5A24" }, soup);
+  for (let i = 0; i < 14; i++) { const a = R() * Math.PI * 2, rr = Math.sqrt(R());
+    mk("circle", { cx: Math.cos(a) * rr * 132, cy: -310 + Math.sin(a) * rr * 20, r: 9 + R() * 8,
+      fill: i % 3 ? "#C98A3A" : MINT, opacity: 0.9 }, soup); }
+  mk("path", { d: "M-200 -230 q-52 4 -48 48 M200 -230 q52 4 48 48", fill: "none", stroke: GREY, "stroke-width": 10, "stroke-linecap": "round" }, g);
+  const lid = G(g);
+  mk("path", { d: "M-186 0 Q0 -86 186 0 Z", fill: "#181818", stroke: GREY, "stroke-width": 7, "stroke-linejoin": "round" }, lid);
+  mk("circle", { cx: 0, cy: -62, r: 17, fill: "#181818", stroke: GREY, "stroke-width": 6 }, lid);
+  return { g, lid, soup };
+}
+function steam(parent, x, y, n = 3, col = "#A8A8A8") {
+  return [...Array(n)].map((_, i) => { const p = mk("path",
+    { d: `M0 0 q14 -34 0 -68 q-14 -34 0 -68`, fill: "none", stroke: col, "stroke-width": 9, "stroke-linecap": "round" }, parent);
+    return { p, x: x + (i - (n - 1) / 2) * 74, y, i }; });
+}
+const steamUp = (wisps, t, v) => wisps.forEach((w) => { const ph = (t * 0.55 + w.i / wisps.length) % 1;
+  set(w.p, { transform: `translate(${w.x + Math.sin(t * 2 + w.i * 2) * 8} ${w.y - ph * 70}) scale(1 ${0.8 + ph * 0.5})`,
+    opacity: v * (1 - ph) * 0.92 }); });
+// standing person waiting, arms crossed-ish, origin at feet
+function stander(parent, col, dir = 1) {
+  const g = G(parent);
+  const limb = (w = 17, o = 1) => mk("line", { stroke: col, "stroke-width": w, "stroke-linecap": "round", opacity: o }, g);
+  const leg1 = limb(18), leg2 = limb(18, 0.55), torso = limb(23), arm1 = limb(15), arm2 = limb(15, 0.65);
+  const head = mk("circle", { r: 47, fill: col }, g);
+  return { g, update(t) {
+    const bob = Math.sin(t * 2.0) * 4, tap = Math.sin(t * 6.2) * 7; // impatient foot-tap sway
+    set(leg1, { x1: 0, y1: -252, x2: dir * 34, y2: 0 });
+    set(leg2, { x1: 0, y1: -252, x2: -dir * 40, y2: tap * 0.4 });
+    set(torso, { x1: 0, y1: -252, x2: dir * 16, y2: -472 + bob });
+    set(head, { cx: dir * 32, cy: -548 + bob });
+    set(arm1, { x1: dir * 12, y1: -442 + bob, x2: dir * 118, y2: -356 + bob });       // arm across body
+    set(arm2, { x1: dir * 12, y1: -442 + bob, x2: -dir * 74, y2: -340 + bob });
+  } };
+}
+// fridge with opening door, origin centre
+function fridgeUnit(parent, withDoor = true) {
+  const g = G(parent);
+  mk("rect", { x: -230, y: -420, width: 460, height: 840, rx: 30, fill: "#0C1418", stroke: PERI, "stroke-width": 8 }, g);
+  mk("rect", { x: -196, y: -386, width: 392, height: 772, rx: 20, fill: "#0A1016", stroke: DIM, "stroke-width": 4 }, g);
+  [-140, 60, 260].forEach((y) => mk("line", { x1: -196, y1: y, x2: 196, y2: y, stroke: DIM, "stroke-width": 6 }, g));
+  let door = null;
+  if (withDoor) { door = G(g);
+    mk("rect", { x: 0, y: -420, width: 230, height: 840, rx: 30, fill: "#101A20", stroke: PERI, "stroke-width": 8 }, door);
+    mk("line", { x1: 196, y1: -220, x2: 196, y2: 60, stroke: GREY, "stroke-width": 12, "stroke-linecap": "round" }, door); }
+  return { g, door };
+}
+const doorOpen = (door, k) => { if (door) set(door, { transform: `translate(230 0) scale(${1 - k * 0.82} 1) translate(-230 0)`, opacity: 1 - k * 0.25 }); };
+// bacteria rod
+function rod(parent, s = 1) {
+  const g = G(parent);
+  mk("rect", { x: -58, y: -19, width: 116, height: 38, rx: 19, fill: "#101A2E", stroke: PERI, "stroke-width": 6 }, g);
+  [-30, 0, 30].forEach((x) => mk("circle", { cx: x, r: 7, fill: PERI }, g));
+  g._s = s; return g;
+}
+function clockUnit(parent, r = 104) {
+  const g = G(parent);
+  mk("circle", { r, fill: "#101418", stroke: GREY, "stroke-width": 8 }, g);
+  [0, 1, 2, 3].forEach((i) => { const an = i * Math.PI / 2;
+    mk("line", { x1: Math.cos(an) * r * 0.79, y1: Math.sin(an) * r * 0.79, x2: Math.cos(an) * r * 0.92, y2: Math.sin(an) * r * 0.92, stroke: DIM, "stroke-width": 7 }, g); });
+  const hH = mk("line", { x1: 0, y1: 0, x2: 0, y2: -r * 0.54, stroke: INK, "stroke-width": 11, "stroke-linecap": "round" }, g);
+  const hM = mk("line", { x1: 0, y1: 0, x2: 0, y2: -r * 0.81, stroke: GOLD, "stroke-width": 8, "stroke-linecap": "round" }, g);
+  mk("circle", { r: 11, fill: INK }, g);
+  return { g, spin(turns, base = 210) { set(hM, { transform: `rotate(${turns * 360})` }); set(hH, { transform: `rotate(${turns * 30 + base})` }); } };
+}
+function ban(parent, x, y, r = 108) {
+  const g = G(parent); set(g, { transform: `translate(${x} ${y})` });
+  mk("circle", { r, fill: "none", stroke: CORAL, "stroke-width": 13 }, g);
+  mk("line", { x1: -r * 0.7, y1: r * 0.7, x2: r * 0.7, y2: -r * 0.7, stroke: CORAL, "stroke-width": 13, "stroke-linecap": "round" }, g);
+  return g;
+}
+
+// ── 0. hook: waiting for the pot to cool, fridge ajar (also loop frame) ──
+const h1 = mk("text", { x: 540, y: 270, class: "sans", "font-size": 112, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "CHỜ " }, h1); mk("tspan", { text: "NGUỘI HẴN", fill: CORAL }, h1);
+const h2 = T(fixed, 540, 402, "MỚI CẤT TỦ?", { size: 112, w: 800 });
+FITS.push([h1, 980], [h2, 980]);
+const hook = G(world);
+mk("line", { x1: 60, y1: 1180, x2: 1020, y2: 1180, stroke: "#4A4A4A", "stroke-width": 10, "stroke-linecap": "round" }, hook);
+mk("line", { x1: 120, y1: 1180, x2: 120, y2: 1360, stroke: "#333", "stroke-width": 8 }, hook);
+mk("line", { x1: 960, y1: 1180, x2: 960, y2: 1360, stroke: "#333", "stroke-width": 8 }, hook);
+const fridge0 = fridgeUnit(hook); set(fridge0.g, { transform: "translate(856 940) scale(0.62)" });
+const pot0 = pot(hook); set(pot0.g, { transform: "translate(468 1180) scale(0.95)" });
+set(pot0.lid, { transform: "translate(292 2) scale(0.72)" });
+const steam0 = steam(hook, 468, 806, 4);
+const me = stander(hook, MINT, 1); set(me.g, { transform: "translate(176 1360)", filter: "url(#glow)" });
+const waitClock = clockUnit(hook, 74); set(waitClock.g, { transform: "translate(468 612)" });
+E.on((t) => {
+  const v = inLoop(t, B[1].start); op(h1, v); op(h2, v); op(hook, v);
+  me.update(t);
+  doorOpen(fridge0.door, 0.55 + Math.sin(t * 1.6) * 0.12);
+  steamUp(steam0, t, v);
+  waitClock.spin(t * 0.14);
+});
+
+// ── 1. the waiting itself is the danger ──
+const s1 = G(world);
+const s1T = mk("text", { x: 540, y: 296, class: "sans", "font-size": 80, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "LÚC CHỜ MỚI " }, s1T); mk("tspan", { text: "NGUY HIỂM NHẤT", fill: CORAL }, s1T);
+FITS.push([s1T, 980]);
+const pot1 = pot(s1); set(pot1.g, { transform: "translate(540 1180) scale(1.16)" });
+set(pot1.lid, { transform: "translate(308 2) scale(0.8)" });
+const steam1 = steam(s1, 540, 756, 4, CORAL);
+const clock1 = clockUnit(s1, 116); set(clock1.g, { transform: "translate(540 586)" });
+const rods1 = [...Array(6)].map((_, i) => ({ g: rod(s1), x: 380 + (i % 3) * 160, y: 806 + Math.floor(i / 3) * 58, i }));
+E.on((t) => {
+  const a = B[1].start - 0.3, b = B[2].start - 0.3;
+  op(s1, win(t, a, b, 0.4, 0.4));
+  popT(s1T, t, C.danger - 0.5, b, 540, 296);
+  steamUp(steam1, t, win(t, a, b, 0.4, 0.4));
+  clock1.spin(ramp(t, a + 0.3, b - 0.2) * 2.2);
+  rods1.forEach((r) => { const k = ramp(t, C.danger - 0.2 + r.i * 0.2, C.danger + 0.3 + r.i * 0.2, ease.outBack);
+    set(r.g, { transform: `translate(${r.x} ${r.y + Math.sin(t * 2.8 + r.i * 2) * 6}) rotate(${Math.sin(t * 1.9 + r.i) * 18}) scale(${Math.max(0.001, k * 0.9)})`, opacity: k }); });
+});
+
+// ── 2. USDA danger zone 4–60°C ──
+const s2 = G(world);
+const s2T = TT(fixed, 540, 296, "USDA GỌI LÀ", { size: 72, w: 800, fill: GREY }, 980);
+const thermo = G(s2); set(thermo, { transform: "translate(300 920)" });
+mk("rect", { x: -40, y: -400, width: 80, height: 620, rx: 40, fill: "#141414", stroke: GREY, "stroke-width": 7 }, thermo);
+const zoneBand = mk("rect", { x: -24, y: -330, width: 48, height: 470, rx: 24, fill: CORAL, opacity: 0.28 }, thermo);
+const mercury = mk("rect", { x: -17, y: 220, width: 34, height: 0, rx: 17, fill: CORAL }, thermo);
+mk("circle", { cy: 282, r: 76, fill: "#2A1210", stroke: GREY, "stroke-width": 7 }, thermo);
+mk("circle", { cy: 282, r: 48, fill: CORAL, filter: "url(#glow)" }, thermo);
+const lab60 = TT(s2, 452, 616, "60°", { size: 76, w: 800, fill: CORAL }, 220);
+const lab4 = TT(s2, 452, 1056, "4°", { size: 76, w: 800, fill: PERI }, 220);
+mk("line", { x1: 352, y1: 590, x2: 404, y2: 590, stroke: CORAL, "stroke-width": 8, "stroke-linecap": "round" }, s2);
+mk("line", { x1: 352, y1: 1060, x2: 404, y2: 1060, stroke: PERI, "stroke-width": 8, "stroke-linecap": "round" }, s2);
+const zoneBig1 = TT(fixed, 756, 742, "VÙNG", { size: 124, w: 800, fill: CORAL }, 520);
+const zoneBig2 = TT(fixed, 756, 880, "NGUY HIỂM", { size: 104, w: 800, fill: CORAL }, 520);
+const zoneSub = TT(fixed, 756, 984, "4° – 60°", { size: 84, w: 800, fill: INK }, 520);
+const rods2 = [...Array(5)].map((_, i) => ({ g: rod(s2), x: 640 + (i % 3) * 130, y: 1120 + Math.floor(i / 3) * 84, i }));
+E.on((t) => {
+  const a = B[2].start - 0.3, b = B[3].start - 0.3;
+  op(s2, win(t, a, b, 0.4, 0.4));
+  popT(s2T, t, a + 0.3, b, 540, 296);
+  const rise = ease.inOut(ramp(t, a + 0.7, C.zone + 0.6));
+  set(mercury, { y: 220 - rise * 470, height: rise * 470 });
+  set(zoneBand, { opacity: 0.14 + ramp(t, C.zone - 0.4, C.zone + 0.5) * (0.3 + Math.sin(t * 4) * 0.1) });
+  popT(lab60, t, a + 1.2, b, 452, 616); popT(lab4, t, a + 1.5, b, 452, 1056);
+  popT(zoneBig1, t, C.zone - 0.5, b, 756, 742);
+  popT(zoneBig2, t, C.zone - 0.25, b, 756, 880);
+  popT(zoneSub, t, C.zone + 0.5, b, 756, 984);
+  rods2.forEach((r) => { const k = ramp(t, C.zone + 0.4 + r.i * 0.22, C.zone + 0.9 + r.i * 0.22, ease.outBack);
+    set(r.g, { transform: `translate(${r.x} ${r.y + Math.sin(t * 2.6 + r.i * 2.1) * 7}) rotate(${Math.sin(t * 1.7 + r.i) * 20}) scale(${Math.max(0.001, k * 0.82)})`, opacity: k }); });
+});
+
+// ── 3. doubling every 20 minutes: 1 → 2 → 4 → 8 ──
+const s3 = G(world);
+const s3T = mk("text", { x: 540, y: 296, class: "sans", "font-size": 84, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "NHÂN ĐÔI SAU " }, s3T); mk("tspan", { text: "20 PHÚT", fill: CORAL }, s3T);
+FITS.push([s3T, 980]);
+const clock3 = clockUnit(s3, 108); set(clock3.g, { transform: "translate(540 560)" });
+const genPos = [
+  [[540, 800]],
+  [[420, 950], [660, 950]],
+  [[300, 1100], [460, 1100], [620, 1100], [780, 1100]],
+];
+const gens = genPos.map((row) => row.map(([x, y]) => ({ g: rod(s3), x, y })));
+const genLab = ["1", "2", "4"].map((s, i) => TT(fixed, 150, [816, 966, 1116][i], "×" + s, { size: 64, w: 800, fill: i ? CORAL : GREY }, 200));
+E.on((t) => {
+  const a = B[3].start - 0.3, b = B[4].start - 0.3;
+  op(s3, win(t, a, b, 0.4, 0.4));
+  popT(s3T, t, C.double - 0.6, b, 540, 296);
+  clock3.spin(ramp(t, a + 0.4, b - 0.3) * 3);
+  const starts = [a + 0.5, C.double - 0.3, C.double + 1.1];
+  gens.forEach((row, gi) => row.forEach((r, i) => {
+    const k = ramp(t, starts[gi] + i * 0.18, starts[gi] + 0.5 + i * 0.18, ease.outBack);
+    set(r.g, { transform: `translate(${r.x} ${r.y + Math.sin(t * 2.7 + gi * 3 + i * 1.8) * 7}) rotate(${Math.sin(t * 1.8 + i + gi) * 18}) scale(${Math.max(0.001, k * (gi === 2 ? 0.92 : 1.18))})`, opacity: k }); }));
+  genLab.forEach((el, i) => popT(el, t, starts[i] + 0.2, b, 150, [816, 966, 1116][i]));
+});
+
+// ── 4. two hours → 64× ──
+const s4 = G(world);
+const s4T = TT(fixed, 540, 296, "CHỜ 2 TIẾNG", { size: 96, w: 800, fill: GOLD }, 980);
+const clock4 = clockUnit(s4, 92); set(clock4.g, { transform: "translate(168 560)" });
+const grid = [];
+for (let r2 = 0; r2 < 8; r2++) for (let c2 = 0; c2 < 8; c2++)
+  grid.push({ g: rod(s4), x: 300 + c2 * 70, y: 640 + r2 * 62, i: r2 * 8 + c2 });
+const big64 = TT(fixed, 540, 1306, "64 LẦN", { size: 168, w: 800, fill: CORAL }, 760);
+E.on((t) => {
+  const a = B[4].start - 0.3, b = B[5].start - 0.3;
+  op(s4, win(t, a, b, 0.4, 0.4));
+  popT(s4T, t, a + 0.3, b, 540, 296);
+  clock4.spin(ramp(t, a + 0.4, C.x64 + 0.8) * 2);
+  grid.forEach((r) => { const wave = Math.floor(Math.log2(r.i + 1));
+    const k = ramp(t, a + 0.6 + wave * 0.42 + (r.i % 8) * 0.03, a + 1.0 + wave * 0.42 + (r.i % 8) * 0.03, ease.outBack);
+    set(r.g, { transform: `translate(${r.x} ${r.y + Math.sin(t * 3 + r.i) * 4}) rotate(${((r.i * 47) % 50) - 25}) scale(${Math.max(0.001, k * 0.42)})`, opacity: k }); });
+  popT(big64, t, C.x64 - 0.4, b, 540, 1306);
+});
+
+// ── 5. refrigerate within 2 hours ──
+const s5 = G(world);
+const s5T = mk("text", { x: 540, y: 300, class: "sans", "font-size": 88, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "CẤT TRONG " }, s5T); mk("tspan", { text: "2 GIỜ", fill: MINT }, s5T);
+FITS.push([s5T, 980]);
+const fridge5 = fridgeUnit(s5); set(fridge5.g, { transform: "translate(430 876)" });
+const box5 = G(s5);
+mk("rect", { x: -150, y: -56, width: 300, height: 112, rx: 18, fill: "#141414", stroke: MINT, "stroke-width": 7 }, box5);
+mk("rect", { x: -150, y: -56, width: 300, height: 30, rx: 15, fill: "#8A5A24" }, box5);
+const steam5 = steam(s5, 880, 800, 2);
+const snow5 = [...Array(12)].map((_, i) => { const g = G(s5);
+  mk("path", { d: "M0 -16 L0 16 M-14 -8 L14 8 M14 -8 L-14 8", stroke: PERI, "stroke-width": 5, "stroke-linecap": "round" }, g);
+  return { g, x: 260 + R() * 340, i, sp: 0.1 + R() * 0.1 }; });
+const badge2 = G(s5); set(badge2, { transform: "translate(838 760)" });
+mk("circle", { r: 128, fill: "#0F1A14", stroke: MINT, "stroke-width": 7, filter: "url(#glow)" }, badge2);
+T(badge2, 0, 6, "2", { size: 128, w: 800, fill: MINT });
+T(badge2, 0, 82, "GIỜ", { size: 52, w: 800, fill: INK });
+const s5b = TT(fixed, 540, 1396, "KHÔNG CHỜ NGUỘI HẴN", { size: 70, w: 800, fill: CORAL }, 980);
+E.on((t) => {
+  const a = B[5].start - 0.3, b = B[6].start - 0.3;
+  op(s5, win(t, a, b, 0.4, 0.4));
+  popT(s5T, t, a + 0.3, b, 540, 300);
+  const fk = ramp(t, a + 0.2, a + 0.85, ease.outBack);
+  set(fridge5.g, { transform: `translate(430 876) scale(${Math.max(0.001, fk)})`, opacity: fk });
+  const open = ease.inOut(ramp(t, C.fridge - 2.9, C.fridge - 2.0)) * (1 - ease.inOut(ramp(t, B[5].end - 0.9, B[5].end - 0.2)));
+  doorOpen(fridge5.door, open);
+  const slide = ease.inOut(ramp(t, C.fridge - 2.3, C.fridge - 0.9));
+  set(box5, { transform: `translate(${lerp(880, 430, slide)} ${lerp(880, 790, slide)}) scale(${lerp(1, 0.82, slide)})`,
+    opacity: ramp(t, C.fridge - 2.9, C.fridge - 2.4) });
+  steamUp(steam5, t, win(t, a, b, 0.4, 0.4) * (1 - slide));
+  snow5.forEach((sn) => { const ph = (t * sn.sp + sn.i / 12) % 1;
+    set(sn.g, { transform: `translate(${sn.x + Math.sin(t * 2 + sn.i * 2.4) * 14} ${520 + ph * 760}) rotate(${t * 40 + sn.i * 30})`,
+      opacity: win(t, C.fridge - 0.6, b, 0.3, 0.3) * (1 - ph) * 0.85 }); });
+  const k2 = ramp(t, C.fridge - 0.3, C.fridge + 0.25, ease.outBack);
+  set(badge2, { transform: `translate(838 760) scale(${Math.max(0.001, k2 * (1 + Math.sin(t * 3) * 0.03))})`, opacity: k2 });
+  popT(s5b, t, B[5].end - 1.7, b, 540, 1396);
+});
+
+// ── 6. shallow boxes, not the whole hot pot ──
+const s6 = G(world);
+const s6T = mk("text", { x: 540, y: 300, class: "sans", "font-size": 88, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "CHIA " }, s6T); mk("tspan", { text: "HỘP NÔNG", fill: MINT }, s6T);
+FITS.push([s6T, 980]);
+const pot6 = pot(s6); set(pot6.g, { transform: "translate(268 1010) scale(0.72)" });
+set(pot6.lid, { transform: "translate(0 -318)" });
+const ban6 = ban(s6, 268, 880, 128);
+const boxes6 = [0, 1, 2].map((i) => { const g = G(s6);
+  mk("path", { d: "M-240 -52 L240 -52 L216 62 L-216 62 Z", fill: "#141414", stroke: MINT, "stroke-width": 7, "stroke-linejoin": "round" }, g);
+  mk("rect", { x: -240, y: -52, width: 480, height: 26, fill: "#8A5A24" }, g);
+  return { g, y: 700 + i * 210, i }; });
+const steam6 = steam(s6, 712, 610, 3);
+const s6b = TT(fixed, 540, 1352, "ĐỪNG CHO CẢ NỒI NÓNG VÀO TỦ", { size: 62, w: 800, fill: CORAL }, 980);
+E.on((t) => {
+  const a = B[6].start - 0.3, b = B[7].start - 0.3;
+  op(s6, win(t, a, b, 0.4, 0.4));
+  popT(s6T, t, C.shallow - 0.6, b, 540, 300);
+  const pk = ramp(t, a + 0.2, a + 0.8, ease.outBack);
+  set(pot6.g, { transform: `translate(268 1010) scale(${Math.max(0.001, 0.72 * pk)})`, opacity: pk });
+  boxes6.forEach((bx) => { const k = ramp(t, C.shallow - 0.3 + bx.i * 0.35, C.shallow + 0.25 + bx.i * 0.35, ease.outBack);
+    set(bx.g, { transform: `translate(${lerp(980, 712, ease.out(k))} ${bx.y + Math.sin(t * 1.9 + bx.i * 2) * 6}) scale(${Math.max(0.001, k)})`, opacity: k }); });
+  steamUp(steam6, t, win(t, a, b, 0.4, 0.4) * (1 - ramp(t, C.shallow + 0.8, b - 0.6)) * 0.9);
+  const bk = ramp(t, B[6].end - 1.9, B[6].end - 1.4, ease.outBack);
+  set(ban6, { transform: `translate(268 880) scale(${lerp(1.35, 1, bk)})`, opacity: bk });
+  popT(s6b, t, B[6].end - 1.8, b, 540, 1352);
+});
+
+// ── 7. modern fridge handles warm food; 2h outside is the problem ──
+const s7 = G(world);
+const s7T = mk("text", { x: 540, y: 300, class: "sans", "font-size": 80, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "TỦ CHỊU ĐƯỢC " }, s7T); mk("tspan", { text: "ĐỒ ẤM", fill: MINT }, s7T);
+FITS.push([s7T, 980]);
+const fridge7 = fridgeUnit(s7); set(fridge7.g, { transform: "translate(356 900) scale(0.86)" });
+const box7 = G(s7);
+mk("rect", { x: -140, y: -52, width: 280, height: 104, rx: 18, fill: "#141414", stroke: MINT, "stroke-width": 7 }, box7);
+mk("rect", { x: -140, y: -52, width: 280, height: 28, rx: 14, fill: "#8A5A24" }, box7);
+const steam7 = steam(s7, 700, 760, 2);
+const tick7 = mk("path", { d: "M-70 6 L-22 58 L84 -64", fill: "none", stroke: MINT, "stroke-width": 26, "stroke-linecap": "round", "stroke-linejoin": "round", filter: "url(#glow)" }, s7);
+const clock7 = clockUnit(s7, 118); set(clock7.g, { transform: "translate(806 1060)" });
+const lab2h = TT(fixed, 806, 1256, "2 TIẾNG NGOÀI BẾP", { size: 50, w: 800, fill: CORAL }, 440);
+const ban7 = ban(s7, 806, 1060, 146);
+E.on((t) => {
+  const a = B[7].start - 0.3, b = B[8].start - 0.3;
+  op(s7, win(t, a, b, 0.4, 0.4));
+  popT(s7T, t, C.warm - 0.7, b, 540, 300);
+  const fk = ramp(t, a + 0.2, a + 0.85, ease.outBack);
+  set(fridge7.g, { transform: `translate(356 900) scale(${Math.max(0.001, 0.86 * fk)})`, opacity: fk });
+  const open = ease.inOut(ramp(t, C.warm - 1.2, C.warm - 0.4)) * (1 - ease.inOut(ramp(t, C.warm + 1.6, C.warm + 2.3)));
+  doorOpen(fridge7.door, open);
+  const slide = ease.inOut(ramp(t, C.warm - 0.7, C.warm + 0.9));
+  set(box7, { transform: `translate(${lerp(700, 356, slide)} ${lerp(830, 812, slide)}) scale(${lerp(1, 0.8, slide)})`,
+    opacity: ramp(t, C.warm - 1.2, C.warm - 0.7) });
+  steamUp(steam7, t, win(t, a, b, 0.4, 0.4) * (1 - slide));
+  const tk = ramp(t, C.warm + 1.9, C.warm + 2.4, ease.outBack);
+  set(tick7, { transform: `translate(356 620) scale(${Math.max(0.001, tk)})`, opacity: tk });
+  const ck = ramp(t, B[7].end - 2.6, B[7].end - 2.0, ease.outBack);
+  set(clock7.g, { transform: `translate(806 1060) scale(${Math.max(0.001, ck)})`, opacity: ck });
+  clock7.spin(ramp(t, B[7].end - 2.4, B[7].end - 0.8) * 2);
+  popT(lab2h, t, B[7].end - 2.2, b, 806, 1256);
+  const bk = ramp(t, B[7].end - 1.2, B[7].end - 0.7, ease.outBack);
+  set(ban7, { transform: `translate(806 1060) scale(${lerp(1.35, 1, bk)})`, opacity: bk });
+});
+
+// ── 8. share card, back to the hook ──
+const sc = G(fixed);
+mk("rect", { x: -450, y: -270, width: 900, height: 540, rx: 34, fill: "#0F1A14", stroke: MINT, "stroke-width": 5, filter: "url(#glow)" }, sc);
+const c1 = T(sc, 0, -142, "GỬI CHO NGƯỜI NHÀ", { size: 72, w: 800 }),
+      c2 = T(sc, 0, -30, "CHỜ NGUỘI HẴN", { size: 76, w: 800, fill: CORAL }),
+      c3 = T(sc, 0, 84, "MỚI CẤT TỦ", { size: 76, w: 800 });
+FITS.push([c1, 820], [c2, 820], [c3, 820]);
+const arrow = mk("path", { d: "M-40 0 L40 0 M10 -30 L40 0 L10 30", stroke: MINT, "stroke-width": 10, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, fixed);
+E.on((t) => {
+  pop(sc, t, C.share + 0.15, C.end - 0.3, 540, 700, 0.7);
+  const ov = win(t, C.share + 0.5, C.end - 0.3, 0.2, 0.2);
+  set(arrow, { transform: `translate(${540 + 30 * Math.sin(t * 5)} 1080)`, opacity: ov });
+});
+
+sfx(0.3, "tick", 0.3); sfx(B[0].end - 1.6, "ping", 0.4);
+sfx(C.danger - 0.4, "hit", 0.6);
+sfx(C.zone - 0.4, "rise", 0.5); sfx(C.zone + 0.5, "stamp", 0.5);
+sfx(C.double - 0.3, "pop", 0.45); sfx(C.double + 1.1, "pop", 0.5);
+sfx(C.x64 - 0.4, "hit", 0.65);
+sfx(C.fridge - 1.6, "whoosh", 0.45); sfx(C.fridge - 0.3, "chime", 0.5);
+sfx(C.shallow - 0.3, "pop", 0.4); sfx(B[6].end - 1.9, "stamp", 0.5);
+sfx(C.warm + 1.9, "chime", 0.5); sfx(B[7].end - 1.2, "hit", 0.55);
+sfx(C.share + 0.15, "whoosh", 0.5); sfx(C.end, "rise", 0.45);
+const KEY = /^(canh|nồi|nguội|tủ|lạnh|vi|khuẩn|độ|phút|tiếng|lần|nguy|hiểm|hộp|ấm)/i, HOT = /^(nguy|hiểm|khuẩn)/i;
+const SHAKES = [[C.danger - 0.4, 9], [C.x64 - 0.4, 8]], FLASHES = [[C.danger - 0.4, 0.1]];
+
+K.captions({ x: 540, y: 1480, size: 72, maxW: 980, key: KEY, hot: HOT });
+K.camera({ breathe: 0.8, fadeFixed: false, shakes: SHAKES, flashes: FLASHES });
+document.fonts.ready.then(() => { FITS.forEach(([el, w]) => fit(el, w)); SFX.sort((a, b) => a.t - b.t); E.start(); });
+</script>
+</body>
+</html>

@@ -124,3 +124,14 @@ Full per-video history, stats and decisions for the Vietnamese channel. MEMORY.m
 - Short 25 (published 13/12 21:07, ~13.3h): **1,241 views, stayed 57.4%**, AVD 0:47 = **101.2% viewed (looping)**, 14 likes, **15 shares** (channel record; previous best 2), 0 subs, still 21 views last hour. Guilt+identity+Desire combo + share-to-family line works: second-best stayed% after Short 22 (62.3%), best shares/looping by far.
 - Short 24: 1,022 views, stayed 40.8%, +4 subs. Channel subs 11 (was 12 on 13/12, -1 somewhere).
 - Formula update: everyday family-risk topic + false-reassurance guilt line 1 + withheld danger + share to specific family member. Repeat this shape.
+
+## 14/12 TikTok: username changed to @lemora_science (user, in app) + Short 25 viral on TikTok
+
+- Web username change rejected 12 candidates (lemora.science, lemoratv, lemora.khoahoc, lemora.daily, lemora.tv, lemora.hoinhodapanto, hoinhodapanto, lemoravn, lemora_tv, lemora2026, lemora_tv2026, lemora.2026, hoi_nho_dap_an_to) — account-level block on web. User changed in app to **@lemora_science**. Avatar (14/12) + bio "Hỏi nhỏ — đáp án to. Mỗi ngày một câu hỏi, trả lời bằng khoa học, không đoán mò." now match YouTube. Old @vk.duontiktok gone; video URLs redirect.
+- Short 25 TikTok at 14/12 ~17:56 (~20.8h): **15.4K views, 278 likes, 7 comments, 143 shares, 67 favorites**, still rising during check (15.3K→15.4K in 5 min). Channel 15 followers, 369 likes. Next latest: Sao làn 2,921 views. TikTok distribution >> YouTube for family-risk topic (YT 1,241 views/15 shares).
+
+## Short 26 "Chờ nguội mới cất tủ, vi khuẩn nhân 64 lần?" published 14/12 ~18:04
+
+- YouTube https://youtube.com/shorts/OiUVcupy-oM (playlist 26, VN subtitles, 43.1s fast, title 84/100). TikTok https://www.tiktok.com/@lemora_science/video/7719113559275277586 (Everyone) — first publish under new @lemora_science handle, posted while Short 25 TikTok viral (15.4K views).
+- Facts: USDA danger zone 4-60°C, doubling 20min, refrigerate within 2h, shallow containers; 64x arithmetic.
+- Judge 15/12: YT stayed% vs 25 (57.4%); TikTok views vs 25's 15.4K first day.
