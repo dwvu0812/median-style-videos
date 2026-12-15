@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bước qua cửa, sao quên mình định làm gì?</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { height:100vh; width:auto; aspect-ratio:9/16; display:block; background:#000; }
+  html.render svg { width:100vw; height:100vh; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  .cap { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; font-weight:800;
+         paint-order:stroke; stroke:#000; stroke-width:12px; stroke-linejoin:round; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1080" height="1920" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  <g id="caps"></g>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit.js"></script>
+<script>
+const { $, mk, set, op, ramp, win, lerp, clamp, ease, C } = E;
+const W = 1080, H = 1920;
+const { MINT, PERI, CORAL, INK, GREY, DIM, GOLD } = COL;
+const K = Kit({ W, H });
+const { T, G, sfx, pop, fit } = K;
+const B = E.B;
+const world = $("world"), fixed = $("fixed");
+const FITS = []; const TT = (p, x, y, s, o, w) => { const el = T(p, x, y, s, o); if (w) FITS.push([el, w]); return el; };
+const R = E.rng(27);
+const bg = []; for (let i = 0; i < 60; i++) { const g = G($("bg")); mk("circle", { r: 2.2, fill: "#fff" }, g); bg.push({ g, x: R() * W, y: R() * H, z: 0.3 + R() * 0.9, ph: R() * 6 }); }
+E.on((t) => bg.forEach((d) => { const y = ((d.y - t * 10 * d.z) % H + H) % H; set(d.g, { transform: `translate(${d.x + Math.sin(t * 0.3 + d.ph) * 8} ${y})`, opacity: 0.05 * d.z + 0.02 }); }));
+const inLoop = (t, a) => clamp(1 - ramp(t, a - 0.4, a) + ramp(t, C.end - 0.3, C.end + 0.2));
+const popT = (el, t, a, b, cx, cy) => { const p = ramp(t, a, a + 0.45, ease.outBack);
+  const o = ramp(t, a, a + 0.25) * (1 - ramp(t, b - 0.35, b));
+  set(el, { transform: `translate(${cx} ${cy}) scale(${lerp(0.8, 1, p)}) translate(${-cx} ${-cy})`,
+    opacity: o, visibility: o <= 0.001 ? "hidden" : "visible" }); };
+
+// confused person, origin at feet, one hand scratching head
+function person(parent, col, dir = 1) {
+  const g = G(parent);
+  const limb = (w = 17, o = 1) => mk("line", { stroke: col, "stroke-width": w, "stroke-linecap": "round", opacity: o }, g);
+  const leg1 = limb(18), leg2 = limb(18, 0.55), torso = limb(23), arm1 = limb(15), arm2 = limb(15, 0.65);
+  const head = mk("circle", { r: 47, fill: col }, g);
+  return { g, update(t, scratch = 1) {
+    const bob = Math.sin(t * 2.0) * 4, sway = Math.sin(t * 1.4) * 6;
+    set(leg1, { x1: 0, y1: -252, x2: dir * 36, y2: 0 });
+    set(leg2, { x1: 0, y1: -252, x2: -dir * 42, y2: 0 });
+    set(torso, { x1: 0, y1: -252, x2: sway, y2: -472 + bob });
+    set(head, { cx: sway + dir * 8, cy: -548 + bob });
+    const sx = sway + dir * (66 + Math.sin(t * 7) * 12 * scratch);
+    set(arm1, { x1: sway, y1: -442 + bob, x2: lerp(dir * 110, sx, scratch), y2: lerp(-340 + bob, -586 + bob, scratch) });
+    set(arm2, { x1: sway, y1: -442 + bob, x2: -dir * 86, y2: -322 + bob + Math.sin(t * 1.8) * 6 });
+  } };
+}
+// door frame with swinging door, origin at floor centre of doorway
+function doorway(parent, w = 380, h = 820) {
+  const g = G(parent);
+  mk("rect", { x: -w / 2 - 34, y: -h - 34, width: w + 68, height: h + 34, fill: "none", stroke: GREY, "stroke-width": 16 }, g);
+  mk("rect", { x: -w / 2, y: -h, width: w, height: h, fill: "#0A0F14" }, g);
+  const door = G(g);
+  mk("rect", { x: 0, y: -h, width: w, height: h, fill: "#141C24", stroke: PERI, "stroke-width": 8 }, door);
+  mk("rect", { x: 44, y: -h + 60, width: w - 88, height: h * 0.36, fill: "none", stroke: DIM, "stroke-width": 6 }, door);
+  mk("rect", { x: 44, y: -h * 0.44, width: w - 88, height: h * 0.36, fill: "none", stroke: DIM, "stroke-width": 6 }, door);
+  mk("circle", { cx: w - 52, cy: -h * 0.48, r: 17, fill: GOLD }, door);
+  return { g, door, w, h,
+    swing(k) { set(door, { transform: `translate(${-w / 2} 0) scale(${1 - k * 0.86} 1) translate(${w / 2} 0)`, opacity: 1 - k * 0.3 }); } };
+}
+// scissors icon, origin centre
+function scissors(parent, col = GOLD) {
+  const g = G(parent);
+  mk("path", { d: "M-14 10 L96 -104 M14 10 L-96 -104", stroke: col, "stroke-width": 15, "stroke-linecap": "round", fill: "none" }, g);
+  mk("circle", { cx: -42, cy: 58, r: 40, fill: "none", stroke: col, "stroke-width": 14 }, g);
+  mk("circle", { cx: 42, cy: 58, r: 40, fill: "none", stroke: col, "stroke-width": 14 }, g);
+  mk("circle", { cx: 0, cy: -6, r: 11, fill: col }, g);
+  return g;
+}
+function bubble(parent, r = 118) {
+  const g = G(parent);
+  mk("circle", { r, fill: "#101418", stroke: GREY, "stroke-width": 6 }, g);
+  mk("circle", { cx: -r * 0.72, cy: r * 0.78, r: r * 0.2, fill: "#101418", stroke: GREY, "stroke-width": 5 }, g);
+  mk("circle", { cx: -r * 1.02, cy: r * 1.08, r: r * 0.11, fill: "#101418", stroke: GREY, "stroke-width": 5 }, g);
+  return g;
+}
+function ban(parent, x, y, r = 108) {
+  const g = G(parent); set(g, { transform: `translate(${x} ${y})` });
+  mk("circle", { r, fill: "none", stroke: CORAL, "stroke-width": 13 }, g);
+  mk("line", { x1: -r * 0.7, y1: r * 0.7, x2: r * 0.7, y2: -r * 0.7, stroke: CORAL, "stroke-width": 13, "stroke-linecap": "round" }, g);
+  return g;
+}
+
+// ── 0. hook: standing blank in the kitchen doorway (also loop frame) ──
+const h1 = T(fixed, 540, 270, "QUA CỬA", { size: 128, w: 800 });
+const h2 = T(fixed, 540, 410, "LÀ QUÊN?", { size: 128, w: 800, fill: CORAL });
+FITS.push([h1, 980], [h2, 980]);
+const hook = G(world);
+mk("line", { x1: 60, y1: 1360, x2: 1020, y2: 1360, stroke: "#4A4A4A", "stroke-width": 10, "stroke-linecap": "round" }, hook);
+// kitchen hint: counter + hanging pan left, fridge right
+mk("rect", { x: 70, y: 1080, width: 250, height: 280, fill: "#121212", stroke: DIM, "stroke-width": 6 }, hook);
+mk("line", { x1: 60, y1: 1080, x2: 330, y2: 1080, stroke: GREY, "stroke-width": 9, "stroke-linecap": "round" }, hook);
+mk("circle", { cx: 150, cy: 940, r: 56, fill: "#161616", stroke: GREY, "stroke-width": 7 }, hook);
+mk("line", { x1: 150, y1: 884, x2: 150, y2: 800, stroke: GREY, "stroke-width": 8, "stroke-linecap": "round" }, hook);
+mk("rect", { x: 800, y: 820, width: 190, height: 540, rx: 18, fill: "#0C1418", stroke: DIM, "stroke-width": 6 }, hook);
+mk("line", { x1: 800, y1: 1000, x2: 990, y2: 1000, stroke: DIM, "stroke-width": 6 }, hook);
+const door0 = doorway(hook, 360, 760); set(door0.g, { transform: "translate(540 1360)" });
+const me = person(hook, MINT, 1); set(me.g, { transform: "translate(540 1360)", filter: "url(#glow)" });
+const q0 = TT(hook, 700, 640, "?", { size: 190, w: 800, fill: CORAL }, 220);
+const bub0 = bubble(hook, 104); const sc0 = scissors(bub0); set(sc0, { transform: "scale(0.62)" });
+E.on((t) => {
+  const v = inLoop(t, B[1].start); op(h1, v); op(h2, v); op(hook, v);
+  me.update(t);
+  door0.swing(0.72 + Math.sin(t * 1.1) * 0.1);
+  const qp = 1 + Math.sin(t * 4.2) * 0.09;
+  set(q0, { transform: `translate(700 ${640 + Math.sin(t * 2.6) * 10}) scale(${qp}) translate(-700 -640)`, opacity: v });
+  const fade = 1 - ramp(t, B[0].start + 2.6, B[0].end - 0.6) * 0.75;
+  set(bub0, { transform: `translate(${372 - ramp(t, B[0].start + 2.6, B[0].end) * 60} ${700 + Math.sin(t * 1.7) * 12}) scale(${0.7 + fade * 0.3})`, opacity: v * fade });
+});
+
+// ── 1. the door is the culprit ──
+const s1 = G(world);
+const s1T = mk("text", { x: 540, y: 300, class: "sans", "font-size": 88, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "THỦ PHẠM: " }, s1T); mk("tspan", { text: "CÁNH CỬA", fill: CORAL }, s1T);
+FITS.push([s1T, 980]);
+const notForget = TT(fixed, 540, 452, "KHÔNG PHẢI ĐÃNG TRÍ", { size: 64, w: 800, fill: GREY }, 980);
+const ban1 = mk("line", { x1: 688, y1: 428, x2: 928, y2: 428, stroke: CORAL, "stroke-width": 10, "stroke-linecap": "round" }, fixed);
+const door1 = doorway(s1, 440, 900); set(door1.g, { transform: "translate(620 1400) scale(0.9)" });
+const ring1 = mk("circle", { cx: 540, cy: 930, r: 330, fill: "none", stroke: CORAL, "stroke-width": 10, filter: "url(#glow)" }, s1);
+const me1 = person(s1, MINT, -1); set(me1.g, { transform: "translate(250 1400) scale(0.92)", filter: "url(#glow)" });
+E.on((t) => {
+  const a = B[1].start - 0.3, b = B[2].start - 0.3;
+  op(s1, win(t, a, b, 0.4, 0.4));
+  popT(s1T, t, C.door - 0.9, b, 540, 300);
+  popT(notForget, t, a + 0.3, b, 540, 452);
+  const bk = ramp(t, a + 0.9, a + 1.4, ease.outBack);
+  op(ban1, bk * win(t, a, b, 0.3, 0.3));
+  const slam = ease.inOut(ramp(t, C.door - 0.7, C.door - 0.05));
+  door1.swing(lerp(0.85, 0.04, slam) + Math.sin(t * 9) * 0.02 * ramp(t, C.door, C.door + 0.4) * (1 - ramp(t, C.door + 0.4, C.door + 1.2)));
+  me1.update(t);
+  const rk = ramp(t, C.door - 0.1, C.door + 0.9);
+  set(ring1, { cx: 620, cy: 980, r: 200 + rk * 260, opacity: (1 - rk) * 0.9 });
+});
+
+// ── 2. Notre Dame lab: carrying objects through rooms ──
+const s2 = G(world);
+const s2T = TT(fixed, 540, 300, "THÍ NGHIỆM NOTRE DAME", { size: 76, w: 800 }, 980);
+const s2b = TT(fixed, 540, 400, "RADVANSKY · 2011", { size: 56, w: 800, fill: GREY }, 980);
+// floor plan: three rooms
+const rooms = [0, 1, 2].map((i) => { const g = G(s2);
+  mk("rect", { x: -150, y: -260, width: 300, height: 520, fill: "#0E1216", stroke: GREY, "stroke-width": 7 }, g);
+  mk("rect", { x: -110, y: -220, width: 220, height: 70, fill: "#161616", stroke: DIM, "stroke-width": 5 }, g);
+  return { g, x: 210 + i * 330 }; });
+rooms.forEach((r) => set(r.g, { transform: `translate(${r.x} 940)` }));
+// door gaps between rooms
+[375, 705].forEach((x) => { mk("rect", { x: x - 14, y: 880, width: 28, height: 150, fill: "#000" }, s2);
+  mk("line", { x1: x, y1: 880, x2: x, y2: 1030, stroke: CORAL, "stroke-width": 7, "stroke-dasharray": "14 12" }, s2); });
+const walker = G(s2);
+mk("circle", { r: 34, fill: MINT, filter: "url(#glow)" }, walker);
+const box2 = G(walker);
+mk("rect", { x: -52, y: -150, width: 104, height: 84, rx: 10, fill: "#1A1408", stroke: GOLD, "stroke-width": 7 }, box2);
+const q2 = TT(s2, 870, 620, "ĐANG CẦM GÌ?", { size: 66, w: 800, fill: CORAL }, 520);
+const path2 = mk("path", { d: "M210 940 L870 940", fill: "none", stroke: PERI, "stroke-width": 6, "stroke-dasharray": "4 18", "stroke-linecap": "round" }, s2);
+E.on((t) => {
+  const a = B[2].start - 0.3, b = B[3].start - 0.3;
+  op(s2, win(t, a, b, 0.4, 0.4));
+  popT(s2T, t, a + 0.3, b, 540, 300);
+  popT(s2b, t, a + 0.7, b, 540, 400);
+  rooms.forEach((r, i) => { const k = ramp(t, a + 0.4 + i * 0.35, a + 0.9 + i * 0.35, ease.outBack);
+    set(r.g, { transform: `translate(${r.x} 940) scale(${Math.max(0.001, k)})`, opacity: k }); });
+  const walk = ease.inOut(ramp(t, a + 1.6, b - 2.2));
+  const wx = lerp(210, 870, walk);
+  set(walker, { transform: `translate(${wx} ${940 + Math.sin(t * 6) * 8})`, opacity: ramp(t, a + 1.2, a + 1.7) });
+  set(box2, { transform: `translate(0 ${Math.sin(t * 3) * 6})` });
+  set(path2, { "stroke-dashoffset": -t * 60, opacity: 0.8 });
+  popT(q2, t, B[2].end - 2.4, b, 870, 620);
+});
+
+// ── 3. error rate 12% -> 19% ──
+const s3 = G(world);
+const s3T = mk("text", { x: 540, y: 300, class: "sans", "font-size": 88, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "LỖI NHỚ " }, s3T); mk("tspan", { text: "TĂNG", fill: CORAL }, s3T);
+FITS.push([s3T, 980]);
+mk("line", { x1: 110, y1: 1240, x2: 970, y2: 1240, stroke: "#4A4A4A", "stroke-width": 9, "stroke-linecap": "round" }, s3);
+const barA = mk("rect", { x: 230, y: 1240, width: 200, height: 0, fill: PERI }, s3);
+const barB = mk("rect", { x: 650, y: 1240, width: 200, height: 0, fill: CORAL }, s3);
+const numA = TT(fixed, 330, 700, "12%", { size: 120, w: 800, fill: PERI }, 380);
+const numB = TT(fixed, 750, 500, "19%", { size: 150, w: 800, fill: CORAL }, 420);
+const labA = TT(fixed, 330, 1346, "TRONG MỘT PHÒNG", { size: 50, w: 800, fill: GREY }, 420);
+const labB = TT(fixed, 750, 1346, "QUA CÁNH CỬA", { size: 50, w: 800, fill: CORAL }, 420);
+const door3 = doorway(s3, 120, 300); set(door3.g, { transform: "translate(540 1240)" });
+E.on((t) => {
+  const a = B[3].start - 0.3, b = B[4].start - 0.3;
+  op(s3, win(t, a, b, 0.4, 0.4));
+  popT(s3T, t, C.err - 1.4, b, 540, 300);
+  const ka = ease.out(ramp(t, a + 1.0, C.err + 0.4)), kb = ease.out(ramp(t, C.err - 0.2, C.err + 1.3));
+  set(barA, { y: 1240 - ka * 430, height: ka * 430 });
+  set(barB, { y: 1240 - kb * 680, height: kb * 680 });
+  numA.textContent = Math.round(ka * 12) + "%";
+  numB.textContent = Math.round(kb * 19) + "%";
+  popT(numA, t, a + 1.2, b, 330, 700);
+  popT(numB, t, C.err - 0.2, b, 750, 500);
+  popT(labA, t, a + 1.4, b, 330, 1346);
+  popT(labB, t, C.err, b, 750, 1346);
+  door3.swing(0.5 + Math.sin(t * 1.6) * 0.25);
+  set(door3.g, { transform: "translate(540 1240)", opacity: kb * 0.9 });
+});
+
+// ── 4. brain cuts life into episodes ──
+const s4 = G(world);
+const s4T = mk("text", { x: 540, y: 300, class: "sans", "font-size": 80, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "NÃO CẮT THÀNH " }, s4T); mk("tspan", { text: "TỪNG ĐOẠN", fill: PERI }, s4T);
+FITS.push([s4T, 980]);
+const segCols = [GREY, PERI, MINT, GOLD, CORAL];
+const segs = segCols.map((c, i) => { const g = G(s4);
+  mk("rect", { x: -82, y: -110, width: 164, height: 220, rx: 22, fill: "#121212", stroke: c, "stroke-width": 7 }, g);
+  mk("circle", { cy: -30, r: 30, fill: c }, g);
+  mk("line", { x1: -46, y1: 40, x2: 46, y2: 40, stroke: c, "stroke-width": 9, "stroke-linecap": "round" }, g);
+  mk("line", { x1: -46, y1: 74, x2: 20, y2: 74, stroke: DIM, "stroke-width": 9, "stroke-linecap": "round" }, g);
+  return { g, i }; });
+const cutLine = mk("line", { x1: 0, y1: 560, x2: 0, y2: 1080, stroke: CORAL, "stroke-width": 8, "stroke-dasharray": "18 14" }, s4);
+const door4 = doorway(s4, 130, 300); set(door4.g, { transform: "translate(540 1330)" });
+const s4b = TT(fixed, 540, 1380, "CÁNH CỬA = DẤU HẾT ĐOẠN", { size: 60, w: 800, fill: CORAL }, 980);
+E.on((t) => {
+  const a = B[4].start - 0.3, b = B[5].start - 0.3;
+  op(s4, win(t, a, b, 0.4, 0.4));
+  popT(s4T, t, C.chunks - 1.6, b, 540, 300);
+  const split = ease.inOut(ramp(t, C.chunks - 1.2, C.chunks + 1.2));
+  segs.forEach((s) => { const k = ramp(t, a + 0.5 + s.i * 0.3, a + 1.0 + s.i * 0.3, ease.outBack);
+    const x0 = 540 + (s.i - 2) * 168, x1 = 540 + (s.i - 2) * 196;
+    set(s.g, { transform: `translate(${lerp(x0, x1, split)} ${820 + Math.sin(t * 1.8 + s.i * 1.6) * 9}) scale(${Math.max(0.001, k)})`, opacity: k }); });
+  const cx = lerp(150, 930, ease.inOut(ramp(t, C.chunks - 1.2, C.chunks + 1.6)));
+  set(cutLine, { x1: cx, x2: cx, opacity: ramp(t, C.chunks - 1.4, C.chunks - 0.9) * (1 - ramp(t, b - 1.6, b - 1.0)) });
+  door4.swing(0.55 + Math.sin(t * 1.4) * 0.2);
+  popT(s4b, t, B[4].end - 2.2, b, 540, 1380);
+});
+
+// ── 5. old episode filed away, intention goes with it ──
+const s5 = G(world);
+const s5T = mk("text", { x: 540, y: 300, class: "sans", "font-size": 84, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "ĐOẠN CŨ " }, s5T); mk("tspan", { text: "BỊ CẤT ĐI", fill: CORAL }, s5T);
+FITS.push([s5T, 980]);
+// filing cabinet
+const cab = G(s5); set(cab, { transform: "translate(700 1010)" });
+mk("rect", { x: -230, y: -360, width: 460, height: 720, rx: 24, fill: "#101418", stroke: GREY, "stroke-width": 8 }, cab);
+[0, 1, 2].forEach((i) => { mk("rect", { x: -196, y: -326 + i * 232, width: 392, height: 200, rx: 16, fill: "#141A20", stroke: DIM, "stroke-width": 6 }, cab);
+  mk("line", { x1: -70, y1: -226 + i * 232, x2: 70, y2: -226 + i * 232, stroke: GREY, "stroke-width": 11, "stroke-linecap": "round" }, cab); });
+const card = G(s5);
+mk("rect", { x: -150, y: -190, width: 300, height: 380, rx: 24, fill: "#121212", stroke: PERI, "stroke-width": 7 }, card);
+const sc5 = scissors(card); set(sc5, { transform: "translate(0 -30) scale(0.8)" });
+T(card, 0, 130, "LẤY KÉO", { size: 56, w: 800, fill: GOLD });
+const q5 = TT(s5, 330, 760, "?", { size: 150, w: 800, fill: CORAL }, 200);
+const me5 = person(s5, MINT, 1); set(me5.g, { transform: "translate(220 1380) scale(0.9)", filter: "url(#glow)" });
+E.on((t) => {
+  const a = B[5].start - 0.3, b = B[6].start - 0.3;
+  op(s5, win(t, a, b, 0.4, 0.4));
+  popT(s5T, t, C.file - 1.2, b, 540, 300);
+  const ck = ramp(t, a + 0.3, a + 0.9, ease.outBack);
+  set(cab, { transform: `translate(700 1010) scale(${Math.max(0.001, ck)})`, opacity: ck });
+  const slide = ease.inOut(ramp(t, C.file - 0.4, C.file + 1.8));
+  set(card, { transform: `translate(${lerp(330, 700, slide)} ${lerp(820, 790, slide)}) scale(${lerp(1, 0.55, slide)}) rotate(${slide * -6})`,
+    opacity: ramp(t, a + 0.6, a + 1.1) * (1 - ramp(t, C.file + 1.5, C.file + 2.1)) });
+  me5.update(t, ramp(t, C.file + 1.2, C.file + 2.2));
+  popT(q5, t, C.file + 1.6, b, 330, 760);
+});
+
+// ── 6. replication caveat, busier head (McFadyen 2021) ──
+const s6 = G(world);
+const s6T = TT(fixed, 540, 290, "ĐẦU BẬN", { size: 96, w: 800, fill: GOLD }, 980);
+const s6T2 = TT(fixed, 540, 408, "DỄ LỘ RA", { size: 96, w: 800, fill: CORAL }, 980);
+const head6 = G(s6); set(head6, { transform: "translate(430 980)" });
+mk("circle", { r: 190, fill: "#101418", stroke: INK, "stroke-width": 9 }, head6);
+mk("circle", { cx: -64, cy: -30, r: 17, fill: INK }, head6);
+mk("circle", { cx: 64, cy: -30, r: 17, fill: INK }, head6);
+mk("path", { d: "M-60 84 Q0 44 60 84", fill: "none", stroke: INK, "stroke-width": 10, "stroke-linecap": "round" }, head6);
+const orbit = [...Array(6)].map((_, i) => { const g = G(s6);
+  mk("circle", { r: 52, fill: "#101418", stroke: [PERI, MINT, GOLD, CORAL, GREY, PERI][i], "stroke-width": 6 }, g);
+  T(g, 0, 16, ["VIỆC", "TIỀN", "TIN", "HẸN", "ĐIỆN", "ĂN"][i], { size: 34, w: 800, fill: INK });
+  return { g, i }; });
+const door6 = doorway(s6, 170, 480); set(door6.g, { transform: "translate(880 1280)" });
+const s6b = TT(fixed, 540, 1400, "McFADYEN · 2021", { size: 54, w: 800, fill: GREY }, 980);
+E.on((t) => {
+  const a = B[6].start - 0.3, b = B[7].start - 0.3;
+  op(s6, win(t, a, b, 0.4, 0.4));
+  popT(s6T, t, a + 0.4, b, 540, 290);
+  popT(s6T2, t, C.busy - 1.4, b, 540, 408);
+  const hk = ramp(t, a + 0.3, a + 0.9, ease.outBack);
+  set(head6, { transform: `translate(430 ${980 + Math.sin(t * 2) * 8}) scale(${Math.max(0.001, hk)})`, opacity: hk });
+  orbit.forEach((o) => { const an = t * 0.85 + o.i * Math.PI / 3;
+    const k = ramp(t, a + 0.8 + o.i * 0.28, a + 1.3 + o.i * 0.28, ease.outBack);
+    set(o.g, { transform: `translate(${400 + Math.cos(an) * 255} ${900 + Math.sin(an) * 250}) scale(${Math.max(0.001, k)})`, opacity: k }); });
+  door6.swing(0.5 + Math.sin(t * 1.8) * 0.3);
+  popT(s6b, t, B[6].end - 1.8, b, 540, 1400);
+});
+
+// ── 7. tip: say it out loud before the doorway ──
+const s7 = G(world);
+const s7T = mk("text", { x: 540, y: 300, class: "sans", "font-size": 88, "font-weight": 800, "text-anchor": "middle", fill: INK }, fixed);
+mk("tspan", { text: "NÓI " }, s7T); mk("tspan", { text: "THÀNH TIẾNG", fill: MINT }, s7T);
+FITS.push([s7T, 980]);
+const me7 = person(s7, MINT, 1); set(me7.g, { transform: "translate(330 1380)", filter: "url(#glow)" });
+const speech = G(s7);
+mk("rect", { x: -220, y: -130, width: 440, height: 260, rx: 44, fill: "#0F1A14", stroke: MINT, "stroke-width": 7, filter: "url(#glow)" }, speech);
+mk("path", { d: "M-150 130 L-210 220 L-60 130 Z", fill: "#0F1A14", stroke: MINT, "stroke-width": 7, "stroke-linejoin": "round" }, speech);
+T(speech, 0, 52, "KÉO!", { size: 130, w: 800, fill: MINT });
+const backArrow = mk("path", { d: "M860 1180 Q540 860 300 1120 M356 1052 L300 1120 L392 1136", fill: "none", stroke: PERI, "stroke-width": 13, "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": "26 20" }, s7);
+const bub7 = bubble(s7, 96); const sc7 = scissors(bub7); set(sc7, { transform: "scale(0.58)" });
+const s7b = TT(fixed, 540, 1400, "TRƯỚC KHI QUA CỬA", { size: 58, w: 800, fill: PERI }, 980);
+E.on((t) => {
+  const a = B[7].start - 0.3, b = B[8].start - 0.3;
+  op(s7, win(t, a, b, 0.4, 0.4));
+  popT(s7T, t, C.tip - 0.8, b, 540, 300);
+  me7.update(t, 1 - ramp(t, C.tip, C.tip + 1.0));
+  const sk = ramp(t, C.tip - 0.2, C.tip + 0.35, ease.outBack);
+  set(speech, { transform: `translate(700 ${700 + Math.sin(t * 2.2) * 10}) scale(${Math.max(0.001, sk * (1 + Math.sin(t * 3.4) * 0.02))})`, opacity: sk });
+  set(backArrow, { "stroke-dashoffset": -t * 90, opacity: 0 });
+  const bk = ramp(t, C.tip + 1.2, C.tip + 1.8, ease.outBack);
+  set(bub7, { transform: `translate(830 ${1020 + Math.sin(t * 2) * 10}) scale(${Math.max(0.001, bk)})`, opacity: bk });
+  popT(s7b, t, C.tip + 1.6, b, 540, 1400);
+});
+
+// ── 8. share card, back to the hook ──
+const sc = G(fixed);
+mk("rect", { x: -450, y: -270, width: 900, height: 540, rx: 34, fill: "#0F1A14", stroke: MINT, "stroke-width": 5, filter: "url(#glow)" }, sc);
+const c1 = T(sc, 0, -142, "GỬI CHO NGƯỜI NHÀ", { size: 72, w: 800 }),
+      c2 = T(sc, 0, -30, "HAY ĐỨNG NGƠ", { size: 76, w: 800, fill: CORAL }),
+      c3 = T(sc, 0, 84, "GIỮA BẾP", { size: 76, w: 800 });
+FITS.push([c1, 820], [c2, 820], [c3, 820]);
+const arrow = mk("path", { d: "M-40 0 L40 0 M10 -30 L40 0 L10 30", stroke: MINT, "stroke-width": 10, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, fixed);
+E.on((t) => {
+  pop(sc, t, C.share + 0.15, C.end - 0.3, 540, 700, 0.7);
+  const ov = win(t, C.share + 0.5, C.end - 0.3, 0.2, 0.2);
+  set(arrow, { transform: `translate(${540 + 30 * Math.sin(t * 5)} 1080)`, opacity: ov });
+});
+
+sfx(0.3, "tick", 0.3); sfx(B[0].end - 1.6, "ping", 0.4);
+sfx(C.door - 0.7, "whoosh", 0.45); sfx(C.door - 0.05, "hit", 0.65);
+sfx(B[2].start + 1.4, "pop", 0.4); sfx(B[2].end - 2.4, "ping", 0.45);
+sfx(C.err - 0.2, "rise", 0.5); sfx(C.err + 1.3, "stamp", 0.55);
+sfx(C.chunks - 1.2, "whoosh", 0.45); sfx(C.chunks + 1.2, "pop", 0.45);
+sfx(C.file - 0.4, "whoosh", 0.45); sfx(C.file + 1.8, "stamp", 0.5);
+sfx(C.busy - 1.4, "pop", 0.45);
+sfx(C.tip - 0.2, "chime", 0.55); sfx(C.tip + 1.2, "ping", 0.5);
+sfx(C.share + 0.15, "whoosh", 0.5); sfx(C.end, "rise", 0.45);
+const KEY = /^(cửa|quên|bếp|kéo|não|đoạn|nhớ|lỗi|phòng|đãng|trí|tiếng)/i, HOT = /^(cửa|quên|lỗi)/i;
+const SHAKES = [[C.door - 0.05, 9]], FLASHES = [[C.door - 0.05, 0.16]];
+
+K.captions({ x: 540, y: 1480, size: 72, maxW: 980, key: KEY, hot: HOT });
+K.camera({ breathe: 0.8, fadeFixed: false, shakes: SHAKES, flashes: FLASHES });
+document.fonts.ready.then(() => { FITS.forEach(([el, w]) => fit(el, w)); SFX.sort((a, b) => a.t - b.t); E.start(); });
+</script>
+</body>
+</html>

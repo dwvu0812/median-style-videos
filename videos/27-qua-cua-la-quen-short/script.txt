@@ -1,0 +1,12 @@
+# Video 27 — Lemora Short dọc. Kênh KHOA HỌC: hiệu ứng cánh cửa (doorway effect), cơ chế mô hình sự kiện của não.
+# Kịch bản chủ nhân duyệt 15/12/2026; dòng 7–8 sửa theo nguồn, chủ nhân duyệt sửa 15/12. Frame 1: bạn đứng giữa bếp ngơ ngác, dấu hỏi + "QUA CỬA / LÀ QUÊN?". Câu cuối nối về câu đầu.
+# Nguồn: Radvansky, Krawietz & Tamplin 2011, Quarterly Journal of Experimental Psychology (lỗi nhớ 12% -> 19% sau khi qua cửa); McFadyen et al. 2021, BMC Psychology (không phải lúc nào cũng lặp lại được hiệu ứng; dễ lộ ra hơn khi trí nhớ làm việc bận).
+[hook]Bạn đi vào bếp lấy kéo, bước qua cửa xong đứng ngơ: mình vào đây làm gì nhỉ? {pause=0.3}
+Không phải bạn đãng trí. Thủ phạm có thể là chính [door]cánh cửa. {pause=0.3}
+Nhà tâm lý Gabriel Radvansky ở Đại học Notre Dame cho người tham gia mang đồ vật đi qua các phòng, rồi bất ngờ hỏi họ đang cầm gì. {pause=0.3}
+Chỉ cần bước qua một cánh cửa, lỗi nhớ tăng từ [err]12 lên 19 phần trăm, dù quãng đường đi y hệt trong một phòng. {pause=0.3}
+Vì não không ghi đời sống thành một dòng liền. Nó cắt thành [chunks]từng đoạn, và cánh cửa là dấu hiệu một đoạn vừa kết thúc. {pause=0.3}
+Sang phòng mới, não [file]cất đoạn cũ đi để nhường chỗ, kéo theo luôn ý định bạn vừa mang theo. {pause=0.3}
+Nhưng nghiên cứu sau này không phải lúc nào cũng lặp lại được hiệu ứng này; nó dễ lộ ra hơn khi đầu đang [busy]bận việc khác. {pause=0.3}
+Mẹo đơn giản: [tip]nói thành tiếng thứ mình định lấy trước khi bước qua cửa. {pause=0.3}
+[share]Gửi cho người nhà bạn hay đứng giữa bếp ngơ ngác: lần sau đừng tự trách đãng trí, hãy [end]trách cánh cửa.
