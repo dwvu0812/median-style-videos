@@ -1,0 +1,11 @@
+# Video 29 — Lemora Short dọc. Kênh KHOA HỌC: chạy bộ và thoái hóa hông/gối.
+# Kịch bản chủ nhân duyệt 16/12/2026 nguyên văn 8 dòng (chỉ thêm [cue] + {pause=0.3}). Frame 1: người chạy rất lớn, vòng coral quanh gối + "CHẠY = HỎNG GỐI?". Câu cuối vòng về câu đầu.
+# Nguồn: Alentorn-Geli et al. 2017, J Orthop Sports Phys Ther 47(6):373-390; phân tích gộp 114.829 người, thoái hóa hông/gối chạy phong trào 3,5%, ít vận động 10,2%, thi đấu 13,3%; số thô, chưa chứng minh nhân quả.
+[hook]Bạn chạy bộ mà bị dọa hỏng đầu gối à? {pause=0.3}
+Câu dọa đó nghe rất hợp lý, vì mỗi bước chạy đều dồn [force]lực lên khớp gối. {pause=0.3}
+Nhưng sụn khớp không phải [tire]lốp xe, cứ chạy là mòn dần theo cây số. {pause=0.3}
+Nó là [living]mô sống, nhận tải vừa phải thì thích nghi với tải đó. {pause=0.3}
+Phân tích gộp năm 2017 trên hơn [data]114 nghìn người thấy thoái hóa hông và gối ở người chạy phong trào là 3,5 phần trăm, người ít vận động 10,2 phần trăm, vận động viên thi đấu 13,3 phần trăm. {pause=0.3}
+Nói cho đúng, các số thô này chưa chứng minh chạy bảo vệ đầu gối, vì tuổi và [caveat]chấn thương cũ có thể làm lệch kết quả. {pause=0.3}
+Điều chắc hơn là chạy phong trào không thấy làm tăng thoái hóa, còn ít vận động hoặc tập cực đoan đều gắn với [verdict]tỉ lệ cao hơn. {pause=0.3}
+[share]Gửi cho người hay cản bạn chạy vì sợ hỏng gối nhé: bạn chạy bộ mà bị dọa hỏng đầu gối à?

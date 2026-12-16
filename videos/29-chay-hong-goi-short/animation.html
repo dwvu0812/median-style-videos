@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chạy bộ có làm hỏng đầu gối không?</title>
+<style>html,body{margin:0;background:#000;height:100%;overflow:hidden}body{display:flex;align-items:center;justify-content:center}svg{height:100vh;width:auto;aspect-ratio:9/16;display:block;background:#000}html.render svg{width:100vw;height:100vh}.sans{font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif}.serif{font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif}.cap{font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;font-weight:800;paint-order:stroke;stroke:#000;stroke-width:12px;stroke-linejoin:round}#hud{position:fixed;left:8px;top:8px;color:#666;font:12px monospace}html.render #hud{display:none}</style></head>
+<body><svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C49B"/><stop offset="1" stop-color="#D99A68"/></linearGradient></defs>
+<rect width="1080" height="1920" fill="#000"/><g id="bg"></g><g id="world"></g><g id="fixed"></g>
+<rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/><g id="caps"></g></svg>
+<div id="hud">space: play</div><audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script><script src="../../template/engine.js"></script><script src="../../template/kit.js"></script>
+<script>
+const { $, mk, set, op, ramp, win, lerp, clamp, ease, C } = E;
+const W=1080,H=1920; const {MINT,PERI,CORAL,INK,GREY,DIM,GOLD}=COL;
+const K=Kit({W,H}); const {T,G,sfx,pop,fit}=K; const B=E.B;
+const world=$("world"),fixed=$("fixed"); const FITS=[];
+const TT=(p,x,y,s,o,w)=>{const el=T(p,x,y,s,o); if(w)FITS.push([el,w]); return el;};
+const R=E.rng(29); const bg=[];
+for(let i=0;i<70;i++){const g=G($("bg")); mk("circle",{r:2.4,fill:"#fff"},g); bg.push({g,x:R()*W,y:R()*H,z:.3+R()*.9,ph:R()*6});}
+E.on(t=>bg.forEach(d=>{const y=((d.y-t*12*d.z)%H+H)%H; set(d.g,{transform:`translate(${d.x+Math.sin(t*.3+d.ph)*9} ${y})`,opacity:.06*d.z+.02});}));
+const END=B[7].end;
+const inLoop=(t,a)=>clamp(1-ramp(t,a-.4,a)+ramp(t,END-1.05,END-.15));
+const popT=(el,t,a,b,cx,cy)=>{const p=ramp(t,a,a+.45,ease.outBack); const o=ramp(t,a,a+.25)*(1-ramp(t,b-.35,b));
+ set(el,{transform:`translate(${cx} ${cy}) scale(${lerp(.75,1,p)}) translate(${-cx} ${-cy})`,opacity:o,visibility:o<=.001?"hidden":"visible"});};
+const seg=(p,col,w)=>mk("line",{stroke:col,"stroke-width":w,"stroke-linecap":"round"},p);
+const setSeg=(el,x1,y1,x2,y2)=>set(el,{x1,y1,x2,y2});
+
+// Detailed runner with articulated limbs, run cycle phase p (radians), scale s
+function runner(parent){
+ const g=G(parent);
+ const shadow=mk("ellipse",{cx:0,cy:470,rx:300,ry:34,fill:"#111820"},g);
+ // far limbs (darker)
+ const fThigh=seg(g,"#B97F52",54), fShin=seg(g,"#B97F52",44), fArm=seg(g,"#B97F52",40), fFore=seg(g,"#B97F52",34);
+ const fShoe=mk("path",{fill:"#3A4A5A",stroke:PERI,"stroke-width":5,"stroke-linejoin":"round"},g);
+ // torso shirt
+ const shirt=mk("path",{fill:PERI,stroke:"#B9C8FF","stroke-width":5,"stroke-linejoin":"round"},g);
+ const stripe=mk("path",{fill:"none",stroke:"#fff","stroke-width":10,"stroke-linecap":"round",opacity:.85},g);
+ const shorts=mk("path",{fill:"#17202B",stroke:GREY,"stroke-width":5,"stroke-linejoin":"round"},g);
+ // near limbs
+ const nThigh=seg(g,"url(#skin)",62), nShin=seg(g,"url(#skin)",50), nArm=seg(g,"url(#skin)",46), nFore=seg(g,"url(#skin)",38);
+ const nShoe=mk("path",{fill:CORAL,stroke:"#FFD0C2","stroke-width":5,"stroke-linejoin":"round"},g);
+ const sock=seg(g,"#fff",52);
+ // head
+ const head=mk("circle",{r:78,fill:"url(#skin)",stroke:"#8A5A34","stroke-width":4},g);
+ const hair=mk("path",{fill:"#14100C"},g);
+ const eye=mk("circle",{r:8,fill:"#111"},g);
+ const mouth=mk("path",{fill:"none",stroke:"#7A4426","stroke-width":7,"stroke-linecap":"round"},g);
+ const band=mk("path",{fill:"none",stroke:CORAL,"stroke-width":20,"stroke-linecap":"round"},g);
+ const kneeRing=mk("circle",{r:112,fill:"none",stroke:CORAL,"stroke-width":13,"stroke-dasharray":"26 18",filter:"url(#glow)"},g);
+ const kneeDot=mk("circle",{r:20,fill:CORAL,filter:"url(#glow)"},g);
+ function limb(hipx,hipy,ph,L1,L2,bend){
+   const a1=Math.sin(ph)*.95+.25, a2=a1-bend-Math.max(0,Math.sin(ph+2.2))*1.15;
+   const kx=hipx+Math.sin(a1)*L1, ky=hipy+Math.cos(a1)*L1;
+   const fx=kx+Math.sin(a2)*L2, fy=ky+Math.cos(a2)*L2;
+   return {kx,ky,fx,fy};
+ }
+ function shoe(el,x,y,ang){const c=Math.cos(ang),s=Math.sin(ang);
+   const pts=[[-52,0],[58,-6],[86,12],[70,30],[-48,28]].map(p=>[x+p[0]*c-p[1]*s,y+p[0]*s+p[1]*c]);
+   set(el,{d:"M"+pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L")+" Z"});}
+ function update(t,ph){
+   const bob=Math.abs(Math.sin(ph))*-26, lean=.34;
+   const hipx=0, hipy=60+bob, shx=hipx+Math.sin(lean)*300, shy=hipy-Math.cos(lean)*300;
+   const hx=shx+Math.sin(lean)*105, hy=shy-Math.cos(lean)*105;
+   const nL=limb(hipx,hipy,ph,265,255,.55), fL=limb(hipx-18,hipy+8,ph+Math.PI,265,255,.55);
+   const nA=limb(shx,shy,ph+Math.PI,185,165,1.25), fA=limb(shx-14,shy+10,ph,185,165,1.25);
+   setSeg(fThigh,hipx-18,hipy+8,fL.kx,fL.ky); setSeg(fShin,fL.kx,fL.ky,fL.fx,fL.fy);
+   setSeg(fArm,shx-14,shy+10,fA.kx,fA.ky); setSeg(fFore,fA.kx,fA.ky,fA.fx,fA.fy);
+   shoe(fShoe,fL.fx,fL.fy,Math.sin(ph+Math.PI)*.5);
+   set(shirt,{d:`M${shx-88} ${shy-38} Q${shx+95} ${shy-70} ${shx+72} ${shy+95} L${hipx+88} ${hipy+18} Q${hipx-20} ${hipy+58} ${hipx-92} ${hipy-6} Q${shx-105} ${shy+80} ${shx-88} ${shy-38} Z`});
+   set(stripe,{d:`M${shx-70} ${shy+42} Q${shx+10} ${shy+92} ${hipx+70} ${hipy-8}`});
+   set(shorts,{d:`M${hipx-105} ${hipy-42} L${hipx+112} ${hipy-30} L${hipx+128} ${hipy+105} L${hipx+28} ${hipy+118} L${hipx-6} ${hipy+34} L${hipx-58} ${hipy+122} L${hipx-132} ${hipy+96} Z`});
+   setSeg(nThigh,hipx,hipy,nL.kx,nL.ky); setSeg(nShin,nL.kx,nL.ky,nL.fx,nL.fy);
+   const sx=lerp(nL.kx,nL.fx,.78), sy=lerp(nL.ky,nL.fy,.78);
+   setSeg(sock,sx,sy,nL.fx,nL.fy);
+   setSeg(nArm,shx,shy,nA.kx,nA.ky); setSeg(nFore,nA.kx,nA.ky,nA.fx,nA.fy);
+   shoe(nShoe,nL.fx,nL.fy,Math.sin(ph)*.5);
+   set(head,{cx:hx,cy:hy});
+   set(hair,{d:`M${hx-80} ${hy-8} Q${hx-72} ${hy-92} ${hx+6} ${hy-86} Q${hx+84} ${hy-78} ${hx+78} ${hy-6} Q${hx+34} ${hy-44} ${hx-6} ${hy-40} Q${hx-52} ${hy-42} ${hx-80} ${hy-8} Z`});
+   set(band,{d:`M${hx-76} ${hy-34} Q${hx} ${hy-66} ${hx+78} ${hy-30}`});
+   set(eye,{cx:hx+42,cy:hy+2});
+   set(mouth,{d:`M${hx+34} ${hy+40} Q${hx+56} ${hy+52} ${hx+74} ${hy+36}`});
+   set(kneeRing,{cx:nL.kx,cy:nL.ky,"stroke-dashoffset":-t*90,opacity:.75+.25*Math.sin(t*6)});
+   set(kneeDot,{cx:nL.kx,cy:nL.ky});
+   set(shadow,{rx:290-Math.abs(Math.sin(ph))*55,opacity:.8});
+   return nL;
+ }
+ return {g,update,kneeRing};
+}
+function ground(parent,y){const g=G(parent);
+ mk("line",{x1:-40,y1:y,x2:1120,y2:y,stroke:"#2A3440","stroke-width":8,"stroke-linecap":"round"},g);
+ const marks=[]; for(let i=0;i<9;i++){const m=mk("line",{y1:y+34,y2:y+34,stroke:PERI,"stroke-width":9,"stroke-linecap":"round",opacity:.55},g); marks.push(m);}
+ const speed=[]; for(let i=0;i<7;i++){const m=mk("line",{stroke:GREY,"stroke-width":7,"stroke-linecap":"round",opacity:.4},g); speed.push({m,y:y-560+i*82,len:90+R()*130,off:R()*1200});}
+ E.on(t=>{marks.forEach((m,i)=>{const x=((i*165-t*620)%1485+1485)%1485-200; set(m,{x1:x,x2:x+82});});
+  speed.forEach(s=>{const x=((s.off-t*900)%1400+1400)%1400-180; set(s.m,{x1:x,x2:x+s.len,y1:s.y,y2:s.y});});});
+ return g;}
+
+// 0 hook / loop — huge runner
+const h1=TT(fixed,540,245,"CHẠY =",{size:138,w:800},980);
+const h2=TT(fixed,540,395,"HỎNG GỐI?",{size:138,w:800,fill:CORAL},980);
+const hook=G(world); ground(hook,1405);
+const run0=runner(hook);
+E.on(t=>{const v=inLoop(t,B[1].start); op(h1,v);op(h2,v);op(hook,v);
+ set(run0.g,{transform:`translate(500 925) scale(1.02)`}); run0.update(t,t*7.2);});
+
+// 1 force on knee — close-up joint
+const s1=G(world); const s1T=TT(fixed,540,285,"MỖI BƯỚC CHẠY",{size:88,w:800},980);
+const s1T2=TT(fixed,540,405,"DỒN LỰC LÊN GỐI",{size:84,w:800,fill:CORAL},980);
+function kneeJoint(parent){const g=G(parent);
+ const femur=mk("path",{fill:"#E8E2D4",stroke:"#9A917E","stroke-width":6,"stroke-linejoin":"round"},g);
+ const tibia=mk("path",{fill:"#E8E2D4",stroke:"#9A917E","stroke-width":6,"stroke-linejoin":"round"},g);
+ const cart1=mk("path",{fill:MINT,filter:"url(#glow)"},g);
+ const cart2=mk("path",{fill:"#3E9B6B"},g);
+ const men=mk("path",{fill:PERI,opacity:.9},g);
+ const ring=mk("circle",{r:215,fill:"none",stroke:CORAL,"stroke-width":10,"stroke-dasharray":"30 20",opacity:.8},g);
+ return {g,femur,tibia,cart1,cart2,men,ring};
+}
+const kj1=kneeJoint(s1);
+const arrows=[-190,0,190].map(x=>{const a=mk("path",{d:`M${540+x} 520 L${540+x} 700 M${500+x} 648 L${540+x} 712 L${580+x} 648`,fill:"none",stroke:CORAL,"stroke-width":17,"stroke-linecap":"round","stroke-linejoin":"round"},s1); return a;});
+const shock=mk("circle",{cx:540,cy:1010,r:60,fill:"none",stroke:CORAL,"stroke-width":9},s1);
+function drawKnee(kj,t,press,cartGlow){
+ const py=press*26;
+ set(kj.femur,{d:`M-105 -520 L95 -520 L128 -150 Q150 -38 62 -12 Q0 8 -66 -14 Q-150 -42 -128 -155 Z`,transform:`translate(0 ${py})`});
+ set(kj.tibia,{d:`M-150 88 Q-80 40 0 52 Q92 40 152 92 L118 520 L-112 520 Z`});
+ set(kj.cart1,{d:`M-132 -58 Q0 26 134 -60 Q138 6 66 30 Q0 48 -70 28 Q-140 4 -132 -58 Z`,transform:`translate(0 ${py})`,opacity:.75+.25*cartGlow});
+ set(kj.cart2,{d:`M-146 78 Q0 26 148 80 Q120 118 0 112 Q-122 116 -146 78 Z`});
+ set(kj.men,{d:`M-150 30 Q-70 74 8 58 Q-60 96 -138 82 Q-162 58 -150 30 Z M150 30 Q70 74 -8 58 Q60 96 138 82 Q162 58 150 30 Z`});
+ set(kj.ring,{"stroke-dashoffset":-t*70});
+}
+E.on(t=>{const a=B[1].start-.3,b=B[2].start-.3; op(s1,win(t,a,b,.4,.4)); popT(s1T,t,a+.25,b,540,285); popT(s1T2,t,C.force-1.2,b,540,405);
+ const press=Math.max(0,Math.sin(t*7.2))*.9;
+ set(kj1.g,{transform:`translate(540 ${1015+Math.sin(t*2)*6}) scale(1.06)`}); drawKnee(kj1,t,press,0);
+ arrows.forEach((ar,i)=>set(ar,{transform:`translate(0 ${Math.sin(t*7.2+i*.35)*26})`,opacity:.45+.55*Math.max(0,Math.sin(t*7.2+i*.35))}));
+ const sp=(t*1.15)%1; set(shock,{r:70+sp*330,opacity:(1-sp)*.75,"stroke-width":9*(1-sp)+2});});
+
+// 2 tire wear morph
+const s2=G(world); const s2T=TT(fixed,540,285,"SỤN KHÔNG PHẢI",{size:88,w:800},980);
+const s2T2=TT(fixed,540,405,"LỐP XE",{size:120,w:800,fill:CORAL},980);
+const tire=G(s2);
+const tireBody=mk("circle",{r:300,fill:"#101216",stroke:"#3A3F45","stroke-width":14},tire);
+const treads=[]; for(let i=0;i<28;i++){const tr=mk("rect",{x:-17,y:-332,width:34,height:64,rx:9,fill:GREY},tire); treads.push({tr,i});}
+mk("circle",{r:178,fill:"#05070A",stroke:"#565D66","stroke-width":10},tire);
+const hub=mk("circle",{r:62,fill:"#1C232B",stroke:GREY,"stroke-width":8},tire);
+const spokes=[]; for(let i=0;i<5;i++){const sp=mk("line",{stroke:GREY,"stroke-width":20,"stroke-linecap":"round"},tire); spokes.push(sp);}
+const km=TT(fixed,540,1365,"0 KM",{size:76,w:800,fill:GOLD},620);
+const slash2=mk("line",{x1:205,y1:1265,x2:875,y2:640,stroke:CORAL,"stroke-width":22,"stroke-linecap":"round"},s2);
+E.on(t=>{const a=B[2].start-.3,b=B[3].start-.3; op(s2,win(t,a,b,.4,.4)); popT(s2T,t,a+.25,b,540,285); popT(s2T2,t,C.tire-.9,b,540,405);
+ const wear=ease.inOut(ramp(t,C.tire-.4,b-1.1));
+ set(tire,{transform:`translate(540 ${955+Math.sin(t*2.2)*8}) scale(${lerp(1.02,.94,wear)})`});
+ treads.forEach(o=>set(o.tr,{transform:`rotate(${o.i*360/28+t*95}) translate(0 ${wear*34})`,opacity:1-wear*.82,height:64-wear*40}));
+ spokes.forEach((sp,i)=>{const an=t*1.66+i*Math.PI*2/5; set(sp,{x1:Math.cos(an)*55,y1:Math.sin(an)*55,x2:Math.cos(an)*168,y2:Math.sin(an)*168});});
+ set(hub,{transform:`rotate(${t*95})`});
+ km.textContent=Math.round(wear*1000).toLocaleString("vi-VN")+" KM"; popT(km,t,C.tire,b,540,1365);
+ const sk=ramp(t,b-1.5,b-.85,ease.out); set(slash2,{x2:lerp(205,875,sk),y2:lerp(1265,640,sk),opacity:sk});});
+
+// 3 living cartilage
+const s3=G(world); const s3T=TT(fixed,540,285,"SỤN LÀ MÔ SỐNG",{size:92,w:800,fill:MINT},980);
+const s3b=TT(fixed,540,405,"TẢI VỪA PHẢI → THÍCH NGHI",{size:58,w:800,fill:GREY},980);
+const kj3=kneeJoint(s3); set(kj3.ring,{stroke:MINT});
+const cells=[]; for(let i=0;i<34;i++){const c=mk("circle",{r:7+R()*9,fill:i%3?MINT:GOLD,filter:"url(#glow)"},s3);
+ cells.push({c,ang:R()*6.28,rad:150+R()*260,sp:.5+R()*.9,ph:R()*6});}
+const pulse3=mk("circle",{cx:540,cy:990,r:80,fill:"none",stroke:MINT,"stroke-width":8},s3);
+E.on(t=>{const a=B[3].start-.3,b=B[4].start-.3; op(s3,win(t,a,b,.4,.4)); popT(s3T,t,C.living-.8,b,540,285); popT(s3b,t,C.living+.4,b,540,405);
+ const press=.35+.35*Math.sin(t*3.4);
+ set(kj3.g,{transform:`translate(540 ${990+Math.sin(t*1.8)*7}) scale(1.1)`}); drawKnee(kj3,t,press,.5+.5*Math.sin(t*3.4));
+ cells.forEach(o=>{const k=(t*o.sp+o.ph)%1, rad=lerp(o.rad,95,k), an=o.ang+t*.25;
+  set(o.c,{cx:540+Math.cos(an)*rad,cy:990+Math.sin(an)*rad*.82,opacity:Math.sin(k*Math.PI)*.95});});
+ const sp=(t*.8)%1; set(pulse3,{r:90+sp*360,opacity:(1-sp)*.65});});
+
+// 4 three bars data
+const s4=G(world); const s4T=TT(fixed,540,270,"THOÁI HÓA HÔNG + GỐI",{size:76,w:800},980);
+const s4b=TT(fixed,540,372,"114 NGHÌN NGƯỜI · PHÂN TÍCH GỘP 2017",{size:46,w:800,fill:GREY},980);
+const bars=[
+ {x:245,val:3.5,col:MINT,label:"CHẠY",label2:"PHONG TRÀO",at:B[4].start+6.2},
+ {x:540,val:10.2,col:GOLD,label:"ÍT VẬN",label2:"ĐỘNG",at:B[4].start+9.0},
+ {x:835,val:13.3,col:CORAL,label:"THI ĐẤU",label2:"CỰC ĐOAN",at:B[4].start+11.8}];
+const baseY=1245, scaleY=44;
+bars.forEach(bd=>{
+ bd.bar=mk("rect",{x:bd.x-104,y:baseY,width:208,height:0,rx:20,fill:bd.col},s4);
+ bd.num=TT(fixed,0,0,"0%",{size:74,w:800,fill:bd.col},300);
+ bd.lab=TT(fixed,bd.x,baseY+78,bd.label,{size:46,w:800},300);
+ bd.lab2=TT(fixed,bd.x,baseY+136,bd.label2,{size:46,w:800,fill:GREY},300);
+});
+mk("line",{x1:105,y1:baseY,x2:975,y2:baseY,stroke:GREY,"stroke-width":7,"stroke-linecap":"round"},s4);
+const bigN=TT(fixed,0,0,"0",{size:150,w:800,fill:PERI},900);
+const bigLab=TT(fixed,540,760,"NGƯỜI ĐƯỢC GỘP SỐ LIỆU",{size:52,w:800,fill:GREY},980);
+const runMini=runner(s4);
+E.on(t=>{const a=B[4].start-.3,b=B[5].start-.3; op(s4,win(t,a,b,.4,.4)); popT(s4T,t,a+.3,b,540,270); popT(s4b,t,C.data-1.4,b,540,372);
+ bars.forEach(bd=>{const k=ease.out(ramp(t,bd.at,bd.at+1.6)); const h=bd.val*scaleY*k;
+  set(bd.bar,{y:baseY-h,height:Math.max(.1,h),opacity:ramp(t,bd.at-.2,bd.at+.3)});
+  bd.num.textContent=(bd.val*k).toFixed(1).replace(".",",")+"%";
+  set(bd.num,{transform:`translate(${bd.x} ${baseY-h-42})`,opacity:win(t,bd.at-.2,b,.3,.35)});
+  popT(bd.lab,t,bd.at-.3,b,bd.x,baseY+78); popT(bd.lab2,t,bd.at-.3,b,bd.x,baseY+136);});
+ const bk=ease.out(ramp(t,C.data-1.2,C.data+1.6));
+ bigN.textContent=Math.round(bk*114829).toLocaleString("vi-VN");
+ set(bigN,{transform:`translate(540 640)`,opacity:win(t,a,bars[0].at+.6,.3,.5)});
+ popT(bigLab,t,C.data-1.0,bars[0].at+.6,540,760);
+ set(runMini.g,{transform:`translate(150 ${baseY-3.5*scaleY-255+Math.sin(t*7)*4}) scale(.34)`});
+ runMini.update(t,t*7.2); op(runMini.g,ramp(t,bars[0].at+1.2,bars[0].at+1.8));});
+
+// 5 caveat raw numbers
+const s5=G(world); const s5T=TT(fixed,540,285,"SỐ THÔ",{size:118,w:800,fill:GOLD},760);
+const s5b=TT(fixed,540,405,"CHƯA CHỨNG MINH NHÂN QUẢ",{size:58,w:800,fill:GREY},980);
+const qmark=TT(fixed,0,0,"?",{size:430,w:800,fill:GOLD},520);
+const conf=[["TUỔI",265,1160,PERI],["CHẤN THƯƠNG CŨ",800,1160,CORAL]].map(c=>{
+ const g=G(s5); mk("rect",{x:-190,y:-62,width:380,height:124,rx:62,fill:"#12161C",stroke:c[3],"stroke-width":7},g);
+ T(g,0,24,c[0],{size:50,w:800,fill:c[3]}); return {g,x:c[1],y:c[2]};});
+const shield=TT(fixed,540,1370,"≠ CHẠY BẢO VỆ GỐI",{size:64,w:800,fill:CORAL},980);
+E.on(t=>{const a=B[5].start-.3,b=B[6].start-.3; op(s5,win(t,a,b,.4,.4)); popT(s5T,t,a+.4,b,540,285); popT(s5b,t,a+1.1,b,540,405);
+ set(qmark,{transform:`translate(540 ${860+Math.sin(t*2.1)*16}) rotate(${Math.sin(t*1.7)*4}) scale(${1+.05*Math.sin(t*3)})`,opacity:.92*win(t,a,b,.4,.4)});
+ conf.forEach((c,i)=>{const k=ramp(t,C.caveat-2.2+i*.8,C.caveat-1.6+i*.8,ease.outBack);
+  set(c.g,{transform:`translate(${c.x+Math.sin(t*2+i*2)*9} ${c.y}) scale(${Math.max(.001,k)})`,opacity:k});});
+ popT(shield,t,C.caveat+.5,b,540,1370);});
+
+// 6 U-curve verdict
+const s6=G(world); const s6T=TT(fixed,540,285,"ĐIỀU CHẮC HƠN",{size:92,w:800,fill:MINT},980);
+const s6b=TT(fixed,540,400,"CHẠY PHONG TRÀO KHÔNG TĂNG THOÁI HÓA",{size:50,w:800,fill:GREY},980);
+const curve=mk("path",{d:"M150 620 Q330 1180 540 1180 Q750 1180 930 620",fill:"none",stroke:PERI,"stroke-width":15,"stroke-linecap":"round","stroke-dasharray":"26 18"},s6);
+const dot6=mk("circle",{r:34,fill:MINT,filter:"url(#glow)"},s6);
+const lab6=[["ÍT VẬN ĐỘNG",210,520,GOLD],["PHONG TRÀO",540,1335,MINT],["CỰC ĐOAN",870,520,CORAL]].map(l=>TT(fixed,l[1],l[2],l[0],{size:50,w:800,fill:l[3]},380));
+E.on(t=>{const a=B[6].start-.3,b=B[7].start-.3; op(s6,win(t,a,b,.4,.4)); popT(s6T,t,a+.4,b,540,285); popT(s6b,t,a+1.2,b,540,400);
+ set(curve,{"stroke-dashoffset":-t*95,opacity:ramp(t,a+.7,a+1.4)});
+ const k=ease.inOut(ramp(t,a+1.4,C.verdict-.4)); const x=lerp(150,540,k), y=lerp(620,1180,Math.sin(k*Math.PI/2));
+ set(dot6,{cx:x,cy:y+Math.sin(t*4)*6,opacity:ramp(t,a+1.2,a+1.7)});
+ lab6.forEach((l,i)=>popT(l,t,a+1+i*.9,b,[210,540,870][i],[520,1335,520][i]));});
+
+// 7 share card then loop runner returns via inLoop
+const sc=G(fixed); mk("rect",{x:-450,y:-250,width:900,height:500,rx:34,fill:"#0F1A14",stroke:MINT,"stroke-width":5,filter:"url(#glow)"},sc);
+const c1=T(sc,0,-128,"GỬI CHO NGƯỜI",{size:72,w:800}),c2=T(sc,0,-18,"HAY CẢN BẠN CHẠY",{size:72,w:800,fill:CORAL}),c3=T(sc,0,92,"VÌ SỢ HỎNG GỐI",{size:64,w:800});
+FITS.push([c1,820],[c2,820],[c3,820]);
+const arrow=mk("path",{d:"M-44 0 L44 0 M12 -32 L44 0 L12 32",stroke:MINT,"stroke-width":11,fill:"none","stroke-linecap":"round","stroke-linejoin":"round"},fixed);
+E.on(t=>{pop(sc,t,C.share+.15,END-1.15,540,690,.7);
+ set(arrow,{transform:`translate(${540+32*Math.sin(t*5)} 1060)`,opacity:win(t,C.share+.5,END-1.15,.2,.2)});});
+
+sfx(.3,"tick",.3); sfx(B[0].end-1.2,"ping",.4);
+sfx(C.force-.4,"hit",.5); sfx(C.tire-.7,"whoosh",.45); sfx(C.living-.5,"chime",.5);
+sfx(C.data-.6,"rise",.45); sfx(bars[0].at+.8,"pop",.45); sfx(bars[1].at+.8,"pop",.45); sfx(bars[2].at+.8,"stamp",.55);
+sfx(C.caveat-.6,"tick",.4); sfx(C.verdict-.7,"hit",.6); sfx(C.share+.15,"whoosh",.5);
+const KEY=/^(chạy|gối|sụn|phong|trào|thoái|hóa|phần|trăm|lốp|sống|thích|nghi)/i,HOT=/^(hỏng|gối|thoái|hóa)/i;
+const SHAKES=[[C.force-.4,7],[bars[2].at+.8,7],[C.verdict-.7,8]],FLASHES=[[C.living-.5,.12],[bars[2].at+.8,.13],[C.verdict-.7,.15]];
+K.captions({x:540,y:1480,size:72,maxW:980,key:KEY,hot:HOT});
+K.camera({breathe:.8,fadeFixed:false,shakes:SHAKES,flashes:FLASHES});
+document.fonts.ready.then(()=>{FITS.forEach(([el,w])=>fit(el,w)); SFX.sort((a,b)=>a.t-b.t); E.start();});
+</script></body></html>

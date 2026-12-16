@@ -162,3 +162,12 @@ Full per-video history, stats and decisions for the Vietnamese channel. MEMORY.m
 - TikTok Short 27 https://www.tiktok.com/@lemora_science/video/7719392367316421906: **154 views, 10 likes, 0 shares, 0 saves, 0 comments, +1 follower**, avg watch 9.79s, watched full 5%, most stopped at 0:01, For You 97.7%. Weaker than Short 26 TikTok first night (348 views) and far below Short 25.
 - Short 25 TikTok still climbing: **26.2K views, 550 likes, 310 shares, 120 saves, 13 comments**, avg watch 15.42s, watched full 10.4%, +12 followers from the video (was 22.7K/251 shares/101 saves on 15/12). @lemora_science: **20 followers, 673 total likes** (was 18 followers 15/12). YouTube subs flat at 12 — TikTok family-risk virality is still not converting to YouTube subs.
 - Next: Short 28 (alarm/snooze, also mechanism-led) already published 16/12 morning — judge it 17/12 against the same bands before concluding mechanism topics fail; its hook has a daily habit + self-blame ("đặt 5 báo thức") that Short 27 lacked. For Short 29 keep science/mechanism (user 15/12: "đây là kênh khoa học") but require the winner's charge: everyday habit people blame themselves for + false reassurance in line 1 + answer withheld + share to a specific person, target ≤40s. Topic still needs user approval before production; nothing built/published in this check.
+
+## 16/12 evening check Shorts 25-28 (user: recent videos flop)
+YT: 25 2,412 views 63.7% stayed 113% viewed 38 shares +1 sub; 26 895/46.6%/74%/2; 27 535/38.4%/47%/0; 28 389/40.2%/48.4%/0. Channel 12 subs.
+TikTok: 25 26.5K/554 likes/312 shares/120 saves; 26 358/0 shares; 27 156/0; 28 324/1 share. 20 followers.
+Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains instead of guilt/family risk, shares collapse. Fix: 35-42s, concrete family scene, withheld danger, share-to-specific-person.
+
+## Short 29 "Chạy bộ có làm hỏng đầu gối không?" published 16/12 ~18:19 (visual upgrade)
+- YT https://youtube.com/shorts/-wtzqH1XlMc playlist29; TikTok https://www.tiktok.com/@lemora_science/video/7719859766461336850
+- Alentorn-Geli 2017 3.5/10.2/13.3%. Burst 36.81 vs 28's 24.37. Judge stayed/shares 17/12.
