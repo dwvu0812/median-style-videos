@@ -12,3 +12,23 @@ Hình và script đã được chủ nhân duyệt (16/12). Muse làm toàn bộ
 
 Nguồn: con lắc đôi mô phỏng thật (RK4), hai con cạnh nhau lệch 10⁻⁹ độ · Lorenz 1963, "Deterministic Nonperiodic Flow" ·
 giới hạn dự báo ~2 tuần: Zhang và cộng sự 2019, J. Atmos. Sci.
+
+## Cách nhanh: dùng `video-silent.mp4` (đã xuất sẵn trên Mac, không cần xuất lại)
+
+1080×1920, 30 hình/giây, 38,5 giây, tốc độ **1.0x**, chưa có tiếng. Hình đã cố định theo giờ nháp, nên **đặt giọng theo hình**:
+
+| Câu | Bắt đầu đọc | Phải xong trước |
+|---|---|---|
+| 1. Nhìn kỹ con lắc này… | 0,25 s | 4,2 s |
+| 2. Thật ra, đây là một nghìn con… | 4,36 s | 11,3 s |
+| 3. Cứ chờ đi... | 11,46 s | 12,8 s |
+| *(im lặng — con lắc vỡ ở 13,2 s)* | | |
+| 4. Không có gì ngẫu nhiên… | 15,88 s | 22,9 s |
+| 5. Người ta gọi đó là hỗn loạn… | 23,11 s | 31,8 s |
+| 6. Nhưng nếu tua ngược thời gian… | 32,02 s | 38,0 s |
+
+Mốc cho âm thanh: vỡ 13,2 · "hỗn loạn" 24,4 · bầu trời 25,3 · tua ngược 32,6 · nhập làm một 35,8.
+Ghép tiếng xong mới tăng tốc **1.25x** (`scripts/speedup.sh`) → khoảng 31 giây.
+
+**Đừng** chạy `voice_muse.py import` nếu dùng file này: phụ đề in sẵn trong hình chạy theo giờ nháp.
+Nếu giọng thật lệch phụ đề thấy rõ: chạy `import`, đẩy `build/timing.*` lên git, máy Mac sẽ xuất lại bản khớp từng chữ.
