@@ -1,0 +1,14 @@
+# Video 31 — Lemora Short dọc. Style riêng (WebGL), MỘT cú máy duy nhất, không dùng kit/khuôn cũ.
+# Giọng Muse smoky_teacup speed 95, xuất xong tăng tốc 1.25x.
+# Câu hỏi ở câu đầu, KHÔNG nói đáp án. Câu cuối nối về câu đầu (người rơi về lại Hà Nội = khung đầu).
+# Vật lý: rơi tự do qua Trái Đất với mật độ thật (PREM) -> 38 phút 11 giây, tốc độ ở tâm 9,9 km/s = 35.700 km/h (tự tính trong sim.js).
+#   Khớp Klotz 2015, Am. J. Phys. 83, 231, "The gravity tunnel in a non-uniform Earth" (38 phút 11 giây).
+# Máy bay chở khách ~900 km/h -> gấp 40 lần. Điểm đối diện Hà Nội (21,03°B 105,85°Đ) = 21,03°N 74,15°T, biển, cách bờ Chile ~400 km.
+# Giả sử: hố không có không khí, không nóng, Trái Đất không quay (có dòng chữ nhỏ trên hình).
+Đào một cái [hole]hố từ Hà Nội, [through]xuyên thẳng qua Trái Đất. Rồi [jump]nhảy xuống. Bạn sẽ [where]rơi đi đâu? {pause=0.5}
+Càng rơi, [fast]càng nhanh. Tới gần giữa, bạn bay gần [speed]ba mươi sáu nghìn cây số một giờ. Nhanh gấp [plane]bốn mươi lần máy bay. {pause=0.35}
+Nhưng bạn [nostop]không dừng ở giữa. Đang lao nhanh quá, nên bạn [center]vọt luôn qua. {pause=0.4}
+Từ đây, Trái Đất [pull]kéo ngược bạn lại. Chậm dần... [slow]chậm dần... {pause=0.4}
+Và bạn [stop]dừng đúng ở miệng hố bên kia. [chile]Ngoài biển, gần Chile. Chỉ mất [min]ba mươi tám phút. {pause=0.4}
+Không kịp [grab]bám vào mép? Bạn lại [back]rơi ngược về [hanoi]Hà Nội. {pause=0.25}
+Rồi lại [again]sang Chile. Rồi [home]lại về. [forever]Mãi mãi.

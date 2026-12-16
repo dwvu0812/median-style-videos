@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhảy vào hố xuyên Trái Đất, bạn rơi đi đâu?</title>
+<style>
+  @font-face { font-family:"BVP"; src:url(BeVietnamPro-Medium.ttf); font-weight:500; }
+  @font-face { font-family:"BVP"; src:url(BeVietnamPro-Bold.ttf); font-weight:700; }
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  #stage { position:absolute; left:50%; top:0; width:1080px; height:1920px; transform-origin:0 0; }
+  html.render #stage { left:0; }
+  #stage canvas, #stage svg { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+  text { font-family:"BVP","Helvetica Neue",Arial,sans-serif; font-weight:500; fill:#fff; }
+  .b { font-weight:700; letter-spacing:-0.025em; }
+  .num { font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; }
+  .o { paint-order:stroke; stroke:rgba(8,6,14,.62); stroke-width:10px; stroke-linejoin:round; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; z-index:2; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas><svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div id="hud">space: play · ←/→: ±2s · ?t=12</div>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="sim.js"></script>
+<script src="earth.js"></script>
+<script>
+/* ONE SHOT, no cuts. A person falls through the real Earth; the camera dives with them, then lets go.
+ * Everything hangs on the voice: jump, speed, plane, nostop, center, pull, stop, back, again, home. */
+const { $, mk, set, op, ramp, win, clamp, lerp, ease, bump, C, B } = E;
+const svg = $("svg"), fall = Fall(), H = fall.HALF, draw = Earth($("c"));
+const fit = () => { if (/[?&]render/.test(location.search)) { $("stage").style.left = 0; return; } const k = innerHeight / 1920; $("stage").style.transform = `scale(${k}) translateX(-50%)`; }; addEventListener("resize", fit); fit();
+
+// ── time map: video seconds -> minutes of real falling ──
+const tJ = C.jump + 0.5, tEnd = Math.max(E.T.total + 1.3, C.forever + 2.7), DUR = (E.duration = tEnd);
+const K = [[tJ, 0, 1.0], [C.speed + 1.9, 16.3, 1.3], [C.nostop, 17.9, 0.3], [C.center + 0.1, H / 2, 1.5], [C.stop + 0.15, H, 2.2], [C.back, H, 0], [C.again - 0.1, 2 * H], [C.home - 0.05, 3 * H], [C.forever + 0.05, 4 * H], [C.forever + 1.05, 5 * H], [DUR - 0.5, 6 * H], [DUR + 9, 6 * H]];
+const minutes = (t) => { if (t <= tJ) return 0; let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const [a, A, m0] = K[i], [b, Z] = K[i + 1], h = b - a, u = clamp((t - a) / h); if (i > 3) return lerp(A, Z, u);
+  const m1 = i === 3 ? 2.2 : K[i + 1][2], u2 = u * u, u3 = u2 * u; return (2 * u3 - 3 * u2 + 1) * A + (u3 - 2 * u2 + u) * h * m0 + (-2 * u3 + 3 * u2) * Z + (u3 - u2) * h * m1; };
+// the hole is being burnt open from frame 1; it is through on [through]. At the very end it closes again, so the loop fits
+const tThru = C.through + 0.55, dug = (t) => t > DUR - 0.75 ? lerp(-1.06, 0.5, ramp(t, DUR - 0.75, DUR - 0.03, ease.inOut)) : lerp(0.5, -1.06, clamp(t / tThru) ** 1.25);
+const heat = (t) => Math.max(1 - ramp(t, tThru, tThru + 0.5, ease.out), ramp(t, DUR - 0.75, DUR - 0.4)) * (1 + 0.12 * Math.sin(t * 41)) + 0.9 * bump(t, tThru - 0.06, 0.5);
+const at = (t) => fall.at(Math.max(0, minutes(t)));
+
+// ── camera: S = px per Earth radius. wide -> dive -> wide -> the far rim -> wide ──
+const CX = 540, CY = 872, S0 = 418, HW = 27;
+const deep = (t) => Math.min(ramp(t, tJ - 0.15, tJ + 1.7, ease.inOut), 1 - ramp(t, C.nostop - 0.1, C.nostop + 1.5, ease.inOut));
+const rimk = (t) => Math.min(ramp(t, C.stop - 1.1, C.stop + 0.6, ease.inOut), 1 - ramp(t, C.back + 0.1, C.back + 1.0, ease.inOut));
+const cam = (t) => { const d = deep(t), r = rimk(t), SD = Math.exp(lerp(Math.log(8200), Math.log(42000), ramp(t, C.speed + 0.6, C.nostop, ease.linear)));
+  const S = Math.exp(Math.log(S0) + d * Math.log(SD / S0) + r * Math.log(lerp(1350, 2050, ramp(t, C.stop, C.back, ease.inOut)) / S0)), y = at(t).y, size = lerp(lerp(94, 250, d), 190, r);
+  const pw = lerp(size / 2, 0, d), P0 = CY - y * S0 - y * size / 2; // feet on the rim at both ends
+  const py = lerp(lerp(P0, 800, d), 830, r) ; return { S, d, r, y, size, py, cy: py + y * (S + size / 2) }; };
+
+// ── type ──
+const tx = (x, y, s, size, cls = "b", o = {}, p = svg) => { const { fill, ...r } = o; return mk("text", Object.assign({ x, y, text: s, "font-size": size, class: cls, style: fill ? `fill:${fill}` : "" }, r), p); };
+const places = mk("g", {}, svg), ha = tx(612, 440, "Hà Nội", 46, "b o", {}, places), chi = tx(612, 1372, "ngoài khơi Chile", 46, "b o", {}, places), qm = tx(612, 1384, "?", 104, "b o", {}, places);
+// the boat near Chile: "up" is away from the middle of the Earth, so it hangs upside down for us
+const boat = mk("g", {}, svg); mk("path", { d: "M-74 0 L74 0 L50 34 L-50 34 Z", fill: "#E9E2D2" }, boat); mk("path", { d: "M-74 0 L74 0 L68 10 L-68 10 Z", fill: "#D8452E" }, boat); mk("rect", { x: -26, y: -40, width: 46, height: 40, fill: "#F7F3EA" }, boat); mk("rect", { x: -16, y: -30, width: 12, height: 12, fill: "#27506E" }, boat); mk("rect", { x: 2, y: -30, width: 12, height: 12, fill: "#27506E" }, boat); mk("path", { d: "M26 0 V-86", stroke: "#F7F3EA", "stroke-width": 5 }, boat); mk("path", { d: "M28 -86 L62 -74 L28 -62 Z", fill: "#D8452E" }, boat);
+const arrow = mk("g", {}, svg), arU = mk("path", { fill: "none", stroke: "rgba(8,6,14,.7)", "stroke-width": 24, "stroke-linecap": "round", "stroke-linejoin": "round" }, arrow), arL = mk("path", { fill: "none", stroke: "#7FE0FF", "stroke-width": 12, "stroke-linecap": "round", "stroke-linejoin": "round" }, arrow), arT = tx(0, 0, "Trái Đất kéo", 44, "b o", { fill: "#7FE0FF" }, arrow);
+
+// ── the person: red shirt, nón lá. No air in the hole, so the hat floats beside the head ──
+const man = mk("g", {}, svg), SK = "#F2C79B", line = (c, w) => mk("path", { fill: "none", stroke: c, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, man);
+const legB = line("#2B4C7E", 11), legF = line("#3A66A8", 11), armB = line("#B8321F", 8.5), body = mk("path", { d: "M-10 -20 Q0 -25 10 -20 L9 12 Q0 16 -9 12 Z", fill: "#E5432D", stroke: "#E5432D", "stroke-width": 5, "stroke-linejoin": "round" }, man), armF = line("#E5432D", 8.5);
+const hand = [0, 1].map(() => mk("circle", { r: 4.8, fill: SK }, man)), foot = [0, 1].map(() => mk("ellipse", { rx: 7.5, ry: 4.2, fill: "#F4EFE6" }, man)), headG = mk("g", {}, man);
+mk("circle", { r: 11.5, fill: SK }, headG); mk("path", { d: "M-11.5 -2 Q-10 -13 0 -12.5 Q10 -13 11.5 -2 Q5 -7 -3 -6.5 Q-8 -6 -11.5 -2 Z", fill: "#1D1A24" }, headG); const eyes = [mk("circle", { cx: -3.8, cy: 1, r: 1.5, fill: "#1D1A24" }, headG), mk("circle", { cx: 4.4, cy: 1, r: 1.5, fill: "#1D1A24" }, headG)], mouth = mk("ellipse", { cx: 0.4, cy: 6, fill: "#7A2A1A" }, headG);
+const hat = mk("g", {}, man); mk("path", { d: "M-24 4 L0 -15 L24 4 Q0 10 -24 4 Z", fill: "#F0DCA6", stroke: "#C9A968", "stroke-width": 1.4, "stroke-linejoin": "round" }, hat); mk("path", { d: "M-16 -2 Q0 3 16 -2 M-8.5 -8 Q0 -5 8.5 -8", fill: "none", stroke: "#C9A968", "stroke-width": 1.2 }, hat);
+
+// ── readouts ──
+const hud = mk("g", {}, svg), num = tx(76, 270, "", 168, "num o", {}, hud), unit = tx(82, 338, "km/giờ", 52, "o", {}, hud), clk = tx(82, 408, "", 46, "o", { fill: "#FFD98A" }, hud);
+const mini = mk("g", { transform: "translate(914 262)" }, svg); [["#3A1115", 104], ["#8E2A12", 92], ["#F08A22", 57], ["#FFF1C4", 20]].forEach(([f, r]) => mk("circle", { r, fill: f }, mini)); mk("circle", { r: 104, fill: "none", stroke: "#5DB7FF", "stroke-width": 4 }, mini); mk("path", { d: "M0 -104 V104", stroke: "#120C18", "stroke-width": 12 }, mini); const dotR = mk("circle", { r: 20, fill: "none", stroke: "#fff", "stroke-width": 3 }, mini), dotM = mk("circle", { r: 11, fill: "#fff", stroke: "#120C18", "stroke-width": 3 }, mini);
+const bars = mk("g", {}, svg); tx(76, 1180, "máy bay", 42, "o", {}, bars); tx(76, 1292, "bạn", 42, "b o", {}, bars); const b1 = mk("rect", { x: 76, y: 1198, height: 30, rx: 4, width: 23, fill: "#7FE0FF" }, bars), b2 = mk("rect", { x: 76, y: 1310, height: 30, rx: 4, width: 0, fill: "#E5432D" }, bars);
+const head = [tx(76, 206, "Nhảy xuống đây", 112), tx(76, 324, "thì rơi đi đâu?", 112)];
+const big = tx(76, 250, "38 phút", 190, "num o"), note = tx(76, 1396, "giả sử: hố rỗng, không nóng, Trái Đất đứng yên", 34, "o", { fill: "#FFE7C2" });
+const dot3 = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+// captions: one calm phrase at a time, left-aligned, words light up as they are spoken
+const PH = []; { let cur = []; E.T.words.forEach((w, i) => { cur.push(w); const n = E.T.words[i + 1]; if (!n || n.beat !== w.beat || /[.,!?…]$/.test(w.w)) { PH.push({ w: cur, beat: w.beat }); cur = []; } }); }
+for (let i = 0; i < PH.length - 1; i++) if (PH[i].w.length <= 4 && PH[i + 1].beat === PH[i].beat && PH[i].w.length + PH[i + 1].w.length <= 10 && !/[.?…]$/.test(PH[i].w[PH[i].w.length - 1].w)) { PH[i].w.push(...PH[i + 1].w); PH.splice(i + 1, 1); i--; }
+PH.forEach((p) => { p.g = mk("g", { opacity: 0 }, svg); p.a = p.w[0].start; p.b = p.w[p.w.length - 1].end; });
+const layout = () => PH.forEach((p, i) => { p.b = Math.min(p.b + 0.45, PH[i + 1] ? PH[i + 1].a - 0.02 : 1e9); p.el = []; let x = 76, y = 0;
+  const probe = mk("text", { "font-size": 62, class: "b" }, svg), wd = (s) => { probe.textContent = s; return probe.getComputedTextLength(); };
+  const total = wd(p.w.map((w) => w.w).join(" ")), n = Math.ceil(total / 880), max = n > 1 ? (total / n) * 1.1 + 40 : 900;
+  p.w.forEach((w) => { const l = wd(w.w); if (x > 76 && x + l > 76 + Math.min(max, 900)) { x = 76; y += 80; } p.el.push([tx(x, 1492 + y, w.w, 62, "b o", {}, p.g), w.start]); x += l + 17; }); probe.remove(); });
+
+const limb = (el, x0, y0, a, b, l1, l2) => { const x1 = x0 + l1 * Math.sin(a), y1 = y0 + l1 * Math.cos(a), x2 = x1 + l2 * Math.sin(b), y2 = y1 + l2 * Math.cos(b); set(el, { d: `M${x0} ${y0} L${x1.toFixed(2)} ${y1.toFixed(2)} L${x2.toFixed(2)} ${y2.toFixed(2)}` }); return [x2, y2]; };
+
+E.on((t) => {
+  const c = cam(t), a = at(t), m = minutes(t), dt = 1 / 60, vy = (at(t + dt).y - at(t - dt).y) / (2 * dt);
+  const ended = ramp(t, DUR - 0.5, DUR - 0.06, ease.inOut), hop = clamp((t - C.jump) / 0.5), out = t < tJ ? 1 - hop : ended; // out = standing beside the hole
+  const hwpx = lerp(lerp(HW, 168, c.d), 56, c.r), slow = lerp(1, 0.35, ramp(t, C.plane, C.nostop));
+  draw({ C: [CX, c.cy], S: c.S, yaw: lerp(lerp(0.62, 0.44, ramp(t, 0, tJ, ease.inOut)), 0.62, ramp(t, C.back, DUR, ease.inOut)), T: t, hw: hwpx / c.S, blur: Math.abs(vy) / 30, p: c.y + (c.d > 0.01 ? 0 : 0), q: at(t - 0.16).y, trail: (1 - c.d) * (1 - c.r) * clamp(Math.abs(vy) * 4) * (t > tJ ? 2.2 : 0), dug: dug(t), heat: heat(t), dim: 0, flash: 0.30 * Math.exp(-Math.pow((t - C.center - 0.1) / 0.22, 2)) });
+
+  // person
+  const gx = CX - 74 * out, up = t < tJ ? 46 * Math.sin(Math.PI * hop) : 22 * Math.sin(Math.PI * ended), squat = bump(t, C.jump - 0.28, 0.3), float_ = clamp(t < tJ ? hop * 0.5 : 0.5 + (t - tJ)) * (1 - ended) ;
+  const hang = Math.min(ramp(t, C.stop + 0.1, C.stop + 0.5), 1 - ramp(t, C.back - 0.45, C.back - 0.15)), slip = Math.min(ramp(t, C.grab, C.grab + 0.3), 1 - ramp(t, C.back - 0.1, C.back + 0.3));
+  const sway = Math.sin(t * 1.7) * 5 * float_ * (1 - hang), k = c.size / 100, w1 = Math.sin(t * 2.3), w2 = Math.cos(t * 1.9), fl = Math.sin(t * 17) * slip * 0.35;
+  set(man, { transform: `translate(${gx.toFixed(2)} ${(c.py - up + squat * 5 * k).toFixed(2)}) rotate(${sway.toFixed(2)}) scale(${k.toFixed(4)})` });
+  const f1 = limb(legB, -4, 12, lerp(-0.06 - squat * 0.7, -0.35 + 0.15 * w1, float_), lerp(0.02 + squat * 0.7, -0.05 + 0.3 * w2, float_), 18, 18), f2 = limb(legF, 4, 12, lerp(0.06 + squat * 0.7, 0.42 + 0.14 * w2, float_), lerp(-0.02 - squat * 0.7, 0.15 - 0.3 * w1, float_), 18, 18);
+  const reach = hang, openA = lerp(lerp(0.25 + 1.1 * squat, 1.95 + 0.18 * w1, float_), 2.2, reach), openB = lerp(lerp(0.12, 2.35 + 0.2 * w2, float_), 2.75, reach);
+  const h1_ = limb(armB, -11, -17, -openA - fl, -openB - fl, 15, 15), h2_ = limb(armF, 11, -17, openA - fl, openB - fl, 15, 15);
+  hand.forEach((h, i) => { const p = i ? h2_ : h1_; set(h, { cx: p[0], cy: p[1] }); }); foot.forEach((h, i) => { const p = i ? f2 : f1; set(h, { cx: p[0] + (i ? 2 : -2), cy: p[1] + 1 }); });
+  const look = t < tJ ? 1 - hop : 0; set(headG, { transform: `translate(${0.5 + 1.5 * look} -35) rotate(${14 * look * ramp(t, 0.2, 0.9) + 3 * w2 * float_})` });
+  eyes.forEach((e, i) => set(e, { r: 1.5 + 0.7 * float_, cy: 1 + 1.2 * look })); set(mouth, { rx: 1.8 + 1.8 * float_, ry: 0.9 + 2.9 * float_ * (0.8 + 0.2 * w1) });
+  set(hat, { transform: `translate(${(7 * float_ * Math.sin(t * 0.9)).toFixed(2)} ${(-44 - 15 * float_ * (0.75 + 0.25 * w2)).toFixed(2)}) rotate(${(float_ * 13 * Math.sin(t * 1.25)).toFixed(2)})` });
+
+  // which way the Earth pulls: always to the middle, as strong as the real g down there
+  const av = Math.min(ramp(t, C.nostop + 1.3, C.nostop + 1.8), 1 - ramp(t, C.stop - 0.3, C.stop + 0.2)), L = 15 * a.g * (c.y > 0 ? 1 : -1), ax = CX + 62, ay = c.py; op(arrow, av * clamp(a.g / 1.2));
+  const d = `M${ax} ${ay} V${ay + L} M${ax - 22} ${ay + L - 22 * Math.sign(L)} L${ax} ${ay + L} L${ax + 22} ${ay + L - 22 * Math.sign(L)}`; set(arU, { d }); set(arL, { d }); set(arT, { x: ax + 40, y: ay + L / 2 + 15 }); op(arT, ramp(t, C.pull - 0.15, C.pull + 0.2));
+
+  // places
+  const wide = (1 - c.d) * (1 - c.r), end2 = ramp(t, C.back + 0.6, C.back + 1.1);
+  op(ha, clamp(wide * 3 - 2) * 1); op(qm, clamp(wide * 3 - 2) * (1 - ramp(t, C.stop - 0.9, C.stop - 0.5))); set(qm, { transform: `translate(0 ${-10 * Math.abs(Math.sin(t * 3.2)) - 34 * bump(t, tThru, 0.45)})` });
+  op(chi, Math.max(ramp(t, C.chile + 0.1, C.chile + 0.5) * c.r, clamp(wide * 3 - 2) * end2 * (1 - ended))); set(chi, { x: lerp(612, 304, c.r), y: lerp(1372, c.cy + c.S + 285, c.r), "font-size": lerp(46, 62, c.r) });
+  const bx = 0.215, by = -Math.sqrt(1 - bx * bx), rock = Math.sin(t * 1.8) * 3; op(boat, clamp(c.r * 2 - 1)); set(boat, { transform: `translate(${CX + bx * c.S} ${c.cy - by * c.S - 4}) rotate(${180 - Math.asin(bx) * 57.3 + rock}) scale(1.05)` });
+
+  // numbers
+  const hv = Math.min(ramp(t, tJ + 0.25, tJ + 0.7), 1 - ramp(t, C.stop + 0.5, C.stop + 0.9)); op(hud, hv); set(num, { text: dot3(a.v / 100) === "0" ? "0" : dot3(Math.round(a.v / 100) * 100) }); set(clk, { text: `phút thứ ${Math.floor(Math.min(m, H))}` });
+  op(mini, c.d); [dotR, dotM].forEach((o) => set(o, { cy: -104 * c.y })); set(dotR, { r: 14 + 16 * ((t * 1.1) % 1), opacity: 1 - ((t * 1.1) % 1) });
+  const bv = win(t, C.plane - 0.35, C.nostop + 0.25, 0.3, 0.3); op(bars, bv); set(b1, { width: 23 * ramp(t, C.plane - 0.3, C.plane) }); set(b2, { width: 920 * ramp(t, C.plane, C.plane + 1.1, ease.inOut) });
+  op(big, Math.max(win(t, C.min - 0.1, C.back + 0.3, 0.2, 0.3), ramp(t, C.back + 0.6, C.back + 0.9) * (1 - ramp(t, DUR - 0.95, DUR - 0.6)))); set(big, { text: `${Math.round(Math.max(H, m))} phút` });
+  const hd = Math.max(1 - ramp(t, C.jump - 0.3, C.jump + 0.05, ease.inOut), ended); head.forEach((h) => op(h, hd)); op(note, 0.95 * win(t, tJ + 1.2, C.plane - 0.45, 0.4, 0.3));
+  PH.forEach((p) => { const v = win(t, p.a - 0.06, p.b, 0.14, 0.16); op(p.g, v); if (v > 0 && p.el) p.el.forEach(([el, s]) => set(el, { opacity: 0.42 + 0.58 * ramp(t, s - 0.04, s + 0.12) })); });
+});
+window.SFX = [];
+// moments the sound can hang on (Muse makes the sound; times follow the voice by themselves)
+[[0, "riser", 0.4], [tThru, "hit", 0.5], [C.jump, "whoosh", 0.6], [tJ + 0.6, "riser", 0.6], [C.plane, "swish", 0.4], [C.nostop, "whoosh", 0.6], [C.center + 0.1, "boom", 1], [C.stop, "hit", 0.6], [C.min, "ping", 0.4], [C.back, "whoosh", 0.7], [C.again, "swish", 0.5], [C.home, "swish", 0.5]].forEach(([t, kind, gain]) => window.SFX.push({ t: +t.toFixed(3), kind, gain }));
+Promise.all([document.fonts.load('700 60px "BVP"', "ắ"), document.fonts.load('500 60px "BVP"', "ắ")]).then(() => { layout(); E.start(); });
+</script>
+</body>
+</html>
