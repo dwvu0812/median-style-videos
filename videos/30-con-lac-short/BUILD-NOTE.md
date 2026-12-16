@@ -1,4 +1,4 @@
-# Short 23 — "Con lắc này sắp vỡ tung" (ghi chú cho Muse)
+# Short 30 — "Con lắc này sắp vỡ tung" (ghi chú cho Muse)
 
 Hình và script đã được chủ nhân duyệt (16/12). Muse làm toàn bộ âm thanh: giọng, SFX, nhạc.
 

@@ -1,4 +1,4 @@
-# Video 23 — Lemora Short dọc. Style riêng (WebGL, ánh sáng), MỘT cú máy duy nhất, không dùng kit/khuôn cũ.
+# Video 30 — Lemora Short dọc. Style riêng (WebGL, ánh sáng), MỘT cú máy duy nhất, không dùng kit/khuôn cũ.
 # Giọng Muse smoky_teacup speed 95, xuất xong tăng tốc 1.25x.
 # Khoảng lặng dài sau câu 3 là CỐ Ý: con lắc vỡ ra lúc không ai nói gì. Đừng cắt.
 # Vật lý: 1.000 con lắc đôi mô phỏng thật (RK4), hai con cạnh nhau lệch 1/1.000.000.000 độ. Không có số ngẫu nhiên nào.
