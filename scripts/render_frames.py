@@ -13,14 +13,14 @@ workers render slices in parallel (faster than realtime).
   # stills for review (PNG per time)
   .venv/bin/python scripts/render_frames.py videos/NN/animation.html outdir/ --stills 0,3.5,12
 """
-import argparse, asyncio, json, os, subprocess, tempfile, shutil
+import argparse, asyncio, json, os, subprocess, sys, tempfile, shutil
 from playwright.async_api import async_playwright
 
 
 async def open_page(browser, url, w, h):
     page = await browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
     await page.goto(url)
-    await page.wait_for_function("window.ENGINE_READY === true", timeout=30000)
+    await page.wait_for_function("window.ENGINE_READY === true", timeout=180000)
     await page.evaluate("document.fonts.ready")
     return page
 
@@ -34,7 +34,7 @@ async def render_slice(browser, url, w, h, frames, fps, out_path, grain):
         stdin=subprocess.PIPE)
     for i in frames:
         await page.evaluate("t => renderAt(t)", i / fps)
-        ff.stdin.write(await page.screenshot(type="jpeg", quality=95))
+        ff.stdin.write(await page.screenshot(type="jpeg", quality=95, timeout=180000))
     ff.stdin.close(); ff.wait()
     await page.close()
 
@@ -50,6 +50,7 @@ async def main():
     ap.add_argument("--grain", type=int, default=2, help="film grain strength (0 = off)")
     ap.add_argument("--stills", help="comma list of times -> PNGs in out dir")
     ap.add_argument("--dump-sfx", help="write the page's window.SFX event list to this JSON and exit")
+    ap.add_argument("--cpu", action="store_true", help="do not use the graphics card (default on a Mac: GPU through Metal, ~10x faster for WebGL pages)")
     a = ap.parse_args()
     url = "file://" + os.path.abspath(a.html) + "?render=1"
 
@@ -60,8 +61,9 @@ async def main():
             c = sorted(glob.glob(os.path.expanduser("~/Library/Caches/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell"))
                        + glob.glob(os.path.expanduser("~/.cache/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell")))
             exe = c[-1] if c else None
+        gpu = ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] if sys.platform == "darwin" and not a.cpu else []
         browser = await p.chromium.launch(executable_path=exe,
-                                          args=["--force-color-profile=srgb", "--font-render-hinting=none"])
+                                          args=["--force-color-profile=srgb", "--font-render-hinting=none"] + gpu)
         if a.dump_sfx:
             page = await open_page(browser, url, a.w, a.h)
             data = await page.evaluate("({sfx: window.SFX || [], duration: E.duration, cues: E.T.cues})")

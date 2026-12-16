@@ -1,0 +1,11 @@
+# Video 23 — Lemora Short dọc. Style riêng (WebGL, ánh sáng), MỘT cú máy duy nhất, không dùng kit/khuôn cũ.
+# Giọng Muse smoky_teacup speed 95, xuất xong tăng tốc 1.25x.
+# Khoảng lặng dài sau câu 3 là CỐ Ý: con lắc vỡ ra lúc không ai nói gì. Đừng cắt.
+# Vật lý: 1.000 con lắc đôi mô phỏng thật (RK4), hai con cạnh nhau lệch 1/1.000.000.000 độ. Không có số ngẫu nhiên nào.
+# Nguồn "hai tuần": Zhang và cộng sự, J. Atmos. Sci. 2019, "What Is the Predictability Limit of Midlatitude Weather?"
+Nhìn kỹ con lắc này. Lát nữa, nó sẽ [shatter]vỡ tung. {pause=0.35}
+Thật ra, đây là [thousand]một nghìn con, chồng khít lên nhau. Mỗi con chỉ lệch nhau [eps]một phần tỷ độ. {pause=0.35}
+[wait]Cứ chờ đi... {pause=3.4}
+Không có gì [random]ngẫu nhiên ở đây cả. Chỉ là chút sai lệch đó, [grow]mỗi giây lại phình to gấp mấy lần. {pause=0.35}
+Người ta gọi đó là [chaos]hỗn loạn. [sky]Bầu trời cũng y như vậy. Nên quá [weather]hai tuần, chẳng ai đoán chắc được trời mưa hay nắng. {pause=0.5}
+Nhưng nếu [rewind]tua ngược thời gian... Cả một nghìn con, lại [one]nhập về làm một.

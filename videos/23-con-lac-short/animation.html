@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Con lắc này sắp vỡ tung</title>
+<style>
+  @font-face { font-family:"BVP"; src:url(BeVietnamPro-Medium.ttf); font-weight:500; }
+  @font-face { font-family:"BVP"; src:url(BeVietnamPro-Bold.ttf); font-weight:700; }
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  #stage { position:absolute; left:50%; top:0; width:1080px; height:1920px; transform-origin:0 0; }
+  html.render #stage { left:0; }
+  #stage canvas, #stage svg { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+  text { font-family:"BVP","Helvetica Neue",Arial,sans-serif; font-weight:500; fill:#fff; }
+  .b { font-weight:700; letter-spacing:-0.025em; }
+  .num { font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; z-index:2; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas><svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div id="hud">space: play · ←/→: ±2s · ?t=12</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="sim.js"></script>
+<script src="gl.js"></script>
+<script>
+/* ONE SHOT. No cuts, no icons: a real simulation, its magnifier, and time itself running back.
+ * Everything hangs on 4 moments that follow the voice: split (the silence after beat 3), sky, rewind, one. */
+const { $, mk, set, op, ramp, win, clamp, lerp, ease, C, B } = E;
+const svg = $("svg"), N = 1000;
+const fit = () => { if (/[?&]render/.test(location.search)) { $("stage").style.left = 0; return; } const k = innerHeight / 1920; $("stage").style.transform = `scale(${k}) translateX(-50%)`; }; addEventListener("resize", fit); fit();
+
+// ── time map: video seconds -> pendulum seconds ──
+const SPLIT_SIM = 12.3;                        // the simulation itself decides when they come apart
+const tSplit = B[2].end + 0.75, tRew = C.rewind, tOne = C.one;
+E.duration = Math.max(E.T.total, tOne + 2.7);
+const DUR = E.duration, TAB = 240, fwd = [0];
+const rate = (t) => t < tSplit ? SPLIT_SIM / tSplit : lerp(lerp(1, 0.2, ramp(t, tSplit + 0.4, tSplit + 1.0, ease.inOut)), 1.15, ramp(t, C.grow + 1.2, C.chaos, ease.inOut)) * (1 - ramp(t, tRew - 0.25, tRew + 0.35, ease.linear));
+for (let i = 1; i <= (tRew + 0.4) * TAB; i++) fwd.push(fwd[i - 1] + rate((i - 0.5) / TAB) / TAB);
+const END_SIM = fwd[fwd.length - 1];
+// way back: rush through the storm, slow down to watch them meet, then swing home and stop at rest (= frame 0)
+const KX = [tRew + 0.35, tOne - 0.55, tOne + 0.35, DUR], KY = [END_SIM, 13.35, 11.7, 0], KM = [0, -2.6, -2.6, 0];
+const back = (t) => { let i = 0; while (i < 2 && t > KX[i + 1]) i++; const h = KX[i + 1] - KX[i], u = clamp((t - KX[i]) / h), u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * KY[i] + (u3 - 2 * u2 + u) * h * KM[i] + (-2 * u3 + 3 * u2) * KY[i + 1] + (u3 - u2) * h * KM[i + 1]; };
+const simT = (t) => { if (t <= 0) return 0; if (t >= KX[0]) return Math.max(0, back(Math.min(t, DUR))); const x = t * TAB, k = Math.min(fwd.length - 2, Math.floor(x)); return lerp(fwd[k], fwd[k + 1], x - k); };
+
+const sim = Sim(N, END_SIM + 0.3, 14), lor = Lorenz(N, 14, 0.05), draw = Light($("c"), sim, lor);
+// the sky: from just before [sky] the tips leave the pendulum and ride Lorenz's air; on rewind the air runs back too
+const lorT = (t) => { const a = C.sky - 0.6, L = (x) => 2.2 + 1.0 * Math.max(0, x - a); return t < tRew ? L(t) : Math.max(0, L(tRew) + 0.25 - 2.6 * Math.pow(t - tRew, 1.6) - 0.25 * Math.exp(-(t - tRew) * 4)); };
+const morph = (t) => Math.min(ramp(t, C.sky - 0.5, C.sky + 0.9, ease.inOut), 1 - ramp(t, tRew + 0.5, tRew + 1.7, ease.inOut));
+const envAt = (s) => { const r = clamp(s * sim.HZ, 0, sim.rows - 2), k = Math.floor(r); return Math.exp(lerp(Math.log(sim.env[k]), Math.log(sim.env[k + 1]), r - k)); };
+
+// ── type ──
+const PX = 540, PY = 770, LX = 196, LY = 1226, LR = 112;
+const tx = (x, y, s, size, cls = "b", o = {}) => mk("text", Object.assign({ x, y, text: s, "font-size": size, class: cls }, o), svg);
+const head = [tx(76, 236, "Con lắc này", 116), tx(76, 360, "sắp vỡ tung.", 116)];
+const eps = [tx(76, 214, "lệch nhau", 50, "", { opacity: 0 }), tx(76, 318, "0,000000001°", 108, "num")];
+const cha = [tx(76, 262, "hỗn loạn", 132)];
+const piv = mk("circle", { cx: PX, cy: PY, r: 13, fill: "#05060d", stroke: "#fff", "stroke-width": 4 }, svg);
+const ring = mk("circle", { cx: LX, cy: LY, r: LR, fill: "none", stroke: "#fff", "stroke-width": 2.5 }, svg);
+const tie = mk("path", { fill: "none", stroke: "#fff", "stroke-width": 1.6 }, svg);
+const tag = mk("circle", { r: 15, fill: "none", stroke: "#fff", "stroke-width": 1.6 }, svg);
+const mag = tx(340, 1262, "", 88, "num"), magL = tx(343, 1312, "phóng to để thấy khe hở", 33, "", { fill: "#A9ADC4" });
+const sky = [tx(76, 214, "mô hình khí quyển của Lorenz, 1963", 42, "")];
+const rew = mk("g", {}, svg); [0, 34].forEach((dx) => mk("path", { d: `M${76 + dx + 30} 196 L${76 + dx} 218 L${76 + dx + 30} 240 Z`, fill: "#fff" }, rew)); mk("text", { x: 160, y: 234, text: "thời gian chạy ngược", "font-size": 46 }, rew);
+const nice = (m) => { const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(m)) - 1)); return "×" + String(Math.round(Math.round(m / p) * p)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+
+// captions: one calm phrase at a time, left-aligned, words light up as they are spoken
+const PH = []; { let cur = []; E.T.words.forEach((w, i) => { cur.push(w); const n = E.T.words[i + 1]; if (!n || n.beat !== w.beat || /[.,!?…]$/.test(w.w)) { PH.push({ w: cur, beat: w.beat }); cur = []; } }); }
+// glue very short phrases to the next one of the same beat
+for (let i = 0; i < PH.length - 1; i++) if (PH[i].w.length <= 4 && PH[i + 1].beat === PH[i].beat && PH[i].w.length + PH[i + 1].w.length <= 12) { PH[i].w.push(...PH[i + 1].w); PH.splice(i + 1, 1); i--; }
+PH.forEach((p) => { p.g = mk("g", { opacity: 0 }, svg); p.a = p.w[0].start; p.b = p.w[p.w.length - 1].end; });
+const layout = () => PH.forEach((p, i) => { p.b = Math.min(p.b + 0.45, PH[i + 1] ? PH[i + 1].a - 0.02 : 1e9); p.el = []; let x = 76, y = 0, line = [];
+  const probe = mk("text", { "font-size": 60, class: "b" }, svg); const wd = (s) => { probe.textContent = s; return probe.getComputedTextLength(); };
+  const total = wd(p.w.map((w) => w.w).join(" ")), n = Math.ceil(total / 880), max = n > 1 ? (total / n) * 1.1 + 40 : 900;
+  p.w.forEach((w) => { const l = wd(w.w); if (x > 76 && x + l > 76 + Math.min(max, 900)) { x = 76; y += 78; } p.el.push([mk("text", { x, y: 1452 + y, text: w.w, "font-size": 60, class: "b" }, p.g), w.start]); x += l + 17; }); probe.remove(); });
+
+E.on((t) => {
+  const s = simT(t), env = envAt(s), open = clamp((Math.log10(env) + 2) / 2.1), storm = Math.min(ramp(t, C.sky - 0.6, C.sky + 0.5, ease.inOut), 1 - ramp(t, tRew + 0.7, tRew + 1.9, ease.inOut));
+  const rewinding = ramp(t, tRew, tRew + 0.3), sx = open * open * (3 - 2 * open);
+  // camera: creeps in while we wait, breathes out when it breaks
+  const S = lerp(lerp(207, 216, ramp(t, 0, tSplit, ease.inOut)), 209, ramp(t, tSplit, tSplit + 1.2)) - 6 * ramp(t, tOne, DUR, ease.inOut), px = PX, py = PY;
+  const v0 = Math.abs(simT(t + 0.01) - simT(t - 0.01)) / 0.02, shut = Math.min(1 / 80, 0.011 / Math.max(v0, 0.2));
+  const SH = sx > 0.02 ? 6 : 16, stride = sx > 0.02 ? 1 : 10;
+  const shutter = [...Array(SH)].map((_, i) => simT(t - (i / SH) * shut));
+  const tl = lerp(lerp(0.34, 0.2, sx), 1.15, storm), TK = storm > 0 ? 120 : 60, times = [...Array(TK + 1)].map((_, i) => (t - (i / TK) * tl > 0 ? simT(t - (i / TK) * tl) : 0));
+  const sSplit = t - tSplit;
+  const M = (LR * 0.8) / (S * env), lv = 1 - clamp((1.6 - Math.log10(M)) / 0.9);
+  const pop = t > tSplit - 1 && t < tSplit + 3 ? clamp((1.6 - Math.log10(M)) / 1.6) : 0; // the lens opens and swallows the screen
+  const back_ = (i, n, d) => Math.max(0, t - (i / n) * d);
+  draw({ ltimes: times.map((_, i) => lorT(back_(i, TK, tl))), mtimes: times.map((_, i) => morph(back_(i, TK, tl))), lshut: shutter.map((_, i) => lorT(back_(i, SH, 1 / 80))), mshut: shutter.map(() => morph(t)), LS: 18.8, yaw: 0.22 + 0.05 * (t - C.sky),
+    sim: s, S, px, py, stride, shutter, times,
+    rod: lerp(0.0055, 0.15, sx) * lerp(1, 0.0, storm), rodW: lerp(3.1, 1.25, sx),
+    trail: lerp(lerp(0.0035, 0.05, sx), 0.08, storm), trailW: lerp(lerp(3.2, 1.5, sx), 1.5, storm), trailPow: lerp(1.6, 1.1, storm),
+    dot: lerp(0.012, 0.32, sx) * lerp(1, 1.3, storm), dotR: lerp(lerp(14, 3.2, sx), 2.6, storm),
+    lens: 0.16 * (pop > 0 ? clamp(1 - 1.6 * pop) : lv), lx: lerp(LX, PX, ease.out(pop)), ly: lerp(LY, PY, ease.out(pop)), lr: 0.8 * lerp(LR, 700, ease.in(pop)), bloom: lerp(0.5, 0.62, sx), flash: sSplit > -0.2 ? 0.05 * Math.exp(-Math.pow((sSplit - 0.35) / 0.4, 2)) : 0 });
+
+  // magnifier: how far you must zoom to see a gap. It falls by itself — it is the countdown.
+  set(mag, { text: nice(Math.max(1, M)) }); op(mag, lv); op(magL, 0.9 * lv);
+  set(ring, { r: lerp(LR, 1500, ease.in(pop)), cx: lerp(LX, PX, ease.out(pop)), cy: lerp(LY, PY, ease.out(pop)), opacity: pop > 0 ? 0.85 * (1 - pop) : 0.85 * lv, "stroke-width": 2.5 + 8 * pop * (1 - pop) });
+  const r = Math.min(sim.rows - 2, s * sim.HZ), k = Math.floor(r), f = r - k, i = N / 2, g = (j) => lerp(sim.ang[(k * N + i) * 2 + j], sim.ang[((k + 1) * N + i) * 2 + j], f);
+  const bx = px + S * (Math.sin(g(0)) + Math.sin(g(1))), by = py + S * (Math.cos(g(0)) + Math.cos(g(1))), ang = Math.atan2(by - LY, bx - LX);
+  set(tag, { cx: bx, cy: by, r: 20, opacity: 0.55 * lv });
+  set(tie, { d: `M${LX + LR * Math.cos(ang)} ${LY + LR * Math.sin(ang)} L${bx - 20 * Math.cos(ang)} ${by - 20 * Math.sin(ang)}`, opacity: 0.28 * lv });
+
+  op(piv, (1 - 0.75 * sx) * (1 - storm));
+  const hv = Math.max(1 - ramp(t, B[1].start - 0.35, B[1].start, ease.inOut), ramp(t, DUR - 0.5, DUR - 0.05, ease.inOut)); head.forEach((h) => op(h, hv));
+  const ev = win(t, C.eps - 0.1, B[2].end + 0.1, 0.35, 0.4); op(eps[0], 0.75 * ev); op(eps[1], ev);
+  cha.forEach((h) => op(h, win(t, C.chaos, C.sky + 0.5, 0.12, 0.4)));
+  op(sky[0], 0.8 * win(t, C.sky + 0.9, tRew - 0.1, 0.4, 0.3));
+  op(rew, win(t, tRew, tOne + 0.2, 0.2, 0.5));
+  PH.forEach((p) => { const v = p.beat === 0 ? 0 : win(t, p.a - 0.06, p.b, 0.14, 0.16); op(p.g, v); if (v > 0 && p.el) p.el.forEach(([el, a]) => set(el, { opacity: 0.34 + 0.66 * ramp(t, a - 0.04, a + 0.12) })); });
+});
+window.SFX = [];
+// moments the sound can hang on (Muse makes the sound; times follow the voice by themselves)
+[[tSplit - 1, "riser", 0.6], [tSplit, "boom", 1], [C.grow, "swish", 0.3], [C.chaos, "hit", 0.4], [C.sky, "whoosh", 0.5], [tRew, "riser", 0.6], [tOne, "boom", 0.7]].forEach(([t, kind, gain]) => window.SFX.push({ t: +t.toFixed(3), kind, gain }));
+Promise.all([document.fonts.load('700 60px "BVP"', "ắ"), document.fonts.load('500 60px "BVP"', "ắ")]).then(() => { layout(); window.INFO = { tSplit, DUR, END_SIM, env: [...Array(40)].map((_, i) => +envAt(i / 2).toExponential(1)) }; E.start(); });
+</script>
+</body>
+</html>
