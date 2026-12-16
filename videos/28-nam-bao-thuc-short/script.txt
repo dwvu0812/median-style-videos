@@ -1,0 +1,14 @@
+# Video 28 — Lemora Short dọc. Kênh KHOA HỌC: bấm hoãn báo thức (snooze), cơ chế giấc sâu N3 + sleep inertia.
+# Kịch bản chủ nhân duyệt 16/12/2026 nguyên văn 11 dòng (chỉ thêm [cue] + {pause=0.3}). Frame 1: bạn trên giường, điện thoại 5 báo thức + "5 BÁO THỨC / = HẠI?". Câu cuối nối về câu đầu.
+# Nguồn: Sundelin, Landry & Axelsson 2024, Journal of Sleep Research (31 người quen bấm hoãn, hoãn 30 phút mất ~6 phút ngủ, nhận thức khi dậy cải thiện/không đổi, tránh dậy từ N3); Ogawa et al. 2022, Journal of Physiological Anthropology (10 sinh viên, hoãn kéo dài sleep inertia).
+[hook]Bạn đặt năm báo thức cách nhau chín phút, chưa chắc đã hại giấc ngủ như người ta dọa. {pause=0.3}
+Ai cũng bảo bấm [myth]hoãn là tự làm mình mệt hơn. {pause=0.3}
+Nhưng nghiên cứu phòng thí nghiệm gần đây lại thấy điều [flip]ngược lại, ít nhất với người quen bấm hoãn. {pause=0.3}
+Năm 2024, nhóm Sundelin ở Stockholm cho [lab]31 người hay bấm hoãn ngủ hai đêm trong phòng thí nghiệm. {pause=0.3}
+Một đêm dậy ngay khi chuông reo, một đêm được [thirty]hoãn trong 30 phút. {pause=0.3}
+Đêm bấm hoãn chỉ mất khoảng [six]6 phút ngủ thật. {pause=0.3}
+Kiểm tra nhận thức ngay khi dậy không kém hơn, vài bài còn [cog]tốt hơn. {pause=0.3}
+Vì những lần chuông đầu đã kéo bạn ra khỏi giấc sâu, lần dậy cuối ít bị lôi thẳng từ [deep]tầng ngủ sâu nhất. {pause=0.3}
+Nhưng một nghiên cứu Nhật nhỏ hơn, chỉ [ogawa]10 sinh viên, lại thấy bấm hoãn kéo dài cảm giác đờ đẫn sau khi dậy. {pause=0.3}
+Nên kết luận thật không phải cứ hoãn thoải mái, mà là hoãn ngắn chưa chắc là tội, [verdict]thiếu ngủ mới là tội. {pause=0.3}
+[share]Gửi cho người sáng nào cũng đặt năm báo thức, và cả người hay mắng họ nữa.

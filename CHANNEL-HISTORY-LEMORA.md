@@ -150,3 +150,7 @@ Full per-video history, stats and decisions for the Vietnamese channel. MEMORY.m
 - YouTube https://youtube.com/shorts/jWPnTMFRLv0 (playlist 27, VN subs, 51.3s fast). TikTok https://www.tiktok.com/@lemora_science/video/7719392367316421906 (Everyone; channel 19 followers/602 likes at upload).
 - Sources Radvansky et al. 2011 (errors 12%->19%); McFadyen et al. 2021 caveat. Lines 7-8 corrected pre-publish (return-to-room claim removed — Radvansky exp.3 found no improvement).
 - Judge 16/12 stayed% vs 22 (62.3%) / 25 (57.4%) / 26 (45.4%).
+
+## Short 28 "Đặt 5 báo thức có hại thật không?" published 16/12 ~09:45
+- YouTube https://youtube.com/shorts/gjY0qaFF9c4 (playlist 28, VN subs, 52.4s). TikTok https://www.tiktok.com/@lemora_science/video/7719726825903115527 (Everyone).
+- Sundelin 2024 n=31 snooze 30min loses ~6min sleep, cognition not worse; Ogawa 2022 n=10 opposite. Science-mechanism direction per user 15/12.
