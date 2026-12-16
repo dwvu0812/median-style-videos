@@ -171,3 +171,8 @@ Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains i
 ## Short 29 "Chạy bộ có làm hỏng đầu gối không?" published 16/12 ~18:19 (visual upgrade)
 - YT https://youtube.com/shorts/-wtzqH1XlMc playlist29; TikTok https://www.tiktok.com/@lemora_science/video/7719859766461336850
 - Alentorn-Geli 2017 3.5/10.2/13.3%. Burst 36.81 vs 28's 24.37. Judge stayed/shares 17/12.
+
+## Short 30 "Con lắc này sắp vỡ tung" published 16/12 ~22:55
+- Claude WebGL2 pendulum chaos, silent GPU render on Mac (d308e601), Muse voice avocado_v2 placed per table, fast 30.9s.
+- YT https://youtube.com/shorts/Y4HIIye_Gjg playlist30; TikTok https://www.tiktok.com/@lemora_science/video/7719930596658547976
+- VM no GPU documented MUSE-VM.md. Judge stayed/shares vs flops 26-28.
