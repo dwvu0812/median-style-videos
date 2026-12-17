@@ -176,3 +176,17 @@ Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains i
 - Claude WebGL2 pendulum chaos, silent GPU render on Mac (d308e601), Muse voice avocado_v2 placed per table, fast 30.9s.
 - YT https://youtube.com/shorts/Y4HIIye_Gjg playlist30; TikTok https://www.tiktok.com/@lemora_science/video/7719930596658547976
 - VM no GPU documented MUSE-VM.md. Judge stayed/shares vs flops 26-28.
+
+## Check 17/12 ~09:00 (Studio + TikTok) — Short 30 first night, Short 29 stall confirmed
+- Short 30 "Con lắc này sắp vỡ tung" (YT https://youtube.com/shorts/Y4HIIye_Gjg, published 16/12 ~22:55, ~10h): **168 views, stayed 43.3% / swiped 56.7%**, engaged 61, AVD 0:27/0:31, 2 likes, **0 shares, 0 subs**, 4 views last 60 min, 100% Shorts feed; retention graph not processed yet. Below 45% drop band but AVD deep for stayers; visual-wow alone did not beat 25/22.
+- Short 30 TikTok https://www.tiktok.com/@lemora_science/video/7719930596658547976: **774 views, 10 likes, 2 shares, 0 saves, +2 followers**, avg watch 18.92s, watched full 37.8%, 99.8% For You, most stopped 0:01. Best TikTok of 26-30 run, still far below Short 25.
+- Short 29 "Chạy bộ có làm hỏng đầu gối không?" YT https://youtube.com/shorts/-wtzqH1XlMc: **distribution did NOT recover — 6 views (content list; 0 processed in analytics), 0 last 60 min, 1 like, 0 shares/subs**, stayed% not enough data. Studio flags down 860 vs typical. Do not delete/repost; treat as distribution failure, not retention verdict.
+- Short 29 TikTok https://www.tiktok.com/@lemora_science/video/7719859766461336850: 139 views, 7 likes, 0 shares, 1 save, avg watch 11.21s, watched full 5.1%.
+- Channel: **13 YT subs; TikTok 22 followers, 716 likes.**
+
+## Short 31 "Nhảy vào hố xuyên Trái Đất, bạn rơi đi đâu?" published 17/12 ~09:05
+- Held from 16/12 night per user ("Để mai đăng giữ nhịp 1 video/ngày", "Sáng mai 9h đăng"). Verified not already published on either platform before upload.
+- YouTube https://youtube.com/shorts/ZMHEaeXsyVk (playlist PLNk7xg-eh1FM position 31/31, VN subtitles published, Education, Vietnamese, Public, comments on, 34.4s fast; 3 views in first 4 min).
+- TikTok https://www.tiktok.com/@lemora_science/video/7720088177960062216 (Everyone, comments on, caption per pack; 11 views by ~09:08).
+- Facts: Klotz 2015 PREM gravity tunnel 38m11s; centre speed ~35,700 km/h; Hanoi antipode ~21°N 74°W, sea near Chile ~400km offshore.
+- Judge 18/12 stayed% vs 22 (62.3%) / 25 (57.4%) / 30 (43.3%) and shares; 35-42s fix + wonder topic test.
