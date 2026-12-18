@@ -190,3 +190,20 @@ Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains i
 - TikTok https://www.tiktok.com/@lemora_science/video/7720088177960062216 (Everyone, comments on, caption per pack; 11 views by ~09:08).
 - Facts: Klotz 2015 PREM gravity tunnel 38m11s; centre speed ~35,700 km/h; Hanoi antipode ~21°N 74°W, sea near Chile ~400km offshore.
 - Judge 18/12 stayed% vs 22 (62.3%) / 25 (57.4%) / 30 (43.3%) and shares; 35-42s fix + wonder topic test.
+
+## Check 17/12 ~11:11–11:16 (Studio + TikTok) — Short 29/30 recheck, Short 31 live
+- Channel: **13 YT subs; TikTok @lemora_science 22 followers, 728 likes.**
+- Short 29 YT: Studio Analytics 0 processed views, stayed% insufficient data, 1 like, 0 shares/subs (public/dashboard list 6 views) — distribution failure confirmed, not a retention verdict. TikTok: 144 views, 7 likes, 0 shares, 1 save.
+- Short 30 YT: 186–188 Studio views (public list 167), **stayed 45.1%** (up from 43.3% at ~09:00), AVD 0:28/0:31, avg % viewed not displayed, 2 likes, 0 shares/subs, 97.3% Shorts feed. Bottom of 45–60% fix-hook band, above 27 (38.4%)/28 (40.2%) flop band but far below 25 (63.7%)/26 (46.6%): prettier/shorter lifted stayed slightly, did not rescue it. TikTok: 1,033 views, 15 likes, 2 shares, 0 saves, 1 comment — best TikTok of 26–30 run.
+- Short 31 already published 17/12 09:05 both platforms (YT https://youtube.com/shorts/ZMHEaeXsyVk, ~839–895 views by 11:11–11:12; TikTok https://www.tiktok.com/@lemora_science/video/7720088177960062216, 105 views) — no approval reminder needed.
+
+## Short 32 "Nếu Trái Đất dừng quay, bạn bay đi đâu?" — TikTok published 18/12 ~09:03, YouTube BLOCKED on 2-Step Verification
+- User approved 17/12 evening ("Duyệt, mai 9h đăng cả hai nơi"). Verified not already published on either platform (YT public Shorts latest = Short 31 at 2.4K views; TikTok latest = Short 31).
+- TikTok https://www.tiktok.com/@lemora_science/video/7720458724992650503 (Everyone, comments on, caption per pack; first on profile, 0 views at post; Studio showed "Content under review" initially).
+- YouTube NOT yet published: Google automated-queries block forced a fresh browser session (signed out); saved login alpha.vu12@gmail.com password accepted, then Google required device approval — tap "Yes" then 64 on Galaxy Tab S9 FE, or verify via Gmail app on iPhone XS Max. Verification page left open in browser tab. Once approved: upload fast mp4 (35.2s) + VN SRT, playlist PLNk7xg-eh1FM position 32, Education/Vietnamese/Public/comments on, then Short 31 Studio analytics.
+- Facts: Hanoi ground speed ~1,560 km/h (1,674 × cos21°); day lengthens ~1.7–2.3 ms/century (IERS/NASA LOD).
+- Channel: **13 YT subs; TikTok 24 followers, 834 likes.**
+
+## Check 18/12 ~09:00 (TikTok Studio + YT public) — Short 31 ~24h
+- Short 31 TikTok https://www.tiktok.com/@lemora_science/video/7720088177960062216: **3,089 views, 41 likes, 0 shares, 2 saves, 0 comments, +2 followers**, avg watch 19.2s, watched full 43.5%, For You 99.8% — essentially flat vs 17/12 evening (3,081/41/0 shares/2 saves); distribution done, still zero shares.
+- Short 31 YouTube https://youtube.com/shorts/ZMHEaeXsyVk: **2.4K views** on public channel page (up from ~839–895 at 17/12 midday); Studio stayed%/AVD/shares/subs NOT obtained — sign-in blocked on 2-Step Verification (see Short 32 above). Judge stayed% once Studio access is restored vs 22 (62.3%) / 25 (57.4%) / 30 (45.1%).
