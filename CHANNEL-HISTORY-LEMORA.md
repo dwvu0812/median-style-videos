@@ -207,3 +207,5 @@ Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains i
 ## Check 18/12 ~09:00 (TikTok Studio + YT public) — Short 31 ~24h
 - Short 31 TikTok https://www.tiktok.com/@lemora_science/video/7720088177960062216: **3,089 views, 41 likes, 0 shares, 2 saves, 0 comments, +2 followers**, avg watch 19.2s, watched full 43.5%, For You 99.8% — essentially flat vs 17/12 evening (3,081/41/0 shares/2 saves); distribution done, still zero shares.
 - Short 31 YouTube https://youtube.com/shorts/ZMHEaeXsyVk: **2.4K views** on public channel page (up from ~839–895 at 17/12 midday); Studio stayed%/AVD/shares/subs NOT obtained — sign-in blocked on 2-Step Verification (see Short 32 above). Judge stayed% once Studio access is restored vs 22 (62.3%) / 25 (57.4%) / 30 (45.1%).
+
+## Short 32 YT published 18/12 09:16 https://youtube.com/shorts/M9fhgZw7i2M playlist32; TikTok 7720458724992650503 earlier.
