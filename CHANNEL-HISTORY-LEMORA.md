@@ -209,3 +209,5 @@ Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains i
 - Short 31 YouTube https://youtube.com/shorts/ZMHEaeXsyVk: **2.4K views** on public channel page (up from ~839–895 at 17/12 midday); Studio stayed%/AVD/shares/subs NOT obtained — sign-in blocked on 2-Step Verification (see Short 32 above). Judge stayed% once Studio access is restored vs 22 (62.3%) / 25 (57.4%) / 30 (45.1%).
 
 ## Short 32 YT published 18/12 09:16 https://youtube.com/shorts/M9fhgZw7i2M playlist32; TikTok 7720458724992650503 earlier.
+
+## 18/12 evening BREAKOUT Short31 YT 13,095 views stayed73% AVD35s shares0 likes4 subs15; Short30 1547, 32 981, 29 1. Physics curiosity + continuous motion + Hanoi non-la frame wins distribution; shares still zero.
