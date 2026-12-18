@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ném mạnh cỡ nào thì bóng bay hết vòng Trái Đất?</title>
+<style>
+  @font-face { font-family:"BVP"; src:url(BeVietnamPro-Medium.ttf); font-weight:500; }
+  @font-face { font-family:"BVP"; src:url(BeVietnamPro-Bold.ttf); font-weight:700; }
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  #stage { position:absolute; left:50%; top:0; width:1080px; height:1920px; transform-origin:0 0; }
+  html.render #stage { left:0; }
+  #stage canvas, #stage svg { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+  text { font-family:"BVP","Helvetica Neue",Arial,sans-serif; font-weight:500; fill:#fff; }
+  .b { font-weight:700; letter-spacing:-0.025em; }
+  .num { font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; }
+  .o { paint-order:stroke; stroke:rgba(8,6,14,.62); stroke-width:10px; stroke-linejoin:round; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; z-index:2; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas><svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div id="hud">space: play · ←/→: ±2s · ?t=12</div>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="sim.js"></script>
+<script src="earth.js"></script>
+<script>
+/* ONE SHOT, no cuts. Newton's cannonball from Hanoi: real throws on a real-size Earth, from a 8 m lob
+ * to a full lap. The camera zooms through 6 powers of ten and comes back to frame 1. */
+const { $, mk, set, op, ramp, win, clamp, lerp, ease, bump, C, B } = E;
+const svg = $("svg"), W = Throws(), R = W.R, draw = Earth($("c"));
+const fit = () => { if (/[?&]render/.test(location.search)) { $("stage").style.left = 0; return; } const k = innerHeight / 1920; $("stage").style.transform = `scale(${k}) translateX(-50%)`; }; addEventListener("resize", fit); fit();
+const DUR = (E.duration = Math.max(E.T.total + 0.6, C.bonk + 2.3));
+
+// ── the throws: [speed m/s, angle, release time, seconds on screen] ──
+const rel = [C.near - 0.1, C.far, C.far + 0.55, C.farther, C.farther + 0.5, C.farther + 1.0, C.fall - 0.05];
+const TH = [[6, 35, 0.85], [60, 45, 1.0], [600, 45, 1.1], [2500, 45, 1.3], [5000, 40, 1.5], [7000, 25, 1.7], [7850, 3, 2.0]].map(([v, d, len], i) => Object.assign(W.fly(v, d), { t0: rel[i], len }));
+const ORB = Object.assign(W.fly(W.VC, 0, true), { t0: C.fall5 - 0.15 });
+// the lap: where the ball is (radians from Hanoi, clockwise) — slow while we explain, then round the world on the place names
+const PK = [[ORB.t0, 0, 0.03], [C.never, 0.42, 0.12], [C.ocean, Math.PI / 2, 0.35], [C.chile, Math.PI, 1.9], [C.africa, 1.5 * Math.PI, 1.6], [C.behind, 2 * Math.PI - 0.06, 0.02], [C.bonk, 2 * Math.PI, 0.0]];
+const lap = (t) => { if (t <= PK[0][0]) return 0; if (t >= PK[PK.length - 1][0]) return 2 * Math.PI; let i = 0; while (t > PK[i + 1][0]) i++;
+  const [a, A, m0] = PK[i], [b, Z, m1] = PK[i + 1], h = b - a, u = (t - a) / h, u2 = u * u, u3 = u2 * u; return (2 * u3 - 3 * u2 + 1) * A + (u3 - 2 * u2 + u) * h * m0 + (-2 * u3 + 3 * u2) * Z + (u3 - u2) * h * m1; };
+// physical position along a throw at video time t (real-physics shape, squeezed into `len` seconds)
+const posAt = (th, t) => { const p = th.pts, T = clamp((t - th.t0) / th.len) * th.T; let lo = 0, hi = p.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; p[m][0] < T ? (lo = m) : (hi = m); }
+  const a = p[lo], b = p[hi], f = b[0] > a[0] ? (T - a[0]) / (b[0] - a[0]) : 0; return [lerp(a[1], b[1], f), lerp(a[2], b[2], f), lo + f]; };
+
+// ── camera keys: [time, S px per Earth radius, Hanoi x on screen, Hanoi ground y on screen] ──
+const WIDE = [380, 540, 990 - 380];
+const CK = [[0, ...WIDE], [C.throw + 0.2, ...WIDE], [C.near - 0.35, 8e8, 250, 1160], [C.far - 0.1, 8e8, 250, 1160], [C.far + 0.7, 1.5e7, 300, 1170], [C.farther - 0.05, 1.5e5, 260, 1130], [C.farther + 0.6, 8e3, 220, 1030], [C.farther + 1.25, 1600, 230, 860], [C.fall + 0.8, ...WIDE], [C.round - 0.3, ...WIDE], [C.round + 0.7, 1500, 150, 760], [C.orbit + 0.1, 1700, 150, 780], [C.orbit + 1.8, ...WIDE], [C.behind - 0.5, ...WIDE], [C.bonk - 0.05, 8e8, 600, 1160], [C.bonk + 0.9, 8e8, 600, 1160], [DUR - 0.05, ...WIDE], [DUR + 9, ...WIDE]];
+const cam = (t) => { let i = 0; while (i < CK.length - 2 && t > CK[i + 1][0]) i++; const a = CK[i], b = CK[i + 1], u = ease.inOut(clamp((t - a[0]) / (b[0] - a[0])));
+  const S = Math.exp(lerp(Math.log(a[1]), Math.log(b[1]), u)), z = clamp((Math.log(S) - Math.log(380)) / (Math.log(8e8) - Math.log(380)));
+  // the zoom feels even in log space; the anchor moves with the zoom, not with the clock
+  const za = clamp((Math.log(a[1]) - Math.log(380)) / (Math.log(8e8) - Math.log(380))), zb = clamp((Math.log(b[1]) - Math.log(380)) / (Math.log(8e8) - Math.log(380))), k = Math.abs(zb - za) > 1e-6 ? (z - za) / (zb - za) : u;
+  return { S, z, X: lerp(a[2], b[2], k), Y: lerp(a[3], b[3], k) }; };
+// world metres (east, up from the feet) -> screen, exact at every zoom
+const scr = (c, x, y) => [c.X + (x * c.S) / R, c.Y - (y * c.S) / R];
+
+// ── drawing ──
+const tx = (x, y, s, size, cls = "b", o = {}, p = svg) => { const { fill, ...r } = o; return mk("text", Object.assign({ x, y, text: s, "font-size": size, class: cls, style: fill ? `fill:${fill}` : "" }, r), p); };
+const arcs = mk("g", {}, svg), arcEl = TH.map(() => mk("path", { fill: "none", stroke: "#FFE2A8", "stroke-width": 3.2, "stroke-linecap": "round", "stroke-dasharray": "1 9" }, arcs));
+const marks = TH.map(() => tx(0, 0, "", 34, "b o", { fill: "#FFE2A8" }, arcs));
+const orbEl = mk("path", { fill: "none", stroke: "#FFF4D6", "stroke-width": 4, "stroke-linecap": "round" }, svg);
+const geo = mk("g", {}, svg), tan = mk("path", { fill: "none", stroke: "#fff", "stroke-width": 4, "stroke-dasharray": "16 12" }, geo), brk = mk("path", { fill: "none", stroke: "#7FE0FF", "stroke-width": 5, "stroke-linecap": "round" }, geo);
+const tKm = tx(0, 0, "đi thẳng 8 km", 46, "b o", {}, geo), tM = tx(0, 0, "cong xuống 5 m", 46, "b o", { fill: "#7FE0FF" }, geo), tZoom = tx(76, 1396, "(hình vẽ phóng to cho dễ nhìn)", 32, "o", { fill: "#C9CEE6" }, geo);
+const ghost = mk("circle", { r: 9, fill: "none", stroke: "#fff", "stroke-width": 3, "stroke-dasharray": "4 4" }, svg), fallG = mk("g", {}, svg), fallBr = mk("path", { fill: "none", stroke: "#FFB86B", "stroke-width": 5, "stroke-linecap": "round" }, fallG), fallT = tx(0, 0, "bóng rơi 5 m", 46, "b o", { fill: "#FFB86B" }, fallG);
+const places = mk("g", {}, svg), ha = tx(612, 580, "Hà Nội", 46, "b o", {}, places);
+const PL = [["Thái Bình Dương", C.ocean, 0.5], ["gần Chile", C.chile, 1.0], ["châu Phi", C.africa, 1.5]].map(([s, t, a]) => ({ el: tx(0, 0, s, 50, "b o", { "text-anchor": "middle" }, places), t, a }));
+const streak = mk("path", { fill: "none", stroke: "#FFFFFF", "stroke-width": 7, "stroke-linecap": "round" }, svg), ballG = mk("g", {}, svg), glow = mk("circle", { r: 26, fill: "#FFF1C9", opacity: 0.25 }, ballG), ball = mk("circle", { r: 9, fill: "#FFFFFF", stroke: "#1D1A24", "stroke-width": 2 }, ballG);
+const bonkG = mk("g", {}, svg); for (let i = 0; i < 12; i++) { const a = (i / 12) * 2 * Math.PI, r1 = i % 2 ? 70 : 105; mk("path", { d: `M${Math.cos(a) * 44} ${Math.sin(a) * 44} L${Math.cos(a) * r1} ${Math.sin(a) * r1}`, stroke: "#FFE066", "stroke-width": 9, "stroke-linecap": "round" }, bonkG); } tx(0, 22, "BỐP!", 74, "b o", { "text-anchor": "middle", fill: "#FFE066" }, bonkG);
+
+// ── the person: red shirt, nón lá, facing east (right) ──
+const man = mk("g", {}, svg), SK = "#F2C79B", line = (c, w) => mk("path", { fill: "none", stroke: c, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, man);
+const legB = line("#2B4C7E", 11), legF = line("#3A66A8", 11), armB = line("#B8321F", 8.5), body = mk("path", { d: "M-10 -20 Q0 -25 10 -20 L9 12 Q0 16 -9 12 Z", fill: "#E5432D", stroke: "#E5432D", "stroke-width": 5, "stroke-linejoin": "round" }, man), armF = line("#E5432D", 8.5);
+const hand = [0, 1].map(() => mk("circle", { r: 4.8, fill: SK }, man)), foot = [0, 1].map(() => mk("ellipse", { rx: 7.5, ry: 4.2, fill: "#F4EFE6" }, man)), headG = mk("g", {}, man);
+mk("circle", { r: 11.5, fill: SK }, headG); mk("path", { d: "M-11.5 -2 Q-10 -13 0 -12.5 Q10 -13 11.5 -2 Q5 -7 -3 -6.5 Q-8 -6 -11.5 -2 Z", fill: "#1D1A24" }, headG); const eyes = [mk("circle", { cx: 0.6, cy: 1, r: 1.5, fill: "#1D1A24" }, headG), mk("circle", { cx: 7.4, cy: 1, r: 1.5, fill: "#1D1A24" }, headG)], mouth = mk("ellipse", { cx: 5.2, cy: 6.2, fill: "#7A2A1A" }, headG);
+const hat = mk("g", {}, man); mk("path", { d: "M-24 4 L0 -15 L24 4 Q0 10 -24 4 Z", fill: "#F0DCA6", stroke: "#C9A968", "stroke-width": 1.4, "stroke-linejoin": "round" }, hat); mk("path", { d: "M-16 -2 Q0 3 16 -2 M-8.5 -8 Q0 -5 8.5 -8", fill: "none", stroke: "#C9A968", "stroke-width": 1.2 }, hat);
+const handBall = mk("circle", { r: 6.2, fill: "#fff", stroke: "#1D1A24", "stroke-width": 1.4 }, man);
+const limb = (el, x0, y0, a, b, l1, l2) => { const x1 = x0 + l1 * Math.sin(a), y1 = y0 + l1 * Math.cos(a), x2 = x1 + l2 * Math.sin(b), y2 = y1 + l2 * Math.cos(b); set(el, { d: `M${x0} ${y0} L${x1.toFixed(2)} ${y1.toFixed(2)} L${x2.toFixed(2)} ${y2.toFixed(2)}` }); return [x2, y2]; };
+
+// ── readouts ──
+const hud = mk("g", {}, svg), num = tx(76, 270, "", 168, "num o", {}, hud), unit = tx(82, 338, "km/giờ", 52, "o", {}, hud), clk = tx(82, 408, "", 46, "o", { fill: "#FFD98A" }, hud);
+const bars = mk("g", {}, svg); tx(76, 1180, "đạn súng trường", 42, "o", {}, bars); tx(76, 1292, "quả bóng", 42, "b o", {}, bars); const b1 = mk("rect", { x: 76, y: 1198, height: 30, rx: 4, width: 0, fill: "#7FE0FF" }, bars), b2 = mk("rect", { x: 76, y: 1310, height: 30, rx: 4, width: 0, fill: "#FFF4D6" }, bars);
+const head = [tx(76, 196, "Ném mạnh cỡ nào", 100), tx(76, 302, "thì bóng bay hết", 100), tx(76, 408, "vòng Trái Đất?", 100)];
+const note = tx(76, 1396, "giả sử: không có không khí, không có núi", 34, "o", { fill: "#FFE7C2" });
+const dot3 = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const dist = (km) => km < 1 ? `${Math.round(km * 1000)} m` : `${dot3(km < 100 ? km : Math.round(km / 100) * 100)} km`;
+
+// captions: one calm phrase at a time, left-aligned, words light up as they are spoken
+const PH = []; { let cur = []; E.T.words.forEach((w, i) => { cur.push(w); const n = E.T.words[i + 1]; if (!n || n.beat !== w.beat || /[.,!?…:]$/.test(w.w)) { PH.push({ w: cur, beat: w.beat }); cur = []; } }); }
+for (let i = 0; i < PH.length - 1; i++) if (PH[i].w.length <= 4 && PH[i + 1].beat === PH[i].beat && PH[i].w.length + PH[i + 1].w.length <= 10 && !/[.?…]$/.test(PH[i].w[PH[i].w.length - 1].w)) { PH[i].w.push(...PH[i + 1].w); PH.splice(i + 1, 1); i--; }
+PH.forEach((p) => { p.g = mk("g", { opacity: 0 }, svg); p.a = p.w[0].start; p.b = p.w[p.w.length - 1].end; });
+const layout = () => PH.forEach((p, i) => { p.b = Math.min(p.b + 0.45, PH[i + 1] ? PH[i + 1].a - 0.02 : 1e9); p.el = []; let x = 76, y = 0;
+  const probe = mk("text", { "font-size": 62, class: "b" }, svg), wd = (s) => { probe.textContent = s; return probe.getComputedTextLength(); };
+  const total = wd(p.w.map((w) => w.w).join(" ")), n = Math.ceil(total / 880), max = n > 1 ? (total / n) * 1.1 + 40 : 900;
+  p.w.forEach((w) => { const l = wd(w.w); if (x > 76 && x + l > 76 + Math.min(max, 900)) { x = 76; y += 80; } p.el.push([tx(x, 1492 + y, w.w, 62, "b o", {}, p.g), w.start]); x += l + 17; }); probe.remove(); });
+
+const pathOf = (c, th, upto) => { const n = Math.min(th.pts.length - 1, Math.floor(upto)), step = Math.max(1, Math.floor(n / 500)); let d = "", pen = false;
+  for (let i = 0; i <= n; i += step) { const p = th.pts[i], [x, y] = scr(c, p[1], p[2]), ok = Math.abs(x) < 6000 && Math.abs(y) < 6000; if (ok) { d += (pen ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); pen = true; } else pen = false; }
+  return d; };
+const lapXY = (c, a, alt = 1.5) => { const r = R + alt; return scr(c, r * Math.sin(a), r * Math.cos(a) - R); };
+
+E.on((t) => {
+  const c = cam(t), size = clamp(1.75 * c.S / R, 100, 225);
+  const near = clamp((Math.log(c.S) - Math.log(3e4)) / (Math.log(3e5) - Math.log(3e4)));
+  draw({ Xc: c.X, yTop: c.Y, S: c.S, yaw: lerp(0.62, 0.5, ramp(t, 0, 6)), T: t, hw: 1e-6, blur: 0, p: 0, q: 0, trail: 0, dug: 3, heat: 0, dim: 0, flash: 0 });
+
+  // throws so far: the newest one flies, the older ones stay as dotted arcs (Newton's own picture)
+  let speed = 0, active = null;
+  TH.forEach((th, i) => { const live = t >= th.t0, pr = posAt(th, t); set(arcEl[i], { d: live ? pathOf(c, th, pr[2]) : "" }); op(arcEl[i], (live ? 1 : 0) * (1 - 0.55 * ramp(t, th.t0 + th.len, th.t0 + th.len + 0.6)) * (1 - ramp(t, C.round - 0.6, C.round))); if (live) speed = th.v; if (live && t < th.t0 + th.len + 0.4) active = [th, pr];
+    const last = th.pts[th.pts.length - 1], [lx, ly] = scr(c, last[1], last[2]); const mv = ramp(t, th.t0 + th.len, th.t0 + th.len + 0.25) * (1 - ramp(t, th.t0 + th.len + 0.9, th.t0 + th.len + 1.3)) * (1 - ramp(t, C.round - 0.6, C.round));
+    set(marks[i], { text: dist(th.km), x: lx + 14, y: ly - 22 }); op(marks[i], mv); });
+  const lp = lap(t), inOrbit = t >= ORB.t0 && t < C.bonk;
+  // the lap leaves a bright trail behind the ball
+  if (t >= ORB.t0) { let d = ""; const a0 = Math.max(0, lp - Math.min(lp, 2.2)), n = 160; for (let i = 0; i <= n; i++) { const a = lerp(a0, lp, i / n), [x, y] = lapXY(c, a); d += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); } set(orbEl, { d }); op(orbEl, 0.85 * (1 - ramp(t, C.bonk - 0.4, C.bonk))); } else op(orbEl, 0);
+  if (inOrbit) speed = W.VC;
+
+  // the ball
+  let bx, by, bv = 1; const relT = (i) => TH[i].t0;
+  if (t < TH[0].t0 || t >= DUR - 0.6) bv = 0;
+  else if (inOrbit && t > C.bonk - 0.5 && c.z > 0.97) { const u = ease.in(ramp(t, C.bonk - 0.5, C.bonk, ease.linear)), [hx, hy] = scr(c, 0, 1.55); bx = lerp(-80, hx - 0.13 * size, u); by = hy; }
+  else if (inOrbit) [bx, by] = lapXY(c, lp);
+  else if (t >= C.bonk) { const u = t - C.bonk, [hx, hy] = scr(c, 0, 1.55); bx = hx - 30 - 160 * u; by = hy - 280 * u + 520 * u * u; bv = 1 - ramp(t, C.bonk + 0.6, C.bonk + 0.8); }
+  else if (active) { [bx, by] = scr(c, active[1][0], active[1][1]); bv = 1 - ramp(t, active[0].t0 + active[0].len + 0.05, active[0].t0 + active[0].len + 0.35); } else bv = 0;
+  const sk = inOrbit && t > C.bonk - 0.5 && c.z > 0.97 && bv > 0; set(streak, { d: sk ? `M${Math.max(-100, bx - 520)} ${by} L${bx - 14} ${by}` : "M0 0", opacity: sk ? 0.55 : 0, "stroke-width": 0.16 * size });
+  if (bv > 0) { set(ballG, { transform: `translate(${bx.toFixed(1)} ${by.toFixed(1)})` }); set(ball, { r: clamp(c.S * 0.11 / R, 7, 16) }); set(glow, { r: inOrbit ? 30 : 0 }); } op(ballG, bv);
+
+  // the 8 km / 5 m picture: a straight line from Hanoi, the ground bending away under it
+  const gv = Math.min(ramp(t, C.km8 - 0.2, C.km8 + 0.4), 1 - ramp(t, C.orbit + 0.4, C.orbit + 1.0));
+  const L = 0.5, [x0, y0] = scr(c, 0, 0), [x1, y1] = scr(c, L * R, 0), [gx, gy] = lapXY(c, Math.atan(L), 0); op(geo, gv);
+  set(tan, { d: `M${x0} ${y0} L${lerp(x0, x1, ramp(t, C.km8 - 0.2, C.km8 + 0.5, ease.inOut))} ${y1}` }); const bk = ramp(t, C.drop - 0.1, C.drop + 0.4);
+  set(brk, { d: `M${x1} ${y1} L${x1} ${lerp(y1, gy + (x1 - gx) * 0, bk)}`, opacity: bk }); set(tKm, { x: x1 - 330, y: y1 - 26 }); set(tM, { x: x1 - 340, y: (y1 + gy) / 2 + 16, opacity: bk }); op(tZoom, gv * 0.9);
+  // ...and the ball falling exactly as much: a ghost that does not fall, a real one that does
+  const fv = Math.min(ramp(t, C.fall5, C.fall5 + 0.3), 1 - ramp(t, C.orbit + 0.4, C.orbit + 1.0)); op(fallG, fv);
+  // the ghost: where the ball would go if nothing pulled it down — straight along the dashed line
+  const gh = t > ORB.t0 && t < C.orbit + 1.0; if (gh) { const [qx] = lapXY(c, lap(t)); set(ghost, { cx: Math.min(qx, x1), cy: y1 }); } op(ghost, gh ? 0.9 * fv : 0);
+  set(fallBr, { d: `M${x1 - 70} ${y1} L${x1 - 70} ${gy + 3}` }); set(fallT, { x: x1 - 330, y: gy + 64 });
+
+  // person
+  const hit = ramp(t, C.bonk - 0.02, C.bonk + 0.06), stag = bump(t, C.bonk, 0.9), k = size / 100, [px, py] = scr(c, 0, 0);
+  const wind = (t0) => { const u = (t - t0) / 0.5; return u < -0.45 || u > 0.55 ? 0 : u < 0 ? -ramp(u, -0.45, 0, ease.inOut) : 1 - ramp(u, 0, 0.55); };
+  let sw = 0; TH.concat([ORB]).forEach((th) => (sw += th === ORB ? 0 : 0) || (sw = Math.abs(t - th.t0) < 0.6 ? Math.max(-1, Math.min(1, sw + wind(th.t0) * (t < th.t0 ? 1 : 1))) : sw));
+  const throwing = TH.concat([ORB]).some((th) => t >= th.t0 && t < th.t0 + 0.08);
+  set(man, { transform: `translate(${px.toFixed(2)} ${(py - size * 0.5).toFixed(2)}) rotate(${(6 * stag).toFixed(2)}) scale(${k.toFixed(4)})` });
+  const f1 = limb(legB, -4, 12, -0.18 - 0.1 * stag, 0.12, 18, 18), f2 = limb(legF, 4, 12, 0.2 + 0.15 * stag, -0.12, 18, 18);
+  const armA = sw < 0 ? lerp(0.5, 3.0, -sw) : lerp(0.5, -1.25, sw), armB2 = sw < 0 ? lerp(0.1, 2.6, -sw) : lerp(0.1, -1.6, sw);
+  const h1_ = limb(armB, -11, -17, -0.35 - 0.3 * stag, -0.15 - 0.6 * stag, 15, 15), h2_ = limb(armF, 11, -17, armA + 0.8 * stag, armB2 + 1.2 * stag, 15, 15);
+  hand.forEach((h, i) => { const p = i ? h2_ : h1_; set(h, { cx: p[0], cy: p[1] }); }); foot.forEach((h, i) => { const p = i ? f2 : f1; set(h, { cx: p[0] + 3, cy: p[1] + 1 }); });
+  const holding = (t < TH[0].t0 || (t > TH[0].t0 + 0.05 && t < C.far - 0.45)) || (t > C.bonk + 0.75); // a fresh ball appears between throws when the camera is close
+  set(handBall, { cx: h2_[0] + 2, cy: h2_[1] - 3 }); op(handBall, holding || (t < ORB.t0 && t > C.fall + 1 && !throwing) ? 1 : 0);
+  set(headG, { transform: `translate(${1 + 3 * stag} -35) rotate(${-8 * ramp(t, C.throw, C.throw + 0.5) * (1 - ramp(t, C.near - 0.6, C.near - 0.3)) + 22 * stag})` });
+  eyes.forEach((e) => set(e, { r: 1.5 + 1.2 * stag })); set(mouth, { rx: 1.8 + 2.2 * stag, ry: 0.9 + 3.6 * stag });
+  const fly = ramp(t, C.bonk, C.bonk + 0.6), back_ = ramp(t, DUR - 1.4, DUR - 0.7, ease.inOut);
+  set(hat, { transform: `translate(${(-28 * fly * (1 - back_)).toFixed(2)} ${(-44 - 70 * bump(t, C.bonk, 1.3) ).toFixed(2)}) rotate(${(-60 * fly * (1 - back_)).toFixed(2)})` });
+  op(bonkG, (1 - ramp(t, C.bonk + 0.35, C.bonk + 0.7)) * hit); set(bonkG, { transform: `translate(${px - 0.34 * size} ${py - 1.0 * size}) scale(${(0.6 + 0.5 * ramp(t, C.bonk, C.bonk + 0.2, ease.outBack)) * k * 0.5})` });
+
+  // places
+  const wide = clamp(1 - c.z * 6); op(ha, wide * (1 - ramp(t, C.round, C.round + 0.3) + ramp(t, C.orbit + 1.2, C.orbit + 1.8)) * 1);
+  PL.forEach((p) => { const [x, y] = lapXY(c, p.a * Math.PI, 0), nx = Math.sin(p.a * Math.PI), ny = -Math.cos(p.a * Math.PI); set(p.el, { x: x + nx * (p.a === 1 ? 0 : 0) + (p.a === 0.5 ? -120 : p.a === 1.5 ? 130 : 0), y: y + (p.a === 1 ? -26 : p.a === 0.5 ? -36 : -36) }); op(p.el, wide * ramp(t, p.t - 0.1, p.t + 0.2) * (1 - ramp(t, C.behind + 0.2, C.behind + 0.6))); });
+
+  // numbers
+  const hv = Math.min(ramp(t, C.near - 0.2, C.near + 0.2), 1 - ramp(t, C.round - 0.6, C.round - 0.2)) + Math.min(ramp(t, C.orbit - 0.1, C.orbit + 0.3), 1 - ramp(t, C.behind - 0.2, C.behind + 0.2));
+  op(hud, clamp(hv)); set(num, { text: dot3(speed * 3.6 < 1000 ? Math.round(speed * 3.6) : Math.round(speed * 3.6 / 100) * 100) }); set(clk, { text: inOrbit ? `phút thứ ${Math.floor((lp / (2 * Math.PI)) * ORB.T / 60)}` : "" });
+  const bv2 = win(t, C.bullet - 0.35, C.ocean - 0.2, 0.3, 0.3); op(bars, bv2); set(b1, { width: 92 * ramp(t, C.bullet - 0.3, C.bullet) }); set(b2, { width: 900 * ramp(t, C.bullet, C.bullet + 1.1, ease.inOut) });
+  const hd = Math.max(1 - ramp(t, C.throw - 0.1, C.throw + 0.4, ease.inOut), ramp(t, DUR - 0.6, DUR - 0.08, ease.inOut)); head.forEach((h) => op(h, hd)); op(note, 0.95 * win(t, C.near + 0.6, C.fall + 0.6, 0.4, 0.3));
+  PH.forEach((p) => { const v = win(t, p.a - 0.06, p.b, 0.14, 0.16); op(p.g, v); if (v > 0 && p.el) p.el.forEach(([el, s]) => set(el, { opacity: 0.42 + 0.58 * ramp(t, s - 0.04, s + 0.12) })); });
+});
+window.SFX = [];
+// moments the sound can hang on (Muse makes the sound; times follow the voice by themselves)
+[[C.throw + 0.2, "whoosh", 0.5], ...TH.map((th, i) => [th.t0, "swish", 0.25 + 0.06 * i]), [C.km8, "tick", 0.4], [C.drop, "ping", 0.4], [ORB.t0, "whoosh", 0.7], [C.never, "riser", 0.5], [C.bullet, "swish", 0.4], [C.ocean, "whoosh", 0.5], [C.chile, "whoosh", 0.5], [C.africa, "whoosh", 0.5], [C.behind - 0.4, "riser", 0.6], [C.bonk, "hit", 1]].forEach(([t, kind, gain]) => window.SFX.push({ t: +t.toFixed(3), kind, gain }));
+Promise.all([document.fonts.load('700 60px "BVP"', "ắ"), document.fonts.load('500 60px "BVP"', "ắ")]).then(() => { layout(); E.start(); });
+</script>
+</body>
+</html>

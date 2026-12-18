@@ -1,0 +1,15 @@
+# Video 34 — Lemora Short dọc. Cùng công thức Short 31 (13k views, 73% ở lại): người nón lá ở Hà Nội, Trái Đất cắt đôi,
+#   câu hỏi "nếu... thì", vật lý thật, hình chạy liên tục, kết vòng về khung đầu. Style riêng WebGL, một cú máy.
+# Giọng Muse smoky_teacup speed 95, xuất xong tăng tốc 1.25x. Câu đầu là câu hỏi, KHÔNG nói đáp án.
+# Vật lý (khẩu pháo của Newton): ném ngang sát mặt đất, không khí = 0, không núi.
+#   Tốc độ vòng quanh sát mặt đất v = căn(g·R) = căn(9,82 × 6.371 km) = 7,9 km/s ≈ 28.400 km/giờ; một vòng 2πR/v = 84,4 phút.
+#   Trong 1 giây bóng rơi g/2 = 4,9 m và bay 7,9 km; mặt đất cong xuống d²/2R = 7,9² km² / 12.742 km = 4,9 m. Bằng nhau -> rơi mãi không chạm đất.
+#   Đạn súng trường ~700–950 m/s (AK ~715 m/s, 5,56 mm ~940 m/s) -> ~2.600–3.400 km/giờ -> "gần mười lần".
+#   Ném từ Hà Nội, mọi đường tròn lớn đều đi qua điểm đối diện (~21°N 74°T, biển gần Chile). Ném về phía đông: Thái Bình Dương -> gần Chile -> Nam Mỹ/Đại Tây Dương -> châu Phi -> Ấn Độ -> về Hà Nội từ phía tây (sau lưng).
+Đứng ở Hà Nội, [throw]ném một quả bóng. Ném [how]mạnh cỡ nào, nó mới [around]bay hết một vòng Trái Đất? {pause=0.45}
+Ném nhẹ, bóng [near]rơi gần chân. Ném [far]mạnh hơn, bay [farther]xa hơn. Nhưng vẫn [fall]rơi xuống đất. {pause=0.35}
+Bí mật là: Trái Đất [round]tròn. Cứ đi thẳng [km8]tám cây số, mặt đất [drop]cong xuống năm mét. {pause=0.35}
+Mà mỗi giây, bóng cũng [fall5]rơi đúng năm mét. Ném nó bay [orbit]tám cây số một giây, bóng rơi [never]mãi mà không bao giờ chạm đất. {pause=0.35}
+Tức là [speed]hai mươi tám nghìn cây số một giờ. Gần [bullet]mười lần đạn súng trường. {pause=0.3}
+Bóng bay qua [ocean]Thái Bình Dương, qua [chile]gần Chile, qua [africa]châu Phi... {pause=0.3}
+[min]Tám mươi tư phút sau, nó quay về [behind]từ sau lưng. [bonk]Bốp!

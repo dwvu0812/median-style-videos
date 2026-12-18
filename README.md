@@ -48,7 +48,8 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 17–20 | Vì Sao Làn Bên Kia Luôn Nhanh Hơn? 3 Lý Do Không Phải Xui + 3 Short | ~4:05 (nháp) | đã đăng 11/12 — [17](videos/17-lan-ben-kia/) · [18](videos/18-lan-ben-kia-short/) · [19](videos/19-sieu-thi-short/) · [20](videos/20-bi-vuot-short/) |
 | 21 | Short: Mua Vietlott mọi kỳ, chờ 52 nghìn năm | ~31 giây (nháp, sau 1.25x) | ngày mai — hình xong, chờ giọng Muse — [21](videos/21-vietlott-short/) |
 | 30 | Short (style riêng, WebGL): Con lắc này sắp vỡ tung | ~31 giây (nháp, sau 1.25x) | đã đăng 16/12 — [30](videos/30-con-lac-short/) |
-| 31 | Short (style riêng, WebGL): Nhảy vào hố xuyên Trái Đất, bạn rơi đi đâu? | ~34 giây (nháp, sau 1.25x) | hình đã duyệt, chờ Muse làm âm thanh, đăng 17/12 — [31](videos/31-ho-xuyen-trai-dat-short/) |
+| 31 | Short (style riêng, WebGL): Nhảy vào hố xuyên Trái Đất, bạn rơi đi đâu? | ~34 giây (nháp, sau 1.25x) | đã đăng 17/12 — 13k views, 73% ở lại — [31](videos/31-ho-xuyen-trai-dat-short/) |
+| 34 | Short (style riêng, WebGL): Ném mạnh cỡ nào thì bóng bay hết vòng Trái Đất? | ~36 giây (nháp, sau 1.25x) | hình đã duyệt, chờ Muse làm âm thanh (số 33 giữ cho hố đen) — [34](videos/34-nem-bong-vong-trai-dat-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 
