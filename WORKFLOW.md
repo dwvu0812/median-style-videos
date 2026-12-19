@@ -921,3 +921,4 @@ From next Short: VieNeu-TTS preset default voice (pnnbao97/VieNeu-TTS v3 Turbo, 
 
 ## English voice (owner approved sample 19/12/2026)
 If English channel resumes: Kokoro-82M preset via kokoro-onnx CPU (model 311MB+voices27MB, RAM ~621MB, ~5.4s/sentence), Apache-2.0, no cloning. Samples ~/workspace/kokoro-test/af_heart.wav (US female) / am_michael.wav (US male); owner liked samples, voice choice pending at resume. Vietnamese: VieNeu preset default (above).
+- 19/12 owner: do NOT speed up VieNeu videos; natural speed 1.0x only (supersedes Shorts 1.25x for VieNeu era). Short35 publish 1.0x file.
