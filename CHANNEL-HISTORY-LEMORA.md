@@ -211,3 +211,14 @@ Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains i
 ## Short 32 YT published 18/12 09:16 https://youtube.com/shorts/M9fhgZw7i2M playlist32; TikTok 7720458724992650503 earlier.
 
 ## 18/12 evening BREAKOUT Short31 YT 13,095 views stayed73% AVD35s shares0 likes4 subs15; Short30 1547, 32 981, 29 1. Physics curiosity + continuous motion + Hanoi non-la frame wins distribution; shares still zero.
+
+## Short 34 "Ném mạnh cỡ nào thì bóng bay hết vòng Trái Đất?" published 19/12 ~09:07
+- User approved 18/12 ("Duyệt, mai 9h đăng cả hai nơi"). Verified not already published (latest both = Short 32).
+- YouTube https://www.youtube.com/shorts/m9dfJyHbVR4 (playlist PLNk7xg-eh1FM position 33/33, 30/30 viewable — 3 hidden in playlist; VN subtitles published, Education, Vietnamese, Public, comments on, not for kids; 35.87s fast cut, locked avocado_v2 speed-95, "Bốp!" ball-around-Earth payoff, caption share-to-classmate-who-throws-farthest).
+- TikTok https://www.tiktok.com/@lemora_science/video/7720829587139087624 (Everyone, comments on, caption per pack; 17 views/1 like at first check). Discarded an old broken Short 25 draft in TikTok Studio to upload.
+## Check 19/12 ~09:07-09:10 — Short 31 breakout continues, Short 32 weak
+- Short 31 YT: Studio content list 27,485 views (public playlist picker 27,467); analytics lagging 14,317 views, stayed 73.7%, AVD 0:38 on 0:35 video (looping), 8 likes, 0 shares, +2 subs. Up from 13,095/73.0% 18/12 evening — breakout still climbing, shares still zero.
+- Short 31 TikTok: 3,101 views, 41 likes, 2 saves, 0 shares — flat.
+- Short 32 YT: 1,017 views list; analytics 976, stayed 38.6%, AVD 0:19, avg viewed 54.5%, 5 likes, 0 shares, +1 sub — confirms flat character/long pauses cost it vs Short 31.
+- Short 32 TikTok: 160 views, 2 likes, 0 saves/shares.
+- Channel: 15 YT subs; TikTok 24 followers, 865 likes.
