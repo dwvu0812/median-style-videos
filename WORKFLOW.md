@@ -915,3 +915,6 @@ Run the lint BEFORE every publish. Never gate a publish on hookscore.py.
   replies <30 words.
 - Audit ends in ONE fix, not twenty.
 - Viral research: rank by multiple over each channel's OWN median (≥4 videos/channel), never raw views.
+
+## Voice change 19/12/2026 (owner approved)
+From next Short: VieNeu-TTS preset default voice (pnnbao97/VieNeu-TTS v3 Turbo, CPU ONNX, pip vieneu, pin tokenizers<1), default speed, Shorts fast 1.25x as before. Supersedes avocado_v2 lock for new videos; published videos unchanged. Test samples ~/workspace/vieneu-test/preset.wav. Timing tables must be recomputed for VieNeu pace.
