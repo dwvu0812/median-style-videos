@@ -918,3 +918,6 @@ Run the lint BEFORE every publish. Never gate a publish on hookscore.py.
 
 ## Voice change 19/12/2026 (owner approved)
 From next Short: VieNeu-TTS preset default voice (pnnbao97/VieNeu-TTS v3 Turbo, CPU ONNX, pip vieneu, pin tokenizers<1), default speed, Shorts fast 1.25x as before. Supersedes avocado_v2 lock for new videos; published videos unchanged. Test samples ~/workspace/vieneu-test/preset.wav. Timing tables must be recomputed for VieNeu pace.
+
+## English voice (owner approved sample 19/12/2026)
+If English channel resumes: Kokoro-82M preset via kokoro-onnx CPU (model 311MB+voices27MB, RAM ~621MB, ~5.4s/sentence), Apache-2.0, no cloning. Samples ~/workspace/kokoro-test/af_heart.wav (US female) / am_michael.wav (US male); owner liked samples, voice choice pending at resume. Vietnamese: VieNeu preset default (above).
