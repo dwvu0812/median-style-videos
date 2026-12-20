@@ -222,3 +222,13 @@ Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains i
 - Short 32 YT: 1,017 views list; analytics 976, stayed 38.6%, AVD 0:19, avg viewed 54.5%, 5 likes, 0 shares, +1 sub — confirms flat character/long pauses cost it vs Short 31.
 - Short 32 TikTok: 160 views, 2 likes, 0 saves/shares.
 - Channel: 15 YT subs; TikTok 24 followers, 865 likes.
+
+## Short 35 "Bạn đang nhìn quá khứ?" published 20/12 ~09:04
+- User approved v4 19/12 evening ("Duyệt v4, mai 9h đăng cả hai nơi"). First VieNeu preset natural-speed Short (28.6s, NO 1.25x fast cut), minimalist cinematic rebuild after v1/v2 rejected.
+- YouTube https://www.youtube.com/shorts/xOKl5GVC0X0 (playlist PLNk7xg-eh1FM, added after Short 34 — playlist had 33 entries before, so Short 35 is its 34th entry; VN SRT subtitles published, Education, Vietnamese, Public, comments on, not for kids; 213 views in first 7 min, 0 comments).
+- TikTok https://www.tiktok.com/@lemora_science/video/7721201268030754056 (Everyone, comments on, caption per pack; initially Under review/Only me, then flipped to Everyone; 10 views/1 like at first check).
+- Facts: Moon mean distance 384,400 km (NASA); light 299,792 km/s → ~1.28s one-way, Apollo retroreflector laser round trip ~2.56s.
+## Check 20/12 ~09:09-09:10 — Short 34 first day, Short 31 still climbing
+- Short 34 YT: Analytics 3,115 views (content list 3,018), stayed 66.7%, AVD 0:35, 5 likes, 0 comments, 0 shares, +1 sub. TikTok: 2,255 views, 56 likes, 0 comments, 3 shares — first shares in the physics run.
+- Short 31 YT: 32.1K views shown (exact not shown), stayed 73.6%, AVD 0:35, 8 likes, 0 shares, +1 sub — still climbing from 27,485 on 19/12.
+- Channel: 16 YT subs; TikTok 25 followers, 959 likes.
