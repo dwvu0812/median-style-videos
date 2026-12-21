@@ -232,3 +232,14 @@ Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains i
 - Short 34 YT: Analytics 3,115 views (content list 3,018), stayed 66.7%, AVD 0:35, 5 likes, 0 comments, 0 shares, +1 sub. TikTok: 2,255 views, 56 likes, 0 comments, 3 shares — first shares in the physics run.
 - Short 31 YT: 32.1K views shown (exact not shown), stayed 73.6%, AVD 0:35, 8 likes, 0 shares, +1 sub — still climbing from 27,485 on 19/12.
 - Channel: 16 YT subs; TikTok 25 followers, 959 likes.
+
+## Short 36 "Phi hành gia không lơ lửng, họ đang rơi" published 21/12 ~09:00-09:07
+- User approved build 20/12 evening ("Duyệt, mai 21/12 9h đăng cả hai nơi"). Verified not already published (latest both = Short 35). VieNeu preset natural speed 27.4s, NO fast cut.
+- YouTube https://www.youtube.com/shorts/R980j1EHbw0 (playlist PLNk7xg-eh1FM 34→35 entries, visible #32 after Short 35 #31, 3 hidden; VN SRT subtitles published, Education, Vietnamese, Public, comments on, not for kids; copyright + community checks clean; 1 view at check).
+- TikTok https://www.tiktok.com/@lemora_science/video/7721571239155879186 (posted 09:00, initially Under review/Only me, then Everyone; caption per pack; 3 views at final check).
+- Facts: ISS ~400 km, gravity ~88-90% of surface, orbital speed ~7.7 km/s, ~90 min/orbit; free-fall, not zero gravity.
+## Check 21/12 ~09:10 — Short 35 first day, Short 34/31 update
+- Short 35 YT: 1,342 list / 1.2K analytics, stayed 55.9%, AVD 0:19, 5 likes, 0 shares, 0 subs. TikTok: 142 views, AVD 9.82s, watched-full 9.5%, 6 likes, 0 shares/saves/followers. First VieNeu natural-speed cut holds mid-band (45-60%) on YT but weak TikTok, no shares yet.
+- Short 34 YT: 4,257 list / 4.2K analytics, stayed 69.0%, AVD 0:40, 7 likes, 0 shares, +2 subs. TikTok: 2,258 views, AVD 18.90s, watched-full 41.9%, 56 likes, 3 shares, 3 saves, +1 follower.
+- Short 31 YT: 32,251 list / 32.3K analytics, stayed 73.4%, AVD 0:35, 8 likes, 0 shares, +1 sub — still climbing slowly, shares still zero. TikTok: 3,124 views, 42 likes, 0 shares, 2 saves, +2 followers.
+- Channel: 17 YT subs; TikTok 26 followers, 982 likes.
