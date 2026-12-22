@@ -243,3 +243,13 @@ Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains i
 - Short 34 YT: 4,257 list / 4.2K analytics, stayed 69.0%, AVD 0:40, 7 likes, 0 shares, +2 subs. TikTok: 2,258 views, AVD 18.90s, watched-full 41.9%, 56 likes, 3 shares, 3 saves, +1 follower.
 - Short 31 YT: 32,251 list / 32.3K analytics, stayed 73.4%, AVD 0:35, 8 likes, 0 shares, +1 sub — still climbing slowly, shares still zero. TikTok: 3,124 views, 42 likes, 0 shares, 2 saves, +2 followers.
 - Channel: 17 YT subs; TikTok 26 followers, 982 likes.
+
+## Short 37 "Trong mắt bạn có một lỗ hổng, và bạn chưa từng nhìn thấy nó" — TikTok published 22/12 ~09:03, YouTube BLOCKED on 2-Step Verification
+- User approved v2 21/12 evening ("Duyệt v2, mai 22/12 9h đăng cả hai nơi"). VieNeu preset natural speed 34.4s, NO fast cut. Verified not already published (latest both = Short 36).
+- TikTok https://www.tiktok.com/@lemora_science/video/7721943141212835079 (Everyone, comments on, caption per pack; initially Under review/Only me, 0 views — recheck flip to Everyone; music copyright check clean).
+- YouTube NOT yet published: Google automated-queries block forced fresh session (signed out); saved login alpha.vu12@gmail.com accepted, then 2-Step Verification — tap Yes then 92 on Galaxy Tab S9 FE (or Gmail app iPhone XS Max). Page left on verification step. Once approved: upload mp4 + VN SRT, playlist PLNk7xg-eh1FM next position, Education/Vietnamese/Public/comments on, then Short 36/35 Studio analytics.
+- Facts: optic disc has no photoreceptors, blind spot ~15° temporal; perceptual filling-in (Scientific American); normal physiological blind spot, not disease sign. Self-test: cover left eye, stare at cross, move phone closer slowly, dot disappears.
+## Check 22/12 ~09:00-09:04 — Short 36 ~24h, Short 35 ~48h (list views only, Studio blocked)
+- Short 36 YT: 813 list views (Studio stayed%/AVD/shares not yet obtained). TikTok: 121 views, 1 like, 0 comments.
+- Short 35 YT: 1.3K list views (was 1,342 list 21/12). TikTok: 144 views, 0 likes/comments (was 142).
+- Channel: 17 YT subs; TikTok 29 followers, 1,006 likes (was 26/982).
