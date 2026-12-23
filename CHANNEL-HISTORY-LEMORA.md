@@ -253,3 +253,12 @@ Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains i
 - Short 36 YT: 813 list views (Studio stayed%/AVD/shares not yet obtained). TikTok: 121 views, 1 like, 0 comments.
 - Short 35 YT: 1.3K list views (was 1,342 list 21/12). TikTok: 144 views, 0 likes/comments (was 142).
 - Channel: 17 YT subs; TikTok 29 followers, 1,006 likes (was 26/982).
+
+## Short 38 "Đào xuyên Trái Đất: bạn kẹt ở đâu trước?" — TikTok published 23/12 ~09:01, YouTube BLOCKED on 2-Step Verification
+- User swapped order 23/12 morning ("Đào đăng hôm nay thay Mặt Trời"): Claude digging-through-Earth visuals + Muse VieNeu natural-speed audio 57.1s is Short 38 today; Sun-photon renumbered Short 39 for 24/12 09:00. Sun video NOT published today. Verified not already published (latest both = Short 37).
+- TikTok https://www.tiktok.com/@lemora_science/video/7722313825843760391 (Everyone, comments on, caption per pack; initially Content under review/Only me, flipped to Everyone/public, 0 views at check).
+- YouTube NOT yet published: Google automated-queries block forced fresh session (signed out); saved login alpha.vu12@gmail.com accepted, then 2-Step Verification number 85 — tap Yes then 85 on Galaxy Tab S9 FE, or Gmail app on iPhone XS Max. Once approved: upload mp4 + VN SRT, title "Đào xuyên Trái Đất: bạn kẹt ở đâu trước?", playlist PLNk7xg-eh1FM next position, Education/Vietnamese/Public/comments on, related video Short 31 if option exists, then Short 37/36 Studio analytics.
+- Facts: Woodingdean well 390m, Mponeng mine ~4km/66°C, Kola Superdeep 12,262m/180°C, liquid outer core ~2,890km deep; crust-vs-apple-skin analogy.
+## Check 23/12 ~09:02 — Short 37 ~24h, Short 36 ~48h (TikTok only, YT Studio blocked)
+- Short 37 TikTok: 124 views, 5 likes, 0 comments, shares not shown. Short 36 TikTok: 121 views, 4 likes, 0 comments, shares not shown.
+- Channel: 18 YT subs (public; was 17 on 22/12); TikTok 29 followers, 1,024 likes.
