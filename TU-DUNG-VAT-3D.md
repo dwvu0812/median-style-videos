@@ -28,7 +28,7 @@ Trục: x sang phải, y lên trên, z về phía người xem. Vật đặt qua
 
 ## Làm theo đúng 5 vòng. Vòng nào cũng `turn` rồi nhìn ảnh
 
-**Vòng 0: tả bằng lời.** Trước khi viết code, viết ra 5 dòng: vật gồm mấy khối, khối nào to nhất, tỉ lệ dài rộng, chỗ nào cong, chỗ nào sắc, 3 điều khiến người ta nhận ra nó ngay. Ghi thành chú thích ở đầu file.
+**Vòng 0: xem ảnh thật, rồi tả bằng lời.** Mở vài tấm ảnh chụp vật thật và nhìn kỹ. Đừng làm theo trí nhớ. Đi từ trên xuống dưới, ghi **phần nào nằm trên phần nào**. Lỗi thật đã gặp: quả ớt có mũ xanh nằm giữa thân, chỏm đỏ thò lên trên, trông như cây kem. Viết ra 5 dòng: vật gồm mấy khối, khối nào to nhất, tỉ lệ dài rộng, chỗ nào cong, chỗ nào sắc, 3 điều khiến người ta nhận ra nó ngay. Ghi thành chú thích ở đầu file.
 
 **Vòng 1: khối thô.** 2–5 khối, ghép bằng `join`. Chưa làm chi tiết. Nhìn ảnh: **chỉ nhìn bóng đen của nó đã nhận ra chưa?** Chưa thì sửa tỉ lệ, chưa được đi tiếp. Đây là vòng quan trọng nhất.
 
@@ -45,7 +45,7 @@ Cách thoát khỏi hình "đồ chơi lắp ghép", làm ngay ở vòng 1:
 
 **Vòng 4: chi tiết nhỏ.** Vân, nứt, lỗ li ti. Để trong `if(fine && d < .2)`, và giữ thật nhỏ (dưới 0.03). Lớn hơn thì ở rìa hiện một vệt tối. Soi bằng `--zoom 2`.
 
-**Vòng 5: nút.** Thứ thay đổi trong video (sâu răng, nứt, nóng lên) thành một nút 0–1. `turn` ở 0, 0.5 và 1. Đổi số xong phải chụp lại cả ba.
+**Vòng 5: nút.** Thứ thay đổi trong video (sâu răng, nứt, nóng lên) thành một nút 0–1. `turn` ở 0, 0.5 và 1. Đổi số xong phải chụp lại cả ba. Ảnh ở 0.5 phải **khác rõ** ảnh ở 0. Giống nhau là khối khoét bắt đầu quá xa: cho nó đứng sát mặt vật hơn.
 
 Lỗ hay vết nứt lớn dần: khoét bằng một khối **nằm hẳn bên ngoài vật khi nút = 0**, rồi cho nó tiến vào. Chỉ cho bán kính về 0 thì vẫn sót một chấm nhỏ.
 
@@ -56,6 +56,20 @@ float hole(vec3 p){ return ball(p-vec3(0.,1.,2.8-1.4*decay),.35+.6*decay)+.15*lu
 ```
 
 Thường cần 8–15 lần `turn`. Một lần mà xong thì gần như chắc là chưa đẹp.
+
+### Vật rỗng, mở ra thấy bên trong
+
+```glsl
+float inside(vec3 p){ return body(p)+.15; }   // lòng = chính cái thân, thu nhỏ vào .15. Vỏ dày đều khắp nơi
+// trong map:
+d = carve(body(p), inside(p), .02);           // làm rỗng
+d = carve(d, window(p), .05);                 // mở cửa sổ (khối nằm ngoài khi nút = 0)
+d = min(d, max(seeds(p), inside(p)));         // đồ bên trong. max(..., inside) giữ nó không lòi ra ngoài
+```
+
+Lớp mỏng phủ ngoài (đài hoa, kem trên bánh, tuyết trên mái): `max(body(p)-.05, 2.-p.y)` là lớp dày .05, chỉ có ở chỗ cao hơn y = 2.
+
+Vật cong thì bẻ cong `p` **một lần** ở đầu `map` và đầu `surface`, rồi mọi phần dùng chung. Mẫu đầy đủ: `chili.js`.
 
 ## File của một vật
 
@@ -77,7 +91,7 @@ Tên nút và tên góc máy không được trùng với vật khác dùng tron
 | Viết | Là gì |
 |---|---|
 | `ball(p, r)` | quả cầu |
-| `egg(p, vec3(a,b,c))` | quả trứng, bán kính theo 3 chiều |
+| `egg(p, vec3(a,b,c))` | quả trứng, a b c là **bán kính** theo x, y, z. Số nào cũng phải lớn hơn 0 |
 | `brick(p, vec3(a,b,c), bo)` | hộp, nửa cạnh a b c, góc bo tròn `bo` |
 | `rod(p, A, B, r)` | que tròn đầu, từ điểm A tới B |
 | `cone2(p, A, B, rA, rB)` | que mà hai đầu to nhỏ khác nhau |
@@ -119,6 +133,8 @@ Muốn tô khác màu ở từng chỗ thì tính lại khối đó trong `surfa
 ## Ví dụ học theo
 
 `template/kit3d/objects/tooth.js`: răng hàm có lỗ sâu lớn dần. **Mẫu cho đồ sống**: thắt cổ, múi lệch nhau, chân cong, lỗ khoét theo nút, hai màu men và chân. Đọc file này trước.
+
+`template/kit3d/objects/chili.js`: quả ớt mở ra thấy hạt. **Mẫu cho đồ rỗng ruột**, và cho lớp mỏng phủ ngoài.
 
 `template/kit3d/objects/tire.js`: lốp xe, khoảng 40 dòng. **Mẫu cho đồ máy móc.** Nó cho thấy cách quấn hoa văn quanh trục tròn, khoét lỗ, và cho bánh quay.
 

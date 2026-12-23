@@ -140,7 +140,7 @@ Thấy bao nhiêu? `dist` 38 thấy cả tay, 20 thấy 3 ngón, 15 thấy 2 ng�
 
 ## Kho đồ hiện có
 
-`hand` (bàn tay, nhìn từ lòng bàn tay), `tire` (lốp xe trên đường ướt) và `tooth` (răng hàm; nút `decay` 0–1 làm lỗ sâu lớn dần; góc máy `tooth`, `toothTop`). Danh sách mới nhất: `template/kit3d/objects/all.js`.
+`hand` (bàn tay, nhìn từ lòng bàn tay), `tire` (lốp xe trên đường ướt) và `tooth` (răng hàm; nút `decay` 0–1 làm lỗ sâu lớn dần; góc máy `tooth`, `toothTop`), `chili` (quả ớt; nút `open` 0–1 mở ra thấy hạt; góc máy `chili`, `chiliIn`). Danh sách mới nhất: `template/kit3d/objects/all.js`.
 
 Kịch bản cần thứ chưa có, ví dụ răng, mắt, quả trứng, cái nồi: **tự dựng**, theo `TU-DUNG-VAT-3D.md`.
 
