@@ -1,0 +1,13 @@
+# Video 55 — Lemora Short dọc: vì sao ngâm nước lâu ngón tay nhăn? Chủ nhân đã duyệt lời và hình 24/12.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút.
+# Công thức thử: thứ ai cũng gặp + điều lạ chưa ai để ý + cho thấy ngay giây 0.
+# Nguồn: đứt dây thần kinh thì vùng da đó không nhăn (Wilder-Smith 2004, doi 10.1007/s10286-004-0172-4; PMC2464382; PubMed 907018: đúng nhất khi đứt hẳn, mới bị).
+#   Mạch máu co lại, kéo da nhăn (Wilder-Smith 2004; PubMed 12826076). Nước kích hoạt việc này thế nào thì chưa rõ hẳn.
+#   Ngón nhăn cầm đồ ướt tốn ít lực hơn (Davis 2021, PMC8294484). Một nghiên cứu 2014 không thấy khéo tay hơn (PMC3885627), nên lời nói "có lẽ". Lốp xe chỉ là so sánh.
+Ngâm nước lâu, [wrinkle]ngón tay bạn nhăn như [old]tay ông cụ. {pause=0.3}
+Nhiều người nghĩ: da [soak]ngấm nước, nên phồng lên. {pause=0.3}
+Nhưng người bị [cut]đứt dây thần kinh ở tay, [smooth]ngâm mãi, chỗ đó vẫn trơn. {pause=0.45}
+Vậy là chính cơ thể bạn [body]làm nó nhăn. {pause=0.3}
+Gặp nước, dây thần kinh [signal]ra lệnh. Mạch máu trong ngón tay [vessel]co lại. Thịt bên trong [shrink]xẹp đi, kéo da [fold]lõm xuống thành rãnh. {pause=0.4}
+Để làm gì? Có lẽ là để [grip]bám. Ngón tay nhăn cầm đồ ướt [force]đỡ tốn sức hơn. {pause=0.4}
+Giống rãnh trên [tire]lốp xe. Bạn vừa ngâm tay, cơ thể đã [swap]thay lốp đi mưa.

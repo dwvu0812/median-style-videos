@@ -5,3 +5,6 @@ __pycache__/
 .DS_Store
 .venv/
 videos/*/build/*.wav
+videos/*/thu*.mp4
+videos/*/build/look.png
+template/kit3d/objects/*.png

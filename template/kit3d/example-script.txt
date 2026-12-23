@@ -1,0 +1,5 @@
+# Lời đọc. Mỗi dòng là một câu (một beat). Dòng bắt đầu bằng # không được đọc.
+# [ten] dán liền trước một chữ = đặt tên cho lúc chữ đó được đọc. scene.js dùng tên này.
+# {pause=0.3} chỉ được đặt ở CUỐI dòng.
+Ngâm nước lâu, [wrinkle]ngón tay bạn nhăn lại. {pause=0.3}
+Nhưng có một ngón [smooth]vẫn trơn. {pause=0.3}

@@ -5,6 +5,8 @@ chi tiết và bài học từ 8 video đã làm (01–02 tiếng Việt, 03–0
 nói khác Phần I thì **Phần I thắng** (ví dụ: Kokoro, giọng Quivering Oak, `scenes[]`,
 `check_density.py` — đều là cách cũ). Quyết định kênh đã khoá + số liệu từng video: `CHANNEL-HISTORY-LEMORA.md`.
 
+**Làm Short có hình 3D (bàn tay thật) mà không có Claude: đọc `KIT-3D.md`.** Chỉ viết lời và một file `scene.js`. Cần vật chưa có (răng, mắt, quả trứng...): tự dựng theo `TU-DUNG-VAT-3D.md`.
+
 ---
 
 # PHẦN I — QUY TRÌNH CHUẨN

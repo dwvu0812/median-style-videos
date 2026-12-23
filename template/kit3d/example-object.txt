@@ -1,0 +1,18 @@
+/* kit3d/objects/NAME.js — tả vật ở đây. Bài dạy: TU-DUNG-VAT-3D.md
+ * Trục: x sang phải, y lên trên, z về phía người xem. Đặt vật quanh (0,0,0), cao chừng 6 đơn vị (y từ -3 đến 3). */
+KIT3D.add("NAME", {
+  floor: 0, floorY: -3,                         // floor: 0 = không có nền, 1 = mặt đường ướt ở độ cao floorY
+  knobs: { open: [0, 1, 0] },                   // tên nút: [nhỏ nhất, lớn nhất, lúc đầu]. Trong phần dưới, "open" là một số
+  cams: { NAME: { x: 0, y: 0, dist: 30, turn: 20, tilt: 12 } },
+  glsl: `
+// HÌNH: khoảng cách từ điểm p tới vật. Bắt đầu bằng 2-3 khối thô.
+float map(vec3 p,bool fine){
+  float d=ball(p,2.);
+  d=join(d,ball(p-vec3(0.,2.2+open,0.),1.2),.6);
+  if(fine&&d<.2) d+=.02*cracks3(p*2.,3.);      // chi tiết nhỏ: chỉ tính khi đã ở gần
+  return d; }
+// BỀ MẶT: màu, độ nhám (0 bóng loáng - 1 lì), kim loại (0-1), độ mềm (0 đá - 1 da thịt), tự phát sáng
+Mat surface(vec3 p,vec3 n){
+  vec3 c=vec3(.62,.30,.20)*(1.+.15*lumps(p*1.5));
+  return Mat(c,.45,0.,.5,vec3(0.)); }
+` });

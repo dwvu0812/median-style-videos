@@ -75,7 +75,7 @@ async def main():
     exe = os.environ.get("CHROMIUM_PATH") or (sorted(glob.glob(os.path.expanduser(
         "~/Library/Caches/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell"))) or [None])[-1]
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=exe)
+        b = await p.chromium.launch(executable_path=exe, args=["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] if sys.platform == "darwin" else [])
         pg = await b.new_page(viewport={"width": W, "height": H})
         await pg.goto(url)
         if not a.thumb:

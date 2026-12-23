@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemora 3D</title>
+<!-- KHÔNG SỬA file này. Mọi thứ của video nằm trong scene.js. Hướng dẫn: KIT-3D.md -->
+<style>
+  @font-face { font-family:"BVP"; src:url(../../template/kit3d/BeVietnamPro-Medium.ttf); font-weight:500; }
+  @font-face { font-family:"BVP"; src:url(../../template/kit3d/BeVietnamPro-Bold.ttf); font-weight:700; }
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  #stage { position:absolute; left:50%; top:0; width:1080px; height:1920px; transform-origin:0 0; } html.render #stage { left:0; }
+  #stage canvas, #stage svg { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+  text { font-family:"BVP",Arial,sans-serif; font-weight:700; fill:#fff; text-anchor:middle; letter-spacing:-0.025em; paint-order:stroke; stroke:rgba(4,14,18,.75); stroke-width:14px; stroke-linejoin:round; }
+  #err { display:none; position:fixed; inset:0 0 auto 0; margin:0; padding:16px; background:#8b1a10; color:#fff; font:15px/1.5 monospace; white-space:pre-wrap; z-index:9; }
+</style></head><body>
+<div id="stage"><canvas id="c"></canvas><svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></div><pre id="err"></pre>
+<script src="build/timing.js"></script><script src="scene.js"></script>
+<script src="../../template/engine.js"></script><script src="../../template/kit3d/lib.js"></script>
+<script src="../../template/kit3d/objects/all.js"></script>
+<script src="../../template/kit3d/core.js"></script>
+</body></html>
