@@ -1,0 +1,14 @@
+# Video 42 — Lemora Short dọc, kiểu "hỏng rồi sửa": xây cao, hỏng, sửa, cao hơn, lại hỏng chỗ khác.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút (đo từ bản ghép Short 38: 57,1 s). Câu đầu là câu hỏi, KHÔNG nói đáp án.
+# Số liệu: Monadnock (Chicago, 1891): 16 tầng gạch, tường chân dày 1,8 m. Taipei 101: quả cầu 660 tấn. Dây thép thang máy: tới ~500 m (KONE); Burj Khalifa: 504 m.
+#   Jeddah Tower (Ả Rập Xê Út): thiết kế hơn 1.000 m, đang xây. Núi trên Trái Đất cao cỡ 10 km là gần hết mức; Olympus Mons trên sao Hỏa ~21,9 km.
+Xây nhà [up]cao mãi, cao mãi. Cái gì sẽ [q]hỏng trước? {pause=0.2}
+Xây [brick]bằng gạch. Mười sáu tầng, chân tường phải [thick]dày gần hai mét. Còn đâu chỗ ở! {pause=0.35}
+Thì [steel]dựng khung thép, tường chỉ để che. Cao vọt lên. Nhưng [stairs]ai leo nổi sáu mươi tầng? {pause=0.3}
+Thì [lift]gắn thang máy. Cao nữa, [wind]gió đẩy, cả tòa nhà lắc. Người ở trên [sick]say như say sóng. {pause=0.3}
+Thì [ball]treo một quả cầu sáu trăm sáu mươi tấn gần đỉnh. Nhà ngả bên này, nó [swing]kéo về bên kia. {pause=0.3}
+Cao nữa. [rope]Năm trăm mét, dây cáp thang máy dài quá, [heavy]kéo chính nó cũng hết sức. {pause=0.3}
+Thì [carbon]đổi sang dây sợi carbon, nhẹ hơn nhiều. Giờ người ta đang xây [km]tòa nhà cao hơn một cây số. {pause=0.4}
+Còn muốn cao nữa? Thì [wide]chân phải rộng ra. Rộng nữa, rộng nữa. [mount]Thành quả núi rồi. {pause=0.45}
+Mà núi cũng có giới hạn. Trên Trái Đất, chừng [ten]mười cây số là đá dưới chân [squash]chịu hết nổi, tự lún xuống. {pause=0.4}
+Muốn cao hơn, phải [mars]đổi hành tinh. Trên sao Hỏa, có ngọn núi cao [olym]hơn hai mươi cây số.

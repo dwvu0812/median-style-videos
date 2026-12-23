@@ -1,0 +1,14 @@
+# Video 41 — Lemora Short dọc, kiểu "hỏng rồi sửa": từ cái tủ lạnh mở cửa, sửa dần thành máy lạnh.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút (đo từ bản ghép Short 38: 57,1 s). Câu đầu là câu hỏi, KHÔNG nói đáp án.
+# Số liệu: tủ lạnh mở cửa làm phòng NÓNG hơn: nhiệt hút trong tủ + điện của máy nén đều xả ra lưng tủ, vẫn ở trong phòng (ĐH Illinois, ĐH Sydney).
+#   Máy lạnh là cùng một máy: dàn lạnh trong phòng, dàn nóng ngoài trời; hơi nước ngưng trên dàn lạnh. Khí lạnh nặng hơn nên chìm.
+Trời nóng, [open]mở tủ lạnh cho mát phòng. Có [q]được không? {pause=0.2}
+Đứng trước tủ thì [cool]mát thật. Nhưng lát sau, cả phòng [hot]nóng hơn lúc đầu! {pause=0.35}
+Vì tủ lạnh [pump]không làm ra cái lạnh. Nó bốc hơi nóng trong tủ, [back]quăng ra sau lưng. Mà lưng tủ vẫn [inside]nằm trong phòng. {pause=0.35}
+Thì [wall]đục tường, cho cái lưng ra ngoài. Phòng mát rồi! Nhưng nước [drip]nhỏ đầy sàn. Hơi nước trong phòng gặp lạnh thì đọng lại. {pause=0.3}
+Thì [hose]gắn cái ống, dẫn nước ra. Nhưng hơi lạnh [sink]chìm xuống đất, chân cóng mà đầu vẫn nóng. {pause=0.3}
+Thì [hang]treo nó lên cao, cho hơi lạnh rơi xuống. Nhưng cái máy [noise]kêu ầm ầm trên đầu, ai mà ngủ. {pause=0.3}
+Thì [split]cắt làm hai. Nửa ồn để [outside]ngoài trời, nửa êm để trong phòng. {pause=0.4}
+Khoan. [look]Nhìn lại đi. Đây là [ac]cái máy lạnh nhà bạn. {pause=0.45}
+Nên bật máy lạnh, thật ra là biến [room]cả căn phòng thành cái tủ lạnh. Còn [food]hộp cơm nguội trong đó, là bạn. {pause=0.4}
+Vậy hơi nóng đi đâu? Ra [street]chỗ người đang đứng ngoài kia.

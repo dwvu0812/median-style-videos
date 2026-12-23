@@ -51,6 +51,11 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 31 | Short (style riêng, WebGL): Nhảy vào hố xuyên Trái Đất, bạn rơi đi đâu? | ~34 giây (nháp, sau 1.25x) | đã đăng 17/12 — 13k views, 73% ở lại — [31](videos/31-ho-xuyen-trai-dat-short/) |
 | 34 | Short (style riêng, WebGL): Ném mạnh cỡ nào thì bóng bay hết vòng Trái Đất? | ~36 giây (nháp, sau 1.25x) | hình đã duyệt, chờ Muse làm âm thanh (số 33 giữ cho hố đen) — [34](videos/34-nem-bong-vong-trai-dat-short/) |
 | 38 | Short (style riêng, "hỏng rồi sửa"): Đào xuyên Trái Đất, bạn kẹt ở đâu trước? | ~75 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [38](videos/38-dao-xuyen-trai-dat-short/) |
+| 40 | Short (style riêng, "hỏng rồi sửa"): Lặn tới đáy biển, bạn kẹt ở đâu trước? | ~48 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [40](videos/40-lan-toi-day-bien-short/) |
+| 41 | Short (style riêng, "hỏng rồi sửa"): Mở tủ lạnh cho mát, có được không? | ~47 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [41](videos/41-mo-tu-lanh-short/) |
+| 42 | Short (style riêng, "hỏng rồi sửa"): Xây nhà cao mãi, cái gì hỏng trước? | ~49 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [42](videos/42-xay-nha-cao-short/) |
+| 43 | Short (style riêng, "hỏng rồi sửa"): Nấu cơm trên Everest, có chín nổi không? | ~51 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [43](videos/43-nau-com-everest-short/) |
+| 44 | Short (style riêng, "hỏng rồi sửa"): Rau muống trên sao Hỏa, chết vì gì trước? | ~43 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [44](videos/44-rau-muong-sao-hoa-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 

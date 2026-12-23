@@ -1,0 +1,14 @@
+# Video 43 — Lemora Short dọc, kiểu "hỏng rồi sửa": nấu nồi cơm trên đỉnh Everest.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút (đo từ bản ghép Short 38: 57,1 s). Câu đầu là câu hỏi, KHÔNG nói đáp án.
+# Số liệu: butan sôi ở −0,5 °C, lạnh hơn thì không bay hơi. Áp suất trên đỉnh ~1/3 mực nước biển, nên ôxy cũng ~1/3. Nước sôi ~70 °C.
+#   Nồi áp suất cộng thêm ~1 atm: (0,34 + 1) atm → nước ~108 °C (tự tính). Giới hạn Armstrong ~19 km: nước sôi ở 37 °C; nước bọt, nước mắt sôi, máu trong mạch thì không.
+Nấu nồi cơm trên [top]đỉnh Everest. Có [q]chín nổi không? {pause=0.2}
+Bật [stove]bếp ga mini. [nofire]Không cháy! Lạnh quá, ga nằm im dưới đáy bình, không bay lên. {pause=0.3}
+Thì [gas]đổi ga leo núi. Có lửa rồi! Nhưng [weak]yếu xìu. Khí ôxy ở đây chỉ còn một phần ba, mà gió thì [blow]thổi tắt liên tục. {pause=0.3}
+Thì [shield]quây tấm chắn gió. Xong tới [water]nước đâu? Chỉ có tuyết. Một nồi tuyết đầy, tan ra [little]còn chút xíu. {pause=0.3}
+Thì [melt]xúc thêm, xúc thêm nữa. Rồi! Nước [boil]sôi sùng sục. Mở ra, cơm [raw]vẫn sượng! {pause=0.4}
+Vì trên cao, không khí đè nhẹ, nên nước sôi sớm. Mới [deg]bảy mươi độ là sôi rồi. {pause=0.3}
+Vậy [more]đun lửa to hơn? Vô ích. Nước chỉ sôi mạnh hơn, chứ [same]không nóng hơn. {pause=0.35}
+Thì [lid]khóa chặt cái nắp, nhốt hơi nước lại. Hơi [press]đè xuống, nước nóng lên hơn một trăm độ. Cơm [done]chín! Đó là nồi áp suất. {pause=0.45}
+Mà nếu bưng nồi lên cao nữa, tới [nine]mười chín cây số, thì nước sôi ở [body]ba mươi bảy độ. {pause=0.45}
+Bằng đúng [you]người bạn. Lúc đó, thứ đang sôi là [spit]nước bọt trên lưỡi bạn.

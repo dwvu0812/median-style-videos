@@ -1,0 +1,14 @@
+# Video 44 — Lemora Short dọc, kiểu "hỏng rồi sửa": trồng rau muống trên sao Hỏa.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút (đo từ bản ghép Short 38: 57,1 s). Câu đầu là câu hỏi, KHÔNG nói đáp án.
+# Số liệu (Wikipedia: Mars, Atmosphere/Climate of Mars): áp suất ~0,6% Trái Đất; trung bình khoảng −60 °C; nắng 43%; đất có ~0,6% perclorat, độc.
+#   Đất giả sao Hỏa có perclorat: hạt không nảy mầm (nghiên cứu 2021). Đất nghèo, thiếu chất hữu cơ. Rau muống ~19–20 kcal/100 g → 2.000 kcal ≈ 10 kg.
+Trồng rau muống trên [mars]sao Hỏa. Nó [q]chết vì cái gì trước? {pause=0.2}
+Cắm xuống, [pour]tưới nước. Nước [boil]sôi lên, rồi [freeze]đóng băng luôn! Tại không khí ở đây loãng chưa bằng một phần trăm Trái Đất. {pause=0.35}
+Thì [dome]úp cái nhà kính, bơm không khí vào. Nhưng [cold]lạnh, trung bình âm sáu mươi độ. {pause=0.3}
+Thì [heat]bật lò sưởi. Ấm rồi, gieo hạt. [wait]Chờ mãi, không nảy mầm. Đất ở đây [poison]có độc. {pause=0.3}
+Thì [wash]rửa đất cho sạch. Hết độc rồi, nhưng đất [poor]trơ như cát, chẳng có gì cho rau ăn. {pause=0.3}
+Thì [poop]bón phân. Phân của ai? Ở đây [you]có mình bạn thôi. {pause=0.35}
+[sprout]Nảy mầm rồi! Mà [thin]ốm nhách. Nắng ở đây chưa bằng một nửa Trái Đất. {pause=0.3}
+Thì [led]thắp thêm đèn. Lên rồi! [grow]Xanh um! Bó rau muống đầu tiên trên sao Hỏa. {pause=0.4}
+Nhưng muốn no một ngày, bạn phải ăn [ten]mười ký rau muống. Ngày nào [day]cũng vậy. {pause=0.4}
+Mà khoan. [garlic]Tỏi đâu?

@@ -1,0 +1,15 @@
+# Video 40 — Lemora Short dọc, kiểu "hỏng rồi sửa": lặn, hỏng, sửa, lại hỏng sâu hơn. Anh em với Short 38.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút (đo từ bản ghép Short 38: 57,1 s). Câu đầu là câu hỏi, KHÔNG nói đáp án.
+# Số liệu: ống thở quá ~1 m gần như không hít nổi. Say nitơ: từ ~30–40 m. Run vì heli (HPNS): quá ~150 m. Hydra 8 (COMEX): 534 m ngoài biển, khí hydro+heli+ôxy.
+#   Tàu ngầm quân sự: thường 250–350 m. Trieste 23/1/1960: cầu thép dày 127 mm, qua 9.000 m kính cửa sổ ngoài nứt. Đáy ~10.900 m, 1.127 bar ≈ 1,1 tấn trên 1 cm².
+#   Túi ni lông ở 10.898 m, JAMSTEC, 1998.
+Lặn [dive]tới đáy biển. Bạn sẽ [stuck]kẹt ở đâu trước? {pause=0.2}
+Ngậm [tube]ống dài để thở. Mới [one]một mét, nước [press]ép ngực, không hít nổi. {pause=0.3}
+Thì [tank]đeo bình khí. Xuống [forty]bốn mươi mét, tự nhiên [drunk]say như uống rượu. Tại khí nitơ. {pause=0.3}
+Thì [helium]đổi sang khí heli. Giọng [duck]kêu như vịt, nhưng tỉnh. Quá [shake]một trăm năm mươi mét, tay chân run bần bật. {pause=0.3}
+Thì [hydro]pha thêm khí hydro. Người ta xuống được [rec]năm trăm ba mươi tư mét. Sâu nữa, [limit]cơ thể chịu hết nổi. {pause=0.3}
+Thì [sub]chui vào tàu ngầm. Tàu thường, sâu quá là [crush]bị bóp bẹp. {pause=0.3}
+Thì [ball]làm quả cầu thép, dày hơn một gang tay trẻ con. Năm một chín sáu mươi, [two]hai người ngồi trong đó. Qua [crack]chín nghìn mét, cửa kính nứt cái rắc. Họ [go]vẫn đi tiếp. {pause=0.35}
+Gần [bottom]mười một nghìn mét. Tới đáy! Ở đây, nước đè lên [nail]một móng tay nặng hơn một tấn. {pause=0.4}
+Nhưng có một thứ xuống tới đây mà [free]chẳng cần sửa gì cả. [bag]Một cái túi ni lông. {pause=0.4}
+Nó rơi từ tay [hand]ai đó, ở trên kia.
