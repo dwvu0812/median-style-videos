@@ -1,0 +1,13 @@
+# Video 53 — Lemora Short dọc: một phần của bạn vẫn sống trong người mẹ. Gửi cho: mẹ, anh chị em. Giọng chậm, ấm.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Bộ "xem xong muốn gửi cho người khác".
+# Số liệu: Bianchi 1996: tế bào của con trai trong máu mẹ, 27 năm sau khi sinh (Scientific American). Chan 2012, PLoS One: DNA nam trong não 37/59 phụ nữ (63%), người lớn tuổi nhất 94 tuổi; nhiều khả năng là từ lúc mang thai con trai.
+#   Chuột: tế bào con tìm tới tim mẹ bị thương (Scientific American). Ở người chưa chắc có giúp chữa lành. Không phải mẹ nào cũng tìm thấy.
+Có một phần của bạn, vẫn đang [mom]sống trong người mẹ. {pause=0.35}
+Không phải nói cho hay. [real]Có thật. {pause=0.35}
+Hồi nằm trong [belly]bụng, bạn đâu có ở yên. Tế bào của bạn [leak]theo dòng máu, lọt sang người mẹ. {pause=0.35}
+Rồi bạn [born]chào đời. Dây rốn [cut]cắt rồi. Nhưng có những tế bào [stay]không chịu về. {pause=0.35}
+Có người mẹ, sinh con đã [years]hai mươi bảy năm, trong máu vẫn còn tế bào của con. {pause=0.35}
+Người ta tìm thấy dấu vết của con trai trong [brain]não mẹ nữa. Có cụ đã [old]chín mươi bốn tuổi. {pause=0.35}
+Ở chuột, khi tim mẹ [hurt]bị thương, tế bào của con [go]tìm tới đúng chỗ đó. {pause=0.5}
+Nên dù bạn đi [far]xa tới đâu, có khi một phần của bạn vẫn đang [home]ở nhà với mẹ. {pause=0.5}
+Bao lâu rồi, bạn chưa [call]gọi cho mẹ?

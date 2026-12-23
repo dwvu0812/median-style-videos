@@ -61,6 +61,11 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 47 | Short (style riêng, "hỏng rồi sửa"): Bơi qua Thái Bình Dương, chìm ở đâu trước? | ~39 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [47](videos/47-boi-qua-thai-binh-duong-short/) |
 | 48 | Short (style riêng, "hỏng rồi sửa"): Xây nhà trong núi lửa, cái gì hỏng trước? | ~39 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [48](videos/48-nha-trong-nui-lua-short/) |
 | 49 | Short (style riêng, "hỏng rồi sửa"): Nhốt kín một năm, cái gì hết trước? | ~41 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [49](videos/49-mot-nam-trong-ham-kin-short/) |
+| 50 | Short (style riêng, "gửi cho ai"): Đêm nay, trên má bạn có một buổi hẹn hò | ~36 giây (nháp, 1.0x) | chủ nhân cho gửi luôn, chờ Muse làm âm thanh — [50](videos/50-ve-tren-mat-short/) |
+| 51 | Short (style riêng, "gửi cho ai"): Sao muỗi chỉ đốt mình bạn? | ~35 giây (nháp, 1.0x) | chủ nhân cho gửi luôn, chờ Muse làm âm thanh — [51](videos/51-muoi-dot-ban-short/) |
+| 52 | Short (style riêng, "gửi cho ai"): Thử xem hết mà không ngáp | ~34 giây (nháp, 1.0x) | chủ nhân cho gửi luôn, chờ Muse làm âm thanh — [52](videos/52-dung-ngap-short/) |
+| 53 | Short (style riêng, "gửi cho ai"): Một phần của bạn vẫn sống trong người mẹ | ~37 giây (nháp, 1.0x) | chủ nhân cho gửi luôn, chờ Muse làm âm thanh — [53](videos/53-te-bao-trong-me-short/) |
+| 54 | Short (style riêng, "gửi cho ai"): Thứ gì vừa chui vào mũi bạn? | ~36 giây (nháp, 1.0x) | chủ nhân cho gửi luôn, chờ Muse làm âm thanh — [54](videos/54-xi-hoi-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 

@@ -1,0 +1,13 @@
+# Video 51 — Lemora Short dọc: sao muỗi chỉ đốt mình bạn? Gửi cho: đứa hay bị muỗi đốt.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Bộ "xem xong muốn gửi cho người khác".
+# Số liệu: ĐH Rockefeller, tạp chí Cell 2022: người hút muỗi có nhiều axit cacboxylic (axit béo) trên da hơn; khác biệt giữ nguyên mấy năm; người hút nhất gấp hơn 100 lần người ít nhất (1 người so với 2 người); đo bằng vớ ni lông đeo trên cẳng tay.
+#   Đây là "đi kèm với", chưa chứng minh là nguyên nhân. Bia: lễ hội Lowlands, ĐH Radboud, ~465–500 người, chưa rõ vì sao. Quạt: ĐH bang Michigan 2003, gió làm loãng mùi và CO₂, giảm chứ không chặn hết.
+Bốn người ngồi chung. [mos]Muỗi chỉ đốt [you]mình bạn. {pause=0.35}
+Không phải tại [blood]máu bạn ngọt đâu. {pause=0.3}
+Từ xa, nó lần theo [breath]hơi thở. Nhưng ai mà chẳng [all]thở. {pause=0.3}
+Tới gần, nó chọn theo [skin]mùi da. Người hay bị đốt có nhiều [acid]axit béo trên da hơn. Với muỗi, bạn thơm như [bbq]quán thịt nướng. {pause=0.35}
+Người ta thử thật rồi. Cho từng người đeo [sock]vớ ở tay, rồi để muỗi [choose]chọn. Có người hút muỗi gấp [hundred]cả trăm lần người khác. {pause=0.3}
+Mấy [years]năm sau thử lại, vẫn y người đó. {pause=0.3}
+Uống [beer]bia vào, còn bị [more]nhiều hơn. {pause=0.35}
+Thì [fan]bật quạt. Gió thổi tan mùi, nó [lost]tìm không ra. {pause=0.35}
+Còn cách rẻ nhất: đi chơi, nhớ [friend]rủ đứa hay bị đốt theo. Nó đang [watch]xem video này đó.

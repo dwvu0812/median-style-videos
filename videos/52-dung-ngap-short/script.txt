@@ -1,0 +1,15 @@
+# Video 52 — Lemora Short dọc: thử xem hết mà không ngáp. Gửi cho: bạn bè, để thách.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Bộ "xem xong muốn gửi cho người khác".
+# Số liệu: khoảng 45–60% người ngáp theo khi thấy người khác ngáp (Scientific American, NatGeo). Người nhà ngáp theo trong vòng một phút, người lạ mất 2–3 phút (Norscia & Palagi 2011, 109 người).
+#   Chó ngáp theo người: 72% số chó được thử (Joly-Mascheroni 2008). Vì sao ngáp lây: chưa rõ.
+Thử xem hết video này mà [no]không ngáp. {pause=0.4}
+Dễ thôi. Đầu tiên là [cat]con mèo. {pause=1.0}
+Tới [baby]em bé. {pause=1.0}
+Giờ tới [man]ông này. Ngáp một cái [big]rõ to, chảy cả nước mắt. {pause=0.9}
+Hàm bạn hơi [jaw]cưng cứng rồi, đúng không? {pause=0.35}
+Bình thường thôi. Cỡ [half]một nửa số người sẽ ngáp theo. Người nhà lây [family]nhanh hơn người lạ. Chó cũng [dog]lây từ chủ. {pause=0.8}
+Còn vì sao lây, khoa học vẫn [why]chưa chắc. {pause=0.35}
+Mà không cần nhìn đâu. Nghe [hear]chữ ngáp thôi cũng đủ. {pause=0.35}
+[two]Ngáp. {pause=0.7}
+[three]Ngáp. {pause=0.9}
+Còn nhịn được tới đây, [win]bạn thắng. Giờ thử coi đứa bạn thân [friend]chịu nổi mấy giây.

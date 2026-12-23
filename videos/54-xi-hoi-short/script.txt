@@ -1,0 +1,12 @@
+# Video 54 — Lemora Short dọc: ngửi thấy mùi rắm thì cái gì vừa vào mũi bạn? Gửi cho: đứa cùng phòng.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Bộ "xem xong muốn gửi cho người khác".
+# Số liệu: hợp chất lưu huỳnh chưa tới 1% khí, phần còn lại không mùi (RTÉ Brainstorm, ĐH Ireland); mùi thối đi theo hydro sulfua (nghiên cứu trên PMC). Trung bình ~15 lần/ngày (RTÉ; nguồn khác 13–23).
+#   Đĩa petri: Karl Kruszelnicki và Luke Tennent, Úc, BMJ 12/2001. Một người, làm cho vui, không phải nghiên cứu chặt chẽ. Vi khuẩn mọc lên không gây hại.
+Có người vừa [fart]xì hơi. Bạn [smell]ngửi thấy. Vậy cái gì vừa [nose]chui vào mũi bạn? {pause=0.35}
+Muốn ngửi thấy mùi, thì hạt của nó phải [mol]chạm vào mũi. Nghĩa là từ [butt]chỗ đó, bay thẳng [in]vào đây. {pause=0.4}
+Bình tĩnh. Hơn chín mươi chín phần trăm là khí [clean]không mùi. Thối là do chưa tới [one]một phần trăm còn lại. {pause=0.35}
+Thế có [poop]dính gì theo không? Một nhà khoa học Úc đã [lab]thử thật. {pause=0.3}
+Ông nhờ người xì hơi vào [dish]đĩa nuôi vi khuẩn. Cởi quần: hôm sau, vi khuẩn [grow]mọc lên. Mặc quần: [none]không có gì. {pause=0.35}
+Vậy ra, cái quần là [mask]khẩu trang. {pause=0.4}
+Mà ai cũng xì, chừng [times]mười lăm lần một ngày. Kể cả [crush]người bạn thích. {pause=0.4}
+Nên đứa ngồi cạnh bạn mà nói: [friend]đâu phải tao. Nó đang [lie]nói dối.
