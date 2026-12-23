@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đào xuyên Trái Đất: bạn kẹt ở đâu trước?</title>
+<style>
+  @font-face { font-family:"BVP"; src:url(BeVietnamPro-Medium.ttf); font-weight:500; }
+  @font-face { font-family:"BVP"; src:url(BeVietnamPro-Bold.ttf); font-weight:700; }
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  #stage { position:absolute; left:50%; top:0; width:1080px; height:1920px; transform-origin:0 0; overflow:hidden; }
+  html.render #stage { left:0; }
+  #stage canvas, #stage svg { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+  text { font-family:"BVP","Helvetica Neue",Arial,sans-serif; font-weight:500; fill:#fff; }
+  .b { font-weight:700; letter-spacing:-0.025em; }
+  .num { font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; }
+  .o { paint-order:stroke; stroke:rgba(8,6,14,.72); stroke-width:11px; stroke-linejoin:round; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; z-index:2; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas><canvas id="w" width="1080" height="1920"></canvas><svg id="mid" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg><canvas id="f" width="1080" height="1920"></canvas><svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div id="hud">space: play · ←/→: ±2s · ?t=12</div>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="earth.js"></script>
+<script src="ground.js"></script>
+<script>
+/* ONE SHOT. Dig, break, fix, dig deeper, break again: 3 m, 10 m, 390 m, 4 km, 12 km, 2,900 km.
+ * Everything put into the hole stays there. Then the camera pulls out and shows how little that was. */
+const { $, mk, set, op, ramp, win, clamp, lerp, ease, bump, C, B } = E;
+const svg = $("svg"), mid = $("mid"), draw = Earth($("c")), G = Ground(), g = $("w").getContext("2d"), f = $("f").getContext("2d");
+const fit = () => { if (/[?&]render/.test(location.search)) { $("stage").style.left = 0; return; } const k = innerHeight / 1920; $("stage").style.transform = `scale(${k}) translateX(-50%)`; }; addEventListener("resize", fit); fit();
+const DUR = (E.duration = Math.max(E.T.total + 0.6, C.jump + 4.6));
+const io = ease.inOut, key = (K, t, e = io) => { if (t <= K[0][0]) return K[0][1]; for (let i = 0; i < K.length - 1; i++) if (t <= K[i + 1][0]) return lerp(K[i][1], K[i + 1][1], e(clamp((t - K[i][0]) / (K[i + 1][0] - K[i][0])))); return K[K.length - 1][1]; };
+const hash = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+
+// ── how deep the floor is, in world px, and what that means in metres ──
+const HW = 190, soft = (u) => u; // half width of the shaft
+const FL = [[2.5, 0], [C.cave + 0.1, 420], [C.ring + 1.3, 420], [C.water + 0.1, 1000], [C.pump + 0.9, 1000], [C.lamp - 0.2, 1850], [C.fan + 0.8, 1850], [C.well + 0.2, 2650], [B[5].start + 0.1, 2650], [C.hot + 0.5, 4200], [C.ice + 1.0, 4200], [C.deepest + 0.2, 4600], [C.drill, 4600], [C.k12 + 0.3, 7200], [C.k12 + 9, 7200]];
+const floorAt = (t) => key(FL, t, (u) => lerp(u, io(u), 0.6));
+const MP = [[0, 0], [420, 3], [1000, 10], [1850, 100], [2650, 390], [4200, 4000], [4600, 4000], [7200, 12262]];
+const metres = (y) => { let i = 0; while (i < MP.length - 2 && y > MP[i + 1][0]) i++; const [a, A] = MP[i], [b, Z] = MP[i + 1], u = clamp((y - a) / (b - a)); return i === 0 ? Z * u : A === Z ? A : Math.exp(lerp(Math.log(A), Math.log(Z), u)); };
+const dot3 = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+// ── camera. World phase: zoom 1. Outside it the same zoom means px per Earth radius (7,200 px = 12.262 km) ──
+const S1 = (7200 / 12.262) * 6371, WY = 1000 - 380, tIn = [0.95, 2.7], tOut = [C.zoom - 0.5, C.apple - 0.35], FY = 1225;
+const inWorld = (t) => t < tOut[1];
+const EK = [[tOut[1], 380, WY], [C.skin - 0.75, 380, WY], [C.skin + 0.55, 42000, 640], [B[9].start - 0.1, 42000, 640], [C.magic + 0.3, 380, WY], [C.mantle, 520, 560], [C.iron + 0.2, 1500, 1090 - 0.4535 * 1500], [C.fill + 2.6, 2000, 1090 - 0.4535 * 2000], [B[10].start + 0.9, 380, WY], [DUR + 9, 380, WY]];
+const camE = (t) => { let i = 0; while (i < EK.length - 2 && t > EK[i + 1][0]) i++; const a = EK[i], b = EK[i + 1], u = io(clamp((t - a[0]) / (b[0] - a[0]))), S = Math.exp(lerp(Math.log(a[1]), Math.log(b[1]), u)), k = Math.abs(b[1] - a[1]) > 1 ? (S - a[1]) / (b[1] - a[1]) : u; return { S, Y: lerp(a[2], b[2], b[1] > 5000 || a[1] > 5000 ? u : k) }; };
+const cam = (t) => {
+  if (!inWorld(t)) { const c = camE(t); return { ...c, z: c.S / S1, w: 0 }; }
+  if (t < tIn[1]) { const u = io(ramp(t, tIn[0], tIn[1], ease.linear)), S = Math.exp(lerp(Math.log(380), Math.log(S1), u)); return { S, z: S / S1, Y: lerp(WY, FY, u), w: clamp((Math.log(S / S1) + 3.2) / 2) }; }
+  const fl = Math.max(floorAt(t), 0), look = key([[C.up - 0.3, 0], [C.drill + 0.8, 60], [C.soft, 60], [C.close + 0.3, -170], [C.zoom, -170]], t);
+  if (t > tOut[0]) { const u = io(ramp(t, tOut[0], tOut[1], ease.linear)), S = Math.exp(lerp(Math.log(S1), Math.log(380), u)), z = S / S1, pb = lerp(FY - look, WY, u); return { S, z, Y: pb - 7200 * z, w: clamp((Math.log(z) + 3.4) / 2) }; }
+  return { S: S1, z: 1, Y: FY - look - fl, w: 1 }; };
+
+// ── repairs, each with its problem: they pop up as one ✗ then one ✓ ──
+const FIX = [["đất sập", C.bury - 0.1, "ống bê tông", C.ring], ["nước tràn", C.flood - 0.2, "máy bơm", C.pump], ["hết khí thở", C.lamp - 0.1, "quạt thổi gió", C.fan], ["đá nóng 66 °C", C.deg - 0.2, "nước đá", C.ice], ["hố tự khép lại", C.close - 0.1, "", 0], ["gặp sắt lỏng", C.iron, "", 0]];
+const END = [C.water - 0.4, C.air - 0.2, C.well - 0.6, C.deepest - 0.1, C.zoom - 0.3, B[10].start - 0.1];
+
+// ── painting the world ──
+const ringY = (t) => key([[C.ring - 0.1, -500], [C.ring + 0.9, 420], [C.ring + 1.3, 420], [C.water + 0.1, 1000], [C.pump + 0.9, 1000], [C.lamp - 0.2, 1850], [C.fan + 0.8, 1850], [C.well + 0.2, 2650]], t, (u) => lerp(u, io(u), 0.6));
+const waterH = (t) => key([[C.water - 0.05, 0], [C.flood + 0.7, 235], [C.pump + 0.1, 250], [C.pump + 1.1, 0]], t);
+const buryH = (t) => key([[C.cave + 0.45, 0], [C.bury + 0.25, 190], [C.ring + 0.1, 190], [C.ring + 0.9, 0]], t);
+const drillY = (t) => t < C.close - 0.75 ? floorAt(t) : lerp(7200, 6350, ramp(t, C.close - 0.75, C.close + 1.5, io));
+const DW = 74, holeW = (y, t) => { // the narrow hole: under the bit it slowly squeezes shut
+  const sq = ramp(t, C.soft, C.soft + 0.8), tip = drillY(t); let w = DW * (1 - 0.34 * sq * (0.5 + 0.5 * Math.sin(y / 75 + t * 4))); if (t > C.close - 0.75 && y > tip) w *= 1 - ramp((y - tip) / 330, 0, 1, io) * ramp(t, C.close - 0.75, C.close - 0.35); return Math.max(w, 0); };
+const roundRect = (q, x, y, w, h, r) => { q.beginPath(); q.roundRect(x, y, w, h, r); };
+function flame(q, x, y, s, t) { q.save(); q.translate(x, y); for (const [k, c] of [[1, "#FF9A2E"], [0.62, "#FFE27A"]]) { q.fillStyle = c; q.beginPath(); const w = Math.sin(t * 17) * 3; q.moveTo(-9 * s * k, 0); q.quadraticCurveTo(-11 * s * k, -16 * s * k, w, -34 * s * k); q.quadraticCurveTo(11 * s * k, -16 * s * k, 9 * s * k, 0); q.closePath(); q.fill(); } q.restore(); }
+
+function world(t, c) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); if (c.w <= 0) return; g.globalAlpha = c.w;
+  const z = c.z, x0 = -540 / z, x1 = 540 / z, yA = -c.Y / z, yB = (1920 - c.Y) / z; g.setTransform(z, 0, 0, z, 540, c.Y);
+  const fl = floorAt(t), rg = ringY(t);
+  if (yA < 0) { // sky and the village on top
+    const s = g.createLinearGradient(0, -1300, 0, 0); s.addColorStop(0, "#3F8FE0"); s.addColorStop(1, "#BFE6FF"); g.fillStyle = s; g.fillRect(x0, yA, x1 - x0, -yA + 5);
+    g.fillStyle = "rgba(255,255,255,.85)"; for (const [cx, cy, k] of [[-330, -930, 1], [300, -760, 0.8], [40, -1120, 0.7]]) { g.beginPath(); for (const [dx, dy, r] of [[-60, 0, 40], [0, -18, 56], [62, 0, 42]]) { g.moveTo(cx + dx * k + r * k + t * 6, cy + dy * k); g.arc(cx + dx * k + t * 6, cy + dy * k, r * k, 0, 7); } g.fill(); }
+    g.fillStyle = "#8CC7A0"; g.beginPath(); g.moveTo(x0, 0); for (let x = x0; x <= x1 + 30; x += 30) g.lineTo(x, -150 - 50 * Math.sin(x / 190) - 22 * Math.sin(x / 71)); g.lineTo(x1 + 30, 0); g.fill();
+    for (const [hx, hs] of [[-400, 1], [390, 0.85]]) { g.save(); g.translate(hx, 0); g.scale(hs, hs); g.fillStyle = "#F6E3B4"; g.fillRect(-85, -130, 170, 130); g.fillStyle = "#C4492F"; g.beginPath(); g.moveTo(-115, -125); g.lineTo(-62, -200); g.lineTo(62, -200); g.lineTo(115, -125); g.fill(); g.fillStyle = "#7A4A2A"; g.fillRect(-24, -84, 48, 84); g.fillStyle = "#6FB7D8"; g.fillRect(-70, -95, 34, 36); g.fillRect(38, -95, 34, 36); g.restore(); }
+    for (const [bx, h] of [[-250, 300], [-285, 240], [270, 260], [505, 320], [-515, 280]]) { g.strokeStyle = "#5E9E3C"; g.lineWidth = 12; g.beginPath(); g.moveTo(bx, 0); const sw = 14 * Math.sin(t * 1.3 + bx); g.quadraticCurveTo(bx, -h * 0.6, bx + 26 + sw, -h); g.stroke(); g.fillStyle = "#4C8F34"; for (let i = 0; i < 6; i++) { g.save(); g.translate(bx + 20 + sw * 0.8 - i * 3, -h + 12 + i * 26); g.rotate((i % 2 ? 0.5 : 2.6) + 0.1 * Math.sin(t * 2 + i)); g.beginPath(); g.ellipse(34, 0, 38, 8, 0, 0, 7); g.fill(); g.restore(); } } }
+  if (yB > 0) { G.layers(g, x0, x1, Math.max(yA, 0), yB);
+    if (yA < 80) { g.fillStyle = "#4E9A34"; g.fillRect(x0, -14, x1 - x0, 34); g.fillStyle = "#6CC04A"; g.beginPath(); for (let x = Math.floor(x0 / 18) * 18; x < x1; x += 18) { const h = 14 + 12 * hash(x); g.moveTo(x, -10); g.lineTo(x + 8 + 4 * Math.sin(t * 2 + x), -10 - h); g.lineTo(x + 17, -10); } g.fill(); } }
+  // the wide shaft, down to where people can go
+  const wide = Math.min(fl, 4600); if (wide > 2) {
+    const wob = (y) => (y > rg - 2 ? 9 * Math.sin(y / 47) + 6 * Math.sin(y / 19) : 0), a = Math.max(yA - 40, -2), b = Math.min(yB + 40, wide); if (b > a) {
+      g.save(); const sp = new Path2D(); sp.moveTo(-HW + wob(a), a); for (let y = a; y < b; y += 24) sp.lineTo(-HW + wob(y), y); sp.lineTo(-HW + 14, b); sp.quadraticCurveTo(0, b + 14, HW - 14, b); for (let y = b; y > a; y -= 24) sp.lineTo(HW + wob(y + 90), y); sp.lineTo(HW + wob(a), a); g.save(); g.clip(sp);
+      G.layers(g, -HW - 30, HW + 30, a, b + 20); g.fillStyle = "rgba(14,8,16,.62)"; g.fillRect(-HW - 30, a, 2 * HW + 60, b - a + 20);
+      if (rg > a) { const rb = Math.min(rg, b); g.fillStyle = "#A9ADB2"; g.fillRect(-HW - 20, a, 2 * HW + 40, rb - a); g.strokeStyle = "rgba(60,64,72,.55)"; g.lineWidth = 5; for (let y = rg - Math.floor((rg - a) / 150) * 150; y <= rb; y += 150) { g.beginPath(); g.moveTo(-HW, y); g.quadraticCurveTo(0, y + 26, HW, y); g.stroke(); } }
+      const sh = g.createLinearGradient(-HW, 0, HW, 0); sh.addColorStop(0, "rgba(8,6,14,.72)"); sh.addColorStop(0.3, "rgba(8,6,14,.12)"); sh.addColorStop(0.62, "rgba(8,6,14,.05)"); sh.addColorStop(1, "rgba(8,6,14,.66)"); g.fillStyle = sh; g.fillRect(-HW - 30, a, 2 * HW + 60, b - a + 20);
+      const hotv = ramp(t, C.hot, C.deg + 0.4) * (1 - ramp(t, C.ice + 0.2, C.ice + 1.4)); if (hotv > 0) { g.fillStyle = `rgba(255,92,30,${0.42 * hotv * (0.85 + 0.15 * Math.sin(t * 7))})`; g.fillRect(-HW - 30, a, 2 * HW + 60, b - a + 20); }
+      const cold = ramp(t, C.ice + 0.3, C.ice + 1.5); if (cold > 0) { g.fillStyle = `rgba(120,205,255,${0.26 * cold})`; g.fillRect(-HW - 30, 3300, 2 * HW + 60, 1500); }
+      g.restore(); g.strokeStyle = "rgba(12,6,10,.75)"; g.lineWidth = 9; g.stroke(sp); g.restore();
+      // the concrete pipe seen in cross-section
+      if (rg > a) for (const s of [-1, 1]) { const rb = Math.min(rg, b), xx = s < 0 ? -HW - 26 : HW - 4; g.fillStyle = "#D9DCDF"; g.fillRect(xx, a, 30, rb - a); g.fillStyle = "rgba(70,74,84,.35)"; g.fillRect(s < 0 ? xx + 20 : xx, a, 10, rb - a); g.strokeStyle = "#6B7078"; g.lineWidth = 4; for (let y = rg - Math.floor((rg - a) / 150) * 150; y <= rb; y += 150) { g.beginPath(); g.moveTo(xx, y); g.lineTo(xx + 30, y); g.stroke(); } }
+      // ladder
+      const lad = Math.min(b, fl - 4); if (t > 2.9 && lad > a) { g.strokeStyle = "#D8A35B"; g.lineWidth = 8; g.beginPath(); g.moveTo(-158, a); g.lineTo(-158, lad); g.moveTo(-108, a); g.lineTo(-108, lad); g.stroke(); g.lineWidth = 6; g.beginPath(); for (let y = Math.ceil(a / 44) * 44; y < lad; y += 44) { g.moveTo(-158, y); g.lineTo(-108, y); } g.stroke(); }
+      const pipe = (x, w, col, edge, y1) => { if (y1 <= a) return; const y2 = Math.min(y1, b); g.fillStyle = edge; g.fillRect(x - w / 2 - 3, a, w + 6, y2 - a); const q = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0); q.addColorStop(0, col); q.addColorStop(0.35, "#fff"); q.addColorStop(0.5, col); q.addColorStop(1, edge); g.fillStyle = q; g.fillRect(x - w / 2, a, w, y2 - a); g.fillStyle = edge; for (let y = Math.ceil(a / 220) * 220; y < y2; y += 220) g.fillRect(x - w / 2 - 6, y, w + 12, 16); };
+      const drop = (t0, y) => key([[t0 - 0.15, -400], [t0 + 0.55, y]], t, ease.out);
+      if (t > C.pump - 0.15) { const y1 = Math.min(drop(C.pump, 1000), 1e9) + Math.max(0, fl - 1000); pipe(156, 26, "#3E8FE8", "#1D4E94", y1 - 46); const up = (t * 260) % 90; g.fillStyle = "rgba(210,240,255,.9)"; for (let y = Math.ceil(a / 90) * 90 - up; y < Math.min(y1, b) - 60; y += 90) if (y > a) { g.beginPath(); g.ellipse(156, y, 6, 15, 0, 0, 7); g.fill(); } if (y1 < b + 60) { g.fillStyle = "#1D4E94"; roundRect(g, 128, y1 - 62, 56, 56, 8); g.fill(); g.fillStyle = "#7FC1FF"; g.fillRect(136, y1 - 48, 40, 8); g.fillRect(136, y1 - 32, 40, 8); } }
+      if (t > C.fan - 0.15) { const y1 = drop(C.fan, 1850) + Math.max(0, fl - 1850) - 360; pipe(92, 46, "#F2B632", "#A86E0C", y1); if (y1 > a && y1 < b) { g.fillStyle = "#A86E0C"; g.beginPath(); g.moveTo(66, y1); g.lineTo(118, y1); g.lineTo(134, y1 + 34); g.lineTo(50, y1 + 34); g.fill(); } g.strokeStyle = "rgba(235,250,255,.75)"; g.lineWidth = 5; g.lineCap = "round"; const v = 1 - ramp(t, C.mine, C.mine + 0.5); if (v > 0) { g.globalAlpha = c.w * v; for (let i = 0; i < 7; i++) { const u = (t * 1.5 + i / 7) % 1, xx = 92 + (i - 3) * 13 * (1 + u) - 60 * u, yy = y1 + 50 + 250 * u; g.beginPath(); g.moveTo(xx, yy); g.quadraticCurveTo(xx + 10 * Math.sin(i + t * 5), yy + 22, xx, yy + 48); g.stroke(); } g.globalAlpha = c.w; } }
+      if (t > C.ice - 0.15) { const y1 = drop(C.ice, 4200) + (fl - 4200) - 430; pipe(24, 34, "#BDEBFF", "#4AA6D8", y1); }
+      // lamps on the wall once machines are down here
+      for (let y = 2900; y < 4500; y += 380) if (y < fl - 250 && y > a - 60 && y < b + 60) { const q = g.createRadialGradient(-60, y, 4, -60, y, 190); q.addColorStop(0, "rgba(255,230,150,.75)"); q.addColorStop(1, "rgba(255,200,90,0)"); g.fillStyle = q; g.fillRect(-250, y - 190, 380, 380); g.fillStyle = "#FFF3C4"; g.beginPath(); g.arc(-60, y, 13, 0, 7); g.fill(); } } }
+  // sign: the deepest hand-dug well
+  // the narrow drill hole
+  if (fl > 4602) { const a = Math.max(4590, yA - 30), b = Math.min(7200, yB + 30, t < C.close - 0.75 ? fl : 7200), tip = drillY(t); if (b > a) { const st = Math.max(14, 20 / z); g.save(); g.beginPath(); for (let y = a; y <= b; y += st) g[y === a ? "moveTo" : "lineTo"](-holeW(y, t), y); g.lineTo(-holeW(b, t), b); for (let y = b; y >= a; y -= st) g.lineTo(holeW(y, t), y); g.closePath(); g.fillStyle = "#140A10"; g.fill(); const hv = ramp(fl, 5600, 7000, ease.linear); g.strokeStyle = `rgba(${Math.round(lerp(60, 255, hv))},${Math.round(lerp(30, 150, hv))},${Math.round(lerp(30, 50, hv))},.95)`; g.lineWidth = lerp(6, 12, hv); if (hv > 0.3 && z > 0.5) { g.shadowColor = "#FF7A1E"; g.shadowBlur = 40 * hv; } g.stroke(); g.restore();
+      g.save(); const q = g.createLinearGradient(-22, 0, 22, 0); q.addColorStop(0, "#5C6675"); q.addColorStop(0.4, "#E6EBF2"); q.addColorStop(1, "#4A5260"); g.fillStyle = q; g.fillRect(-22, Math.max(yA - 30, -30), 44, tip - 120 - Math.max(yA - 30, -30)); g.fillStyle = "#3A414D"; const sp = (t * 300) % 260; for (let y = Math.max(0, Math.ceil(yA / 260) * 260) + (t < C.k12 + 0.3 ? sp : 0); y < tip - 130; y += 260) g.fillRect(-29, y, 58, 26);
+      g.translate(t > C.k12 + 0.3 && t < C.close - 0.75 ? 5 * Math.sin(t * 47) * (0.4 + 0.6 * Math.sin(t * 5) ** 2) : 0, tip - 8); g.fillStyle = "#8D97A6"; g.beginPath(); g.moveTo(-34, -124); g.lineTo(34, -124); g.lineTo(58, -72); g.lineTo(-58, -72); g.fill(); const rot = t < C.k12 + 0.4 ? t * 9 : (C.k12 + 0.4) * 9 + 0.25 * Math.sin(t * 40); for (const [cx, k] of [[-34, 0], [34, 1], [0, 2]]) { g.save(); g.translate(cx, -38); g.rotate(rot * (k % 2 ? -1 : 1) + k); g.fillStyle = k === 2 ? "#F2C14B" : "#D79A2B"; g.beginPath(); for (let i = 0; i < 20; i++) { const an = (i / 20) * 2 * Math.PI, r = i % 2 ? 38 : 29; g[i ? "lineTo" : "moveTo"](r * Math.cos(an), r * Math.sin(an)); } g.closePath(); g.fill(); g.strokeStyle = "#7A4E10"; g.lineWidth = 3; g.stroke(); g.restore(); } g.restore();
+      const hk = win(t, C.k12 + 0.2, C.zoom, 0.6, 0.5); if (hk > 0) { const cy = 7000, pu = 0.55 + 0.45 * Math.sin(t * 4.5), q2 = g.createRadialGradient(0, cy, 60, 0, cy, 760); q2.addColorStop(0, `rgba(255,190,70,${0.55 * hk * pu})`); q2.addColorStop(1, "rgba(255,90,20,0)"); g.fillStyle = q2; g.globalCompositeOperation = "lighter"; g.fillRect(-620, cy - 760, 1240, 1520); g.globalCompositeOperation = "source-over"; for (let i = 0; i < 26; i++) { const u = (t * 0.55 + hash(i)) % 1, xx = (hash(i + 40) - 0.5) * 1040; g.fillStyle = `rgba(255,${200 + 40 * hash(i)},120,${hk * Math.sin(Math.PI * u)})`; g.beginPath(); g.arc(xx + 24 * Math.sin(t * 2 + i), 7600 - 1200 * u, 4 + 6 * hash(i + 5), 0, 7); g.fill(); } }
+      if (t < C.k12 + 0.3 && t > C.drill) for (let i = 0; i < 16; i++) { const u = (t * 2.2 + i / 16) % 1, s = hash(i + 3) - 0.5; g.fillStyle = `rgba(255,${170 + 60 * hash(i)},90,${1 - u})`; g.beginPath(); g.arc(s * 120 * (0.3 + u), tip - 20 - 200 * u * (0.5 + hash(i + 9)), 7 * (1 - u) + 2, 0, 7); g.fill(); } } }
+}
+
+// ── in front of the person: falling earth, water, dark, steam, ice ──
+function front(t, c) {
+  f.setTransform(1, 0, 0, 1, 0, 0); f.clearRect(0, 0, 1080, 1920); if (c.w <= 0.2 || c.z < 0.4) { if (!inWorld(t)) return; if (c.w <= 0) return; } f.globalAlpha = c.w; f.setTransform(c.z, 0, 0, c.z, 540, c.Y);
+  const fl = floorAt(t), digging = DIG(t);
+  // dirt from the shovel
+  if (digging > 0 && t < C.mine) for (let i = 0; i < 26; i++) { const per = 0.62, n = Math.floor(t / per - i / 26 * 0.35), u = (t / per - (i / 26) * 0.35) - n; if (u > 0.95) continue; const h = hash(n * 31 + i), dir = n % 2 ? 1 : 0.7; f.fillStyle = ["#8B5A2F", "#B07A45", "#5E3A1E"][i % 3]; f.globalAlpha = c.w * digging * (1 - u * 0.6); f.beginPath(); f.arc(70 + dir * (30 + 120 * h) * u, fl - 40 - (260 + 240 * hash(i + n)) * u + 420 * u * u, 5 + 9 * hash(i * 7), 0, 7); f.fill(); } f.globalAlpha = c.w;
+  // cave-in
+  const bh = buryH(t); if (t > C.cave && t < C.ring + 1) { for (let i = 0; i < 46; i++) { const t0 = C.cave + 0.05 + 0.75 * hash(i), u = (t - t0) / 0.55; if (u < 0 || u > 1) continue; const s = i % 2 ? 1 : -1, r = 14 + 34 * hash(i + 50); f.save(); f.translate(s * (HW - 10 - 130 * hash(i + 9) * u), fl - 460 + 80 * hash(i + 5) + (400 - bh * 0.7) * u * u); f.rotate(u * 5 * s); f.fillStyle = ["#7A4E2C", "#A9713F", "#5B3820"][i % 3]; f.beginPath(); for (let k = 0; k < 7; k++) { const an = (k / 7) * 6.283, q = r * (0.8 + 0.4 * hash(i * 7 + k)); f[k ? "lineTo" : "moveTo"](q * Math.cos(an), q * Math.sin(an)); } f.fill(); f.restore(); }
+    if (bh > 1) { f.save(); f.beginPath(); f.rect(-HW, fl - 420, 2 * HW, 440); f.clip(); f.fillStyle = "#6B4324"; f.beginPath(); f.moveTo(-HW - 5, fl + 12); f.lineTo(-HW - 5, fl - bh * 1.45); for (let x = -HW; x <= HW; x += 20) f.lineTo(x, fl - bh * (1 + 0.45 * Math.pow(Math.abs(x) / HW, 1.6)) - 12 * Math.sin(x / 23)); f.lineTo(HW + 5, fl + 12); f.fill(); for (let i = 0; i < 60; i++) { const x = (hash(i) - 0.5) * 2 * HW, y = fl - bh * 0.95 * hash(i + 77); f.fillStyle = ["#8B5A2F", "#A9713F", "#4B2C17"][i % 3]; f.beginPath(); f.ellipse(x, y, 8 + 18 * hash(i + 5), 6 + 11 * hash(i + 6), i, 0, 7); f.fill(); } f.restore(); } }
+  // water
+  const wh = waterH(t); if (t > C.water - 0.1 && t < C.pump + 1.2) { const jet = win(t, C.water - 0.05, C.pump + 0.7, 0.15, 0.4); f.fillStyle = "rgba(120,200,255,.85)"; for (const [s, dy] of [[-1, 330], [1, 270], [-1, 210], [1, 380]]) { const yy = fl - dy; for (let i = 0; i < 16; i++) { const u = (t * 2.3 + i / 16 + dy) % 1; f.globalAlpha = c.w * jet * (1 - 0.5 * u); f.beginPath(); f.arc(s * (HW - 10 - 210 * u), yy + dy * 0.95 * u * u + 8 * Math.sin(i * 5 + t * 9), 9 + 9 * u, 0, 7); f.fill(); } } f.globalAlpha = c.w;
+    if (wh > 1) { f.save(); f.beginPath(); f.rect(-HW + 3, fl - wh - 40, 2 * HW - 6, wh + 50); f.clip(); const q = f.createLinearGradient(0, fl - wh, 0, fl); q.addColorStop(0, "rgba(70,165,240,.72)"); q.addColorStop(1, "rgba(16,70,150,.85)"); f.fillStyle = q; f.beginPath(); f.moveTo(-HW, fl + 10); for (let x = -HW; x <= HW; x += 12) f.lineTo(x, fl - wh + 9 * Math.sin(x / 34 + t * 6) + 5 * Math.sin(x / 15 - t * 9)); f.lineTo(HW, fl + 10); f.fill(); f.strokeStyle = "rgba(235,250,255,.9)"; f.lineWidth = 6; f.beginPath(); for (let x = -HW; x <= HW; x += 12) f[x === -HW ? "moveTo" : "lineTo"](x, fl - wh + 9 * Math.sin(x / 34 + t * 6) + 5 * Math.sin(x / 15 - t * 9)); f.stroke(); f.fillStyle = "rgba(255,255,255,.5)"; for (let i = 0; i < 14; i++) { const u = (t * 0.8 + hash(i)) % 1; f.beginPath(); f.arc((hash(i + 3) - 0.5) * 2 * HW, fl - wh * u, 3 + 6 * hash(i + 8), 0, 7); f.fill(); } f.restore(); } }
+  // the oil lamp, then no air: it goes out
+  const lampOn = t > C.pump + 1.0 && t < C.mine + 0.5; if (lampOn) { const lv = win(t, C.pump + 1.0, C.mine + 0.5, 0.3, 0.3), x = -62, y = fl - 8, out = ramp(t, C.air + 0.2, C.lamp + 0.15) * (1 - ramp(t, C.fan + 0.35, C.fan + 0.8)); const dark = lv * lerp(0.35, 0.9, out) * ramp(t, C.pump + 1.0, C.air + 0.2); f.save(); f.setTransform(1, 0, 0, 1, 0, 0); const sx = 540 + x * c.z, sy = c.Y + (y - 40) * c.z, R = lerp(760, 330, out), q = f.createRadialGradient(sx, sy, 20, sx + 40, sy - 60, R); q.addColorStop(0, `rgba(255,190,90,${0.20 * (1 - out)})`); q.addColorStop(0.45, `rgba(8,8,24,${dark * 0.35})`); q.addColorStop(1, `rgba(5,5,18,${dark})`); f.fillStyle = q; f.fillRect(0, 0, 1080, 1920); f.restore();
+    f.globalAlpha = c.w * lv; f.fillStyle = "#3A2A1C"; roundRect(f, x - 20, y - 22, 40, 22, 5); f.fill(); f.fillStyle = "rgba(255,240,200,.28)"; roundRect(f, x - 16, y - 72, 32, 52, 12); f.fill(); f.strokeStyle = "#C89B4A"; f.lineWidth = 4; f.stroke(); f.fillStyle = "#C89B4A"; f.fillRect(x - 18, y - 82, 36, 10); if (out < 0.98) flame(f, x, y - 26, 1.05 * (1 - out) + 0.02, t); else { f.strokeStyle = "rgba(210,210,220,.7)"; f.lineWidth = 5; f.beginPath(); for (let i = 0; i < 9; i++) f[i ? "lineTo" : "moveTo"](x + 8 * Math.sin(i * 0.9 + t * 4), y - 84 - i * 11); f.stroke(); } f.globalAlpha = c.w; }
+  // heat shimmer and ice
+  const hv = ramp(t, C.hot + 0.3, C.deg + 0.3) * (1 - ramp(t, C.ice + 0.2, C.ice + 1.0)); if (hv > 0) { f.strokeStyle = "rgba(255,190,120,.6)"; f.lineWidth = 6; f.lineCap = "round"; for (let i = 0; i < 8; i++) { const u = (t * 0.7 + i / 8) % 1, x = -HW + 30 + i * 46; f.globalAlpha = c.w * hv * Math.sin(Math.PI * u) * 0.8; f.beginPath(); for (let k = 0; k < 7; k++) f[k ? "lineTo" : "moveTo"](x + 10 * Math.sin(k + t * 5 + i), fl - 40 - 420 * u - k * 16); f.stroke(); } f.globalAlpha = c.w; }
+  if (t > C.ice + 0.3 && t < C.drill + 0.5) { const iv = 1 - ramp(t, C.deepest + 0.6, C.drill); for (let i = 0; i < 24; i++) { const u = (t * 1.1 + hash(i)) % 1; if (t - u / 1.1 < C.ice + 0.3) continue; const x = 24 + (hash(i + 4) - 0.5) * 330 * u; f.save(); f.globalAlpha = c.w * iv * (1 - Math.pow(u, 6)); f.translate(x, fl - 420 + 410 * u * u); f.rotate(i + t * 3); const s = 10 + 15 * hash(i + 2); f.fillStyle = "#DDF5FF"; roundRect(f, -s, -s, 2 * s, 2 * s, 5); f.fill(); f.fillStyle = "rgba(90,180,235,.55)"; f.fillRect(-s * 0.2, -s * 0.2, s, s); f.restore(); } const pile = ramp(t, C.ice + 0.9, C.deepest, io) * iv; if (pile > 0) for (let i = 0; i < 26; i++) { const x = (hash(i + 90) - 0.5) * 350, s = (14 + 12 * hash(i)) * pile; f.save(); f.globalAlpha = c.w * pile; f.translate(x, fl - s * 0.8 - 22 * hash(i + 31)); f.rotate(i); f.fillStyle = i % 2 ? "#DDF5FF" : "#B7E6FB"; roundRect(f, -s, -s, 2 * s, 2 * s, 5); f.fill(); f.restore(); } }
+}
+const DIG = (t) => Math.max(t < 2.6 ? 1 : 0, win(t, 2.4, C.cave + 0.1, 0.2, 0.15), win(t, C.ring + 1.2, C.water + 0.05, 0.2, 0.15), win(t, C.pump + 0.9, C.lamp - 0.3, 0.2, 0.4), win(t, C.fan + 0.9, C.well + 0.4, 0.2, 0.3), win(t, B[11].start - 9, B[11].start - 9, 1, 1), ramp(t, DUR - 1.0, DUR - 0.5));
+
+// ── svg helpers ──
+const tx = (x, y, s, size, cls = "b", o = {}, p = svg) => { const { fill, ...r } = o; return mk("text", Object.assign({ x, y, text: s, "font-size": size, class: cls, style: fill ? `fill:${fill}` : "" }, r), p); };
+// the hole at its real size on the big Earth, and the wished-for drill
+const eg = mk("g", {}, mid), scratch = mk("path", { stroke: "#FFE066", "stroke-width": 4 }, eg), arrow = mk("g", {}, eg); mk("path", { d: "M150 -118 C110 -118 60 -100 22 -30 M22 -30 L20 -62 M22 -30 L52 -44", fill: "none", stroke: "#FFE066", "stroke-width": 8, "stroke-linecap": "round", "stroke-linejoin": "round" }, arrow); tx(166, -102, "12 km ở đây", 54, "b o", { fill: "#FFE066" }, arrow);
+const dg = mk("g", {}, mid), dPipe = mk("path", { stroke: "#E6EBF2", "stroke-width": 9 }, dg), dGlow = mk("circle", { r: 40, fill: "#FFF3C0", opacity: 0.45 }, dg), dBit = mk("path", { d: "M-20 -34 L20 -34 L26 -10 L0 22 L-26 -10 Z", fill: "#F2C14B", stroke: "#7A4E10", "stroke-width": 4, "stroke-linejoin": "round" }, dg);
+// molten iron climbing back up the hole
+const defs = mk("defs", {}, mid), lg = mk("linearGradient", { id: "iron", x1: 0, y1: 0, x2: 0, y2: 1 }, defs); [[0, "#FFF6C2"], [0.25, "#FFD24A"], [1, "#FF9A1E"]].forEach(([o, c]) => mk("stop", { offset: o, "stop-color": c }, lg));
+const iron = mk("path", { fill: "url(#iron)" }, mid), blobs = Array.from({ length: 14 }, () => mk("circle", { fill: "#FFE27A" }, mid));
+
+// apple: same size as the Earth, skin and hole to the same scale
+const ap = mk("g", {}, mid), apG = mk("g", {}, ap); const rg0 = mk("radialGradient", { id: "red", cx: 0.35, cy: 0.3, r: 0.85 }, defs); [[0, "#FF7A5C"], [0.35, "#E0392B"], [0.8, "#A81C1C"], [1, "#6E0F16"]].forEach(([o, c]) => mk("stop", { offset: o, "stop-color": c }, rg0)); const fl0 = mk("radialGradient", { id: "flesh", cx: 0.5, cy: 0.5, r: 0.55 }, defs); [[0, "#FFF6DC"], [0.75, "#FFEFC6"], [1, "#F4DA9A"]].forEach(([o, c]) => mk("stop", { offset: o, "stop-color": c }, fl0));
+mk("circle", { r: 1, fill: "url(#red)" }, apG); mk("ellipse", { rx: 0.835, ry: 0.992, fill: "url(#flesh)", stroke: "#B3211D", "stroke-width": 0.016 }, apG);
+mk("path", { d: "M0 -0.46 C0.36 -0.52 0.36 0.08 0 0.46 C-0.36 0.08 -0.36 -0.52 0 -0.46 Z", fill: "#F3D793", stroke: "#DDB768", "stroke-width": 0.012 }, apG); for (const [x, r] of [[-0.115, 16], [0.115, -16]]) { mk("ellipse", { cx: x, cy: -0.02, rx: 0.062, ry: 0.14, fill: "#4A2412", transform: `rotate(${r} ${x} 0)` }, apG); mk("ellipse", { cx: x - 0.018, cy: -0.06, rx: 0.014, ry: 0.05, fill: "#A8714A", transform: `rotate(${r} ${x} 0)` }, apG); }
+const stem = mk("g", { transform: "rotate(-34)" }, apG); mk("path", { d: "M0 -0.95 Q0.0 -1.12 0.07 -1.24", fill: "none", stroke: "#6B4A24", "stroke-width": 0.05, "stroke-linecap": "round" }, stem); mk("path", { d: "M0.03 -1.13 Q0.2 -1.38 0.46 -1.27 Q0.3 -1.05 0.03 -1.13 Z", fill: "#4E9A34", stroke: "#2F6E1F", "stroke-width": 0.01 }, stem);
+const close_ = mk("g", {}, mid), cBg = mk("rect", { x: 0, y: 0, width: 1080, height: 1920, fill: "#10101E" }, close_), cSkin = mk("rect", { x: 0, width: 1080, fill: "#C92A22" }, close_), cSh = mk("rect", { x: 0, width: 1080, height: 26, fill: "#E8584A" }, close_), cFl = mk("rect", { x: 0, width: 1080, fill: "#E9C983" }, close_), cLine = mk("path", { fill: "none", stroke: "#D3AC5E", "stroke-width": 10, opacity: 0.55 }, close_), cHole = mk("path", { fill: "#1A0A10", stroke: "#FFE066", "stroke-width": 5, "stroke-linejoin": "round" }, close_), cT1 = tx(640, 0, "vỏ táo", 62, "b", { fill: "#fff" }, close_), cT2 = tx(76, 0, "ruột táo", 62, "b", { fill: "#7A5218" }, close_), cT3 = tx(0, 0, "hố 12 km", 58, "b o", { fill: "#FFE066" }, close_); const speck = Array.from({ length: 40 }, (_, i) => mk("circle", { r: 4 + 5 * hash(i), fill: "#F2A08E", opacity: 0.5 }, close_));
+
+// ── the person: red shirt, nón lá, and a shovel ──
+const man = mk("g", {}, mid), SK = "#F2C79B", line = (c, w) => mk("path", { fill: "none", stroke: c, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, man);
+const legB = line("#2B4C7E", 11), legF = line("#3A66A8", 11), armB = line("#B8321F", 8.5), body = mk("path", { d: "M-10 -20 Q0 -25 10 -20 L9 12 Q0 16 -9 12 Z", fill: "#E5432D", stroke: "#E5432D", "stroke-width": 5, "stroke-linejoin": "round" }, man);
+const shovel = mk("g", {}, man); mk("path", { d: "M0 -30 L0 26", stroke: "#B9803F", "stroke-width": 4.2, "stroke-linecap": "round" }, shovel); mk("path", { d: "M-6 -31 L6 -31", stroke: "#8A5A26", "stroke-width": 4.5, "stroke-linecap": "round" }, shovel); mk("path", { d: "M-8 24 L8 24 L8 36 Q6 45 0 49 Q-6 45 -8 36 Z", fill: "#C9D2DC", stroke: "#6B7684", "stroke-width": 1.5 }, shovel);
+const armF = line("#E5432D", 8.5), hand = [0, 1].map(() => mk("circle", { r: 4.8, fill: SK }, man)), foot = [0, 1].map(() => mk("ellipse", { rx: 7.5, ry: 4.2, fill: "#F4EFE6" }, man)), headG = mk("g", {}, man);
+const face = mk("circle", { r: 11.5, fill: SK }, headG); mk("path", { d: "M-11.5 -2 Q-10 -13 0 -12.5 Q10 -13 11.5 -2 Q5 -7 -3 -6.5 Q-8 -6 -11.5 -2 Z", fill: "#1D1A24" }, headG); const eyes = [mk("circle", { cx: 0.6, cy: 1, r: 1.5, fill: "#1D1A24" }, headG), mk("circle", { cx: 7.4, cy: 1, r: 1.5, fill: "#1D1A24" }, headG)], mouth = mk("ellipse", { cx: 5.2, cy: 6.2, fill: "#7A2A1A" }, headG);
+const sweat = [0, 1, 2, 3].map(() => mk("path", { d: "M0 -4 Q3.4 1 0 3.4 Q-3.4 1 0 -4 Z", fill: "#8FD6FF" }, man));
+const hat = mk("g", {}, man); mk("path", { d: "M-24 4 L0 -15 L24 4 Q0 10 -24 4 Z", fill: "#F0DCA6", stroke: "#C9A968", "stroke-width": 1.4, "stroke-linejoin": "round" }, hat); mk("path", { d: "M-16 -2 Q0 3 16 -2 M-8.5 -8 Q0 -5 8.5 -8", fill: "none", stroke: "#C9A968", "stroke-width": 1.2 }, hat);
+const rope = mk("path", { stroke: "#E9D7A8", "stroke-width": 7 }, mid);
+const limbTo = (el, x0, y0, x2, y2, l, side) => { const dx = x2 - x0, dy = y2 - y0, d = Math.min(Math.hypot(dx, dy), 2 * l - 0.01), a = Math.atan2(dy, dx), h = Math.sqrt(l * l - (d * d) / 4), mx = x0 + (Math.cos(a) * d) / 2 - Math.sin(a) * h * side, my = y0 + (Math.sin(a) * d) / 2 + Math.cos(a) * h * side, ex = x0 + Math.cos(a) * d, ey = y0 + Math.sin(a) * d; set(el, { d: `M${x0} ${y0} L${mx.toFixed(2)} ${my.toFixed(2)} L${ex.toFixed(2)} ${ey.toFixed(2)}` }); return [ex, ey]; };
+const mixC = (a, b, u) => "#" + [1, 3, 5].map((i) => Math.round(lerp(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), u)).toString(16).padStart(2, "0")).join("");
+
+// ── readouts ──
+const sg = mk("linearGradient", { id: "sh", x1: 0, y1: 0, x2: 0, y2: 1 }, defs); [[0, 0], [0.35, 0.4], [0.7, 0.4], [1, 0.15]].forEach(([o, a]) => mk("stop", { offset: o, "stop-color": "#1A0508", "stop-opacity": a }, sg)); const shade = mk("rect", { x: 0, y: 1300, width: 1080, height: 620, fill: "url(#sh)" }, svg);
+const hud = mk("g", {}, svg), num = tx(76, 262, "", 158, "num o", {}, hud), unit = tx(82, 332, "", 50, "o", {}, hud);
+const mini = mk("g", { transform: "translate(938 236)" }, svg); [[74, "#2F7FD0"], [70, "#7A2A1C"], [62, "#C24A1E"], [39, "#F29A2A"], [14, "#FFF0B0"]].forEach(([r, c]) => mk("circle", { r, fill: c }, mini)); mk("circle", { r: 77, fill: "none", stroke: "rgba(8,6,14,.6)", "stroke-width": 6 }, mini); const mdot = mk("circle", { r: 9, fill: "#fff", stroke: "#1D1A24", "stroke-width": 3 }, mini);
+const pills = FIX.map(([a, ta, b, tb], i) => { const g1 = mk("g", {}, svg), mkP = (s, col, sym) => { const p = mk("g", {}, g1); const r = mk("rect", { x: 0, y: -52, height: 76, rx: 38, fill: col }, p), t0 = tx(28, 6, sym + "  " + s, 50, "b", {}, p); return { p, r, t0 }; }; return { bad: mkP(a, "#D93A2B", "✗"), ok: b ? mkP(b, "#2E9E4F", "✓") : null, ta, tb, end: END[i] }; });
+const signs = [[C.well - 0.05, B[5].start + 0.35, 2650, "390 m, đào bằng tay", "nước Anh, năm 1862"], [C.deepest, C.up + 0.5, 4600, "4 km dưới đất", "mỏ vàng ở Nam Phi"]].map(([a, b, y, s1, s2]) => { const q = mk("g", {}, svg); const r = mk("rect", { x: 0, y: -70, width: 560, height: 132, rx: 18, fill: "#FFF1CF", stroke: "#6B4A24", "stroke-width": 6 }, q); tx(28, -14, s1, 50, "b", { fill: "#3A2412" }, q); tx(28, 40, s2, 38, "", { fill: "#7A5A36" }, q); return { q, a, b, y }; });
+const yr = tx(82, 404, "", 50, "b o", { fill: "#FFD98A" }), tmp = tx(82, 404, "", 50, "b o", { fill: "#FFB07A" });
+const head = [tx(76, 196, "Đào xuyên Trái Đất,", 94), tx(76, 300, "bạn kẹt ở đâu trước?", 92)], ha = tx(640, 594, "Hà Nội", 46, "b o"), qm = tx(690, 1412, "?", 120, "b o");
+const thou = mk("g", {}, svg); tx(76, 262, "1/1.000", 168, "num o", {}, thou); tx(82, 332, "quãng đường", 50, "o", {}, thou); const way0 = mk("path", { stroke: "rgba(20,6,8,.8)", "stroke-width": 20, "stroke-linecap": "round" }, thou), way = mk("path", { stroke: "#fff", "stroke-width": 7, "stroke-dasharray": "2 17", "stroke-linecap": "round" }, thou), done = mk("circle", { r: 9, cx: 540, fill: "#FFE066", stroke: "#1D1A24", "stroke-width": 3 }, thou); const note = tx(76, 1396, "", 34, "o", { fill: "#FFE7C2" });
+
+// captions: one calm phrase at a time, left-aligned, words light up as they are spoken
+const PH = []; { let cur = []; E.T.words.forEach((w, i) => { cur.push(w); const n = E.T.words[i + 1]; if (!n || n.beat !== w.beat || /[.,!?…:]$/.test(w.w)) { PH.push({ w: cur, beat: w.beat }); cur = []; } }); }
+for (let i = 0; i < PH.length - 1; i++) if (PH[i].w.length <= 4 && PH[i + 1].beat === PH[i].beat && PH[i].w.length + PH[i + 1].w.length <= 10 && !/[.?…]$/.test(PH[i].w[PH[i].w.length - 1].w)) { PH[i].w.push(...PH[i + 1].w); PH.splice(i + 1, 1); i--; }
+PH.forEach((p) => { p.g = mk("g", { opacity: 0 }, svg); p.a = p.w[0].start; p.b = p.w[p.w.length - 1].end; });
+const layout = () => { PH.forEach((p, i) => { p.b = Math.min(p.b + 0.45, PH[i + 1] ? PH[i + 1].a - 0.02 : 1e9); p.el = []; let x = 76, y = 0;
+  const probe = mk("text", { "font-size": 62, class: "b" }, svg), wd = (s) => { probe.textContent = s; return probe.getComputedTextLength(); };
+  const total = wd(p.w.map((w) => w.w).join(" ")), n = Math.ceil(total / 880), max = n > 1 ? (total / n) * 1.1 + 40 : 900;
+  p.w.forEach((w) => { const l = wd(w.w); if (x > 76 && x + l > 76 + Math.min(max, 900)) { x = 76; y += 80; } p.el.push([tx(x, 1492 + y, w.w, 62, "b o", {}, p.g), w.start]); x += l + 17; }); probe.remove(); });
+  pills.forEach((p) => [p.bad, p.ok].forEach((q) => q && set(q.r, { width: q.t0.getComputedTextLength() + 58 }))); };
+
+E.on((t) => {
+  const c = cam(t), wv = inWorld(t) ? c.w : 0, fl = floorAt(t), z = c.z, R = c.S;
+  // the wished-for hole: down to the liquid core, later right through
+  const dep = key([[C.magic + 0.2, 0], [C.mantle, 0.10], [C.iron + 0.1, 0.4535], [B[10].start - 0.05, 0.4535], [B[10].start + 0.5, 0]], t), thru = ramp(t, C.jump - 1.5, C.jump - 0.2, io) * (1 - ramp(t, DUR - 1.7, DUR - 0.75, io)), depth = Math.max(dep, 2 * thru), hpx = thru > 0 ? 20 : lerp(9, 62, clamp((R - 380) / 1600));
+  draw({ Xc: 540, yTop: c.Y, S: R, yaw: lerp(0.62, 0.5, ramp(t, 0, 6)), T: t, hw: depth > 0.002 ? hpx / R : 1e-6, blur: 0, p: 0, q: 0, trail: 0, dug: depth > 0.002 ? 1 - depth : 3, heat: 0.45 * win(t, C.magic + 0.2, C.iron + 0.4, 0.3, 0.3) + 0.5 * bump(t, C.jump - 1.5, 1.3), dim: 0, flash: 0 });
+  world(t, c); front(t, c);
+
+  // ── person ──
+  const digv = DIG(t), up = ramp(t, C.up - 0.1, C.drill + 1.0, ease.in), topAgain = t > C.zoom + 0.3; let size = lerp(130, 300, clamp((Math.log(Math.max(z, 1e-4)) - Math.log(1e-4)) / -Math.log(1e-4))), px = 540, py = c.Y + fl * z;
+  const wh = waterH(t), bh = buryH(t), wet = clamp(wh / 230) * (t < C.pump + 1.2 ? 1 : 0); py -= Math.max(0, wh - 175) + 6 * wet * Math.sin(t * 6); px += 14; if (t > C.pump + 1) px -= 8;
+  if (t > C.up - 0.1 && !topAgain) py -= 1500 * up;
+  if (topAgain) { size = 130; py = c.Y; px = 540 - (thru > 0 || t > B[11].start - 0.6 ? 66 * ramp(t, B[11].start - 0.6, B[11].start) * (1 - ramp(t, DUR - 0.9, DUR - 0.2, io)) : 0); }
+  const inApple = t > C.apple - 0.4 && t < C.magic + 0.2, mv = topAgain ? (inApple || t > C.mantle - 1.0 && t < B[10].start + 0.5 ? Math.max(1 - ramp(t, C.apple - 0.4, C.apple - 0.1), Math.min(ramp(t, C.magic - 0.2, C.magic + 0.2), 1 - ramp(t, C.mantle - 1.0, C.mantle - 0.6)), 0) : 1) * ramp(t, C.zoom + 0.5, C.zoom + 0.8) : 1; op(man, t > C.drill + 1.0 && !topAgain ? 0 : mv);
+  const k = size / 100, hot = ramp(t, C.hot + 0.2, C.deg + 0.3) * (1 - ramp(t, C.ice + 0.4, C.ice + 1.4)), choke = ramp(t, C.air + 0.2, C.lamp + 0.4) * (1 - ramp(t, C.fan + 0.4, C.fan + 1.1)), panic = Math.max(win(t, C.cave + 0.1, C.ring + 0.4, 0.15, 0.4), win(t, C.water, C.pump + 0.8, 0.2, 0.4), hot * 0.8), peek = thru, cold = win(t, C.ice + 0.8, C.up, 0.4, 0.4), cheer = Math.max(cold, win(t, C.well, C.mine + 0.2, 0.3, 0.3)), lift = t > C.up - 0.1 && !topAgain ? 1 : 0;
+  const cyc = ((t / 0.62) % 1), stroke = digv * (0.5 - 0.5 * Math.cos(cyc * 2 * Math.PI)), lean = 13 * digv * (0.4 + 0.6 * stroke) + 20 * choke + 5 * panic * Math.sin(t * 16) + 13 * peek, low = 7 * choke + 3 * digv * stroke;
+  set(man, { transform: `translate(${px.toFixed(2)} ${(py - size * 0.5).toFixed(2)}) scale(${k.toFixed(4)})` });
+  const hx = 0.10 * lean, hy = low, sh = (x, y) => [x + hx * 1.6, y + hy];
+  set(body, { transform: `translate(${hx * 0.6} ${hy}) rotate(${lean * 0.7})` });
+  const f1 = limbTo(legB, -4, 12 + hy, -9 - 2 * panic, 47, 18.4, -1), f2 = limbTo(legF, 4 + hx * 0.4, 12 + hy, 10 + 2 * panic, 47, 18.4, -1);
+  const [ax, ay] = sh(-9, -17), [bx, by] = sh(9, -16), wv2 = Math.sin(t * 15);
+  // hands: on the shovel, in the air, on the throat, or resting
+  const digA = [16, 8 + 10 * stroke], digB = [22, -8 + 12 * stroke], upA = [-22 + 4 * wv2, -40], upB = [24 + 4 * Math.cos(t * 15), -42], thA = [4, -24 + hy], thB = [12, -24 + hy], rsA = [-15, 8], rsB = [16, 6], w = [digv, panic + 0.9 * cheer + lift, choke], rest = Math.max(0, 1 - w[0] - w[1] - w[2]), sum = w[0] + w[1] + w[2] + rest;
+  const pick = (a, b, c2, d) => [0, 1].map((i) => (a[i] * w[0] + b[i] * w[1] + c2[i] * w[2] + d[i] * rest) / sum), A = pick(digA, lift ? [6, -44] : upA, thA, rsA), Bq = pick(digB, lift ? [6, -52] : upB, thB, rsB);
+  const h1 = limbTo(armB, ax, ay, A[0], A[1], 16, 1), h2 = limbTo(armF, bx, by, Bq[0], Bq[1], 16, 1); [h1, h2].forEach((h, i) => set(hand[i], { cx: h[0], cy: h[1] })); [f1, f2].forEach((h, i) => set(foot[i], { cx: h[0] + 3, cy: h[1] + 1 }));
+  const shOn = t < C.mine || t > C.zoom + 0.3; set(shovel, { transform: digv > 0.05 ? `translate(${lerp(24, 20, stroke)} ${lerp(-2, 10, stroke)}) rotate(${lerp(-62, -18, stroke)})` : `translate(27 6) rotate(-4)` }); op(shovel, shOn ? (t < 2 || topAgain ? 1 : Math.max(digv, 1 - panic)) : 0);
+  set(headG, { transform: `translate(${1 + hx * 2.2} ${-35 + hy * 1.1}) rotate(${lean * 0.8})` });
+  set(face, { fill: mixC(mixC(SK, "#F0604A", hot * 0.8), "#9DB4DC", Math.max(choke * 0.8, 0)) }); const wideEye = Math.max(panic, peek * 0.6); eyes.forEach((e) => set(e, { r: 1.5 + 1.1 * wideEye - 0.9 * choke })); set(mouth, { rx: 1.8 + 1.8 * Math.max(wideEye, choke), ry: 0.9 + 3.2 * Math.max(wideEye, choke) });
+  const hop = Math.max(win(t, C.cave + 0.1, C.ring + 0.5, 0.2, 0.3), wet * 0.9); set(hat, { transform: `translate(${(1 + hx * 2.6 + 4 * hop * Math.sin(t * 5)).toFixed(2)} ${(-44 + hy * 1.1 - 13 * hop).toFixed(2)}) rotate(${(lean * 0.8 + 14 * hop * Math.sin(t * 4)).toFixed(2)})` });
+  sweat.forEach((s, i) => { const u = (t * 1.3 + i / 4) % 1; set(s, { transform: `translate(${(i % 2 ? 1 : -1) * (12 + 10 * u) + 2} ${-38 + 26 * u * u - 6 * u})` }); op(s, Math.max(hot, 0.6 * win(t, C.fan + 1, C.well, 0.3, 0.3)) * (1 - u)); });
+  set(rope, { d: `M${px + 6 * k} ${-20} L${px + 6 * k} ${py - size * 0.5 - 44 * k}` }); op(rope, lift && t < C.drill + 1.0 ? 1 : 0);
+
+  // ── Earth scenes ──
+  const wide = clamp(1 - Math.log(R / 380) / 1.2) * (wv > 0.05 ? 0 : 1), tiny = win(t, C.zoom + 0.55, C.apple + 0.15, 0.25, 0.3); const pullv = t > tOut[0] ? ramp(-Math.log(z), 1.0, 2.2, ease.linear) * (1 - ramp(t, C.apple - 0.15, C.apple + 0.15)) : 0; op(eg, 1); op(arrow, tiny); op(scratch, pullv); set(scratch, { d: `M540 ${c.Y} L540 ${c.Y + Math.max(4, (12.262 / 6371) * R)}`, "stroke-width": clamp(148 * z, 5, 148) }); set(arrow, { transform: `translate(548 ${c.Y - 4})` });
+  const dv = win(t, C.magic + 0.15, B[10].start + 0.1, 0.2, 0.3), pull = ramp(t, C.fill + 0.2, C.fill + 2.0, io), jig = t > C.iron ? 5 * Math.sin(t * 22) * (1 - pull) : 2 * Math.sin(t * 40), tipY = c.Y + dep * R + (t > C.iron ? 70 * bump(t, C.iron, 1.6) : 0) - 420 * pull, ds = lerp(0.8, 1.9, clamp((R - 380) / 1500));
+  op(dg, dv); set(dPipe, { d: `M${540 + jig * 0.4} ${Math.max(-20, c.Y - 40)} L${540 + jig} ${tipY - 20 * ds}`, "stroke-width": 8 * ds }); set(dBit, { transform: `translate(${540 + jig} ${tipY - 16 * ds}) scale(${ds})` }); set(dGlow, { cx: 540, cy: tipY, r: 30 * ds + 4 * Math.sin(t * 30), opacity: 0.4 * (1 - pull) });
+  const fv = ramp(t, C.iron + 0.25, C.iron + 0.6) * (1 - ramp(t, B[10].start - 0.1, B[10].start + 0.3)), y0 = c.Y + 0.4535 * R, lev = y0 - (60 * ramp(t, C.iron + 0.25, C.iron + 0.7) + 420 * ramp(t, C.fill - 0.1, C.fill + 2.0, io)) * (R / 1800), hh = hpx * 0.97; let id = `M${540 - hh} ${y0 + 30}`; for (let i = 0; i <= 16; i++) { const x = 540 - hh + (2 * hh * i) / 16; id += `L${x.toFixed(1)} ${(lev + 9 * Math.sin(i * 0.9 + t * 9) + 5 * Math.sin(i * 1.9 - t * 7)).toFixed(1)}`; } set(iron, { d: id + `L${540 + hh} ${y0 + 30}Z` }); op(iron, fv);
+  blobs.forEach((b, i) => { const u = (t * 1.6 + i / 14) % 1; set(b, { cx: 540 + (hash(i) - 0.5) * 1.6 * hh, cy: lev - 130 * Math.sin(Math.PI * u) * hash(i + 4), r: 5 + 8 * hash(i + 2) }); op(b, fv * (1 - pull * 0.5) * (1 - u * 0.4)); });
+
+  // apple
+  const av = win(t, C.apple + 0.15, C.magic + 0.05, 0.45, 0.4), near = ramp(Math.log(R), Math.log(3000), Math.log(9000), ease.linear); op(ap, av * (1 - near)); if (av > 0) set(apG, { transform: `translate(540 ${(c.Y + R).toFixed(2)}) scale(${R.toFixed(3)})` });
+  op(close_, av * near); if (av * near > 0) { const sk = R * 0.0075, y = c.Y; set(cSkin, { y, height: sk + 1 }); set(cSh, { y }); set(cFl, { y: y + sk, height: 2000 }); const hh2 = (12.262 / 6371) * R; set(cHole, { d: `M512 ${y - 3} L518 ${y + hh2} L562 ${y + hh2} L568 ${y - 3}` }); set(cT1, { y: y + sk * 0.72 }); set(cT2, { y: y + sk + 110 }); set(cT3, { x: 420, y: y - 34 }); set(cLine, { d: [170, 300, 470, 690].map((q, i) => `M-20 ${y + sk + q} Q${300 + 120 * i} ${y + sk + q - 60} 560 ${y + sk + q} T1100 ${y + sk + q - 20}`).join("") }); speck.forEach((s, i) => set(s, { cx: 1080 * hash(i + 20), cy: y + 40 + (sk - 60) * hash(i + 60) })); }
+
+  op(shade, win(t, C.mantle - 0.6, B[10].start + 0.6, 0.5, 0.5));
+
+  // ── numbers ──
+  const inHole = win(t, 2.6, C.zoom - 0.2, 0.3, 0.3), m = metres(fl), deepKm = dep * 6371; const lateHud = win(t, C.magic + 0.4, B[10].start - 0.05, 0.3, 0.25);
+  op(hud, Math.max(inHole, lateHud)); const v = lateHud > 0 ? [dot3(Math.min(2890, Math.round(deepKm / 10) * 10)), "cây số sâu"] : m < 1000 ? [dot3(m), "mét sâu"] : [dot3(m >= 12250 ? 12262 : Math.round(m / 10) * 10), "mét sâu"]; set(num, { text: v[0] }); set(unit, { text: v[1] });
+  op(mini, Math.max(inHole, lateHud)); set(mdot, { cy: -74 + 74 * dep });
+  const yv = win(t, C.drill + 0.3, C.d180 - 0.3, 0.3, 0.3); set(yr, { text: `năm ${Math.round(lerp(1970, 1989, ramp(t, C.drill + 0.5, C.k12 + 0.3, ease.linear)))}` }); op(yr, yv);
+  const tv = win(t, C.d180 - 0.1, C.close - 0.4, 0.3, 0.3); set(tmp, { text: `${Math.round(lerp(60, 180, ramp(t, C.d180 - 0.1, C.d180 + 0.8)))} °C` }); op(tmp, tv);
+  pills.forEach((p, i) => { const y = 440; const show = (q, a, b, dy) => { if (!q) return; const u = ramp(t, a, a + 0.3, ease.outBack); op(q.p, win(t, a, b, 0.12, 0.2)); set(q.p, { transform: `translate(76 ${y + dy}) scale(${(0.7 + 0.3 * u).toFixed(3)})` }); }; show(p.bad, p.ta, p.ok ? p.tb + 0.02 : p.end, 0); show(p.ok, p.tb, p.end, 0); });
+  signs.forEach((s) => { op(s.q, win(t, s.a, s.b, 0.2, 0.25)); set(s.q, { transform: `translate(260 ${700}) rotate(-1.5) scale(${(0.85 + 0.15 * ramp(t, s.a, s.a + 0.35, ease.outBack)).toFixed(3)})` }); });
+  const tw = win(t, C.one - 0.15, B[11].start + 0.3, 0.25, 0.3); op(thou, tw); { const d = `M540 ${c.Y + 8} L540 ${lerp(c.Y + 8, c.Y + 2 * R - 6, ramp(t, C.one - 0.1, C.one + 1.1, io))}`; set(way, { d }); set(way0, { d }); set(done, { cy: c.Y + 2 }); }
+  const hd = Math.max(1 - ramp(t, 1.0, 1.4, io), ramp(t, DUR - 0.75, DUR - 0.12, io)); head.forEach((h) => op(h, hd)); op(ha, Math.max(1 - ramp(t, 0.9, 1.2), ramp(t, C.zoom + 0.7, C.zoom + 1) * 0, win(t, B[10].start + 0.9, DUR + 5, 0.3, 0.1))); set(ha, { x: 668, y: 594 });
+  op(qm, win(t, C.jump - 0.1, DUR - 0.8, 0.25, 0.3)); set(qm, { transform: `translate(0 ${6 * Math.sin(t * 5)})` }); set(note, { text: lateHud > 0 ? "giả sử: mũi khoan không chảy" : "hình vẽ không theo tỉ lệ" }); op(note, 0.95 * Math.max(win(t, 3.0, C.cave + 1.4, 0.3, 0.3), win(t, C.k12 - 1.4, C.k12 + 0.9, 0.3, 0.3), win(t, C.magic + 0.5, C.iron, 0.3, 0.3)));
+  PH.forEach((p) => { const v = win(t, p.a - 0.06, p.b, 0.14, 0.16); op(p.g, v); if (v > 0 && p.el) p.el.forEach(([el, s]) => set(el, { opacity: 0.42 + 0.58 * ramp(t, s - 0.04, s + 0.12) })); });
+});
+const stone = mk("circle", { r: 11, fill: "#fff", stroke: "#1D1A24", "stroke-width": 3 }, mid), stT = mk("path", { stroke: "#fff", "stroke-width": 9, "stroke-linecap": "round" }, mid); mid.insertBefore(stT, stone);
+E.on((t) => { const a = C.jump + 0.15, u = clamp((t - a) / 1.7), y = (v) => WY - 30 + 395 * v * v, v = t > a && u < 1 ? 1 - ramp(u, 0.82, 1) : 0; set(stone, { cx: 540, cy: y(u) }); set(stT, { d: `M540 ${y(Math.max(0, u - 0.16))} L540 ${y(u)}` }); op(stone, v); op(stT, 0.5 * v); });
+window.SFX = [];
+// moments the sound can hang on (Muse makes the sound; times follow the voice by themselves)
+[[1.0, "whoosh", 0.6], [C.cave + 0.1, "rumble", 0.9], [C.ring + 0.8, "thud", 0.7], [C.water, "splash", 0.8], [C.pump + 0.4, "motor", 0.4], [C.lamp, "fizz", 0.4], [C.fan + 0.4, "wind", 0.5], [C.mine, "whoosh", 0.5], [C.deg - 0.2, "sizzle", 0.6], [C.ice + 0.4, "ice", 0.6], [C.up, "winch", 0.4], [C.drill, "drill", 0.5], [C.k12 + 0.3, "stop", 0.6], [C.close - 0.4, "squelch", 0.8], [C.zoom - 0.4, "whoosh", 0.9], [C.apple + 0.2, "pop", 0.4], [C.skin, "whoosh", 0.4], [C.magic + 0.2, "drill", 0.4], [C.iron, "splash", 0.9], [C.fill, "gurgle", 0.6], [C.one, "ping", 0.6], [C.jump - 1.4, "riser", 0.7], [C.jump + 0.15, "swish", 0.5]].forEach(([t, kind, gain]) => window.SFX.push({ t: +t.toFixed(3), kind, gain }));
+Promise.all([document.fonts.load('700 60px "BVP"', "ắ"), document.fonts.load('500 60px "BVP"', "ắ")]).then(() => { layout(); E.start(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Video 38 — Lemora Short dọc. Kiểu mới "hỏng rồi sửa" (INSIGHT-2026-12-22-kenh-khac.md): đào, hỏng, sửa, lại hỏng sâu hơn. Nối với Short 31.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Câu đầu là câu hỏi, KHÔNG nói đáp án. Hỏng lần 1 trước giây thứ 6.
+# Số liệu: giếng đào tay sâu nhất: Woodingdean (Anh) 390 m, 1858–1862. Mỏ Mponeng (Nam Phi) ~4 km, đá 66 °C, làm mát bằng nước đá.
+#   Lỗ khoan Kola (Liên Xô) bắt đầu 1970, tới 12.262 m năm 1989, rộng 23 cm, ~180 °C; đá dẻo, rút mũi khoan là lỗ khép lại.
+#   Quả táo 8 cm: 12,262/12.742 × 80 mm = 0,08 mm, mỏng hơn vỏ táo. Lõi ngoài: sắt lỏng, bắt đầu ở ~2.890 km. 12,262/12.742 = 1/1.039.
+Đào một cái hố [dig]xuyên Trái Đất. Bạn sẽ [stuck]kẹt ở đâu trước? {pause=0.2}
+Mới [cave]ba mét, đất [bury]sập. {pause=0.35}
+Thì [ring]đặt ống bê tông, giữ vách lại. Đào tiếp. [water]Mười mét, nước [flood]tràn vào. {pause=0.35}
+Thì [pump]hút nước ra. Đào tiếp. [air]Xuống sâu hơn, [lamp]hết khí để thở. {pause=0.35}
+Thì [fan]thổi gió xuống. Cái giếng đào tay sâu nhất thế giới, [well]gần bốn trăm mét, dừng ở đây. {pause=0.3}
+Muốn sâu nữa, phải [mine]có máy. [hot]Bốn cây số, vách đá nóng [deg]sáu mươi sáu độ. Thì [ice]bơm nước đá xuống làm mát. {pause=0.3}
+Đây là chỗ [deepest]sâu nhất có người làm việc. Sâu nữa thì [up]người đi lên, [drill]mũi khoan đi xuống. {pause=0.3}
+Liên Xô đã khoan thật. [years]Gần hai mươi năm, tới [k12]mười hai cây số. Đá ở đó nóng [d180]một trăm tám mươi độ, [soft]mềm dẻo ra. Rút mũi khoan lên, [close]hố tự khép lại. {pause=0.45}
+Mười hai cây số đó [zoom]là tới đâu rồi? [apple]Nếu Trái Đất là quả táo, thì [skin]còn chưa thủng vỏ. {pause=0.45}
+Cứ cho là có mũi khoan [magic]không bao giờ chảy. Đi tiếp [mantle]hai nghìn chín trăm cây số, gặp [iron]sắt lỏng. Đào hố trong sắt lỏng, [fill]nó tự lấp lại, như đào hố trong nước. {pause=0.4}
+Nên tới giờ, loài người mới đào được [one]một phần nghìn quãng đường. {pause=0.4}
+Nhưng nếu có cái hố đó thật, [jump]nhảy vào thì bạn rơi đi đâu?

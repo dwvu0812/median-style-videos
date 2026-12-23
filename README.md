@@ -50,6 +50,7 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 30 | Short (style riêng, WebGL): Con lắc này sắp vỡ tung | ~31 giây (nháp, sau 1.25x) | đã đăng 16/12 — [30](videos/30-con-lac-short/) |
 | 31 | Short (style riêng, WebGL): Nhảy vào hố xuyên Trái Đất, bạn rơi đi đâu? | ~34 giây (nháp, sau 1.25x) | đã đăng 17/12 — 13k views, 73% ở lại — [31](videos/31-ho-xuyen-trai-dat-short/) |
 | 34 | Short (style riêng, WebGL): Ném mạnh cỡ nào thì bóng bay hết vòng Trái Đất? | ~36 giây (nháp, sau 1.25x) | hình đã duyệt, chờ Muse làm âm thanh (số 33 giữ cho hố đen) — [34](videos/34-nem-bong-vong-trai-dat-short/) |
+| 38 | Short (style riêng, "hỏng rồi sửa"): Đào xuyên Trái Đất, bạn kẹt ở đâu trước? | ~75 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [38](videos/38-dao-xuyen-trai-dat-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 
