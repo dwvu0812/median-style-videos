@@ -1,0 +1,15 @@
+# Video 45 — Lemora Short dọc, kiểu "hỏng rồi sửa": bay tới Mặt Trời.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút (đo từ bản ghép Short 38: 57,1 s). Câu đầu là câu hỏi, KHÔNG nói đáp án.
+# Số liệu (NASA, Wikipedia: Parker Solar Probe): Trái Đất chạy ngang ~30 km/s. Tàu Parker mượn Sao Kim 7 lần để hãm bớt.
+#   Khiên than dày 11,4 cm, mặt nắng ~1.370–1.400 °C, đồ đạc phía sau ~29 °C. Pin mặt trời gập vào sau khiên, làm mát bằng nước.
+#   24/12/2024: cách bề mặt 6,16 triệu km. Nhôm chảy ở 660 °C. Bề mặt Mặt Trời ~5.500 °C. Vành lửa (corona) hơn 1 triệu độ nhưng rất loãng.
+Bay tới [sun]Mặt Trời. Bạn sẽ [q]chết ở đâu trước? {pause=0.2}
+Phóng [launch]thẳng tới. [miss]Trượt! Vì Trái Đất đang chạy ngang, ba mươi cây số mỗi giây, [side]bạn cũng văng ngang theo. {pause=0.3}
+Thì [venus]bay sát Sao Kim, nhờ nó hãm bớt lại. Làm vậy [seven]bảy lần mới tới gần được. {pause=0.3}
+Tới gần thì nắng gắt quá, [melt]vỏ tàu nhôm chảy ra. {pause=0.3}
+Thì [shield]che bằng tấm khiên than. Mặt trước [front]một nghìn bốn trăm độ, mặt sau [back]mát như trong phòng. {pause=0.3}
+Nhưng tấm pin thò ra ngoài, [panel]nóng muốn cháy. Thì [fold]gập nó vào, cho nước chạy qua. {pause=0.3}
+Vậy là chui được vào [corona]vành lửa, nóng hơn một triệu độ. Mà [thin]không sao, vì ở đó loãng gần như chẳng có gì. {pause=0.35}
+Tàu thật đã tới đây rồi, còn cách [six]sáu triệu cây số. {pause=0.35}
+Đi tiếp? Bề mặt năm nghìn rưỡi độ. [gas]Cái gì cũng bốc thành hơi. {pause=0.45}
+Hay là, [night]đi ban đêm?

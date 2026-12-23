@@ -1,0 +1,14 @@
+# Video 46 — Lemora Short dọc, kiểu "hỏng rồi sửa": đi thang bộ lên Mặt Trăng.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút (đo từ bản ghép Short 38: 57,1 s). Câu đầu là câu hỏi, KHÔNG nói đáp án.
+# Số liệu: trên 8.000 m là "vùng chết". Trên ~19 km không có đồ kín thì người phồng lên (Kittinger, 1960: bàn tay sưng gấp đôi). Trạm vũ trụ ~400 km, trọng lực còn ~89%.
+#   Quỹ đạo địa tĩnh 35.786 km: đứng trên thang ở đó thì nhẹ tênh; cao hơn thì bị văng ra ngoài (Wikipedia: Space elevator). Thang tự đè sập nên phải treo từ trên xuống.
+#   384.400 km, leo 400 m mỗi giờ → 961.000 giờ ≈ 110 năm (tự tính). Mặt Trăng chạy ~1 km/s, còn cái thang quay theo Trái Đất, nên không đứng chờ nhau.
+Đi [stairs]thang bộ lên Mặt Trăng. Bạn [q]bỏ cuộc ở đâu trước? {pause=0.2}
+Tới [eight]tám cây số, [air]thở không nổi. Không khí loãng quá. {pause=0.3}
+Thì [tank]đeo bình ôxy. Tới hai mươi cây số, [swell]người phồng lên như bánh bao. {pause=0.3}
+Thì [suit]mặc đồ phi hành gia. Leo tiếp, thì [crack]cái thang sập! Cao quá, nó tự đè nát chính nó. {pause=0.35}
+Thì [hang]treo nó từ trên trời xuống. Tới bốn trăm cây số, [iss]ngang trạm vũ trụ. Tưởng sẽ lơ lửng? Không. [fall]Bước hụt là rơi thẳng xuống đất. {pause=0.35}
+Thì [rope]cột dây an toàn. Leo tới ba mươi sáu nghìn cây số, [float]người nhẹ tênh, lơ lửng thật. {pause=0.35}
+Cao hơn nữa, Trái Đất quay [flip]văng bạn ra ngoài. Trên thành dưới, đang leo lên mà [down]như đi xuống. {pause=0.35}
+Cứ vậy, không ăn không ngủ, [years]hơn một trăm năm là tới. {pause=0.4}
+Tới nơi, [gone]Mặt Trăng chạy mất rồi. Nó [run]có đứng yên chờ bạn đâu.

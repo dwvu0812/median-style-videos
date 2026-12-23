@@ -56,6 +56,11 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 42 | Short (style riêng, "hỏng rồi sửa"): Xây nhà cao mãi, cái gì hỏng trước? | ~49 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [42](videos/42-xay-nha-cao-short/) |
 | 43 | Short (style riêng, "hỏng rồi sửa"): Nấu cơm trên Everest, có chín nổi không? | ~51 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [43](videos/43-nau-com-everest-short/) |
 | 44 | Short (style riêng, "hỏng rồi sửa"): Rau muống trên sao Hỏa, chết vì gì trước? | ~43 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [44](videos/44-rau-muong-sao-hoa-short/) |
+| 45 | Short (style riêng, "hỏng rồi sửa"): Bay tới Mặt Trời, chết ở đâu trước? | ~41 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [45](videos/45-bay-toi-mat-troi-short/) |
+| 46 | Short (style riêng, "hỏng rồi sửa"): Thang bộ lên Mặt Trăng, bỏ cuộc ở đâu trước? | ~42 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [46](videos/46-thang-bo-len-mat-trang-short/) |
+| 47 | Short (style riêng, "hỏng rồi sửa"): Bơi qua Thái Bình Dương, chìm ở đâu trước? | ~39 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [47](videos/47-boi-qua-thai-binh-duong-short/) |
+| 48 | Short (style riêng, "hỏng rồi sửa"): Xây nhà trong núi lửa, cái gì hỏng trước? | ~39 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [48](videos/48-nha-trong-nui-lua-short/) |
+| 49 | Short (style riêng, "hỏng rồi sửa"): Nhốt kín một năm, cái gì hết trước? | ~41 giây (nháp, 1.0x) | hình đã duyệt, chờ Muse làm âm thanh — [49](videos/49-mot-nam-trong-ham-kin-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 

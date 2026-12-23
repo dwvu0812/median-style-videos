@@ -1,0 +1,14 @@
+# Video 49 — Lemora Short dọc, kiểu "hỏng rồi sửa": nhốt mình trong hầm kín một năm.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút (đo từ bản ghép Short 38: 57,1 s). Câu đầu là câu hỏi, KHÔNG nói đáp án.
+# Số liệu: phòng ~10 m³ một người, CO2 lên ~5% sau chừng 1,5–2 ngày (tự tính), trước khi hết ôxy. BIOS-3 (Liên Xô): 8 m² tảo Chlorella đủ một người.
+#   Biosphere 2 (Mỹ, 1991–1993): 8 người, 2 năm; ôxy từ 20,9% xuống 14,5% sau 16 tháng, phải bơm thêm; gián và kiến sinh sôi (Wikipedia).
+#   Michel Siffre, 1962: ở hang ~2 tháng, ra ngoài đếm thiếu ~25 ngày.
+Nhốt mình trong [room]hầm kín một năm. Cái gì [q]hết trước? {pause=0.2}
+Không phải đồ ăn. Mới hai ngày, bạn đã [co2]ngộp vì hơi thở của chính mình. {pause=0.35}
+Thì [plant]trồng cây. Ban ngày ổn. Nhưng tối, [night]cây cũng thở, lại ngộp. {pause=0.3}
+Thì [algae]nuôi tảo, bật đèn suốt. Tám mét vuông tảo là đủ một người thở. {pause=0.3}
+Rồi [dry]hết nước. Thì lọc lại [pee]nước tiểu. Cà phê hôm nay, mai lại [coffee]thành cà phê. {pause=0.35}
+Không thấy Mặt Trời, bạn [clock]đếm ngày sai bét. Có người ở hang hai tháng, ra ngoài [wrong]tính thiếu gần một tháng. {pause=0.35}
+Rồi người ta [bio]làm thật. Tám người, nhốt trong nhà kính khổng lồ hai năm. Ôxy [o2]tụt dần, phải [pump]bơm thêm từ ngoài vào. {pause=0.35}
+Đứa sống khỏe nhất trong đó, là [roach]con gián. {pause=0.45}
+Mà [look]nhìn lại đi. Trái Đất cũng là một cái hầm kín. Và ở ngoài, [nopump]chẳng có ai bơm thêm cho mình.

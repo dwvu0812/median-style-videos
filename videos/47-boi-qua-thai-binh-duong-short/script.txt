@@ -1,0 +1,14 @@
+# Video 47 — Lemora Short dọc, kiểu "hỏng rồi sửa": bơi qua Thái Bình Dương.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút (đo từ bản ghép Short 38: 57,1 s). Câu đầu là câu hỏi, KHÔNG nói đáp án.
+# Số liệu: Benoît Lecomte, 5/6/2018, bơi từ Nhật, 8 giờ mỗi ngày, có thuyền đi theo; dừng sau ~1.700 dặm (~2.700 km) trên ~8.900 km vì gió xé rách buồm (Wikipedia, AP).
+#   Vịt nhựa: 10/1/1992, thùng 28.800 món đồ chơi rơi giữa Thái Bình Dương; 16/11/1992 dạt vào Sitka, Alaska, cách ~3.200 km (Wikipedia).
+#   Ăn gấp bốn (~8.000 kcal so với ~2.000): bài báo về Lecomte nói cỡ này, cần xem lại nguồn. Vòng điện từ xua cá mập: ông dùng khi bơi Đại Tây Dương 1998.
+Bơi [swim]từ Việt Nam sang Mỹ. Bạn sẽ [q]chìm ở đâu trước? {pause=0.2}
+Mới vài tiếng đã [thirst]khát. Uống nước biển thì [salt]càng uống càng khát. {pause=0.3}
+Thì [boat]cho thuyền chở nước đi theo. Nhưng nước biển [cold]rút hết hơi ấm, run cầm cập. {pause=0.3}
+Thì [suit]mặc đồ lặn dày. Ấm rồi, thì [shark]cá mập tới. {pause=0.3}
+Thì [zap]đeo vòng điện, cá mập khó chịu, bỏ đi. Nhưng [hungry]đói. Bơi cả ngày, phải ăn [four]gấp mấy lần người thường. {pause=0.3}
+Tối [sleep]lên thuyền ngủ. Sáng dậy, sóng đã [drift]đẩy bạn lùi lại. {pause=0.35}
+Thì [current]bơi theo dòng nước chảy. Có người [real]làm thật rồi, từ Nhật Bản. Được [third]một phần ba đường, gió [storm]xé rách buồm, phải về. {pause=0.4}
+Vậy ai đi xa ở đây mà không mệt? [duck]Vịt nhựa. {pause=0.4}
+Năm chín hai, một thùng đồ chơi [box]rơi xuống giữa biển. Mười tháng sau, chúng [alaska]tắm nắng ở Alaska.

@@ -1,0 +1,15 @@
+# Video 48 — Lemora Short dọc, kiểu "hỏng rồi sửa": xây nhà trong miệng núi lửa. Câu cuối trả lời câu "Tỏi đâu?" của Short 44.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút (đo từ bản ghép Short 38: 57,1 s). Câu đầu là câu hỏi, KHÔNG nói đáp án.
+# Số liệu (Wikipedia: Lava, Kīlauea): dung nham bazan 1.100–1.200 °C, đặc gần gấp ba nước. Hồ dung nham Halemaʻumaʻu (Hawaii) rút cạn năm 2018.
+#   Thép mất gần hết sức chịu ở trên 1.000 °C. Gạch chịu lửa lót lò luyện thép chịu hơn 1.500 °C.
+#   Lý Sơn (Quảng Ngãi): đảo núi lửa đã tắt, có 10 miệng núi lửa; nổi tiếng trồng tỏi trên đất bazan (cổng Lý Sơn, Nhân Dân, Báo Văn Hóa).
+Xây nhà trong [crater]miệng núi lửa. Cái gì [q]hỏng trước? {pause=0.2}
+Nhà gỗ, [burn]cháy trong vài giây. Dung nham hơn một nghìn độ. {pause=0.3}
+Thì [steel]xây bằng thép. Không cháy, nhưng [soft]mềm nhũn như bún. {pause=0.3}
+Thì xây bằng [brick]gạch lót lò luyện thép. Chịu được! Mà lạ chưa, nhà [float]nổi luôn. Dung nham đặc gần gấp ba nước. {pause=0.35}
+Nhưng trong nhà [oven]nóng như lò bánh mì. Thì [wrap]bọc cách nhiệt, gắn máy lạnh. {pause=0.3}
+Mát rồi thì [gas]ngộp. Núi lửa thở ra toàn khí độc. Thì [seal]bịt kín cửa, thở bằng bình. {pause=0.3}
+Yên được mấy bữa, hồ dung nham [drain]tụt mất tiêu. Có thật nha, ở Hawaii. {pause=0.3}
+Thì [hang]treo nhà lên bằng dây. Rồi nó [erupt]phun! {pause=0.5}
+Thôi, kiếm cái [dead]núi lửa tắt rồi mà ở. Đảo [lyson]Lý Sơn là một cái như vậy. {pause=0.35}
+Dân ở đó trồng gì? [garlic]Tỏi.
