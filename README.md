@@ -67,6 +67,7 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 53 | Short (style riêng, "gửi cho ai"): Một phần của bạn vẫn sống trong người mẹ | ~37 giây (nháp, 1.0x) | chủ nhân cho gửi luôn, chờ Muse làm âm thanh — [53](videos/53-te-bao-trong-me-short/) |
 | 54 | Short (style riêng, "gửi cho ai"): Thứ gì vừa chui vào mũi bạn? | ~36 giây (nháp, 1.0x) | chủ nhân cho gửi luôn, chờ Muse làm âm thanh — [54](videos/54-xi-hoi-short/) |
 | 55 | Short (hình 3D, bàn tay thật): Vì sao ngâm nước tay lại nhăn? | ~28 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [55](videos/55-ngon-tay-nhan-short/) |
+| 56 | Short (2D như 38, chủ đề đã đo): Sụt vào cát lún, thứ gì giết bạn? | ~35 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [56](videos/56-cat-lun-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 

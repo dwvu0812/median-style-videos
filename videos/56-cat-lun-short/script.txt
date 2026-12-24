@@ -1,0 +1,15 @@
+# Video 56 — Lemora Short dọc: sụt vào cát lún, thứ gì giết bạn? Chủ nhân đã duyệt lời và hình 24/12.
+# Thử 2 điều rút ra từ 41 kênh nhỏ: (1) chủ đề đang chạy (kênh nhỏ khác: 165 nghìn view sau 3 ngày), (2) nhân vật có mặt, gặp nguy ngay giây 0.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Nguồn: Khaldoun, Eiser, Wegdam, Bonn, "Liquefaction of quicksand under stress", Nature 437, 635 (2005), doi 10.1038/437635a:
+#   người không chìm hẳn được vì nổi; càng cử động cát càng loãng nên lún sâu thêm; sau đó cát đặc quánh lại nên khó rút chân.
+#   Lời của Bonn trên Nature News (news050926-9): lực rút một bàn chân bằng lực nhấc một chiếc ô tô cỡ vừa. Cát lún ~2 g/ml, người ~1 g/ml.
+#   Người chết vì cát lún thường do nước triều lên khi đang kẹt, hoặc kiệt sức. Cách thoát: ngả ra sau, lắc nhẹ chân cho nước len vào.
+Bạn [sink]sụt chân vào cát lún. Trong phim, vài giây là [gone]chìm nghỉm. {pause=0.3}
+Ngoài đời, tới [stop]ngang eo là dừng. Cát lún [dense]đặc gần gấp đôi cơ thể bạn. Bạn [float]nổi trên nó, như cái phao. {pause=0.3}
+Vậy sao vẫn có [die]người chết? {pause=0.25}
+Vì họ [pull]giãy. Giãy một cái, cát [liquid]loãng ra, bạn tụt sâu thêm. Rồi nó [lock]nén chặt lại quanh chân. {pause=0.3}
+Lúc này, muốn rút nhanh một bàn chân, cần lực đủ [car]nhấc một chiếc ô tô. {pause=0.3}
+Bạn kẹt ở đó. Rồi [tide]nước triều lên. {pause=0.8}
+Cách thoát: [lean]ngả người ra sau, như nằm ngửa trên nước. [wiggle]Lắc nhẹ chân, cho nước len vào. Cát [loose]lỏng ra, chân [rise]nổi dần lên. {pause=0.3}
+Rồi [crawl]trườn vào bờ. Chậm, nhưng [safe]sống.
