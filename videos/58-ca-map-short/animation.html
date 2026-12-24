@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><title>Cá mập bơi vòng quanh, thứ gì cứu bạn?</title></head>
+<body>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit-world.js"></script>
+<script>
+/* ONE MAN IN THE SEA, ONE SHARK, the water cut open from the side. Frame 0 = the shark is already circling him.
+ * Film: a man-eating machine → real: 47 bites in the whole world in 2024, 4 deaths → turn your back and splash: it comes →
+ * face it, look at it, back away slowly → it bites anyway: hit the eye and gills → keep watching until your feet are on sand (then he wades back in).
+ * WS = water surface. The shark is drawn facing left around (0,0); dir = +1 flips it. Person: 100 units tall, k px per unit. */
+(() => {
+const { mk, set, op, ramp, win, clamp, lerp, ease, C, B } = E, DUR = (E.duration = E.T.total + 1.7);
+const K = KIT({ head: ["Cá mập bơi vòng quanh,", "thứ gì cứu bạn?"], headSize: [78, 92], dark: true }), { g, f, mid, top, key, hash, io, mixC } = K;
+const word = (s) => E.T.words.find((w) => w.w.toLowerCase().startsWith(s)).start, WS = 800, k = 6.4, R = 360, OM = 1.5, PH0 = 0.6;
+const FILM0 = word("trong") - 0.15, FILM1 = B[1].start - 0.12, FACE0 = B[4].start - 0.1, B6 = B[6].start, END = B[6].end, RW = DUR - 1.5;
+const sandY = (x) => (x < 170 ? lerp(WS - 100, WS - 50, (x + 40) / 210) : x < 470 ? lerp(WS - 50, WS + 840, (x - 170) / 300) : lerp(WS + 840, WS + 1060, (x - 470) / 650));
+const XM = [[0, 580], [C.flee, 580], [FACE0, 440], [C.back, 440], [C.hit - 0.4, 385], [B6, 375], [C.sand, 318], [C.sand + 0.6, 262], [RW, 262], [DUR, 580]];
+const DX = [[0, 600], [C.flee, 600], [C.prey, 520], [C.slow + 0.3, 400], [FACE0, 400], [FACE0 + 0.6, 520], [C.hit - 0.45, 520], [C.hit - 0.05, 376], [C.hit + 0.3, 480], [B6 + 0.7, 700], [RW, 660], [DUR, 600]];
+const MK = [[0, 0], [C.slow - 0.3, 0], [C.slow + 0.4, 1], [FACE0, 1], [FACE0 + 0.3, 0], [C.hit - 0.4, 0], [C.hit - 0.05, 1], [C.hit + 0.15, 0.3], [C.hit + 0.5, 0], [DUR, 0]];
+const SAND = K.tile(5, "#E3C68F", "#B9965A", "#F4E2B4", { stones: 22, big: 16 }), man = K.person(mid), hud = K.hud();
+const lab = (x, y, s, size, fill) => K.tx(x, y, s, size, "b o", { fill, "text-anchor": "middle" });
+const film = lab(540, 128, "TRONG PHIM", 70, "#FFE066"), qm = lab(860, 520, "?", 280, "#FFE066"), Lm = lab(0, 0, "mắt", 44, "#FFE066"), Lg = lab(0, 0, "mang", 44, "#FFE066");
+const pills = K.pills([["phim: cỗ máy săn người", C.movie - 0.1, "thật: cả năm, 4 người chết", C.dead, B[2].start - 0.1], ["quay lưng, đập nước bỏ chạy", C.flee, "quay mặt, nhìn thẳng, lùi chậm", C.face, B[5].start - 0.1], [null, 0, "nó cắn: đánh vào mắt và mang", C.hit, B6], [null, 0, "đừng rời mắt khỏi nó", B6 + 0.3, C.sand - 0.1]]);
+const shark = (q, x, y, s, dir, m, evil, hurt, t, a) => { q.save(); q.globalAlpha = a; q.translate(x, y); q.rotate((0.05 * Math.sin(t * 5) + 0.35 * hurt) * -dir); q.scale(-dir * s, s); q.lineJoin = "round";
+  q.beginPath(); q.moveTo(-170, 6); q.quadraticCurveTo(-110, -62, -10, -58); q.lineTo(24, -132); q.lineTo(54, -50); q.quadraticCurveTo(120, -30, 175, -8); const w = 14 * Math.sin(t * 7); q.lineTo(232 + w, -72); q.lineTo(212 + w * 0.6, 0); q.lineTo(238 + w, 58); q.lineTo(172, 12); q.quadraticCurveTo(60, 66, -60, 52); q.quadraticCurveTo(-130, 44, -170, 6); q.closePath(); q.fillStyle = "#6E8194"; q.fill(); q.strokeStyle = "#2B3440"; q.lineWidth = 6; q.stroke();
+  q.beginPath(); q.moveTo(-166, 10); q.quadraticCurveTo(-100, 50, -40, 50); q.quadraticCurveTo(60, 58, 168, 10); q.quadraticCurveTo(40, 30, -166, 10); q.fillStyle = "#DCE6EC"; q.fill(); K.poly(q, [[-44, 40], [2, 112], [22, 44]], "#5B6C7E", "#2B3440", 5);
+  if (m > 0.05) { K.poly(q, [[-166, 12], [-98, 24], [-138, 24 + 56 * m]], "#5A1218", "#2B3440", 5); q.fillStyle = "#fff"; for (let i = 0; i < 5; i++) { q.beginPath(); q.moveTo(-158 + i * 12, 14 + i * 2); q.lineTo(-152 + i * 12, 14 + i * 2 + 14 * m); q.lineTo(-146 + i * 12, 16 + i * 2); q.fill(); } } else { q.strokeStyle = "#2B3440"; q.lineWidth = 5; q.beginPath(); q.moveTo(-160, 18); q.quadraticCurveTo(-134, 30, -108, 26); q.stroke(); }
+  q.strokeStyle = "#2B3440"; q.lineWidth = 4; for (const gx of [-74, -60, -46]) { q.beginPath(); q.moveTo(gx, -16); q.quadraticCurveTo(gx - 8, 0, gx, 18); q.stroke(); }
+  if (hurt > 0.3) { q.strokeStyle = "#1D1A24"; q.lineWidth = 5; q.beginPath(); q.moveTo(-128, -24); q.lineTo(-108, -4); q.moveTo(-108, -24); q.lineTo(-128, -4); q.stroke(); } else { q.fillStyle = evil > 0.5 ? "#FF3B2F" : "#fff"; q.beginPath(); q.arc(-118, -14, 12, 0, 7); q.fill(); q.fillStyle = "#1D1A24"; q.beginPath(); q.arc(-121, -14, 6.5, 0, 7); q.fill(); if (evil > 0.5) { q.strokeStyle = "#1D1A24"; q.lineWidth = 6; q.beginPath(); q.moveTo(-136, -34); q.lineTo(-104, -24); q.stroke(); } } q.restore(); };
+const star = (q, x, y, r, col) => { q.fillStyle = col; q.beginPath(); for (let i = 0; i < 16; i++) { const a = (i * Math.PI) / 8, rr = i % 2 ? r * 0.5 : r; q[i ? "lineTo" : "moveTo"](x + rr * Math.cos(a), y + rr * Math.sin(a)); } q.closePath(); q.fill(); };
+
+E.on((t) => {
+  K.clear(); const inFilm = win(t, FILM0, FILM1, 0.2, 0.1), sk = E.shake(t, C.hit, 18, 0.45), sk2 = E.shake(t, C.movie, 12, 0.4, 2), ox = sk[0] + sk2[0], oy = sk[1] + sk2[1]; g.translate(ox, oy); f.translate(ox, oy);
+  // ── sky, beach, sea ──
+  const sky = g.createLinearGradient(0, 0, 0, WS); sky.addColorStop(0, "#3D97E8"); sky.addColorStop(1, "#D3F1FF"); g.fillStyle = sky; g.fillRect(-40, -40, 1160, WS + 40); K.glow(g, 880, 330, 240, "#FFF3B0", 0.9); g.fillStyle = "#FFE066"; g.beginPath(); g.arc(880, 330, 62, 0, 7); g.fill(); K.cloud(g, 220 + t * 6, 470, 0.9, 0.9); K.cloud(g, 720 + t * 4, 620, 0.6, 0.8);
+  g.fillStyle = "#2E7A4A"; g.beginPath(); g.ellipse(940, WS + 4, 190, 40, 0, Math.PI, 0); g.fill(); const sea = g.createLinearGradient(0, WS, 0, 1920); sea.addColorStop(0, "#35A7E6"); sea.addColorStop(0.45, "#1B6FC0"); sea.addColorStop(1, "#0B3A6E"); g.fillStyle = sea; g.fillRect(-40, WS, 1160, 1300);
+  for (let i = 0; i < 5; i++) { const x = 250 + i * 190 + 30 * Math.sin(t * 0.5 + i); g.fillStyle = "rgba(255,255,255,.06)"; g.beginPath(); g.moveTo(x, WS); g.lineTo(x + 90, WS); g.lineTo(x - 60, 1920); g.lineTo(x - 260, 1920); g.fill(); }
+  K.poly(g, [[-40, WS - 100], [170, WS - 50], [470, WS + 840], [1120, WS + 1060], [1120, 1960], [-40, 1960]], SAND, "#8A6B3A", 6);
+  for (const [px, ph] of [[40, 190], [110, 140]]) { const py = sandY(px); g.strokeStyle = "#6B4A24"; g.lineWidth = 12; g.beginPath(); g.moveTo(px, py); g.quadraticCurveTo(px + 18, py - ph / 2, px + 8 + 6 * Math.sin(t + px), py - ph); g.stroke(); g.strokeStyle = "#2E9E4F"; g.lineWidth = 10; for (let j = 0; j < 6; j++) { const a = -2.6 + j * 0.42 + 0.06 * Math.sin(t * 1.5 + j); g.beginPath(); g.moveTo(px + 8, py - ph); g.quadraticCurveTo(px + 8 + 50 * Math.cos(a), py - ph + 50 * Math.sin(a) - 18, px + 8 + 84 * Math.cos(a), py - ph + 84 * Math.sin(a) + 14); g.stroke(); } }
+  for (let i = 0; i < 9; i++) { const x = 520 + i * 68, y = sandY(x); g.strokeStyle = i % 2 ? "#2E9E6F" : "#1F7A5A"; g.lineWidth = 9; g.beginPath(); g.moveTo(x, y + 6); g.quadraticCurveTo(x + 22 * Math.sin(t * 1.4 + i), y - 60, x + 30 * Math.sin(t * 1.4 + i + 1), y - 110 - 40 * hash(i)); g.stroke(); }
+  for (let i = 0; i < 14; i++) { const u = (t * 0.12 + hash(i)) % 1; g.fillStyle = "rgba(255,255,255,.22)"; g.beginPath(); g.arc(300 + hash(i + 20) * 760 + 12 * Math.sin(t * 2 + i), 1800 - 1100 * u, 5 + 7 * hash(i + 40), 0, 7); g.fill(); }
+  // ── where everyone is ──
+  const xm = key(XM, t), bob = 8 * Math.sin(t * 2.4), cyF = WS + 14 * k + bob, cyS = sandY(xm) - 50 * k, cy = Math.min(cyF, cyS), onSand = clamp((cyF - cyS) / 60), cx = xm, flee = win(t, C.flee - 0.1, FACE0, 0.25, 0.15), flip = t >= C.flee - 0.05 && t < FACE0, punch = E.bump(t, C.hit - 0.14, 0.4), calm = win(t, FACE0, RW, 0.3, 0.2), safe = win(t, C.sand + 0.5, RW + 0.2, 0.25, 0.2);
+  const circ = t < C.flee ? 1 - ramp(t, C.flee - 0.7, C.flee - 0.2, io) : ramp(t, RW, DUR - 0.1, io), th = t > RW ? PH0 - OM * (DUR - t) : PH0 + OM * t, zc = Math.sin(th), hurt = win(t, C.hit, C.hit + 0.9, 0.04, 0.4), away = t > C.hit + 0.3 && t < B6 + 0.9;
+  const sx = lerp(xm + key(DX, t), xm + R * Math.cos(th), circ), sy = lerp(WS + 215, WS + 130 + 40 * zc, circ), ss = lerp(1.4, 1.15 + 0.3 * zc, circ) * (1 + 0.25 * E.bump(t, C.movie - 0.1, 0.6)), dir = circ > 0.5 ? (zc > 0 ? -1 : 1) : away ? 1 : -1, front = inFilm > 0.5 || (circ > 0.5 ? zc > 0 : true), mouth = Math.max(key(MK, t), inFilm * (0.55 + 0.45 * Math.sin(t * 9))), ex = sx + dir * 118 * ss, ey = sy - 14 * ss;
+  if (!front) shark(g, sx, sy, ss, dir, mouth, inFilm, hurt, t, 0.8);
+  // ── the man ──
+  const sw = [-24 + 5 * Math.sin(t * 5), -6 + 4 * Math.cos(t * 5)], sw2 = [24 + 5 * Math.sin(t * 5 + 2), -8 + 4 * Math.cos(t * 5 + 2)], start = t < FILM0 ? 1 : ramp(t, DUR - 0.5, DUR - 0.05), scared = clamp(Math.max(start * 0.85, inFilm, flee, win(t, FILM1, C.flee, 0.1, 0.1) * 0.45, win(t, C.hit - 0.45, C.hit - 0.1, 0.15, 0.05)));
+  const W = [[0.001, [-15, 8], [16, 6]], [(1 - onSand) * (1 - flee), sw, sw2], [inFilm + start * 0.6, [-20 + 3 * Math.sin(t * 19), -40], [22 + 3 * Math.cos(t * 19), -42]], [flee * 3, [22 * Math.cos(t * 14), -28 + 20 * Math.sin(t * 14)], [-22 * Math.cos(t * 14), -28 - 20 * Math.sin(t * 14)]], [punch * 6, [-20, -4], [33, -12]], [safe * 3, [-22, -44 + 3 * Math.sin(t * 9)], [24, -46 + 3 * Math.cos(t * 9)]], [onSand * (1 - safe), [-14 + 8 * Math.sin(t * 7), 8], [15 - 8 * Math.sin(t * 7), 6]]];
+  let ws = 0, A = [0, 0], Bq = [0, 0]; for (const [w, a, b] of W) { ws += w; A[0] += w * a[0]; A[1] += w * a[1]; Bq[0] += w * b[0]; Bq[1] += w * b[1]; } A = A.map((q) => q / ws); Bq = Bq.map((q) => q / ws);
+  const kick = (1 - onSand) * (5 + 9 * flee) * Math.sin(t * (6 + 8 * flee)), step = onSand * (1 - safe) * 7 * Math.sin(t * 7), rot = -52 * flee - 7 * win(t, C.back - 0.2, C.sand, 0.3, 0.3);
+  man({ cx, cy, size: 100 * k, rot: flip ? -rot : rot, flip, A, B: Bq, fa: [-9 + kick + step, 46], fb: [10 - kick - step, 46], panic: scared, happy: safe, sweat: scared * 0.8, lean: 6 * punch, t });
+  const mex = cx + (flip ? -1 : 1) * 4 * k, mey = cy - 34 * k;
+  // ── the water in front of him ──
+  f.fillStyle = "rgba(40,140,215,.34)"; f.fillRect(-40, WS, 1160, 1300); f.strokeStyle = "rgba(255,255,255,.9)"; f.lineWidth = 7; f.beginPath(); for (let x = -40; x <= 1120; x += 20) { const near = clamp(1 - Math.abs(x - cx) / 200); f[x > -40 ? "lineTo" : "moveTo"](x, x < 190 ? Math.max(WS, sandY(x) - 4) : WS + 6 * Math.sin(x / 55 + t * 2.4) + near * (6 + 16 * flee) * Math.sin(t * 12 + x)); } f.stroke();
+  if (flee > 0) { for (let i = 0; i < 3; i++) { const u = (t * 0.9 + i / 3) % 1; f.strokeStyle = `rgba(255,255,255,${0.55 * flee * (1 - u)})`; f.lineWidth = 6; f.beginPath(); f.arc(cx, WS + 120, 80 + 520 * u, -0.5, 1.4); f.stroke(); } for (let i = 0; i < 16; i++) { const u = (t * 2.3 + i / 16) % 1; f.fillStyle = `rgba(255,255,255,${flee * (1 - u)})`; f.beginPath(); f.arc(cx + (hash(i) - 0.5) * 300, WS - 170 * Math.sin(Math.PI * u) * (0.4 + hash(i + 9)), 5 + 9 * (1 - u), 0, 7); f.fill(); } }
+  if (front) shark(f, sx, sy, ss, dir, mouth, inFilm, hurt, t, 1);
+  const fin = clamp((WS + 8 - (sy - 132 * ss)) / 40); if (fin > 0 && !hurt) { f.strokeStyle = "rgba(255,255,255,.85)"; f.lineWidth = 5; f.beginPath(); f.arc(sx - dir * 30 * ss, WS + 2, 34, Math.PI * 1.05, Math.PI * 1.95); f.stroke(); }
+  const pr = win(t, C.prey - 0.15, FACE0, 0.15, 0.1); if (pr > 0) { f.strokeStyle = `rgba(255,70,50,${pr})`; f.lineWidth = 9; const rr = 150 + 12 * Math.sin(t * 9), tx0 = cx - 50, ty0 = cy + 40; f.beginPath(); f.arc(tx0, ty0, rr, 0, 7); f.stroke(); for (let i = 0; i < 4; i++) { const a = (i * Math.PI) / 2; f.beginPath(); f.moveTo(tx0 + (rr - 34) * Math.cos(a), ty0 + (rr - 34) * Math.sin(a)); f.lineTo(tx0 + (rr + 34) * Math.cos(a), ty0 + (rr + 34) * Math.sin(a)); f.stroke(); } }
+  const look = Math.max(win(t, C.eye - 0.15, C.hit - 0.45, 0.2, 0.1), win(t, B6 + 0.9, RW, 0.3, 0.2)); if (look > 0) { f.save(); f.setLineDash([22, 16]); f.lineDashOffset = -t * 60; f.strokeStyle = `rgba(255,224,102,${look})`; f.lineWidth = 8; f.beginPath(); f.moveTo(mex + 20, mey); f.lineTo(ex - dir * 18, ey); f.stroke(); f.restore(); f.strokeStyle = `rgba(255,224,102,${look})`; f.lineWidth = 6; for (const [px, py] of [[mex + 4, mey], [ex, ey]]) { f.beginPath(); f.arc(px, py, 30 + 4 * Math.sin(t * 6), 0, 7); f.stroke(); } }
+  const hitA = win(t, C.hit - 0.02, B6, 0.05, 0.25), bang = E.bump(t, C.hit - 0.03, 0.4); if (bang > 0) { star(f, ex, ey, 120 * bang, "#fff"); star(f, ex, ey, 76 * bang, "#FFE066"); }
+  if (hitA > 0 && t < C.hit + 0.6) { f.strokeStyle = `rgba(255,224,102,${hitA})`; f.lineWidth = 7; f.beginPath(); f.arc(ex, ey, 42, 0, 7); f.stroke(); f.beginPath(); f.ellipse(sx + dir * 60 * ss, sy, 52, 66, 0, 0, 7); f.stroke(); } const la = hitA * (t < C.hit + 0.6 ? 1 : 0); op(Lm, la); op(Lg, la); set(Lm, { x: ex, y: ey - 70 }); set(Lg, { x: sx + dir * 60 * ss, y: sy + 150 });
+  // ── film look, the question ──
+  if (inFilm > 0) { f.fillStyle = `rgba(90,10,10,${0.28 * inFilm})`; f.fillRect(-40, -40, 1160, 2000); f.fillStyle = "#0B0A10"; f.fillRect(-40, -40, 1160, 40 + 190 * inFilm); f.fillRect(-40, 1920 - 170 * inFilm, 1160, 220); f.fillStyle = "#F4EFE6"; for (let i = 0; i < 12; i++) { K.rr(f, 26 + i * 90 - ((t * 60) % 90), 190 * inFilm - 46, 44, 28, 6); f.fill(); } } op(film, inFilm);
+  const qa = win(t, B[2].start, C.flee - 0.3, 0.2, 0.2); if (qa > 0) { const vg = f.createRadialGradient(540, 900, 300, 540, 900, 1150); vg.addColorStop(0, "rgba(8,6,20,0)"); vg.addColorStop(1, `rgba(8,6,20,${0.75 * qa})`); f.fillStyle = vg; f.fillRect(-40, -40, 1160, 2000); } op(qm, qa); set(qm, { transform: `translate(860 520) rotate(${(8 * Math.sin(t * 3)).toFixed(2)}) translate(-860 -520)` });
+  hud(win(t, C.count - 0.5, B[2].start - 0.1, 0.2, 0.2), String(Math.round(47 * ramp(t, C.count - 0.5, C.count))), "vụ cắn vô cớ · cả thế giới · 2024", "#FFE066");
+  pills(t); K.head(Math.max(1 - ramp(t, 1.0, 1.4, io), ramp(t, DUR - 0.6, DUR - 0.05, io))); K.note("hình minh hoạ, không theo tỉ lệ", 0.95 * win(t, FILM1 + 0.3, C.count + 1.2, 0.3, 0.3)); K.captions(t);
+});
+K.sfx([[0.05, "splash", 0.6], [0.3, "drone", 0.7], [C.movie, "sting", 0.9], [FILM1, "rewind", 0.6], [C.count, "ting", 0.5], [C.dead, "thud", 0.5], [C.bite, "wobble", 0.5], [C.flee, "splash", 0.9], [C.prey, "alarm", 0.7], [C.slow, "chomp", 0.7], [C.face, "whoosh", 0.5], [C.eye, "ting", 0.5], [C.back, "water", 0.4], [C.hit, "punch", 0.9], [C.hit + 0.4, "splash", 0.6], [C.sand, "ting", 0.7], [RW + 0.3, "water", 0.5]]);
+K.go();
+})();
+</script>
+</body>
+</html>

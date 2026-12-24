@@ -68,6 +68,10 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 54 | Short (style riêng, "gửi cho ai"): Thứ gì vừa chui vào mũi bạn? | ~36 giây (nháp, 1.0x) | chủ nhân cho gửi luôn, chờ Muse làm âm thanh — [54](videos/54-xi-hoi-short/) |
 | 55 | Short (hình 3D, bàn tay thật): Vì sao ngâm nước tay lại nhăn? | ~28 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [55](videos/55-ngon-tay-nhan-short/) |
 | 56 | Short (2D như 38, chủ đề đã đo): Sụt vào cát lún, thứ gì giết bạn? | ~35 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [56](videos/56-cat-lun-short/) |
+| 57 | Short (loạt anh nón lá gặp nạn, 2D): Thang máy đứt cáp, nhảy lên có sống? | ~32 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [57](videos/57-thang-may-dut-cap-short/) |
+| 58 | Short (loạt anh nón lá gặp nạn, 2D): Cá mập bơi vòng quanh, thứ gì cứu bạn? | ~30 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [58](videos/58-ca-map-short/) |
+| 59 | Short (loạt anh nón lá gặp nạn, 2D): Bị rắn độc cắn, thứ gì giết bạn? | ~30 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [59](videos/59-ran-can-short/) |
+| 60 | Short (loạt anh nón lá gặp nạn, 2D): Rơi xuống biển băng, thứ gì giết bạn? | ~31 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [60](videos/60-bien-lanh-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 

@@ -1,0 +1,12 @@
+# Video 59 — Lemora Short dọc: bị rắn độc cắn, thứ gì giết bạn? Chủ nhân đã duyệt lời và hình 24/12.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh nón lá gặp nạn" (tập đầu: 56 cát lún): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 24/12.
+# Nguồn: WHO, "Snakebite envenoming" (fact sheet): mỗi năm 81.410 đến 137.880 người chết. Sơ cứu theo WHO: rời xa con rắn, tháo đồ chật quanh chỗ bị cắn,
+#   trấn an, bất động người và chi bị cắn, đưa tới cơ sở y tế ngay; không dùng garô động mạch chặt; tránh cách chữa dân gian, thuốc lá cây.
+#   CDC/NIOSH: không rạch vết cắn, không hút nọc, không garô. Mayo Clinic: giữ yên để nọc lan chậm hơn.
+Một con rắn độc vừa [bite]cắn vào chân bạn. Trong phim, người ta [cut]rạch vết cắn, rồi hút nọc ra. {pause=0.3}
+Ngoài đời, nọc đã [deep]ngấm sâu vào trong, hút không ra. Rạch chỉ làm bạn [blood]mất thêm máu. Buộc [tie]garô thật chặt, cái chân có thể hoại tử. {pause=0.3}
+Vậy sao mỗi năm vẫn hơn tám mươi nghìn người [kill]chết? {pause=0.3}
+Vì mất [time]thời gian. Họ [run]chạy đi tìm lá đắp, tìm thầy lang. Càng [move]cử động, nọc càng lan nhanh. {pause=0.3}
+Cách đúng: [still]nằm yên. Tháo [ring]nhẫn và vòng, vì tay chân sẽ sưng. [splint]Nẹp cố định cái chân. {pause=0.3}
+Rồi tới ngay [hospital]bệnh viện. Ở đó có [serum]huyết thanh kháng nọc.

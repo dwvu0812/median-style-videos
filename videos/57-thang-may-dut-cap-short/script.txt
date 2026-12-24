@@ -1,0 +1,14 @@
+# Video 57 — Lemora Short dọc: thang máy đứt cáp, nhảy lên có sống? Chủ nhân đã duyệt lời và hình 24/12.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh nón lá gặp nạn" (tập đầu: 56 cát lún): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 24/12.
+# Nguồn: C. Baird (West Texas A&M, "Science Questions with Surprising Answers", 2012): rơi 165 feet (~50 m, khoảng 15 tầng), nhảy đúng lúc chỉ giảm
+#   tốc độ chạm đất từ 72 xuống 65 dặm/giờ (116 → 105 km/h). ScienceAlert: nhảy sớm thì đập đầu vào trần. NPR/Radiolab (2010): nên nằm xuống sàn.
+#   HowStuffWorks + KONE: thang máy thường có 4 đến 8 sợi cáp, một sợi cũng giữ được buồng đầy tải. Bộ khống chế tốc độ kích phanh an toàn kẹp vào ray (Elevator World).
+Thang máy [snap]đứt cáp. Bạn đang rơi. Trong phim, người ta [jump]nhảy lên đúng lúc chạm đất. {pause=0.3}
+Ngoài đời, rơi mười lăm tầng, bạn lao xuống [fast]một trăm mười sáu cây số một giờ. Nhảy hết sức, chỉ bớt còn [less]một trăm lẻ năm. {pause=0.3}
+Nhảy sớm một chút, còn [head]đập đầu vào trần. {pause=0.3}
+Đỡ hơn là [lie]nằm ngửa ra sàn, cho cú va [spread]dàn đều lên cả người. {pause=0.3}
+Nhưng thứ cứu bạn [real]không phải cú nhảy. {pause=0.3}
+Thang máy treo bằng [ropes]nhiều sợi cáp. [one]Một sợi thôi cũng đủ giữ cả buồng. {pause=0.3}
+Đứt hết thì sao? [drop]Một cái phanh tự [brake]kẹp chặt vào ray. Buồng thang [stop]đứng lại. {pause=0.3}
+Việc của bạn: [bell]bấm chuông, và chờ.

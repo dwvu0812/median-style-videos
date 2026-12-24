@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><title>Thang máy đứt cáp, nhảy lên có sống?</title></head>
+<body>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit-world.js"></script>
+<script>
+/* ONE MAN IN ONE LIFT, the shaft cut open. Frame 0 = the cables are already gone and he is falling.
+ * Film: jump and walk away → real: 116 km/h, a jump only takes it to 105 → jump early, hit the ceiling → lie flat →
+ * back to before the fall: many ropes, one is enough → all gone: the brake grabs the rails → ring the bell (then the tape rewinds to frame 0).
+ * The shaft scrolls up by fallS(t) px; the car stays in the middle of the picture. Person: 100 units tall, k px per unit. */
+(() => {
+const { mk, set, op, ramp, win, clamp, lerp, ease, C, B } = E, DUR = (E.duration = E.T.total + 1.6);
+const K = KIT({ head: ["Thang máy đứt cáp,", "nhảy lên có sống?"], headSize: [92, 92], dark: true }), { g, f, mid, top, key, hash, io, mixC } = K;
+const word = (s) => E.T.words.find((w) => w.w.toLowerCase().startsWith(s)).start, FL = 1310, CT = 600, k = 5, V = 2600, AC = 2200;
+const FILM0 = word("trong") - 0.15, TL = C.jump + 0.3, FILM1 = B[1].start - 0.12, ROPE0 = B[5].start - 0.12, DROP0 = B[6].start + 0.3, BR1 = C.brake + 0.6, RW = DUR - 1.1, END = B[7].end, VB = AC * (C.brake - DROP0), SB = 0.5 * AC * (C.brake - DROP0) ** 2;
+const fallV = (t) => (t < TL ? V : t < FILM1 ? 0 : t < ROPE0 ? V : t < DROP0 ? 0 : t < C.brake ? AC * (t - DROP0) : t < BR1 ? VB * (1 - (t - C.brake) / 0.6) : t < RW ? 0 : (V * (t - RW)) / (DUR - RW));
+const fallS = (t) => (t < TL ? V * t : t < FILM1 ? V * TL : t < ROPE0 ? V * (TL + t - FILM1) : t < DROP0 ? 0 : t < C.brake ? 0.5 * AC * (t - DROP0) ** 2 : t < BR1 ? SB + VB * (t - C.brake) * (1 - (t - C.brake) / 1.2) : t < RW ? SB + VB * 0.3 : SB + VB * 0.3 + (0.5 * V * (t - RW) ** 2) / (DUR - RW));
+const WALL = K.tile(3, "#B9856A", "#8E5E48", "#D6A88C", { stones: 30, big: 14 }), man = K.person(mid), hud = K.hud();
+const lab = (x, y, s, size, fill) => K.tx(x, y, s, size, "b o", { fill, "text-anchor": "middle" });
+const film = lab(540, 128, "TRONG PHIM", 70, "#FFE066"), qm = lab(850, 560, "?", 280, "#FFE066"), Lr = lab(540, 440, "4 đến 8 sợi cáp", 58, "#FFE066"), L1 = lab(540, 440, "1 sợi = đủ giữ cả buồng", 54, "#7BE08A"), Lb = lab(540, 470, "phanh tự kẹp vào ray", 58, "#FFE066"), Ls = lab(540, 1140, "cú va dàn đều", 46, "#7BE08A"), Lw = lab(540, 300, "xem lại", 52, "#fff");
+const pills = K.pills([["phim: nhảy lên là thoát", C.jump - 0.1, "thật: 116 → vẫn còn 105 km/h", C.less, B[2].start - 0.1], ["nhảy sớm: đập đầu vào trần", C.head, "đỡ hơn: nằm ngửa ra sàn", C.lie, B[4].end], [null, 0, "thứ cứu bạn: cái phanh", C.stop + 1.15, END]]);
+const star = (q, x, y, r, col) => { q.fillStyle = col; q.beginPath(); for (let i = 0; i < 10; i++) { const a = (i * Math.PI) / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; q[i ? "lineTo" : "moveTo"](x + rr * Math.cos(a), y + rr * Math.sin(a)); } q.closePath(); q.fill(); };
+const rewind = (q, a) => { if (a <= 0) return; q.save(); q.globalAlpha = a; for (const dx of [-70, 30]) K.poly(q, [[540 + dx + 60, 330], [540 + dx - 20, 390], [540 + dx + 60, 450]], "#fff", "#1D1A24", 6); q.restore(); };
+
+E.on((t) => {
+  K.clear(); const S = fallS(t), v = fallV(t), st = clamp(v / V), hang = t >= ROPE0 && t < DROP0, inFilm = win(t, FILM0, FILM1, 0.2, 0.1), landed = t >= TL && t < FILM1;
+  const sk = [[TL, 24], [C.head, 10], [C.one - 0.05, 10], [DROP0, 8], [C.brake, 22]].map(([a, m], i) => E.shake(t, a, m, 0.5, i + 1)), ox = sk.reduce((s, q) => s + q[0], 0) + 3 * st * Math.sin(t * 47), oy0 = sk.reduce((s, q) => s + q[1], 0) + 3 * st * Math.cos(t * 53);
+  const oy = oy0 + (hang && t >= C.one - 0.05 ? 12 * ramp(t, C.one - 0.05, C.one + 0.2, ease.outBack) : 0) + (hang ? 4 * Math.sin(t * 1.7) : 0); g.translate(ox, 0); f.translate(ox, 0);
+  // ── building and shaft ──
+  g.fillStyle = WALL; g.fillRect(-40, -40, 1160, 2000); const sg = g.createLinearGradient(130, 0, 950, 0); sg.addColorStop(0, "#1E2230"); sg.addColorStop(0.5, "#2E3446"); sg.addColorStop(1, "#1E2230"); g.fillStyle = sg; g.fillRect(130, -40, 820, 2000);
+  for (let j = 0; j < 4; j++) { const y = 300 + j * 720 - (S % 720) - 420; g.globalAlpha = 1 - 0.55 * st; g.fillStyle = "#454D61"; g.fillRect(390, y - st * 260, 300, 420 + st * 520); g.fillStyle = "#FFD166"; g.fillRect(500, y - 46 - st * 200, 80, 22 + st * 400); g.globalAlpha = 1; }
+  for (const x of [150, 880]) { g.fillStyle = "#7C8598"; g.fillRect(x, -40, 50, 2000); g.fillStyle = "#A9B2C4"; g.fillRect(x + 8, -40, 10, 2000); for (let j = 0; j < 10; j++) { const y = j * 240 - (S % 240) - 120; g.fillStyle = `rgba(50,56,72,${1 - 0.6 * st})`; g.fillRect(x - 12, y - st * 110, 74, 26 + st * 220); } }
+  if (st > 0.05) for (let i = 0; i < 18; i++) { const x = 215 + hash(i) * 650, y = ((((hash(i + 50) * 2400 - S * 1.3) % 2400) + 2400) % 2400) - 240; g.fillStyle = `rgba(255,255,255,${0.22 * st})`; g.fillRect(x, y, 6, 90 + 300 * st); }
+  if (inFilm > 0 && t > TL - 0.3) { const yG = lerp(2000, FL + 22, ramp(t, TL - 0.28, TL, ease.in)); g.fillStyle = "#6B6F78"; g.fillRect(130, yG, 820, 800); g.fillStyle = "#8D919B"; g.fillRect(130, yG, 820, 16); }
+  // ── cables ──
+  if (hang) K.glow(g, 540, 300, 330, "#FFE066", 0.35 * win(t, C.ropes - 0.15, C.one + 0.6, 0.2, 0.4)); g.lineCap = "round";
+  for (let i = 0; i < 5; i++) { const x = 540 + (i - 2) * 32, whole = hang && t < (i === 2 ? DROP0 : C.one - 0.05); g.strokeStyle = i === 2 && hang && t >= C.one - 0.05 ? "#7BE08A" : "#D5DAE3"; g.lineWidth = 8; g.beginPath(); g.moveTo(x, 524 + oy); if (whole) g.lineTo(x, -40); else for (let s = 12; s <= 180; s += 12) g.lineTo(x + (s / 180) * 30 * Math.sin(t * 13 + i * 2 + s / 30), 524 + oy - s); g.stroke(); }
+  // ── the car ──
+  g.save(); g.translate(0, oy); g.fillStyle = "#59627A"; g.fillRect(226, 560, 628, 46); g.fillRect(470, 516, 140, 50); K.rr(g, 250, CT, 580, 730, 14); g.fillStyle = "#EFE6CF"; g.fill(); g.fillStyle = "#DDD0B2"; g.fillRect(250, CT, 580, 56); g.fillStyle = hang || t >= BR1 ? "#FFF6C9" : hash(Math.floor(t * 14)) > 0.4 ? "#FFF6C9" : "#9A927A"; K.rr(g, 390, CT + 16, 300, 22, 10); g.fill();
+  g.strokeStyle = "#B9A988"; g.lineWidth = 12; g.beginPath(); g.moveTo(276, 1100); g.lineTo(730, 1100); g.stroke(); K.rr(g, 764, 860, 54, 240, 8); g.fillStyle = "#C9CED6"; g.fill(); for (let i = 0; i < 8; i++) { g.fillStyle = "#fff"; g.beginPath(); g.arc(780 + (i % 2) * 22, 884 + Math.floor(i / 2) * 34, 7.5, 0, 7); g.fill(); }
+  const bellA = win(t, C.bell - 0.05, RW, 0.1, 0.1); g.fillStyle = bellA > 0 && Math.sin(t * 20) > 0 ? "#FF5A4A" : "#FFC83D"; g.beginPath(); g.arc(791, 1060, 14, 0, 7); g.fill(); g.fillStyle = "#8A6B4A"; g.fillRect(250, FL, 580, 22);
+  const sp = win(t, C.spread - 0.1, ROPE0, 0.2, 0.01); if (sp > 0) { g.fillStyle = `rgba(123,224,138,${0.85 * sp})`; g.fillRect(262, FL - 4, 556, 14); }
+  K.rr(g, 250, CT, 580, 730, 14); g.strokeStyle = "#39404F"; g.lineWidth = 14; g.stroke();
+  const ext = ramp(t, C.brake, C.brake + 0.1) * (1 - ramp(t, RW, RW + 0.15)); for (const s of [-1, 1]) { const x0 = s < 0 ? 244 : 836, x1 = x0 + s * (14 + 32 * ext); K.poly(g, [[x0, 1236], [x1, 1250], [x1, 1320], [x0, 1334]], "#E5432D", "#7A1E14", 6); } g.restore();
+  // ── the man ──
+  let lift = 0; if (t < C.jump) lift = 40 + 10 * Math.sin(t * 5); else if (t < TL) lift = 40 + 60 * ramp(t, C.jump, TL, ease.out); else if (t < FILM1) lift = 100 * (1 - ramp(t, TL, TL + 0.4, ease.in));
+  else if (t < ROPE0) lift = t < C.head - 0.35 ? 40 + 10 * Math.sin(t * 5) + 55 * E.bump(t, C.less - 0.25, 0.7) : t < C.head ? lerp(40, 108, ramp(t, C.head - 0.35, C.head, ease.in)) : lerp(108, 40, ramp(t, C.head, C.head + 0.55, ease.out));
+  else if (t >= DROP0 && t < C.brake) lift = 40 * ramp(t, DROP0, DROP0 + 0.25); else if (t >= RW) lift = 40 * ramp(t, RW, RW + 0.3);
+  const lieU = t < ROPE0 ? ramp(t, C.lie - 0.3, C.lie + 0.1, io) : 0, floaty = t < TL || (t >= FILM1 && t < ROPE0 && lieU < 0.5) || (t >= DROP0 && t < C.brake) || t >= RW ? 1 : 0, dizzy = win(t, C.head, C.lie - 0.2, 0.05, 0.3), happyF = landed ? ramp(t, TL + 0.4, TL + 0.6) : 0, braking = win(t, C.brake, BR1 + 0.2, 0.05, 0.3), safe = win(t, BR1 + 0.1, RW, 0.3, 0.15), bell = win(t, C.bell - 0.3, RW, 0.25, 0.15), pt = hang ? win(t, C.ropes - 0.15, C.one + 0.5, 0.25, 0.3) : 0, flinch = hang ? E.bump(t, C.one - 0.05, 0.7) : 0;
+  const xm = 540 + 80 * bell * (1 - ramp(t, RW, RW + 0.3)), stY = FL + oy - lift - 50 * k, cx = lerp(xm, 572, lieU), cy = lerp(stY, FL + oy - 13 * k, lieU), panic = clamp(Math.max(floaty * (1 - 0.6 * lieU) * (1 - dizzy), flinch, braking * 0.8) * (landed ? 0 : 1));
+  const up = [[-20 + 3 * Math.sin(t * 19), -40], [22 + 3 * Math.cos(t * 19), -42]], W = [[0.001, [-15, 8], [16, 6]], [floaty * (1 - lieU) * (1 - dizzy), up[0], up[1]], [dizzy, [-6, -30], [10, -32]], [happyF + 0.0, [-22, -44 + 3 * Math.sin(t * 9)], [24, -46 + 3 * Math.cos(t * 9)]], [lieU, [-12, 9], [-11, -3]], [pt, [-15, 8], [13, -45]], [flinch, [-18, -30], [20, -32]], [braking, [-29, -6], [29, -8]], [safe * (1 - bell), [-15, 8], [9, -31 + 2 * Math.sin(t * 6)]], [bell * 3, [-15, 8], [(791 - cx) / k, (1060 + oy - cy) / k + 0.6 * Math.sin(t * 20)]]];
+  let ws = 0, A = [0, 0], Bq = [0, 0]; for (const [w, a, b] of W) { ws += w; A[0] += w * a[0]; A[1] += w * a[1]; Bq[0] += w * b[0]; Bq[1] += w * b[1]; } A = A.map((q) => q / ws); Bq = Bq.map((q) => q / ws);
+  const dang = floaty * (1 - lieU), kk = 4 * dang * Math.sin(t * 12);
+  man({ cx, cy, size: 100 * k, rot: -90 * lieU, A, B: Bq, fa: [-9 + kk, 47 - 3 * dang], fb: [10 - kk, 47 - 2 * dang], low: 5 * braking, panic, happy: Math.max(happyF, safe), drunk: dizzy, sweat: Math.max(panic * 0.7, safe * (1 - bell)), head: -14 * pt, hat: [0, -3 * dang - (dang ? Math.sin(t * 6) : 0), dizzy * 8 * Math.sin(t * 8)], t });
+  // ── in front: sparks, stars, arrows ──
+  if (t >= C.brake && t < BR1 + 0.1) for (const s of [-1, 1]) for (let i = 0; i < 12; i++) { const u = (t * 3.5 + i / 12) % 1, x = (s < 0 ? 204 : 876) - s * 70 * u * hash(i + 3), y = 1285 + oy - 330 * u - 60 * hash(i); f.fillStyle = `rgba(255,${190 + 60 * hash(i)},80,${1 - u})`; f.beginPath(); f.arc(x, y, 9 * (1 - u) + 3, 0, 7); f.fill(); }
+  const rg = win(t, C.brake + 0.15, C.stop + 0.9, 0.2, 0.3); if (rg > 0) for (const x of [222, 858]) { f.strokeStyle = `rgba(255,224,102,${rg})`; f.lineWidth = 8; f.beginPath(); f.arc(x, 1285 + oy, 64 + 8 * Math.sin(t * 8), 0, 7); f.stroke(); }
+  if (dizzy > 0) for (let i = 0; i < 4; i++) { const a = t * 5 + (i * Math.PI) / 2; star(f, cx + 5 + 90 * Math.cos(a), cy - 48 * k + 26 * Math.sin(a), 22, `rgba(255,224,102,${dizzy})`); }
+  const bonk = E.bump(t, C.head - 0.02, 0.35); if (bonk > 0) { star(f, cx + 5, CT + 40 + oy, 90 * bonk, "#FFFFFF"); star(f, cx + 5, CT + 40 + oy, 56 * bonk, "#FFE066"); }
+  if (sp > 0) for (let i = 0; i < 7; i++) { const x = 300 + i * 80, y = FL + oy - 2 + 6 * Math.sin(t * 6 + i); f.save(); f.globalAlpha = sp; K.poly(f, [[x - 9, y + 26], [x - 9, y + 52], [x - 22, y + 52], [x, y + 80], [x + 22, y + 52], [x + 9, y + 52], [x + 9, y + 26]], "#7BE08A", "#1E5B2E", 4); f.restore(); } op(Ls, sp);
+  if (bellA > 0) for (let i = 0; i < 3; i++) { f.strokeStyle = `rgba(255,200,61,${bellA * (0.9 - 0.25 * i)})`; f.lineWidth = 7; f.beginPath(); f.arc(791, 1060 + oy, 40 + i * 26 + 6 * Math.sin(t * 20), -1.9, -1.2); f.stroke(); f.beginPath(); f.arc(791, 1060 + oy, 40 + i * 26 + 6 * Math.sin(t * 20), 1.2, 1.9); f.stroke(); }
+  if (landed) for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { const u = clamp((t - TL) / 0.9); f.fillStyle = `rgba(220,214,200,${0.8 * (1 - u)})`; f.beginPath(); f.arc(540 + s * (300 + 150 * u + 30 * i), FL + 30 - 70 * u * hash(i + 1), 30 + 50 * u, 0, 7); f.fill(); }
+  // ── film look, the question, the rewind ──
+  if (inFilm > 0) { f.fillStyle = `rgba(70,45,10,${0.3 * inFilm})`; f.fillRect(-40, -40, 1160, 2000); f.fillStyle = "#0B0A10"; f.fillRect(-40, -40, 1160, 40 + 190 * inFilm); f.fillRect(-40, 1920 - 170 * inFilm, 1160, 220); f.fillStyle = "#F4EFE6"; for (let i = 0; i < 12; i++) { K.rr(f, 26 + i * 90 - ((t * 60) % 90), 190 * inFilm - 46, 44, 28, 6); f.fill(); } } op(film, inFilm);
+  const qa = win(t, B[4].start + 0.1, ROPE0, 0.2, 0.05); if (qa > 0) { const vg = f.createRadialGradient(540, 960, 300, 540, 960, 1150); vg.addColorStop(0, "rgba(8,6,20,0)"); vg.addColorStop(1, `rgba(8,6,20,${0.75 * qa})`); f.fillStyle = vg; f.fillRect(-40, -40, 1160, 2000); } op(qm, qa); set(qm, { transform: `translate(850 560) rotate(${(8 * Math.sin(t * 3)).toFixed(2)}) translate(-850 -560)` });
+  const fl = t >= ROPE0 ? 1 - ramp(t, ROPE0, ROPE0 + 0.3) : 0; if (fl > 0) { f.fillStyle = `rgba(255,255,255,${0.9 * fl})`; f.fillRect(-40, -40, 1160, 2000); } const rwA = Math.max(win(t, ROPE0, ROPE0 + 0.7, 0.05, 0.3), win(t, RW - 0.1, DUR - 0.5, 0.15, 0.3)); rewind(f, rwA); op(Lw, win(t, RW - 0.1, DUR - 0.5, 0.15, 0.3));
+  op(Lr, hang ? win(t, C.ropes - 0.15, C.one - 0.1, 0.2, 0.1) : 0); op(L1, hang ? win(t, C.one, DROP0, 0.2, 0.05) : 0); op(Lb, win(t, C.brake + 0.1, C.stop + 0.9, 0.2, 0.3));
+  const h1 = win(t, C.fast - 0.5, B[4].start + 0.1, 0.2, 0.2), h2 = win(t, DROP0, RW - 0.2, 0.15, 0.2); if (h2 > 0) hud(h2, String(Math.round((v / V) * 116)), "km/h", v > 5 ? "#FF6B5A" : "#7BE08A"); else hud(h1, t < C.less ? String(Math.round(116 * ramp(t, C.fast - 0.5, C.fast - 0.05))) : "105", "km/h", t < C.less ? "#FF6B5A" : "#FFD166");
+  pills(t); K.head(Math.max(1 - ramp(t, 1.0, 1.4, io), ramp(t, DUR - 0.5, DUR - 0.05, io))); K.note("hình minh hoạ, không theo tỉ lệ", 0.95 * win(t, FILM1 + 0.3, C.fast + 1.2, 0.3, 0.3)); K.captions(t);
+});
+K.sfx([[0.05, "snap", 0.9], [0.1, "wind", 0.7], [C.jump, "boing", 0.6], [TL, "thud", 0.9], [FILM1, "rewind", 0.6], [C.fast - 0.4, "wind", 0.8], [C.less, "boing", 0.5], [C.head, "bonk", 0.9], [C.lie, "whoosh", 0.4], [C.real, "wobble", 0.5], [ROPE0, "rewind", 0.6], [C.ropes, "ting", 0.5], [C.one - 0.05, "snap", 0.8], [DROP0, "snap", 0.9], [C.brake, "screech", 0.9], [C.stop, "clank", 0.8], [C.bell, "bell", 0.8], [RW, "rewind", 0.6]]);
+K.go();
+})();
+</script>
+</body>
+</html>

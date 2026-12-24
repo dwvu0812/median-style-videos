@@ -1,0 +1,12 @@
+# Video 58 — Lemora Short dọc: cá mập bơi vòng quanh, thứ gì cứu bạn? Chủ nhân đã duyệt lời và hình 24/12.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh nón lá gặp nạn" (tập đầu: 56 cát lún): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 24/12.
+# Nguồn: International Shark Attack File (Florida Museum), báo cáo năm 2024: 47 vụ cắn vô cớ trên toàn thế giới, 4 người chết trong các vụ vô cớ (7 nếu tính mọi vụ).
+#   Lời khuyên của ISAF: tránh đập nước quá mạnh; nếu cá mập lại gần, giữ nó trong tầm mắt và di chuyển chậm về phía bờ; nếu nó cắn, đánh vào mắt và khe mang.
+Một con cá mập đang [circle]bơi vòng quanh bạn. Trong phim, nó là [movie]cỗ máy săn người. {pause=0.3}
+Ngoài đời, cả năm hai nghìn không trăm hai mươi bốn, cả thế giới chỉ có [count]bốn mươi bảy vụ cá mập vô cớ cắn người. [dead]Bốn người chết. {pause=0.3}
+Vậy lúc nào nó [bite]cắn? {pause=0.3}
+Lúc bạn [flee]quay lưng, đập nước bỏ chạy. Nước bắn tung toé càng làm nó [prey]chú ý. Mà bạn bơi sao [slow]nhanh bằng nó. {pause=0.3}
+Cách đúng: [face]quay mặt lại. [eye]Nhìn thẳng vào nó. Rồi [back]lùi chậm vào bờ. {pause=0.3}
+Nếu nó vẫn lao tới: [hit]đánh vào mắt và mang. {pause=0.3}
+Đừng rời mắt khỏi nó, cho tới khi [sand]chân chạm cát.
