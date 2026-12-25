@@ -1,0 +1,14 @@
+# Video 89 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Bắt được một tia sét, nhà bạn sáng được bao lâu?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "năng lượng tia sét" MẠNH (4 Short mới từ 20 nghìn view, cao nhất 343K).
+# Nguồn: National Geographic (trích NOAA): một tia sét mang khoảng 1 tỷ jun, dao động 0,1–30 tỷ; 1 tỷ jun ≈ 278 kWh. NOAA/NWS: kênh sét nóng khoảng 30.000 độ, gấp 5 lần mặt Mặt Trời; toà Empire State (381 m) trúng sét khoảng 25 lần mỗi năm. ScienceAlert: năng lượng xả trong vài phần triệu giây, không lưới điện nào hứng nổi. Tự tính: mái 30 m², nắng Việt Nam khoảng 4,6 kWh/m²/ngày, pin hiệu suất 20% → khoảng 27 kWh/ngày → 10 ngày ≈ 1 tia sét.
+Nhà bà ngoại lại [dark]mất điện. Ngoài trời, sét đánh [flash]sáng rực. Bà hỏi: sét mạnh thế, sao không ai bắt về mà dùng? Bạn hứa bắt cho bà [promise]một tia. {pause=0.3}
+Bạn dựng [pole]một cột sắt thật cao. Nhưng sét hiếm khi đánh đúng chỗ. Một toà nhà chọc trời cao gần bốn trăm mét ở Mỹ, mỗi năm cũng chỉ trúng [rare]chừng hai mươi lăm lần. {pause=0.3}
+Thế nên bạn [wait]chờ. Rồi sét đánh trúng thật. Nhưng cả tia sét dồn xuống trong [micro]chưa tới một phần nghìn giây, nóng [heat]gấp năm lần mặt Mặt Trời. Dây điện của bạn [melt]chảy thành nước. {pause=0.3}
+Thế nên bạn thay dây to bằng bắp tay, nối vào [cap]một dãy tụ điện khổng lồ để hứng cho kịp. Nhưng phần lớn sức của tia sét đã thành [boom]ánh chớp và tiếng sấm trên trời, trước khi tới cột. {pause=0.3}
+Bạn hứng được [catch]phần còn lại. Giờ thì [ok]ổn cả rồi. Bóng đèn nhà bà [lamp]sáng lên. {pause=0.4}
+Cho đến khi bạn [count]ngồi tính. Một tia sét cỡ vừa, hứng trọn không rơi giọt nào, được chừng [kwh]hai trăm tám mươi số điện. Nhà bà dùng [month]một hai tháng là hết. Rồi lại chờ cơn giông sau. {pause=0.3}
+Trong khi đó, nắng rơi xuống [roof]mái nhà bà mỗi ngày. Lợp pin mặt trời lên, chỉ [tenday]mười ngày nắng là bằng một tia sét. {pause=0.3}
+Sét mạnh thật, bà ạ. Nhưng nó tới trong một cái chớp mắt rồi đi. Thứ nuôi được cả nhà là thứ [sun]ngày nào cũng tới, [end]nhè nhẹ.

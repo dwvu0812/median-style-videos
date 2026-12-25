@@ -98,6 +98,16 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 84 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Rơi vào hố đen, chuyện gì xảy ra với bạn? | ~39 giây (nháp, 1.0x) | chủ nhân bảo giao thẳng, chờ Muse làm âm thanh — [84](videos/84-ho-den-short/) |
 | 85 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Hóc xương cá, nuốt cục cơm được không? | ~38 giây (nháp, 1.0x) | chủ nhân bảo giao thẳng, chờ Muse làm âm thanh — [85](videos/85-hoc-xuong-ca-short/) |
 | 86 | Short (THỬ khuôn kể chuyện mới: kể bằng "bạn", 5 lần hỏng nối nhau, hết giả): Bay gần bằng tốc độ ánh sáng, bạn về nhà lúc nào? | ~65 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [86](videos/86-bay-gan-anh-sang-short/) |
+| 87 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Bay bằng bóng bay, bạn lên được bao cao? | ~61 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [87](videos/87-bay-bang-bong-bay-short/) |
+| 88 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Rơi vào sao Mộc, bao giờ bạn chạm đất? | ~66 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [88](videos/88-roi-vao-sao-moc-short/) |
+| 89 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Bắt được một tia sét, nhà bạn sáng được bao lâu? | ~61 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [89](videos/89-bat-tia-set-short/) |
+| 90 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Sống trên Mặt Trăng: một đêm dài bao lâu? | ~57 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [90](videos/90-ngu-tren-mat-trang-short/) |
+| 91 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Nếu tàng hình được, bạn sẽ nhìn thấy gì? | ~56 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [91](videos/91-nguoi-tang-hinh-short/) |
+| 92 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Nhảy khỏi trạm vũ trụ, bao lâu thì bạn tới đất? | ~63 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [92](videos/92-nhay-tu-tram-vu-tru-short/) |
+| 93 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Hồi sinh voi ma mút, con gì sẽ ra đời? | ~66 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [93](videos/93-voi-ma-mut-short/) |
+| 94 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Thang máy lên vũ trụ: vì sao chưa ai xây? | ~65 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [94](videos/94-thang-may-vu-tru-short/) |
+| 95 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Nếu Trái Đất ngừng quay, một ngày dài bao lâu? | ~62 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [95](videos/95-trai-dat-ngung-quay-short/) |
+| 96 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Nguyên tử toàn chỗ trống, sao bạn không đi xuyên tường được? | ~67 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [96](videos/96-di-xuyen-tuong-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 

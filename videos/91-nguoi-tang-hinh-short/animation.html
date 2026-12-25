@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><title>Nếu tàng hình được, bạn sẽ nhìn thấy gì?</title></head>
+<body>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit-world.js"></script>
+<script src="../../template/kit-gapnan.js"></script>
+<script>
+/* Hide and seek (new story shape, "bạn"). Dad always gets found → paints himself like the wall → his shadow gives him away → turns clear as glass → glass still bends light, lunch floats in his belly → a cloak that leads light around him (2006: only a small thing, only microwaves) → one for every colour: "all fine", the girl looks right through him → and he sees nothing either: no light reaches his eyes → he trips over the chair → she hugs thin air: found you. A truly invisible man is blind. */
+(() => {
+const { ramp, win, clamp, lerp, ease, C, B } = E, S = B.map((b) => b.start - 0.05), PI = Math.PI, T_06 = C.micro - 2.7, T_ALL = C.allcolor - 0.35, T_HUG = C.hug - 0.9;
+const G = GAPNAN({ head: ["Nếu tàng hình được,", "bạn sẽ nhìn thấy gì?"], headSize: [80, 96], film0: 1e9, ask: false, note: "thí nghiệm tưởng tượng, hình không theo tỉ lệ", shakes: [[C.bump, 18, 0.6]],
+  pills: [["sơn giống tường: lộ cái bóng", C.side, null, 0, C.clear - 0.3], ["trong suốt: vẫn nhìn ra", C.glass, null, 0, S[3] - 0.1], ["2006: chỉ giấu trước vi ba", C.micro, "áo cho mọi màu", C.allcolor, S[4] - 0.1], [null, 0, "ổn cả rồi", C.ok, S[5] - 0.1], ["không tia nào vào mắt", C.around, null, 0, S[6] - 0.1]],
+  sfx: [[0.05, "giggle", 0.5], [C.found, "ta-da", 0.7], [C.vow, "determined-sting", 0.5], [C.paint, "paint-roller", 0.6], [C.side, "footsteps", 0.5], [C.clear, "glass-shimmer", 0.7], [C.glass, "glass-ting", 0.6], [C.food, "boing", 0.6], [C.cloak, "whoosh-soft", 0.7], [C.micro, "radio-hum", 0.5], [C.allcolor, "sparkle", 0.8], [C.ok, "calm-chord", 0.6], [C.through, "footsteps", 0.5], [C.blind, "lights-out", 0.9], [C.eye, "blink", 0.4], [C.around, "wind-pass", 0.6], [C.bump, "crash", 1], [C.hug, "giggle", 0.8], [C.end, "soft-piano", 0.6]] });
+const { K, g, f, key, hash, io, P } = G, mod = (x, m) => ((x % m) + m) % m;
+const W1 = "#7FB8AD", W2 = "#5E998D", W3 = "#8FC6BB", DARK = "#1D1A24";
+const labN = (x, y, s, size, fill) => { const e = K.tx(x, y, s, size, "b", { fill, "text-anchor": "middle" }); e._x = x; e._y = y; return e; };
+const Lfound = labN(350, 937, "thấy bố rồi!", 50, DARK), Lshadow = G.lab(830, 620, "cái bóng!", 60, "#FFE066"), Lclear = G.lab(800, 620, "trong suốt", 60, "#DFF4FF"), Lglass = G.lab(480, 960, "ly vẫn thấy", 46, "#FFE066"), Lfood = G.lab(830, 620, "bữa cơm trưa", 56, "#FFE066"),
+  Lray = G.lab(540, 505, "ánh sáng đi vòng", 58, "#FFE066"), L06 = G.lab(540, 590, "2006", 130, "#FFE066"), Lsmall = G.lab(850, 946, "vật nhỏ", 46, "#fff"), Lmw = G.lab(540, 1320, "sóng vi ba", 60, "#FF9A5A"), Lall = G.lab(800, 500, "mọi màu", 64, "#fff"),
+  Lq = G.lab(330, 940, "?", 120, "#FFE066"), Leye = G.lab(540, 800, "ánh sáng phải vào mắt", 50, "#FFE066"), Lhug = labN(560, 703, "tìm ra bố rồi!", 52, DARK), Lblind = G.lab(760, 560, "tàng hình thật = mù", 50, "#FFE066"), Lbang = G.lab(330, 940, "!", 130, "#FFE066"),
+  LB = [Lfound, Lshadow, Lclear, Lglass, Lfood, Lray, L06, Lsmall, Lmw, Lall, Lq, Leye, Lhug, Lblind, Lbang];
+// ── drawings ──
+const chair = (q, x, y, tip = 0) => { q.save(); q.translate(x + 56, y); q.rotate(tip * 1.5); q.translate(-56, 0); q.strokeStyle = "#7A5230"; q.lineWidth = 15; q.lineCap = "round"; q.beginPath(); q.moveTo(56, 0); q.lineTo(56, -290); q.moveTo(-56, 0); q.lineTo(-56, -128); q.stroke(); q.lineWidth = 9; for (const v of [-180, -235]) { q.beginPath(); q.moveTo(56, v); q.lineTo(30, v); q.stroke(); } G.box(q, -70, -142, 140, 26, 8, "#C98F4A", "#7A5230", 6); q.restore(); };
+const cup = (q, x, y, hl = 0) => { q.save(); q.fillStyle = W3; q.fillRect(x - 30, y - 104, 26, 100); q.fillStyle = "rgba(190,235,255,.35)"; q.fillRect(x - 32, y - 60, 64, 58); q.strokeStyle = "rgba(255,255,255,.95)"; q.lineWidth = 6; q.lineJoin = "round"; q.beginPath(); q.moveTo(-38 + x, y - 110); q.lineTo(x - 32, y); q.lineTo(x + 32, y); q.lineTo(x + 38, y - 110); q.stroke(); q.lineWidth = 5; q.beginPath(); q.moveTo(x + 18, y - 92); q.lineTo(x + 15, y - 30); q.stroke(); if (hl > 0) { q.strokeStyle = `rgba(255,224,102,${hl})`; q.lineWidth = 8; q.beginPath(); q.arc(x, y - 55, 92 + 10 * Math.sin(G.t * 6), 0, 7); q.stroke(); } q.restore(); };
+/** the living room. tip = chair falling 0..1, hl = ring around the glass */
+const room = (t, tip = 0, hl = 0) => { g.fillStyle = W1; g.fillRect(-60, -60, 1200, 2040); g.fillStyle = W3; for (let i = -1; i < 11; i++) g.fillRect(i * 120 + 24, -60, 44, 1400);
+  G.box(g, 80, 520, 300, 290, 10, "#BFE3F7", "#F4EFE6", 18); K.cloud(g, 150 + mod(t * 9, 220), 630, 0.55, 0.95); g.strokeStyle = "#F4EFE6"; g.lineWidth = 12; g.beginPath(); g.moveTo(230, 520); g.lineTo(230, 810); g.moveTo(80, 665); g.lineTo(380, 665); g.stroke(); g.fillStyle = "#F4EFE6"; g.fillRect(60, 806, 340, 22);
+  g.fillStyle = "#7A5230"; g.fillRect(820, 838, 200, 16); G.box(g, 880, 778, 76, 60, 8, "#E9A23B", "#8A5A12", 6); g.fillStyle = "#3E8E4A"; for (const [dx, r] of [[-26, 30], [8, 38], [38, 28]]) { g.beginPath(); g.arc(918 + dx, 752 - Math.abs(dx) * 0.2 + 3 * Math.sin(t * 2 + dx), r, 0, 7); g.fill(); }
+  g.fillStyle = "#B98B5E"; g.fillRect(-60, 1330, 1200, 700); g.fillStyle = "#F4EFE6"; g.fillRect(-60, 1296, 1200, 34); g.strokeStyle = "#A2764C"; g.lineWidth = 4; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(-60, 1420 + i * 100); g.lineTo(1140, 1420 + i * 100); g.stroke(); }
+  G.box(g, 30, 1030, 300, 220, 44, "#C9603E", "#8E3E24", 8); G.box(g, 14, 1160, 336, 150, 34, "#D9704A", "#8E3E24", 8); G.box(g, -6, 1120, 64, 196, 30, "#E07E58", "#8E3E24", 8); g.fillStyle = "#5A3A1E"; g.fillRect(40, 1310, 22, 28); g.fillRect(300, 1310, 22, 28);
+  g.fillStyle = "#7A5230"; g.fillRect(473, 1150, 14, 186); G.box(g, 410, 1136, 140, 20, 8, "#C98F4A", "#7A5230", 6); cup(g, 480, 1134, hl); chair(g, 905, 1336, tip); };
+const shadow = (q, x, y, k, a) => G.fade(q, a, () => { q.fillStyle = "#22403B"; q.beginPath(); q.arc(x, y - 85 * k, 12.5 * k, 0, 7); q.fill(); K.poly(q, [[x - 25 * k, y - 90 * k], [x, y - 110 * k], [x + 25 * k, y - 90 * k]], "#22403B"); K.rr(q, x - 13 * k, y - 74 * k, 26 * k, 40 * k, 6 * k); q.fill(); q.fillRect(x - 9 * k, y - 38 * k, 7 * k, 36 * k); q.fillRect(x + 2 * k, y - 38 * k, 7 * k, 36 * k); });
+const heart = (q, x, y, s, a) => G.fade(q, a, () => { q.fillStyle = "#FF5A7A"; q.beginPath(); q.moveTo(x, y + 14 * s); q.bezierCurveTo(x - 30 * s, y - 8 * s, x - 14 * s, y - 30 * s, x, y - 12 * s); q.bezierCurveTo(x + 14 * s, y - 30 * s, x + 30 * s, y - 8 * s, x, y + 14 * s); q.fill(); });
+const flowY = (x, c, R) => { const s = c < 0 ? -1 : 1, cc = Math.abs(c); let lo = Math.sqrt(Math.max(0, R * R - x * x)), hi = cc + R + 1; for (let i = 0; i < 22; i++) { const y = (lo + hi) / 2; if (y * (1 - (R * R) / (x * x + y * y + 0.01)) < cc) lo = y; else hi = y; } return (s * (lo + hi)) / 2; };
+/** light flowing around a round thing, like water around a stone */
+const flow = (q, cx, cy, R, cs, col, t, a = 1, lw = 7) => G.fade(q, a, () => { q.lineWidth = lw; q.lineCap = "round"; q.setLineDash([46, 30]); q.lineDashOffset = -t * 260; cs.forEach((c, i) => { q.strokeStyle = typeof col === "function" ? col(i) : col; q.beginPath(); for (let x = -640; x <= 640; x += 20) q[x === -640 ? "moveTo" : "lineTo"](cx + x, cy + flowY(x, c, R)); q.stroke(); }); q.setLineDash([]); q.lineDashOffset = 0; });
+// ── people ──
+const YEL = { shirt: "#FFC83D", shirtD: "#D9A21F", pants: "#E86A9A", pantsD: "#C04C7A", hat: "none", hair: DARK }, WM = { shirt: W1, shirtD: W2, pants: W3, pantsD: W2, hat: "none", hair: W2, shoe: W3, glove: W1 };
+const bow = (c, k) => { for (const d of [-1, 1]) K.poly(f, [[c[0], c[1]], [c[0] + d * 7.5 * k, c[1] - 4.5 * k], [c[0] + d * 7.5 * k, c[1] + 4.5 * k]], "#E5432D"); };
+const girl = (p) => { const k = p.k || 3.5, w = G.act(Object.assign({ id: "be", style: YEL, k }, p)); f.fillStyle = DARK; for (const x of [-13, 14]) { const c = w([x, -33]); f.beginPath(); f.arc(c[0], c[1], 5.4 * k, 0, 7); f.fill(); } bow(w([1, -47]), k); return w; };
+/** dad painted like the wall: a = how much paint */
+const wallDad = (p, a) => { const w = G.act(Object.assign({ id: "wm", style: WM, x: 660, y: 1338, k: 5.8, flip: true, a }, p)); G.fade(f, a, () => K.poly(f, [w([-23, -40]), w([1, -59]), w([25, -40])], W1, W2, 5)); return w; };
+const glint = (w, a) => G.fade(f, a, () => { f.strokeStyle = "#fff"; f.lineWidth = 8; f.lineCap = "round"; for (const [p, q] of [[[-7, -14], [-3, -4]], [[-12, -42], [-8, -34]], [[5, 22], [7, 34]]]) { const A = w(p), Z = w(q); f.beginPath(); f.moveTo(A[0], A[1]); f.lineTo(Z[0], Z[1]); f.stroke(); } });
+const RB = ["#FF5A5A", "#FF9A3D", "#FFE066", "#7BE08A", "#6FC3E8", "#8F8BFF", "#E58BFF", "#FF7AB0"], CS = [-230, -160, -95, -35, 35, 95, 160, 230];
+// ── the film ──
+G.run((t) => {
+  LB.forEach((e) => G.show(e, 0)); ["man", "be", "wm"].forEach((i) => G.hide(i));
+  if (t < S[1]) { // found again; the vow; the paint
+    const fo = ramp(t, C.found - 0.3, C.found), vow = ramp(t, C.vow - 0.3, C.vow + 0.1), pa = ramp(t, C.paint - 0.1, C.paint + 1.2, (v) => v), pd = ramp(t, C.paint + 0.15, C.paint + 1.2);
+    room(t); const gw = girl({ x: 330, y: 1338, hands: G.mix([[1 - fo, [[-13, 8], [9, -36]]], [fo, [[-13, 8], [21, -20 + 2 * Math.sin(t * 9)]]]]), head: 5 * Math.sin(t * 2.2) * (1 - fo) - 6 * fo, happy: fo, t });
+    const hands = G.mix([[1 - vow, P.guard()], [vow * (1 - ramp(t, C.paint - 0.2, C.paint)), [[-15, 8], [18, -42]]], [ramp(t, C.paint - 0.2, C.paint), [[-15, 8], [19, lerp(-46, 30, pa)]]]]);
+    const w = G.act({ x: 660, y: 1338, k: 5.8, flip: true, hands, a: 1 - pd, sweat: fo * (1 - vow), head: -4 * vow, t }); wallDad({ hands }, pd);
+    if (pa > 0 && pa < 1) { const h = w(hands[1]); f.strokeStyle = "#7A5230"; f.lineWidth = 9; f.beginPath(); f.moveTo(h[0], h[1]); f.lineTo(h[0] + 36, h[1] - 44); f.stroke(); G.box(f, h[0] - 22, h[1] - 72, 116, 34, 14, W1, W2, 6); }
+    const b = win(t, C.found - 0.1, C.vow - 0.5, 0.15, 0.2); G.say(f, 350, 920, 330, 96, b, gw([6, -40])[0], gw([6, -40])[1] - 60); G.show(Lfound, b); return; }
+  if (t < S[2]) { // the shadow; then clear as glass
+    const sd = ramp(t, C.side - 0.6, C.side + 0.1, io), cl = ramp(t, C.clear - 0.2, C.clear + 0.6);
+    room(t); shadow(g, 660 + 105 * sd, 1338, 5.8, 0.4 * sd * (1 - cl)); girl({ x: lerp(330, 190, sd), y: 1338, ...G.legs(t * 10, sd > 0.02 && sd < 0.98 ? 1 : 0), hands: [[-13, 8], [21, -20 + 2 * Math.sin(t * 9) * sd]], head: -6, happy: 1, t });
+    wallDad({ hands: G.mix([[1 - sd, P.stand()], [sd, [[-18, -14], [19, -14]]]]), panic: sd }, 1 - cl); const w = G.act({ x: 660, y: 1338, k: 5.8, flip: true, a: 0.3 * cl, hands: P.cheer(t), happy: 1, t }); glint(w, cl);
+    G.show(Lshadow, win(t, C.side - 0.1, C.clear - 0.5, 0.15, 0.2)); G.show(Lclear, win(t, C.clear, S[2], 0.2, 0.1)); return; }
+  if (t < S[3]) { // glass still shows; lunch floats
+    const gl = win(t, C.glass - 0.3, C.food - 0.4, 0.2, 0.3), fd = ramp(t, C.food - 0.25, C.food + 0.15, ease.outBack);
+    room(t, 0, gl); girl({ x: 190, y: 1338, hands: G.mix([[1 - clamp(fd), [[-13, 8], [20, -18]]], [clamp(fd), [[4, -26], [9, -27]]]]), head: -6 + 3 * Math.sin(t * 12) * clamp(fd), happy: 1, t });
+    const w = G.act({ x: 660, y: 1338, k: 5.8, flip: true, a: 0.3, hands: G.mix([[1 - clamp(fd), P.stand()], [clamp(fd), [[-9, 2], [10, 2]]]]), panic: clamp(fd), t }); glint(w, 1);
+    if (fd > 0) { const c = w([0, 2 + 1.2 * Math.sin(t * 5)]); f.save(); f.translate(c[0], c[1]); f.scale(fd, fd); f.fillStyle = "#FDFBF4"; f.beginPath(); f.ellipse(-20, 4, 44, 30, 0, 0, 7); f.fill(); f.fillStyle = "#E9E2D0"; for (let i = 0; i < 9; i++) { f.beginPath(); f.ellipse(-48 + (i % 5) * 14, -6 + Math.floor(i / 5) * 16, 5, 3, i, 0, 7); f.fill(); } f.fillStyle = "#E8833A"; f.beginPath(); f.ellipse(30, -22, 30, 13, -0.3, 0, 7); f.fill(); K.poly(f, [[54, -32], [74, -46], [72, -22]], "#E8833A"); f.fillStyle = DARK; f.beginPath(); f.arc(12, -20, 3, 0, 7); f.fill(); f.fillStyle = "#4E9A44"; f.beginPath(); f.ellipse(34, 16, 20, 8, 0.4, 0, 7); f.fill(); f.restore(); }
+    G.show(Lglass, gl); G.show(Lfood, win(t, C.food, S[3], 0.2, 0.1)); return; }
+  if (t < S[4]) { // the cloak: light goes around
+    const in06 = win(t, T_06, T_ALL, 0.35, 0.3), all = ramp(t, T_ALL, T_ALL + 0.5), cl = ramp(t, C.cloak - 0.5, C.cloak + 0.3, io), main = 1 - in06, mw = ramp(t, C.micro - 0.4, C.micro + 0.2);
+    g.fillStyle = "#12233A"; g.fillRect(-60, -60, 1200, 2040); K.glow(g, 540, 930, 760, "#2A5A86", 0.55);
+    flow(g, 540, 930, 255 * cl, CS, all > 0.5 ? (i) => RB[i] : "#FFF3C4", t, main, 8);
+    G.act({ cx: 540, cy: 935, k: 4.1, flip: true, hands: G.mix([[1 - cl, P.stand()], [cl, [[-19, -8], [20, -8]]]]), happy: cl, a: main, t });
+    G.fade(f, main * cl, () => { f.fillStyle = "rgba(150,210,255,.16)"; f.beginPath(); f.arc(540, 930, 250, 0, 7); f.fill(); f.setLineDash([20, 15]); f.lineDashOffset = t * 30; f.strokeStyle = all > 0.5 ? "#fff" : "rgba(190,230,255,.95)"; f.lineWidth = 7; f.stroke(); f.setLineDash([]); });
+    G.fade(f, in06, () => { flow(f, 540, 930, 150, [-250, -185, -120, -60, 60, 120, 185, 250], "#FF9A5A", t, mw, 6); f.strokeStyle = "#D98A4A"; f.lineWidth = 6; f.setLineDash([10, 12]); for (let r = 70; r <= 150; r += 20) { f.beginPath(); f.arc(540, 930, r, 0, 7); f.stroke(); } f.setLineDash([]); f.fillStyle = "#C9703A"; f.beginPath(); f.arc(540, 930, 46, 0, 7); f.fill(); f.strokeStyle = "#8A4A1E"; f.lineWidth = 6; f.stroke(); f.fillStyle = "rgba(255,255,255,.4)"; f.beginPath(); f.arc(526, 916, 14, 0, 7); f.fill(); });
+    G.show(Lray, win(t, C.cloak + 0.2, T_06, 0.2, 0.2)); G.show(L06, in06); G.show(Lsmall, in06); G.show(Lmw, in06 * mw); G.show(Lall, win(t, C.allcolor - 0.05, S[4], 0.2, 0.1)); return; }
+  if (t < S[5]) { // all fine: she looks right through him
+    const lk = ramp(t, C.through - 0.5, C.through, io), wk = ramp(t, C.through + 0.5, S[5] - 0.1, io), gx = key([[S[4], 190], [C.ok + 0.9, 330]], t, io) + 570 * wk;
+    room(t); const moving = (t > S[4] + 0.05 && t < C.ok + 0.9) || (wk > 0.02 && wk < 0.98), gw = girl({ x: gx, y: 1338, ...G.legs(t * 10, moving ? 1 : 0), hands: G.mix([[1 - lk, [[-13, 8], [9, -36]]], [lk, [[-13, 8], [14, 8]]]]), head: 5 * Math.sin(t * 2.5) * (1 - lk), t });
+    G.act({ x: 660, y: 1338, k: 5.8, flip: true, a: 0.2, hands: P.cheer(t * 0.5), happy: 1, t });
+    if (lk > 0 && wk < 0.05) { const e = gw([8, -34]); f.setLineDash([14, 14]); f.lineDashOffset = -t * 60; f.strokeStyle = "rgba(255,224,102,.95)"; f.lineWidth = 6; f.beginPath(); f.moveTo(e[0] + 20, e[1]); f.lineTo(lerp(e[0] + 20, 1010, lk), lerp(e[1], 1060, lk)); f.stroke(); f.setLineDash([]); f.lineDashOffset = 0; }
+    G.show(Lq, win(t, C.ok + 0.9, C.through + 0.6, 0.2, 0.2), gx, 940 + 6 * Math.sin(t * 4)); return; }
+  if (t < S[6]) { // and he sees nothing either
+    const bk = ramp(t, S[5] + 0.05, C.blind + 0.25, io), ey = ramp(t, C.eye - 0.5, C.eye), ar = ramp(t, C.around - 0.5, C.around + 0.2, io), EY = 1075;
+    if (bk < 1) { room(t); girl({ x: 900, y: 1338, hands: [[-13, 8], [14, 8]], t }); G.act({ x: 660, y: 1338, k: 5.8, flip: true, a: 0.2, hands: P.stand(), t }); }
+    f.fillStyle = `rgba(6,6,12,${bk})`; f.fillRect(-60, -60, 1200, 2040); if (bk >= 1) { g.fillStyle = "#06060C"; g.fillRect(-60, -60, 1200, 2040); ["man", "be"].forEach((i) => G.hide(i)); }
+    flow(f, 540, EY, 215, [-150, -100, -50, 50, 100, 150], "#FFF3C4", t, ar * bk, 7);
+    G.fade(f, bk, () => { const lx = 16 * Math.sin(t * 1.7), bl = 1 - 0.9 * E.bump(mod(t, 2.6), 0.1, 0.22); f.strokeStyle = "rgba(255,255,255,.22)"; f.lineWidth = 6; f.setLineDash([16, 14]); f.beginPath(); f.moveTo(350, EY - 70); f.lineTo(540, EY - 190); f.lineTo(730, EY - 70); f.stroke(); f.setLineDash([]);
+      for (const d of [-72, 72]) { f.fillStyle = "#F4F6FA"; f.beginPath(); f.ellipse(540 + d, EY, 48, 36 * bl, 0, 0, 7); f.fill(); f.fillStyle = DARK; f.beginPath(); f.ellipse(540 + d + lx, EY + 2, 17, 17 * bl, 0, 0, 7); f.fill(); } });
+    G.fade(f, ey * bk, () => { const X = 700, Y = 630; f.fillStyle = "#F4F6FA"; f.beginPath(); f.arc(X, Y, 92, 0, 7); f.fill(); f.fillStyle = "#6FA8DC"; f.beginPath(); f.ellipse(X - 78, Y, 22, 46, 0, 0, 7); f.fill(); f.fillStyle = DARK; f.beginPath(); f.ellipse(X - 86, Y, 10, 24, 0, 0, 7); f.fill(); f.strokeStyle = "#E58B8B"; f.lineWidth = 10; f.beginPath(); f.arc(X, Y, 84, -0.9, 0.9); f.stroke();
+      const hit = (1 - ar); f.setLineDash([34, 22]); f.lineDashOffset = -t * 220; f.strokeStyle = "#FFE066"; f.lineWidth = 9; f.beginPath(); f.moveTo(150, Y); f.lineTo(lerp(X + 78, X - 150, ar), Y); f.stroke(); f.setLineDash([]); f.lineDashOffset = 0; if (hit > 0) K.glow(f, X + 80, Y, 70 + 12 * Math.sin(t * 8), "#FFE066", 0.9 * hit); });
+    G.cross(f, 500, 630, 44, ar * bk); G.show(Leye, win(t, C.eye - 0.2, C.around - 0.4, 0.2, 0.2) * bk); return; }
+  if (t < S[7]) { // groping; the chair
+    const u = ramp(t, S[6], C.bump, (v) => v), fall = ramp(t, C.bump, C.bump + 0.35, ease.out), ph = t * 9;
+    room(t, fall); girl({ x: 330, y: 1338, flip: false, hands: G.mix([[1 - fall, [[-13, 8], [9, -36]]], [fall, [[-13, 8], [14, 8]]]]), head: 5 * Math.sin(t * 2.5) * (1 - fall), panic: 0.6 * fall, t });
+    G.act({ x: lerp(660, 800, u) + 20 * fall, y: 1338 - 30 * fall, k: 5.8, a: 0.24, rot: 78 * fall, hands: [[18 + 5 * Math.sin(ph), -22], [24 + 5 * Math.cos(ph * 0.8), -12]], ...G.legs(ph, 1 - fall), panic: fall, t });
+    G.bang(f, 880, 1180, t, C.bump, 210, 0.5); G.show(Lbang, win(t, C.bump + 0.05, S[7], 0.1, 0.1), 330, 940); return; }
+  // she hugs thin air: found you
+  const run = ramp(t, S[7], T_HUG + 0.7, io), hug = ramp(t, T_HUG + 0.5, C.hug, io), back = ramp(t, C.hug + 1.9, C.hug + 2.9, io), win2 = ramp(t, C.end - 0.3, C.end + 0.1), DX = 800;
+  room(t, 1); const dw = G.act({ x: DX, y: 1338, k: 5.8, flip: true, a: lerp(0.24, 1, back), low: 16, fa: [-20, 44], fb: [-6, 47], hands: G.mix([[1 - hug, [[-16, 14], [14, 16]]], [hug * (1 - win2), [[-18, 2], [10, 6]]], [win2, [[-22, -10], [20, -12]]]]), happy: hug, head: -5 * hug, t });
+  girl({ x: lerp(330, DX - 150, run), y: 1338, ...G.legs(t * 11, run > 0.02 && run < 0.98 ? 1 : 0), hands: G.mix([[1 - hug, P.run(t * 11)], [hug, [[16, -16], [24, -6]]]]), lean: 8 * hug, happy: 1, t });
+  for (let i = 0; i < 3; i++) { const u = mod((t - C.hug) * 0.5 + i / 3, 1); heart(f, DX - 90 + 60 * i - 40, 930 - 190 * u + 20 * Math.sin(i * 2), 1.5 + 0.5 * i, hug * Math.sin(u * PI)); }
+  const b = win(t, C.hug - 0.15, C.hug + 1.8, 0.15, 0.2); G.say(f, 560, 686, 400, 100, b, DX - 170, 1000); G.show(Lhug, b); G.show(Lblind, win(t, C.hug + 2.0, 1e9, 0.2, 0.1), 700, 600);
+});
+})();
+</script>
+</body>
+</html>

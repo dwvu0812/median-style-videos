@@ -1,0 +1,14 @@
+# Video 92 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Nhảy khỏi trạm vũ trụ, bao lâu thì bạn tới đất?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "nhảy từ vũ trụ xuống trái đất" MẠNH (3 Short mới từ 20 nghìn view, cao nhất 3,7 triệu).
+# Nguồn: NASA: Trạm ISS bay ở độ cao khoảng 400 km, tốc độ khoảng 28.000 km/giờ (7,66 km/giây), một vòng 90 phút; trọng lực ở đó vẫn bằng khoảng 90% mặt đất. NASA/Roscosmos: tàu Soyuz hãm rồi bay tiếp khoảng nửa vòng Trái Đất mới hạ cánh; tấm chắn nhiệt chịu khoảng 1.600 độ C; phi hành gia nằm ngửa, chịu 4–5 g. Red Bull Stratos (Felix Baumgartner, 14/10/2012): nhảy từ khí cầu ở 38.969 m, nhanh nhất 1.357 km/giờ. Hà Nội – Huế khoảng 540 km đường chim bay.
+Tối nay [cake]sinh nhật con gái, mà bạn đang ở trạm vũ trụ. Nhìn xuống: mặt đất chỉ cách [near]bốn trăm cây số, gần hơn Hà Nội đi Huế. Bạn mở cửa, [jump]nhảy. {pause=0.3}
+Nhưng bạn [drift]không rơi. Bạn cứ trôi ngay cạnh trạm. Vì trạm không đứng yên: nó đang bay ngang [orbit]hai mươi tám nghìn cây số một giờ, và bạn cũng thế. Nhanh tới mức rơi mãi mà vẫn [miss]trượt khỏi Trái Đất. {pause=0.3}
+Thế nên bạn bật [retro]tên lửa đẩy ngược lại để hãm. Bạn bắt đầu rơi thật. Nhưng lao vào không khí ở tốc độ đó, phía trước bạn nóng [heat]hơn một nghìn sáu trăm độ. {pause=0.3}
+Thế nên bạn ôm [shield]một tấm chắn nhiệt. Nhưng không khí hãm bạn gấp quá, người bạn nặng gấp [gee]bốn năm lần. Thế nên bạn nằm ngửa, cho lực [lean]dàn đều lên lưng, như các phi hành gia vẫn làm. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Lửa tắt. Trời xanh lại. Bạn bung [chute]dù. {pause=0.4}
+Rồi bạn nhìn xuống: bên dưới toàn [sea]biển. Trong lúc hãm, bạn vẫn bay ngang thêm hàng nghìn cây số. Nhà bạn ở [far]tận bên kia Trái Đất. {pause=0.3}
+Người ta từng nhảy từ rất cao: năm hai nghìn mười hai, từ một khí cầu ở [baum]ba mươi chín cây số. Nhưng khí cầu thì đứng yên. Trạm vũ trụ thì không. {pause=0.3}
+Bạn về tới nhà khi [late]nến đã tắt. Bốn trăm cây số đi xuống chưa bao giờ là chuyện khó. Khó là hai mươi tám nghìn cây số [side]đi ngang, mà bạn phải [end]hãm cho hết.

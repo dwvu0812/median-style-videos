@@ -1,0 +1,14 @@
+# Video 96 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Nguyên tử toàn chỗ trống, sao bạn không đi xuyên tường được?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "đi xuyên qua tường" MẠNH (2 Short mới từ 20 nghìn view, cao nhất 539K).
+# Nguồn: Vật lý phổ thông và đại cương: hạt nhân nhỏ hơn nguyên tử khoảng 100.000 lần (hạt đậu giữa sân bóng); vật rắn không xuyên qua nhau vì electron đẩy nhau và nguyên lý loại trừ Pauli; hiệu ứng đường hầm lượng tử là có thật. Bộ nhớ flash ghi và xoá bằng cách cho electron chui hầm qua lớp cách điện (Fowler–Nordheim). Phản ứng nhiệt hạch trong lõi Mặt Trời (khoảng 15 triệu độ) cần hiệu ứng đường hầm mới xảy ra (Gamow 1928). Cơ thể người có khoảng 7 × 10²⁷ nguyên tử, nhiều hơn ước tính số sao trong vũ trụ nhìn thấy (10²²–10²⁴).
+Mèo con kêu [meow]sau bức tường nhà kho, mà chìa khoá mất rồi. Con gái bảo: sách nói nguyên tử [empty]gần như toàn chỗ trống. Bố cứ đi xuyên qua đi. Bạn [walk]bước tới. Cộp. {pause=0.3}
+Sách nói đúng. Nếu hạt nhân nguyên tử to bằng [pea]hạt đậu đặt giữa sân bóng, thì các hạt electron bay tận [stand]ngoài khán đài. Ở giữa trống không. Nhưng electron mang điện, mà điện cùng loại thì [push]đẩy nhau. Hạt của tường đẩy hạt của bạn. {pause=0.3}
+Thế nên bạn lùi lại, lấy đà, [run]lao thật nhanh. Nhưng lao càng mạnh, chúng đẩy lại càng mạnh. Bạn [nose]ôm mũi. Cái bạn vẫn gọi là chạm, thật ra là [touch]bị đẩy. {pause=0.3}
+Thế nên bạn tìm đường khác. Ở cỡ thật nhỏ, hạt không chỉ là viên bi. Nó còn giống [wave]một làn sóng, mà sóng thì thấm qua được vách mỏng. Electron [tunnel]chui qua vách thật. Thẻ nhớ trong điện thoại của bạn [flashm]ghi hình bằng đúng cách đó. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Một hạt qua được, thì cứ thử mãi, cả người bạn [retry]cũng sẽ qua. {pause=0.4}
+Cho đến khi bạn [count]đếm. Số hạt trong người bạn nhiều hơn [stars]số sao trong vũ trụ, và tất cả phải chui qua cùng một lúc. Bạn có thử từ lúc vũ trụ mới sinh ra tới giờ, cũng [never]chưa trúng một lần. {pause=0.3}
+Bạn đi [smith]gọi thợ khoá. {pause=0.3}
+Mèo con chạy ra, nằm sưởi trong vệt nắng. Mà nắng ấy có được, là vì trong lòng Mặt Trời, mỗi giây có vô số hạt [sunfuse]chui được qua bức tường của chúng. Xuyên tường là chuyện có thật. Chỉ là [end]chưa tới lượt bạn.

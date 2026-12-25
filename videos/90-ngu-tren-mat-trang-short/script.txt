@@ -1,0 +1,14 @@
+# Video 90 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Sống trên Mặt Trăng: một đêm dài bao lâu?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "sống trên mặt trăng" MẠNH (4 Short mới từ 20 nghìn view, cao nhất 75K).
+# Nguồn: NASA Apollo Lunar Surface Journal và UCF CLASS: chỗ Apollo 17 đo ban ngày khoảng 137 độ C, ban đêm khoảng âm 170 độ C. NASA (Moon dust): bụi Mặt Trăng sắc, bám, phi hành gia Apollo hít vào bị ngứa mũi, cay mắt, gọi là 'sốt cỏ khô Mặt Trăng'. Một ngày đêm trên Mặt Trăng dài 29,5 ngày Trái Đất, nên đêm dài gần 15 ngày. Lớp đất phủ dày chắn được bức xạ (NASA).
+Con trai xin bạn một điều: ngủ [moon]một đêm trên Mặt Trăng, để ngắm Trái Đất. Bạn đưa con lên. Nhưng trên đó [noair]không có không khí để thở. {pause=0.3}
+Thế nên bạn dựng [dome]một căn lều kín, bơm đầy khí. Nhưng không có không khí thì cũng không có gì che nắng. Ban ngày, mặt đất nóng [hot]hơn một trăm độ. {pause=0.3}
+Thế nên bạn [bury]lấp đất Mặt Trăng lên nóc lều cho mát. Nhưng đất ở đây chưa từng bị gió hay nước mài, hạt nào cũng [sharp]sắc như thuỷ tinh vụn. Nó bám vào áo, lọt vào lều. Các phi hành gia Apollo hít phải thì [sneeze]ngứa mũi, cay mắt. {pause=0.3}
+Thế nên bạn làm thêm [lock]một buồng giũ bụi trước cửa. Lớp đất trên nóc còn chắn luôn [ray]tia vũ trụ. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Mặt Trời lặn. Hai bố con chui vào chăn, ngắm [earth]Trái Đất xanh treo ngoài cửa sổ. {pause=0.4}
+Con ngủ một giấc, dậy: [dark1]trời vẫn tối. Ngủ giấc nữa: [dark2]vẫn tối. Ngoài kia lạnh dần xuống [coldn]âm một trăm bảy mươi độ, và pin của bạn [batt]cạn dần. {pause=0.3}
+Vì Mặt Trăng quay rất chậm. Một vòng mất [spin]gần ba mươi ngày. Nên một đêm ở đây dài bằng [twoweek]hai tuần ở nhà. {pause=0.3}
+Bạn bế con lên tàu về, trước khi pin hết. Con xin ngủ một đêm. Con đã ngủ [three]ba giấc, mà đêm ấy [end]vẫn chưa xong.

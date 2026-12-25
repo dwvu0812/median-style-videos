@@ -1,0 +1,14 @@
+# Video 93 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Hồi sinh voi ma mút, con gì sẽ ra đời?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "hồi sinh voi ma mút" MẠNH (3 Short mới từ 20 nghìn view, cao nhất 2,6 triệu).
+# Nguồn: Vartanyan và cộng sự (đảo Wrangel): đàn voi ma mút cuối cùng chết khoảng 4.000 năm trước. MIT Technology Review, Scientific American, TechCrunch (4/3/2025): Colossal Biosciences sửa gen chuột theo gen ma mút, tạo 'chuột lông xù'; mục tiêu voi con vào cuối 2028 nhờ voi châu Á mang thai; voi mang thai khoảng 22 tháng; giữa voi và ma mút còn hàng trăm chỗ khác nhau trong DNA (David Gold, UC Davis). Nhân bản cần nhân tế bào còn nguyên; DNA cổ luôn gãy vụn (chung của ngành DNA cổ). Voi con học từ đàn do voi cái đầu đàn dẫn (sinh học voi).
+Con trai ôm [toy]con voi ma mút nhồi bông, hỏi: bố ơi, nó còn sống không? Con voi ma mút cuối cùng đã chết [dead]khoảng bốn nghìn năm trước. Bạn hứa [vow]mang một con về. {pause=0.3}
+Bạn tới vùng băng Siberia, đào được [ice]một con còn nguyên lông. Nhưng muốn nhân bản thì cần một tế bào còn nguyên vẹn, mà tế bào trong băng đã [broken]hỏng hết. {pause=0.3}
+Thế nên bạn chỉ lấy [dna]bản thiết kế nằm trong tế bào. Nhưng bản thiết kế ấy cũng mục dần theo năm tháng. Sau mấy chục nghìn năm, nó vỡ thành hàng triệu [bits]mảnh vụn. {pause=0.3}
+Thế nên bạn ghép các mảnh lại, dựa theo họ hàng gần nhất còn sống: [asian]voi châu Á. Rồi bạn sửa tế bào voi châu Á cho giống: thêm [fur]lông dày, mỡ dày, tai nhỏ. Năm hai nghìn không trăm hai mươi lăm, người ta thử đúng cách này, và tạo ra [mouse]những con chuột lông xù. {pause=0.3}
+Nhưng phôi thì cần một bà mẹ. Thế nên bạn nhờ [mom]một con voi châu Á mang thai, suốt [preg]hai mươi hai tháng. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Một con voi con [born]đầy lông chào đời. {pause=0.4}
+Cho đến khi nó [lost]đứng ngơ ngác giữa tuyết. Voi học mọi thứ từ đàn: ăn gì, đi đâu, tránh rét thế nào. Mà đàn ma mút thì [herd]không còn con nào để dạy. Còn trong người nó, phần lớn vẫn là [mostly]voi châu Á. {pause=0.3}
+Bạn dắt nó về cho con. Voi ma mút còn sống không? Không. Con vật này là một chú voi châu Á [coat]mặc áo lông. Và nó cần một người bạn, [end]hơn ai hết.

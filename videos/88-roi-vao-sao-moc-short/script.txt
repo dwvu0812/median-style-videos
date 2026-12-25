@@ -1,0 +1,14 @@
+# Video 88 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Rơi vào sao Mộc, bao giờ bạn chạm đất?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "rơi vào sao mộc" MẠNH (5 Short mới từ 20 nghìn view, cao nhất 2,3 triệu).
+# Nguồn: NASA (Galileo Probe, 7/12/1995): vào khí quyển sao Mộc ở khoảng 170.000 km/giờ (47 km/giây), hãm tới 230 g, tấm chắn nhiệt 152 kg cháy mất khoảng 80 kg, lớp khí trước mũi nóng khoảng 15.500 độ (gấp hơn hai lần mặt Mặt Trời), gửi dữ liệu 58 phút, tắt ở 23 bar và khoảng 152 độ C. NASA: sao Mộc nặng gấp 318 lần Trái Đất, không có bề mặt rắn, vành đai bức xạ mạnh nhất trong các hành tinh.
+Con gái chỉ vào [jup]sao Mộc trong sách: hành tinh to nhất, đứng trên đó thì thấy gì hả bố? Bạn hứa xuống đó [flag]cắm cho con một lá cờ. Nhưng quanh sao Mộc là vành đai [rad]phóng xạ mạnh nhất trong các hành tinh. {pause=0.3}
+Thế nên bạn bọc tàu bằng [armor]vỏ thép dày và lao qua thật nhanh. Nhưng sao Mộc nặng gấp hơn ba trăm lần Trái Đất. Nó hút bạn rơi nhanh tới [speed]một trăm bảy mươi nghìn cây số một giờ. {pause=0.3}
+Chạm vào khí quyển ở tốc độ đó, mũi tàu [hot]nóng hơn cả mặt Mặt Trời. Thế nên bạn lắp [shield]một tấm chắn nhiệt. Tàu Galileo năm một chín chín lăm cũng làm vậy, và tấm chắn của nó [burn]cháy mất hơn nửa. {pause=0.3}
+Nhưng hãm gấp như thế, mọi thứ trên tàu nặng gấp [gee]hai trăm ba mươi lần. Không ai chịu nổi. Thế nên bạn bật [retro]tên lửa hãm bớt từ xa, rồi mới bung [chute]dù. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Bạn trôi giữa những [cloud]đám mây vàng cam, tay cầm sẵn lá cờ, chờ chạm đất. {pause=0.4}
+Bạn chờ [wait]mãi. Xung quanh tối dần, nóng dần, không khí [press]ép chặt dần. Tàu Galileo rơi năm mươi tám phút thì [dead]tắt hẳn: nóng một trăm năm mươi độ, bị ép mạnh gấp hai mươi ba lần ở Trái Đất. {pause=0.3}
+Mà vẫn chưa thấy đất. Vì sao Mộc [gas]làm bằng khí. Càng xuống sâu, khí càng đặc, đặc dần thành [liquid]chất lỏng nóng. Không có mặt đất nào cả. {pause=0.3}
+Bạn quay về, trả con [back]lá cờ còn nguyên. Đứng trên sao Mộc thì thấy gì? Không ai biết. Vì trên đó không có chỗ nào để [end]đứng.

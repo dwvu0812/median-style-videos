@@ -1,0 +1,14 @@
+# Video 87 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Bay bằng bóng bay, bạn lên được bao cao?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "bay bằng bóng bay" MẠNH (10 Short mới từ 20 nghìn view, cao nhất 150K).
+# Nguồn: Guinness World Records, Smithsonian (Larry Walters, 2/7/1982: 42 quả bóng khí tượng buộc vào ghế, lên khoảng 4.900 m, mang súng hơi bắn bớt bóng để xuống). Khí quyển chuẩn: lên 1 km lạnh thêm khoảng 6,5 độ. Tự tính: bóng 28 cm chứa 11–14 lít heli, mỗi lít nâng khoảng 1 g, trừ vỏ còn chừng 10 g; 80 kg (người + ghế + dây) cần khoảng 8.000 quả. Độ cao bóng cao su đồ chơi nổ: khoảng 9–10 km (Mental Floss và trang phổ thông, KHÔNG phải nghiên cứu gốc).
+Quả [pop]bóng đỏ tuột khỏi tay con trai bốn tuổi. Nó khóc: bố ơi, bóng bay đi đâu rồi? Bạn hứa [promise]đuổi theo lấy về. Nhưng một quả bóng bay chỉ nhấc nổi [gram]chừng mười gam. {pause=0.3}
+Thế nên bạn buộc vào ghế [many]tám nghìn quả. Bạn bay lên thật. Nhưng bóng bay [wind]không có tay lái. Gió thổi đâu, bạn trôi đó. {pause=0.3}
+Năm một chín tám hai, một ông người Mỹ buộc bốn mươi hai quả bóng lớn vào ghế, trôi lên [larry]gần năm cây số, lạc vào đường máy bay. Thế nên bạn làm như ông: mang theo [gun]một cây súng hơi, muốn xuống thì bắn bớt bóng. {pause=0.3}
+Nhưng cứ lên một cây số, trời lạnh thêm [cold]chừng sáu độ, và không khí [thin]loãng dần. Trên năm cây số, bạn run cầm cập và thở không đủ. Thế nên bạn mặc [coat]áo bông, đeo bình ô xy. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Quả bóng đỏ lơ lửng ngay [near]trên đầu bạn. Bạn vươn tay. {pause=0.4}
+Cho đến khi nó [bang]nổ tung trước mặt bạn. Càng lên cao, không khí bên ngoài ép càng yếu, nên bóng [swell]phồng to dần. Tới cỡ mười cây số, cao su [burst]căng hết mức. {pause=0.3}
+Tám nghìn quả của bạn cũng [chain]lần lượt nổ theo. May mà bạn có mang [chute]dù. {pause=0.3}
+Về tới sân, con chạy ra: bóng của con đâu? Bạn xoè tay: [rag]một mảnh cao su đỏ. Nó không bay đi đâu xa cả. Nó chỉ lên tới chỗ phải nổ, rồi [end]rơi về.

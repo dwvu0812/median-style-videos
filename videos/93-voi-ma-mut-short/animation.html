@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><title>Hồi sinh voi ma mút, con gì sẽ ra đời?</title></head>
+<body>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit-world.js"></script>
+<script src="../../template/kit-gapnan.js"></script>
+<script>
+/* Story: a boy asks if his plush mammoth is still alive → dad promises to bring one back → a furry mammoth frozen in Siberian ice, but its cells are broken → take the DNA instead, but it has crumbled into millions of bits → piece the bits together along the Asian elephant's DNA, then edit elephant cells: thick fur, fat, small ears (2025: woolly mice) → an Asian elephant mother carries the embryo for 22 months → "all fine": a furry calf is born → it stands lost in the snow: no herd left to teach it, and inside it is mostly Asian elephant → the boy gets an Asian elephant in a fur coat, and it needs a friend. */
+(() => {
+const { ramp, win, clamp, lerp, ease, C, B } = E, S = B.map((b) => b.start - 0.05), T_CELL = C.broken - 3.5, T_GUIDE = C.asian - 1.95, T_ED = C.asian + 1.0, T_MOUSE = C.mouse - 3.6, T_MOM = C.mom - 0.4, T_ASK = C.coat - 3.45, T_NO = C.coat - 2.05;
+const G = GAPNAN({ head: ["Hồi sinh voi ma mút,", "con gì sẽ ra đời?"], headSize: [80, 98], film0: 1e9, ask: false, note: "thí nghiệm tưởng tượng, hình không theo tỉ lệ", shakes: [[C.broken, 8, 0.4], [C.bits, 12, 0.5]],
+  pills: [["tế bào trong băng: hỏng hết", C.broken, "lấy bản thiết kế (DNA)", C.dna, C.bits - 0.4], ["vỡ thành hàng triệu mảnh", C.bits, "ghép theo voi châu Á", C.asian, T_ED + 0.1], [null, 0, "nhờ voi châu Á mang thai", C.mom, S[5] - 0.1], [null, 0, "ổn cả rồi", C.ok, S[6] - 0.1], ["không còn đàn để dạy", C.herd, null, 0, S[7] - 0.1]],
+  sfx: [[0.05, "birds", 0.4], [C.toy, "squeak-toy", 0.6], [C.dead, "low-wind", 0.5], [C.vow, "ting", 0.6], [C.ice - 1.6, "pickaxe-ice", 0.7], [C.ice, "ice-crack", 0.8], [C.broken, "glass-crack", 0.9], [C.dna, "shimmer", 0.6], [C.bits, "shatter", 1], [C.asian, "elephant-trumpet", 0.6], [C.fur, "pop", 0.6], [C.fur + 0.6, "pop", 0.6], [C.fur + 1.2, "pop", 0.6], [C.mouse, "squeak", 0.7], [C.mom, "footsteps-heavy", 0.6], [C.preg, "calendar-flip", 0.6], [C.ok, "calm-chord", 0.6], [C.born, "baby-elephant", 0.8], [C.lost, "cold-wind", 0.8], [C.herd, "ghost-whoosh", 0.6], [C.mostly, "soft-thud", 0.5], [C.coat, "ting", 0.6], [C.end, "soft-piano", 0.7]] });
+const { K, g, f, key, hash, io, P } = G, hud = K.hud(), mod = (x, m) => ((x % m) + m) % m, PI = Math.PI;
+const Lq = G.lab(500, 950, "?", 120, "#FFE066"), Lsib = G.lab(210, 640, "Siberia", 52, "#fff"), Lcell = G.lab(800, 992, "tế bào", 46, "#FFE066"), Ldna = G.lab(540, 1040, "bản thiết kế (DNA)", 54, "#fff"), Lyears = G.lab(540, 665, "mấy chục nghìn năm", 54, "#FFE066"), Lbits = G.lab(540, 1325, "hàng triệu mảnh vụn", 60, "#FF8A6A"),
+  Lfrag = G.lab(540, 625, "mảnh của ma mút", 50, "#FFB27A"), Lkin = G.lab(540, 1140, "họ hàng gần nhất còn sống", 46, "#C9CED8"), Lasia = G.lab(540, 1140, "voi châu Á", 56, "#fff"), Lfix = G.lab(540, 590, "sửa cho giống", 54, "#FFE066"), Lele = G.lab(265, 1335, "voi châu Á", 46, "#fff"), Ltar = G.lab(835, 1335, "mẫu: ma mút", 46, "#C9CED8"),
+  Lf1 = G.lab(290, 610, "+ lông dày", 56, "#7BE08A"), Lf2 = G.lab(290, 690, "+ mỡ dày", 56, "#7BE08A"), Lf3 = G.lab(290, 770, "+ tai nhỏ", 56, "#7BE08A"), Lmouse = G.lab(540, 1340, "chuột lông xù", 60, "#FFD166"), Lemb = G.lab(540, 800, "phôi", 60, "#FFE066"), Lneed = G.lab(540, 1300, "cần một bà mẹ", 56, "#fff"),
+  Lq2 = G.lab(540, 800, "?", 150, "#FFE066"), La1 = G.lab(215, 700, "ăn gì?", 52, "#fff"), La2 = G.lab(540, 590, "đi đâu?", 52, "#fff"), La3 = G.lab(800, 700, "tránh rét thế nào?", 48, "#fff"), Lin = G.lab(540, 560, "trong người nó", 50, "#fff"), Lb1 = G.lab(480, 668, "phần lớn: voi châu Á", 46, "#fff"), Lb2 = G.lab(905, 760, "ma mút", 40, "#FFB27A"),
+  Lno = G.lab(760, 690, "Không.", 84, "#FF8A6A"), Lcoat = G.lab(540, 620, "voi châu Á mặc áo lông", 58, "#FFE066"), LB = [Lq, Lsib, Lcell, Ldna, Lyears, Lbits, Lfrag, Lkin, Lasia, Lfix, Lele, Ltar, Lf1, Lf2, Lf3, Lmouse, Lemb, Lneed, Lq2, La1, La2, La3, Lin, Lb1, Lb2, Lno, Lcoat];
+// ── drawings ──
+/** elephant, feet centre at (x,y), faces right. o: fur 0..1 (brown, shaggy, humps), ear (1 = Asian, 0.5 = mammoth), fat, tusk, walk, trunk (0..1 lifted), mono (one flat colour), a, flip, t */
+const ele = (q, x, y, s, o = {}) => { const fur = o.fur || 0, ear = o.ear ?? 1, fat = o.fat || 0, tusk = o.tusk ?? 0.45, tt = o.t || 0, wk = o.walk || 0, up = o.trunk || 0, M = o.mono, col = M || K.mixC(o.col || "#A3A9B5", "#8A5A34", fur), dk = M || K.mixC("#868C99", "#6B4022", fur);
+  G.fade(q, o.a ?? 1, () => { q.translate(x, y); q.scale((o.flip ? -1 : 1) * s, s); q.lineCap = "round"; q.lineJoin = "round";
+    q.strokeStyle = dk; q.lineWidth = 10; q.beginPath(); q.moveTo(-160, -215); q.quadraticCurveTo(-198, -180, -186 + 8 * Math.sin(tt * 3), -120); q.stroke();
+    q.fillStyle = dk; for (const [lx, ph] of [[-70, 0], [95, 3.14]]) { K.rr(q, lx - 29 + wk * 16 * Math.sin(tt * 8 + ph), -125, 58, 125, 22); q.fill(); }
+    q.fillStyle = col; q.beginPath(); q.ellipse(-10, -190, 165, 102 + 22 * fat, 0, 0, 7); q.fill(); if (fur > 0.05) { q.beginPath(); q.arc(24, -258, 72 * fur, 0, 7); q.fill(); }
+    for (const [lx, ph] of [[-125, 3.14], [45, 0]]) { K.rr(q, lx - 29 + wk * 16 * Math.sin(tt * 8 + ph), -125, 58, 125, 22); q.fill(); }
+    q.beginPath(); q.arc(138, -236, 80, 0, 7); q.fill(); if (fur > 0.05) { q.beginPath(); q.arc(130, -298, 46 * fur, 0, 7); q.fill(); }
+    q.strokeStyle = col; q.lineWidth = 46; q.beginPath(); q.moveTo(188, -222); q.quadraticCurveTo(252, -160 - 70 * up, 226 + 10 * Math.sin(tt * 2.4) + 34 * up, -80 - 150 * up); q.stroke();
+    if (tusk > 0) { q.strokeStyle = M || "#FDFBF4"; q.lineWidth = 15; q.beginPath(); q.moveTo(172, -186); q.quadraticCurveTo(205 + 70 * tusk, -128 + 10 * tusk, 215 + 95 * tusk, -200 - 70 * tusk); q.stroke(); }
+    q.fillStyle = dk; q.beginPath(); q.ellipse(98, -232, 44 * ear, 62 * ear, -0.15, 0, 7); q.fill();
+    if (fur > 0.05) { q.save(); q.globalAlpha *= clamp(fur); for (let i = 0; i < 13; i++) { const fx = -162 + i * 24; K.poly(q, [[fx, -98], [fx + 12, -98 + 46 * fur], [fx + 24, -98]], dk); } for (let i = 0; i < 5; i++) { const fx = 74 + i * 24; K.poly(q, [[fx, -172], [fx + 12, -172 + 30 * fur], [fx + 24, -172]], dk); } q.restore(); }
+    if (!M) { q.fillStyle = "#1D1A24"; q.beginPath(); q.arc(166, -250, 8, 0, 7); q.fill(); q.fillStyle = "#fff"; q.beginPath(); q.arc(168, -253, 2.6, 0, 7); q.fill(); } }); };
+const heart = (q, x, y, s, a) => G.fade(q, a, () => { q.translate(x, y); q.scale(s, s); q.fillStyle = "#FF6A8A"; q.beginPath(); q.moveTo(0, 12); q.bezierCurveTo(-30, -12, -13, -32, 0, -14); q.bezierCurveTo(13, -32, 30, -12, 0, 12); q.fill(); });
+const snow = (q, t, n = 60, sp = 120) => { q.fillStyle = "rgba(255,255,255,.85)"; for (let i = 0; i < n; i++) { const x = mod(hash(i) * 1200 + 40 * Math.sin(t + i) + t * 30, 1200) - 60, y = mod(hash(i + 7) * 1400 + t * sp * (0.5 + hash(i + 3)), 1400) - 20; q.beginPath(); q.arc(x, y, 3 + 4 * hash(i + 20), 0, 7); q.fill(); } };
+const yard = (t) => { G.sky("#7FC4EE", "#E4F4FF", 1300); K.cloud(g, 240 + 22 * Math.sin(t * 0.3), 640, 1.1); K.cloud(g, 860 - 18 * Math.sin(t * 0.25), 520, 0.8); G.tree(g, 990, 1330, 1.05);
+  g.fillStyle = "#6DBB5A"; g.beginPath(); g.moveTo(-60, 1330); g.quadraticCurveTo(300, 1270, 700, 1322); g.quadraticCurveTo(900, 1348, 1140, 1326); g.lineTo(1140, 2000); g.lineTo(-60, 2000); g.fill();
+  G.box(g, 60, 1120, 280, 195, 6, "#E8C98E", "#5A3A1E", 8); K.poly(g, [[26, 1132], [200, 1010], [374, 1132]], "#B5532E", "#5A3A1E", 8); g.fillStyle = "#BFE3F7"; g.fillRect(95, 1165, 70, 70); g.fillStyle = "#7A4A1E"; g.fillRect(232, 1180, 76, 135);
+  g.strokeStyle = "#4E9A44"; g.lineWidth = 6; g.lineCap = "round"; for (let i = 0; i < 9; i++) { const x = 380 + i * 82, y = 1362 + (i % 3) * 14; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 7 * Math.sin(t * 2 + i), y - 26); g.stroke(); } };
+const lab = (t) => { g.fillStyle = "#14202E"; g.fillRect(-60, -60, 1200, 2040); K.glow(g, 260, 700, 520, "#1E4A6A", 0.45); K.glow(g, 860, 1150, 520, "#3A2A6A", 0.4); g.fillStyle = "rgba(255,255,255,.1)"; for (let i = 0; i < 26; i++) { g.beginPath(); g.arc(mod(hash(i) * 1200 + 18 * Math.sin(t * 0.7 + i), 1200) - 60, mod(hash(i + 5) * 1500 - t * 22 * (0.4 + hash(i + 2)), 1500), 4 + 6 * hash(i + 9), 0, 7); g.fill(); } };
+const meadow = (t) => { G.sky("#8FD0F2", "#E9F7FF", 1300); K.glow(g, 880, 560, 300, "#FFF3B0", 0.9); g.fillStyle = "#FFE27A"; g.beginPath(); g.arc(880, 560, 70, 0, 7); g.fill(); K.cloud(g, 230 + 30 * Math.sin(t * 0.4), 660, 1); g.fillStyle = "#8FCB7A"; g.beginPath(); g.moveTo(-60, 1290); g.quadraticCurveTo(540, 1150, 1140, 1290); g.fill();
+  g.fillStyle = "#6DBB5A"; g.fillRect(-60, 1285, 1200, 800); g.strokeStyle = "#4E9A44"; g.lineWidth = 6; g.lineCap = "round"; for (let i = 0; i < 12; i++) { const x = 40 + i * 92, y = 1330 + (i % 3) * 16; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 7 * Math.sin(t * 2 + i), y - 26); g.stroke(); } };
+/** a cell seen in the lens; br 0..1 = it cracks in two */
+const cell = (q, R, br) => { q.fillStyle = "#12283A"; q.fillRect(-200, -200, 400, 400); for (const d of [-1, 1]) { q.save(); q.translate(d * 20 * br, d * 9 * br); q.rotate(d * 0.1 * br); q.beginPath(); q.rect(d < 0 ? -200 : 0, -200, 200, 400); q.clip(); q.fillStyle = "#F6C9A8"; q.beginPath(); q.arc(0, 0, R, 0, 7); q.fill(); q.strokeStyle = "#D98A5A"; q.lineWidth = 8; q.stroke(); q.fillStyle = "#B5532E"; q.beginPath(); q.arc(-8, 6, R * 0.38, 0, 7); q.fill(); q.restore(); }
+  if (br > 0) { q.strokeStyle = "#12283A"; q.lineWidth = 8 * br; q.lineJoin = "round"; q.beginPath(); q.moveTo(0, -R - 6); for (let i = 1; i <= 7; i++) q.lineTo((i % 2 ? 18 : -16) * br, -R - 6 + (2 * (R + 6) * i) / 7); q.stroke(); } };
+// the DNA: 24 stretches of a double helix that can drift apart
+const NS = 24, HX0 = 130, HX1 = 950, SW = (HX1 - HX0) / NS, MISS = (i) => i % 4 === 1, scat = (i) => [150 + hash(i + 3) * 780, 790 + hash(i + 11) * 360, (hash(i + 9) - 0.5) * 4];
+const hseg = (q, x0, x1, amp, ca, cb) => { q.lineCap = "round"; q.strokeStyle = "rgba(255,255,255,.6)"; q.lineWidth = 5; for (let x = Math.ceil(x0 / 24) * 24; x <= x1; x += 24) { const s = amp * Math.sin(x * 0.021); q.beginPath(); q.moveTo(x, -s); q.lineTo(x, s); q.stroke(); }
+  for (const [sg, c] of [[1, ca], [-1, cb]]) { q.strokeStyle = c; q.lineWidth = 13; q.beginPath(); for (let x = x0; x <= x1 + 0.1; x += 5) { const y = sg * amp * Math.sin(x * 0.021); x === x0 ? q.moveTo(x, y) : q.lineTo(x, y); } q.stroke(); } };
+/** stretch i drawn with its middle at (px,py), turned r; split 0..1 breaks it in two halves */
+const piece = (q, i, px, py, r, amp, ca, cb, split = 0, a = 1) => { if (a <= 0.01) return; const x0 = HX0 + i * SW, mx = x0 + SW / 2; q.save(); q.globalAlpha = clamp(a); for (const h of [0, 1]) { const d = h ? 1 : -1; q.save(); q.translate(px + d * split * 12, py + d * split * 24); q.rotate(r + d * 0.45 * split); q.translate(-mx, 0); hseg(q, x0 + h * (SW / 2 + 3 * split), x0 + (h + 1) * SW / 2 - (h ? 0 : 3 * split), amp, ca, cb); q.restore(); } q.restore(); };
+const mouse = (q, x, y, s, fl, t, i) => { const col = K.mixC("#B9BEC8", "#E8B24A", fl), dk = K.mixC("#8E94A0", "#C98A1E", fl); q.save(); q.translate(x, y + 3 * Math.sin(t * 6 + i * 2)); q.scale(s * (i % 2 ? -1 : 1), s); q.lineCap = "round";
+  q.strokeStyle = "#E7A9A0"; q.lineWidth = 5; q.beginPath(); q.moveTo(-52, -18); q.quadraticCurveTo(-100, -8, -108, -50 + 9 * Math.sin(t * 4 + i)); q.stroke();
+  const fluff = (cx, cy, rx, ry, n) => { if (fl <= 0.05) return; for (let k = 0; k < n; k++) { const a = (k / n) * 6.283, r1 = 1 + 0.45 * fl; K.poly(q, [[cx + rx * Math.cos(a - 0.22), cy + ry * Math.sin(a - 0.22)], [cx + rx * r1 * Math.cos(a), cy + ry * r1 * Math.sin(a)], [cx + rx * Math.cos(a + 0.22), cy + ry * Math.sin(a + 0.22)]], dk); } };
+  fluff(0, -40, 60, 40, 18); q.fillStyle = col; q.beginPath(); q.ellipse(0, -40, 60, 40, 0, 0, 7); q.fill(); q.fillStyle = "#F2B8AE"; for (const ex of [40, 66]) { q.beginPath(); q.arc(ex, -78, 15, 0, 7); q.fill(); }
+  fluff(58, -48, 30, 26, 12); q.fillStyle = col; q.beginPath(); q.ellipse(58, -48, 30, 26, 0, 0, 7); q.fill(); q.fillStyle = "#1D1A24"; q.beginPath(); q.arc(66, -54, 4.6, 0, 7); q.fill(); q.fillStyle = "#E57A8A"; q.beginPath(); q.arc(88, -44, 5, 0, 7); q.fill();
+  q.strokeStyle = "rgba(255,255,255,.75)"; q.lineWidth = 2; for (const dy of [-8, 0, 8]) { q.beginPath(); q.moveTo(84, -42); q.lineTo(112, -42 + dy * 1.6 + 2 * Math.sin(t * 9 + i)); q.stroke(); } q.restore(); };
+const BOY = { shirt: "#3A8AE0", shirtD: "#2B6AB8", pants: "#6A5A4A", pantsD: "#524438", hat: "none", hair: "#1D1A24" }, PLUSH = { fur: 0.85, col: "#C99A6A", tusk: 0.5, ear: 0.6 };
+// ── the film ──
+G.run((t) => {
+  LB.forEach((e) => G.show(e, 0)); hud(0); ["man", "be"].forEach((i) => G.hide(i));
+  if (t < S[1]) { // home: "is it still alive?"
+    yard(t); const gh = win(t, C.dead - 0.5, C.vow - 0.1, 0.5, 0.5), sq = E.bump(t, C.toy - 0.1, 0.5), vow = ramp(t, C.vow - 0.3, C.vow + 0.1, ease.outBack), ask = win(t, C.toy + 1.8, C.toy + 3.4, 0.2, 0.2);
+    ele(g, 560, 1000 - 14 * Math.sin(t * 1.5), 1.0, Object.assign({ mono: "#FFFFFF", a: 0.5 * gh, tusk: 1.5, fur: 1, ear: 0.5, t }));
+    const bw = G.act({ id: "be", style: BOY, x: 400, y: 1338, k: 3.5, hands: [[9, 1 - 2 * sq], [17, 5 - 2 * sq]], head: 4 - 12 * ask - 6 * vow, happy: vow, t });
+    ele(f, ...bw([7, 18 - 2 * sq]), 0.3 * (1 + 0.1 * sq), Object.assign({ t: t * 0.5 }, PLUSH));
+    const w = G.act({ x: 760, y: 1343, k: 5.6, flip: true, head: 8 - 12 * vow, hands: G.mix([[1 - vow, P.stand()], [vow, [[-15, 8], [16, -36]]]]), happy: vow, t });
+    G.star(f, ...w([18, -44]), 46 * E.bump(t, C.vow - 0.1, 0.6), "#FFE066"); G.show(Lq, ask, 475 + 5 * Math.sin(t * 4), 950); hud(win(t, C.dead - 0.15, S[1], 0.15, 0.1), "4.000", "năm trước: con cuối cùng chết", "#FF8A6A"); return; }
+  if (t < S[2]) { // Siberia: a whole one in the ice, but its cells are broken
+    G.sky("#A9C6E2", "#EAF3FB", 1300); K.poly(g, [[-60, 1300], [120, 960], [300, 1180], [430, 1300]], "#D4E3F0"); K.poly(g, [[820, 1300], [1000, 900], [1140, 1100], [1140, 1300]], "#D4E3F0");
+    const rev = ramp(t, C.ice - 0.5, C.ice + 0.4, io), dig = 1 - ramp(t, C.ice + 0.1, C.ice + 0.7), sw = Math.sin(t * 9) * dig, ca = win(t, T_CELL, S[2], 0.25, 0.1), br = ramp(t, C.broken - 0.05, C.broken + 0.3, ease.out);
+    ele(g, 700, 1288, 1.05, { fur: 1, tusk: 1.5, ear: 0.5, flip: true }); K.poly(g, [[300, 1300], [345, 760], [520, 600], [800, 575], [1000, 670], [1090, 1300]], `rgba(176,218,246,${lerp(0.97, 0.45, rev).toFixed(3)})`, "#EAF6FF", 9);
+    g.strokeStyle = "rgba(255,255,255,.65)"; g.lineWidth = 8; g.lineCap = "round"; for (const [a, b, c, d] of [[390, 780, 440, 1010], [560, 640, 590, 770], [910, 700, 960, 930], [640, 1120, 700, 1240]]) { g.beginPath(); g.moveTo(a + 4 * Math.sin(t * 2 + a), b); g.lineTo(c, d); g.stroke(); }
+    g.fillStyle = "#F7FBFF"; g.beginPath(); g.moveTo(-60, 1300); g.quadraticCurveTo(400, 1262, 1140, 1296); g.lineTo(1140, 2000); g.lineTo(-60, 2000); g.fill();
+    const hd = [20, -14 - 18 * sw], w = G.act({ x: 190, y: 1322, k: 5.2, hands: G.mix([[dig, [[11, -8 - 16 * sw], hd]], [1 - dig, [[-15, 8], [19, -20 + 2 * Math.sin(t * 3)]]]]), lean: 6 * dig, head: -6, happy: rev * (1 - ramp(t, T_CELL, T_CELL + 0.4)), panic: 0.6 * br, t }), h = w(hd);
+    G.fade(f, dig, () => { f.translate(h[0], h[1]); f.rotate(-0.4 + 0.5 * sw); f.lineCap = "round"; f.strokeStyle = "#7A5230"; f.lineWidth = 11; f.beginPath(); f.moveTo(-30, 34); f.lineTo(44, -62); f.stroke(); f.strokeStyle = "#8892A6"; f.lineWidth = 13; f.beginPath(); f.moveTo(8, -86); f.quadraticCurveTo(56, -82, 80, -40); f.stroke(); });
+    for (let i = 0; i < 6; i++) { const u = mod(t * 1.5 + i / 6, 1); f.fillStyle = `rgba(234,246,255,${(dig * (1 - u)).toFixed(3)})`; f.fillRect(335 - 110 * u * (hash(i) + 0.2), 1010 + i * 9 - 150 * Math.sin(u * PI), 15, 15); }
+    snow(f, t); G.lens(f, 800, 760, 170, ca, 660, 1080, (q) => cell(q, 112 + 3 * Math.sin(t * 4), br)); G.cross(f, 935, 640, 44, win(t, C.broken + 0.05, S[2], 0.1, 0.1)); G.show(Lcell, ca); G.show(Lsib, win(t, S[1] + 0.4, S[2], 0.2, 0.1)); return; }
+  if (t < S[3]) { // the blueprint, and it has crumbled
+    lab(t); const grow = ramp(t, C.dna - 0.3, C.dna + 1.0, io), U = ramp(t, C.bits - 0.08, C.bits + 0.55, ease.out), ca = 1 - ramp(t, C.dna - 0.2, C.dna + 0.7);
+    G.fade(g, ca, () => { g.translate(540, 880); g.scale(1.7, 1.7); g.beginPath(); g.arc(0, 0, 150, 0, 7); g.clip(); cell(g, 112 + 3 * Math.sin(t * 4), 1); });
+    for (let i = 0; i < NS; i++) { const mx = HX0 + i * SW + SW / 2; if (mx > HX0 + (HX1 - HX0) * grow) continue; const bt = lerp(C.dna + 1.7, C.bits - 0.9, hash(i + 31)), u = ramp(t, bt, bt + 0.9, ease.out), [sx, sy, sr] = scat(i);
+      piece(g, i, lerp(mx + (hash(i) - 0.5) * 26 * u, sx, U), lerp(850 + (12 + 34 * hash(i + 5)) * u + 6 * Math.sin(t * 2 + i), sy + 8 * Math.sin(t * 2 + i), U), lerp((hash(i + 9) - 0.5) * 0.6 * u, sr, U), 85, "#FF8A6A", "#FFD166", Math.max(0.5 * u, U)); }
+    const ya = win(t, C.bits - 2.2, S[3], 0.25, 0.1); G.clock(f, 905, 590, 70, win(t, C.dna + 1.4, S[3], 0.25, 0.1), mod((t - C.dna) * 0.9, 1), "#FFD166"); G.show(Lyears, ya); G.show(Ldna, win(t, C.dna + 0.2, C.bits - 0.3, 0.25, 0.15)); G.show(Lbits, win(t, C.bits - 0.05, S[3], 0.12, 0.1)); return; }
+  if (t < T_ED) { // piece the bits together along the Asian elephant's blueprint
+    lab(t); const gd = ramp(t, T_GUIDE, T_GUIDE + 0.9, io), as = ramp(t, C.asian - 0.12, C.asian + 0.25, ease.outBack);
+    for (let i = 0; i < NS; i++) { const x0 = HX0 + i * SW, mx = x0 + SW / 2, [sx, sy, sr] = scat(i), V = ramp(t, S[3] + 0.3 + i * 0.05, S[3] + 1.4 + i * 0.05, io);
+      if (mx <= HX0 + (HX1 - HX0) * gd) { g.save(); g.translate(0, 1000 + 5 * Math.sin(t * 2 + i)); hseg(g, x0, x0 + SW, 58, "#C9CED8", "#8E96A6"); g.restore(); }
+      if (MISS(i)) { piece(g, i, sx, sy + 60 * V, sr, 85, "#FF8A6A", "#FFD166", 1, 1 - V); const R = ramp(t, C.asian - 1.2 + (i / NS) * 0.6, C.asian - 0.5 + (i / NS) * 0.6, io); if (R > 0) piece(g, i, mx, lerp(1000, 760, R), 0, lerp(58, 85, R), "#C9CED8", "#8E96A6", 0, R * 2); }
+      else piece(g, i, lerp(sx, mx, V), lerp(sy, 760, V) + 5 * Math.sin(t * 2 + i) * V, lerp(sr, 0, V), 85, "#FF8A6A", "#FFD166", 1 - V); }
+    ele(f, 540, 1378, 0.55 * as, { t }); G.show(Lfrag, win(t, S[3] + 0.4, T_ED, 0.25, 0.1)); G.show(Lkin, win(t, T_GUIDE + 0.1, C.asian - 0.15, 0.2, 0.12)); G.show(Lasia, win(t, C.asian - 0.1, T_ED, 0.15, 0.1)); return; }
+  if (t < T_MOUSE) { // edit the elephant's cells: fur, fat, small ears
+    lab(t); g.fillStyle = "#22344A"; g.fillRect(-60, 1255, 1200, 800); const fu = ramp(t, C.fur - 0.1, C.fur + 0.45, io), fa = ramp(t, C.fur + 0.5, C.fur + 1.0, io), er = ramp(t, C.fur + 1.1, C.fur + 1.6, io);
+    ele(g, 835, 1262, 0.9, { mono: "rgba(255,255,255,.16)", fur: 1, tusk: 1.5, ear: 0.5, flip: true }); ele(g, 265, 1262, 0.9 + 0.012 * Math.sin(t * 3), { fur: fu, fat: fa, ear: lerp(1, 0.5, er), tusk: 0.45 + 0.5 * er, t });
+    G.star(f, 250, 1070, 70 * E.bump(t, C.fur - 0.1, 0.45), "#FFE066"); G.star(f, 250, 1160, 70 * E.bump(t, C.fur + 0.5, 0.45), "#FFE066"); G.star(f, 352, 1052, 60 * E.bump(t, C.fur + 1.1, 0.45), "#FFE066");
+    G.show(Lfix, win(t, T_ED + 0.3, C.fur - 0.2, 0.2, 0.15), 540, 700 + 6 * Math.sin(t * 4)); G.show(Lf1, fu); G.show(Lf2, fa); G.show(Lf3, er); G.show(Lele, win(t, T_ED + 0.1, T_MOUSE, 0.2, 0.1)); G.show(Ltar, win(t, T_ED + 0.1, T_MOUSE, 0.2, 0.1)); return; }
+  if (t < S[4]) { // 2025: the same trick, tried on mice
+    lab(t); G.box(g, 50, 1218, 980, 44, 12, "#8A6A4A", "#5A4028", 6); g.fillStyle = "#5A4028"; g.fillRect(110, 1262, 40, 800); g.fillRect(930, 1262, 40, 800); const fl = ramp(t, C.mouse - 0.1, C.mouse + 0.5, io);
+    [250, 540, 830].forEach((x, i) => { mouse(g, x, 1218, 1.75, fl, t, i); G.star(f, x, 1140, 90 * E.bump(t, C.mouse - 0.1 + i * 0.08, 0.5), "#FFE066"); });
+    hud(win(t, T_MOUSE + 0.05, S[4], 0.15, 0.1), "2025", "người ta thử đúng cách này", "#FFD166"); G.show(Lmouse, win(t, C.mouse + 0.1, S[4], 0.15, 0.1)); return; }
+  if (t < T_MOM) { // an embryo needs a mother
+    lab(t); const by = 1010 + 10 * Math.sin(t * 3); K.glow(g, 540, by, 260, "#FFE066", 0.55 + 0.2 * Math.sin(t * 5)); g.fillStyle = "rgba(190,230,255,.18)"; g.strokeStyle = "#CFE4FF"; g.lineWidth = 7; g.beginPath(); g.ellipse(540, 1120, 300, 74, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.ellipse(540, 1100, 300, 74, 0, 0, PI); g.stroke();
+    for (let i = 0; i < 7; i++) { const a = (i / 6) * 6.283 + t * 0.6, r = i === 6 ? 0 : 40; g.fillStyle = i % 2 ? "#FFD9A8" : "#FFC27A"; g.beginPath(); g.arc(540 + r * Math.cos(a), by + r * Math.sin(a), 30 + 3 * Math.sin(t * 5 + i), 0, 7); g.fill(); g.strokeStyle = "#D98A5A"; g.lineWidth = 4; g.stroke(); }
+    G.show(Lemb, win(t, S[4] + 0.15, T_MOM, 0.2, 0.1)); G.show(Lneed, win(t, S[4] + 0.6, T_MOM, 0.2, 0.1)); return; }
+  if (t < S[6]) { // an Asian elephant carries it for 22 months, then: a furry calf
+    meadow(t); const inn = ramp(t, T_MOM, C.mom + 0.9, io), mx = lerp(-260, 420, inn), pg = ramp(t, C.preg - 0.1, C.preg + 1.0, io), born = ramp(t, C.born - 0.12, C.born + 0.3, ease.outBack), b01 = ramp(t, C.born - 0.12, C.born + 0.2), glow = ramp(t, C.mom + 0.5, C.mom + 1.0) * (1 - b01);
+    ele(g, mx, 1292, 1.15, { fat: (0.15 + 0.85 * pg) * (1 - b01) * ramp(t, C.mom + 0.4, C.mom + 1.0), walk: inn < 1 ? 1 : 0, trunk: 0.7 * b01, t });
+    K.glow(f, mx - 12, 1292 - 205, 150, "#FFE066", glow * (0.6 + 0.25 * Math.sin(t * 6))); G.fade(f, glow, () => { f.fillStyle = "#FFF6D0"; f.beginPath(); f.arc(mx - 16, 1092, 26, 0, 7); f.fill(); f.beginPath(); f.arc(mx + 14, 1074, 15, 0, 7); f.fill(); });
+    ele(f, 850, 1296, 0.5 * born, { fur: 1, tusk: 0, ear: 0.55, flip: true, trunk: 0.4 + 0.3 * Math.sin(t * 5), t }); G.bang(f, 850, 1200, t, C.born - 0.12, 230, 0.5);
+    for (let i = 0; i < 5; i++) { const u = mod(t * 0.8 + i / 5, 1); G.star(f, 850 + 170 * Math.cos(i * 1.3 + 1), 1180 + 150 * Math.sin(i * 2.1), 26 * Math.sin(u * PI) * b01, "#FFE066", 4); }
+    for (let i = 0; i < 3; i++) { const u = mod((t - C.born) * 0.6 + i / 3, 1); heart(f, 640 + 40 * Math.sin(i * 2 + t), 1000 - 200 * u, 1 + 0.5 * hash(i), b01 * (1 - u)); }
+    hud(win(t, C.preg - 0.15, S[5] + 0.3, 0.15, 0.2), Math.round(lerp(1, 22, ramp(t, C.preg - 0.1, C.preg + 0.9, ease.out))) + " tháng", "voi mẹ mang thai", "#FFD166"); return; }
+  if (t < S[7]) { // alone in the snow
+    G.sky("#8FA9C4", "#DCE8F2", 1300); K.poly(g, [[-60, 1290], [200, 1020], [420, 1290]], "#C4D4E2"); K.poly(g, [[640, 1290], [900, 980], [1140, 1200], [1140, 1290]], "#C4D4E2");
+    const ha = win(t, C.herd - 0.9, C.herd + 1.7, 0.6, 1.3), dr = (t - C.herd) * 26; [[200, 1235, 0.85], [560, 1190, 1.05], [900, 1240, 0.8]].forEach(([x, y, s], i) => ele(g, x + dr, y, s, { mono: "#FFFFFF", a: 0.42 * ha, fur: 1, tusk: 1.5, ear: 0.5, walk: 1, t: t * 0.5 + i }));
+    g.fillStyle = "#F4F8FC"; g.beginPath(); g.moveTo(-60, 1292); g.quadraticCurveTo(500, 1250, 1140, 1296); g.lineTo(1140, 2000); g.lineTo(-60, 2000); g.fill();
+    const look = Math.floor(mod(t - S[6], 3.2) / 1.6) === 1, shv = 3 * Math.sin(t * 30) * ramp(t, C.lost, C.lost + 1); g.fillStyle = "rgba(120,150,180,.28)"; g.beginPath(); g.ellipse(540, 1312, 190, 22, 0, 0, 7); g.fill(); ele(g, 540 + shv, 1310, 0.85, { fur: 1, tusk: 0, ear: 0.55, flip: look, t });
+    snow(f, t, 80, 170); G.show(Lq2, win(t, C.lost - 0.1, C.herd - 3.3, 0.15, 0.2), 540 + 8 * Math.sin(t * 3), 880);
+    const qe = C.herd - 0.9; G.show(La1, win(t, C.herd - 3.1, qe, 0.15, 0.2)); G.show(La2, win(t, C.herd - 2.5, qe, 0.15, 0.2)); G.show(La3, win(t, C.herd - 1.9, qe, 0.15, 0.2));
+    const ba = win(t, C.mostly - 1.8, S[7], 0.25, 0.1), fill = ramp(t, C.mostly - 0.7, C.mostly + 0.2, io); G.fade(f, ba, () => { G.box(f, 140, 610, 800, 84, 20, "#2A3442", "#fff", 6); f.fillStyle = "#A3A9B5"; K.rr(f, 146, 616, 728 * fill, 72, 14); f.fill(); f.fillStyle = "#8A5A34"; K.rr(f, 880, 616, 54 * ramp(t, C.mostly + 0.1, C.mostly + 0.5), 72, 10); f.fill(); });
+    G.show(Lin, ba); G.show(Lb1, ramp(t, C.mostly - 0.2, C.mostly + 0.1)); G.show(Lb2, ramp(t, C.mostly + 0.2, C.mostly + 0.5)); return; }
+  // home again: an Asian elephant in a fur coat, and a friend
+  yard(t); const wk = ramp(t, S[7] + 0.05, S[7] + 1.5, io), dk = ramp(t, S[7], S[7] + 1.2, io), hug = ramp(t, C.end - 0.5, C.end + 0.2, io), ask = win(t, T_ASK, T_NO - 0.1, 0.2, 0.15), coat = ramp(t, C.coat - 0.15, C.coat + 0.1), jump = 14 * Math.abs(Math.sin(t * 7)) * (1 - wk);
+    const bw = G.act({ id: "be", style: BOY, x: 400, y: 1338 - jump, k: 3.5, hands: G.mix([[(1 - wk) * 1, [[-17, -30], [20, -34]]], [wk * (1 - hug), [[-14, 7], [18, -4]]], [hug, [[-14, 7], [20, -5]]]]), head: -8 * ask + 6 * hug, happy: 1 - ask, t });
+  ele(f, ...bw([-15, 21]), 0.26, Object.assign({ t: t * 0.5 }, PLUSH, { a: wk }));
+  G.act(Object.assign({ x: lerp(1150, 760, dk), y: 1343, k: 5.6, flip: true, hands: [[-15, 8], [16, 6]], head: 6 * hug, happy: Math.max(hug, 1 - ramp(t, T_ASK, T_ASK + 0.3)), t }, G.legs(t * 9, dk < 1 ? 1 : 0)));
+  ele(f, lerp(1330, 585, wk), 1340, 0.6, { fur: 1, tusk: 0, ear: 0.55, flip: true, walk: wk < 1 ? 1 : 0, trunk: 0.75 * hug + 0.1 * Math.sin(t * 3), t });
+  f.setLineDash([12, 14]); f.strokeStyle = `rgba(255,224,102,${(0.9 * coat).toFixed(3)})`; f.lineWidth = 6; f.beginPath(); f.moveTo(545, 650); f.lineTo(548, 650 + 470 * coat); f.stroke(); f.setLineDash([]);
+  if (hug > 0.3) { const h = bw([20, -5]); f.fillStyle = "#F2C79B"; f.beginPath(); f.arc(h[0], h[1], 16, 0, 7); f.fill(); }
+  for (let i = 0; i < 3; i++) { const u = mod((t - C.end) * 0.5 + i / 3, 1); heart(f, 480 + 40 * Math.sin(i * 2 + t), 1100 - 230 * u, 1 + 0.5 * hash(i), hug * (1 - u)); }
+  G.show(Lq, ask, 475 + 5 * Math.sin(t * 4), 950); G.show(Lno, win(t, T_NO, T_NO + 1.3, 0.12, 0.25)); G.show(Lcoat, coat);
+});
+})();
+</script>
+</body>
+</html>

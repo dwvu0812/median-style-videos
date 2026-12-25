@@ -1,0 +1,14 @@
+# Video 95 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Nếu Trái Đất ngừng quay, một ngày dài bao lâu?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "trái đất ngừng quay" MẠNH (2 Short mới từ 20 nghìn view, cao nhất 29K; Short cũ 1,9 triệu).
+# Nguồn: Esri, Witold Fraczek ('If the Earth Stood Still', ArcUser 2010): hết quay, nước biển dồn về hai cực, lộ ra một dải lục địa quanh xích đạo. NASA: ở xích đạo mặt đất quay khoảng 1.670 km/giờ. WorldAtlas, Gizmodo: không tự quay mà vẫn đi quanh Mặt Trời thì một ngày dài một năm, sáu tháng sáng, sáu tháng tối. NASA: lực triều của Mặt Trăng làm ngày dài thêm khoảng 1,7–1,8 phần nghìn giây mỗi thế kỷ.
+Trời sắp tối, con gái vẫn [play]muốn chơi. Con xin: bố ơi, cho ngày dài thêm một chút. Ngày dài hay ngắn là do Trái Đất quay. Bạn tìm ra [brake]cái phanh, và [pull]kéo. {pause=0.3}
+Trái Đất dừng. Nhưng mọi thứ trên mặt đất thì không. Ở xích đạo, đất đang quay [fast]gần một nghìn bảy trăm cây số một giờ. Nhà cửa, xe cộ, nước biển, tất cả [fling]văng về phía đông. {pause=0.3}
+Thế nên bạn làm lại. Lần này bạn phanh [slow]thật từ từ, suốt nhiều năm. Không ai ngã cả. {pause=0.3}
+Nhưng Trái Đất vốn [bulge]phình ra ở giữa vì nó quay. Nước biển ở xích đạo cũng được giữ lại nhờ thế. Hết quay, nước [drain]chảy dồn về hai cực. Giữa hành tinh lộ ra [land]một dải đất khô nối vòng quanh. {pause=0.3}
+Thế nên bạn dọn cả nhà lên [move]vùng đất mới ấy. Giờ thì [ok]ổn cả rồi. Mặt Trời đứng yên trên đầu. Con được chơi [longday]thật lâu. {pause=0.4}
+Lâu quá. Một tuần sau, trời [noon]vẫn sáng. Một tháng sau, vẫn sáng. Trái Đất không tự quay nữa, nhưng vẫn [orbit]đi quanh Mặt Trời. Nên một ngày bây giờ dài đúng [year]một năm: sáu tháng nắng, rồi sáu tháng đêm. {pause=0.3}
+Bên nắng, đất [scorch]nóng rẫy. Bên đêm, tất cả [freeze]đóng băng. Bạn vội [undo]nhả phanh. {pause=0.3}
+Còn điều con xin thì Trái Đất vẫn đang tự làm. Nó quay chậm dần. Mỗi thế kỷ, ngày dài thêm gần [ms]hai phần nghìn giây. Con cứ [end]chờ nhé.

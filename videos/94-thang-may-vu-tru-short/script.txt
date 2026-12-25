@@ -1,0 +1,14 @@
+# Video 94 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Thang máy lên vũ trụ: vì sao chưa ai xây?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "thang máy vũ trụ" MẠNH (2 Short mới từ 20 nghìn view, cao nhất 48K; Short cũ 1,5 triệu).
+# Nguồn: IEEE Spectrum ('How to build a space elevator from scratch'): dây thép, Kevlar hay ống nano các bon tốt nhất hiện nay đều tự đứt; ống nano các bon dài nhất dựng lên chưa tới đầu gối đứa trẻ (kỷ lục khoảng nửa mét, Đại học Thanh Hoa 2013); buồng thang leo khoảng một tuần. NASA: quỹ đạo địa tĩnh cao 35.786 km; ranh giới vũ trụ quy ước 100 km. Burj Khalifa cao 828 m. Chiều dài tự đứt của thép khoảng 20–30 km (số phổ thông, chưa tra sách vật liệu). Khí cầu tầng bình lưu chở người lên khoảng 30 km (các chuyến bay thử của World View, Space Perspective).
+Bà nội tám mươi tuổi chỉ ước [wish]một lần nhìn Trái Đất từ trên cao. Nhưng tim bà yếu, không chịu nổi [rocket]tên lửa. Bạn hứa xây cho bà [lift]một cái thang máy lên vũ trụ. {pause=0.3}
+Bạn xây [tower]một cái tháp. Nhưng tháp càng cao, chân tháp gánh càng nặng. Toà nhà cao nhất thế giới mới [burj]chưa tới một cây số. Vũ trụ bắt đầu ở [space]một trăm cây số. {pause=0.3}
+Thế nên bạn làm ngược lại: [hang]treo một sợi dây từ trên trời xuống. Bạn đặt một trạm ở độ cao [geo]ba mươi sáu nghìn cây số. Ở đó, nó bay vừa khớp với Trái Đất quay, nên luôn [still]đứng yên trên đầu bạn. {pause=0.3}
+Nhưng sợi dây phải tự [weight]gánh sức nặng của chính nó. Dây thép dài vài chục cây số là [snap]tự đứt. Thế nên bạn cần một thứ sợi [cnt]nhẹ hơn thép mà bền gấp mấy chục lần: ống nano các bon. {pause=0.3}
+Bạn kéo dây ra xa thêm, buộc [counter]một cục đối trọng cho dây luôn căng. Giờ thì [ok]ổn cả rồi. Trên giấy, bà chỉ cần ngồi trong buồng thang [week]khoảng một tuần. {pause=0.4}
+Cho đến khi bạn đi [buy]mua dây. Sợi ống nano các bon dài nhất loài người từng làm được: [half]khoảng nửa mét. Bạn cần ba mươi sáu nghìn cây số. {pause=0.3}
+Thế là bạn đưa bà lên [balloon]một quả khí cầu. Lên chậm, êm, không rung. Ở độ cao [thirty]ba mươi cây số, bầu trời đã đen, và Trái Đất [curve]cong cong dưới chân. {pause=0.3}
+Bà nhìn rất lâu. Cái thang máy vẫn nằm trên giấy, chờ một sợi dây. Còn điều bà ước thì hoá ra [enough]không cần lên tới [end]vũ trụ.
