@@ -1,0 +1,15 @@
+# Video 86 — Lemora Short dọc, THỬ khuôn kể chuyện mới (đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "Dựng thử 1 cái" ngày 25/12. CHƯA duyệt lời và hình.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn mới: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo (con gái). Giữa video có một lần "ổn cả rồi" giả, sau đó cú nặng nhất mới tới. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "du hành tốc độ ánh sáng" MẠNH (Short mới 898K, 26K, 24K, 22K).
+# Nguồn: John Baez và Don Koks, "The Relativistic Rocket" (Usenet Physics FAQ, math.ucr.edu): tăng tốc đều 1 g, sau 1 năm trên tàu đạt 0,77 tốc độ ánh sáng; tới sao Chức Nữ (Vega) rồi dừng mất 6,6 năm trên tàu; động cơ phản vật chất hoàn hảo cần 886 kg nhiên liệu cho mỗi kg tàu (một chiều).
+#   Tự tính bằng đúng công thức đó cho Vega cách 25 năm ánh sáng (NASA): khứ hồi 12,9 năm trên tàu, 53,8 năm ở Trái Đất; giữa đường đạt 99,7% tốc độ ánh sáng; nhiên liệu khứ hồi gấp 598.000 lần khối lượng tàu; hạt 1 miligam ở tốc độ đó mang 1,16 nghìn tỉ jun, bằng 278 tấn thuốc nổ TNT.
+#   NASA (Voyager 1 bay khoảng 17 km/giây): với tốc độ đó, 25 năm ánh sáng mất khoảng 440 nghìn năm. NASA, FAA: gia tốc mạnh kéo dài làm máu dồn khỏi não, ngất trong vài giây. Hafele và Keating 1971, hệ thống GPS: đồng hồ chuyển động chạy lệch so với đồng hồ mặt đất, vệ tinh định vị phải hiệu chỉnh hằng ngày.
+Con gái sáu tuổi chỉ lên [star]sao Chức Nữ: bố ơi, tới gần nó trông thế nào? Bạn hứa bay tới chụp cho con [promise]một tấm ảnh. Nhưng tàu nhanh nhất của loài người phải bay [slow]hơn bốn trăm nghìn năm mới tới. {pause=0.3}
+Chờ thế thì con [wait]không còn nữa. Thế nên bạn [gas]đạp hết ga. Nhưng tăng tốc gấp quá, máu dồn khỏi đầu, vài giây là bạn [faint]ngất. {pause=0.3}
+Thế nên bạn tăng tốc [gentle]nhẹ thôi, vừa bằng sức hút Trái Đất, nhưng không bao giờ tắt máy. Giữa đường, bạn đã đạt [fast]hơn chín mươi chín phần trăm tốc độ ánh sáng. {pause=0.3}
+Nhưng máy chạy mãi thì ngốn [fuel]nhiên liệu. Kể cả động cơ tốt nhất mà vật lý cho phép, mỗi ký của con tàu cũng cần gần [tons]sáu trăm tấn. Thế nên bạn [strip]bỏ hết, chỉ giữ cái ghế và tấm ảnh con. {pause=0.3}
+Nhưng nhanh cỡ này, một hạt bụi bằng [dust]hạt cát đập vào cũng mạnh như gần [bomb]ba trăm tấn thuốc nổ. Thế nên bạn dựng [shield]một tấm khiên trước mũi tàu. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Bạn tới nơi, [photo]chụp tấm ảnh, quay về. Đồng hồ trên tàu chỉ đúng [clock]mười ba năm. {pause=0.4}
+Cho đến khi bạn [door]mở cửa tàu. Ở nhà, [years]năm mươi tư năm đã trôi qua. Vì bay càng nhanh, thời gian của bạn [dilate]trôi càng chậm so với ở nhà. Đồng hồ trên vệ tinh định vị ngày nào cũng phải [gps]chỉnh vì chuyện này. {pause=0.3}
+Ra đón bạn là [old]một bà cụ sáu mươi tuổi. Bà cầm tấm ảnh rất lâu, rồi cười: con hết thắc mắc [ask]lâu rồi. Con chỉ [end]chờ bố thôi.

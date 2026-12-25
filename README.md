@@ -97,6 +97,7 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 83 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Bị trăn quấn, có nên gồng tay bung ra? | ~39 giây (nháp, 1.0x) | chủ nhân bảo giao thẳng, chờ Muse làm âm thanh — [83](videos/83-tran-quan-short/) |
 | 84 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Rơi vào hố đen, chuyện gì xảy ra với bạn? | ~39 giây (nháp, 1.0x) | chủ nhân bảo giao thẳng, chờ Muse làm âm thanh — [84](videos/84-ho-den-short/) |
 | 85 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Hóc xương cá, nuốt cục cơm được không? | ~38 giây (nháp, 1.0x) | chủ nhân bảo giao thẳng, chờ Muse làm âm thanh — [85](videos/85-hoc-xuong-ca-short/) |
+| 86 | Short (THỬ khuôn kể chuyện mới: kể bằng "bạn", 5 lần hỏng nối nhau, hết giả): Bay gần bằng tốc độ ánh sáng, bạn về nhà lúc nào? | ~65 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [86](videos/86-bay-gan-anh-sang-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 
