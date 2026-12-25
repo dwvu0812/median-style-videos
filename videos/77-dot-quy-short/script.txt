@@ -1,0 +1,13 @@
+# Video 77 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân đặt làm 25/12, đã duyệt lời và hình 25/12.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh Lem gặp nạn" (tập 56–80): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: BV Tâm Anh, VnExpress, Tiền Phong: chích máu đầu ngón tay, cạo gió, cho uống nước chanh là sai, làm mất thời gian; dấu hiệu méo miệng, yếu một tay, nói khó; thuốc tan máu đông dùng trong 4,5 giờ đầu.
+#   Long Châu, Hello Bacsi, VnExpress: gọi cấp cứu ngay, không cho ăn uống; nằm nghiêng nếu nôn hoặc lơ mơ để khỏi sặc. Phần lớn đột quỵ là do tắc mạch, một phần là do vỡ mạch.
+Đang ăn cơm, ông nội anh Lem [drop]rớt đôi đũa. Miệng ông [face]méo một bên. Hàng xóm la: [myth]chích máu đầu ngón tay! {pause=0.3}
+Anh Lem cầm cây kim lên, rồi [stop]khựng lại. {pause=0.25}
+Bệnh đâu có nằm ở ngón tay. Vậy thứ gì đang [kill]hại ông? {pause=0.25}
+Thường là một [clot]cục máu đông, kẹt trong não. Phía sau nó, não [dying]chết dần từng phút. Chích ngón tay [no]chẳng chạm tới nó. {pause=0.3}
+Nên anh thử thật nhanh. Ông [arm]không giơ nổi một tay, nói thì [speech]líu lưỡi. Đúng đột quỵ rồi. Anh [call]gọi một một năm. {pause=0.3}
+Chờ xe, anh không cho ông [eat]ăn uống gì, và nhớ kỹ [time]mấy giờ ông bị. Vì thuốc tan máu đông chỉ dùng được trong [hours]bốn tiếng rưỡi đầu. {pause=0.3}
+Ông tới viện [ok]kịp. Tháng sau, ông gắp cho anh [food]miếng thịt, bằng đúng bàn tay đó.

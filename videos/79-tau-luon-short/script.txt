@@ -1,0 +1,13 @@
+# Video 79 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân đặt làm 25/12, đã duyệt lời và hình 25/12.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh Lem gặp nạn" (tập 56–80): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: NPR, CBS News: 2/7/2023, lễ hội ở Crandon, Wisconsin (Mỹ), 8 người bị treo ngược trên tàu lượn Fireball, người cuối xuống sau gần 3 tiếng rưỡi, tất cả đều sống; cứu hộ dùng dây đai và thiết bị chuyên dụng.
+#   ABC News (bác sĩ nói về vụ kẹt hang Nutty Putty 2009): treo ngược lâu làm tim và phổi quá sức, có thể chết trong chưa đầy một ngày.
+Tàu lượn của anh Lem [stuck]kẹt cứng, đúng lúc đang lộn ngược. Cái nón [hatoff]rơi mất. Trong phim, anh sẽ [myth]tự leo xuống. {pause=0.3}
+Nhưng cái [bar]thanh chắn là thứ duy nhất đang giữ anh. Mở nó ra là [fall]rơi thẳng xuống đất. {pause=0.3}
+Nên anh ngồi yên. Mà treo ngược mãi thế này, thứ gì sẽ [kill]hại anh? {pause=0.25}
+Chính cơ thể anh. Tim phải [heart]làm việc cực hơn, bụng [press]đè lên phổi, càng lâu càng khó thở. {pause=0.3}
+Chuyện này có thật. Ở Mỹ, [eight]tám người từng bị treo ngược như vậy, [three]hơn ba tiếng. Họ chờ cứu hộ, và tất cả [alive]đều sống. {pause=0.3}
+Nên anh [breath]thở đều, chờ. Cứu hộ [ladder]leo lên, buộc dây cho anh trước, rồi mới [unlock]mở thanh chắn. {pause=0.3}
+Anh [ground]xuống tới đất, chân run lẩy bẩy. Còn cái nón? Nó [hat]xuống trước anh ba tiếng.

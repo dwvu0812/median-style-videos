@@ -1,0 +1,13 @@
+# Video 78 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân đặt làm 25/12, đã duyệt lời và hình 25/12.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh Lem gặp nạn" (tập 56–80): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: CDC (Nuclear Blast FAQ): nhìn thẳng vào vụ nổ có thể mù tạm thời hoặc bỏng võng mạc; nằm sấp, chờ sóng nổ qua. Tài liệu ứng phó của Mỹ: ở xa thì sóng nổ có thể tới sau 30 giây hoặc hơn.
+#   Ready.gov, FEMA: có khoảng 10 phút trở lên trước khi bụi phóng xạ rơi; vào nhà gạch hoặc bê tông, chỗ giữa nhà hoặc tầng hầm, xa cửa sổ; ở trong 24 giờ, trừ khi được báo khác. Phóng xạ của bụi giảm nhanh trong ngày đầu.
+Anh Lem đang phơi đồ, chân trời bỗng [flash]loé sáng. Nhiều người sẽ chạy ra [myth]cửa sổ xem. {pause=0.3}
+Đó là bom hạt nhân, ở rất xa. Nhìn thẳng vào nó có thể [blind]mù mắt. Mà lạ, anh [quiet]chẳng nghe tiếng gì. {pause=0.3}
+Im phăng phắc. Vậy là [kill]thoát rồi à? {pause=0.25}
+Chưa. Ánh sáng tới trước, [wave]sóng nổ tới sau. Có khi [sec]ba mươi giây sau. Nên anh [down]nằm sấp xuống, xa cửa kính, che đầu. {pause=0.3}
+[boom]Ầm! Kính vỡ tung, ngay chỗ anh [stood]vừa đứng. {pause=0.3}
+Rồi bụi phóng xạ sắp rơi xuống [dust]như tro. Anh có chừng [ten]mười phút, để chui vào [in]giữa toà nhà gạch, đóng kín cửa. {pause=0.3}
+Anh ở yên đó [day]một ngày một đêm, chờ phóng xạ giảm bớt. Còn mớ đồ phơi, anh [laundry]bỏ luôn.

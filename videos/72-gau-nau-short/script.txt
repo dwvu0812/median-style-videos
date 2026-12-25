@@ -1,0 +1,13 @@
+# Video 72 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân đặt làm 25/12, đã duyệt lời và hình 25/12.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh Lem gặp nạn" (tập 56–80): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: National Park Service (nps.gov/subjects/bears/safety.htm, nps.gov/articles/bearattacks.htm): đừng chạy, đừng leo cây, không thắng được gấu; lùi chậm, nói nhỏ nhẹ; đừng đứng giữa gấu mẹ và gấu con.
+#   Gấu nâu chạm vào người: nằm sấp, tay đan sau gáy, nằm yên tới khi nó đi hẳn; nếu nó cắn mãi thì đánh trả. Gấu đen tấn công: đánh trả, đừng giả chết.
+Anh Lem mải hái dâu rừng, ngẩng lên: một con [bear]gấu nâu! Trong phim, anh sẽ [myth]leo tót lên cây. {pause=0.3}
+Nhưng gấu cũng [climb]biết leo cây. Chạy thì [run]càng thua, gấu chạy nhanh hơn người. {pause=0.3}
+Nên anh [back]lùi từng bước, thật chậm. Gần thoát rồi, sao nó lại [kill]nổi giận? {pause=0.25}
+Vì sau lưng anh có [cub]gấu con. Anh đang đứng giữa hai mẹ con. Gấu mẹ [charge]lao tới! {pause=0.3}
+Hết đường lùi, anh [lie]nằm sấp xuống, hai tay [neck]ôm gáy, im thin thít. {pause=0.3}
+Gấu mẹ [sniff]ngửi một vòng, thấy anh hết đáng sợ, liền dẫn con đi. Còn nếu bị [black]gấu đen tấn công, thì phải đánh trả. {pause=0.3}
+Anh [wait]nằm thêm một lúc rồi mới dậy. Giỏ dâu thì [basket]gấu con ăn sạch.

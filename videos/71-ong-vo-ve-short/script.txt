@@ -1,0 +1,13 @@
+# Video 71 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân đặt làm 25/12, đã duyệt lời và hình 25/12.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh Lem gặp nạn" (tập 56–80): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: IFLScience, UVM, Sở Y tế bang Washington (doh.wa.gov): bị ong đuổi thì chạy, che mặt, vào nhà đóng cửa; đừng đập, đừng nhảy xuống nước vì ong có thể chờ phía trên.
+#   Bệnh viện Nhi Trung ương (qua VietNamNet): người lớn trên 30 nốt, trẻ em trên 10 nốt là nặng. MSD Manual, Vinmec, BV Tâm Anh: nhiều nốt có thể gây tiêu cơ vân, suy thận, có khi vài ngày sau mới lộ.
+Anh Lem hái xoài, chọc trúng [nest]tổ ong vò vẽ. Trong phim, anh sẽ [myth]nhảy ùm xuống ao. {pause=0.3}
+Nhưng ong [wait]chờ ngay trên mặt nước. Anh vừa [up]ngoi lên thở, nó [sting]đốt tiếp. {pause=0.3}
+Anh vung tay đập. Sao ong [kill]càng kéo tới đông? {pause=0.25}
+Vì con bị đập toả ra [smell]mùi báo động, gọi cả đàn. Mà ong vò vẽ không mất ngòi, một con [again]đốt được nhiều lần. {pause=0.3}
+Nên anh thôi đập. Anh [cover]kéo áo che mặt, [run]chạy một mạch vào nhà, [door]đóng sập cửa. {pause=0.3}
+Đếm lại, hơn [count]ba mươi nốt. Nhiều nọc thế này có thể [kidney]hỏng thận, mấy ngày sau mới lộ. Anh [hosp]đi bệnh viện ngay. {pause=0.3}
+Anh [ok]khoẻ rồi. Trái xoài vẫn còn trên cây. Thôi, [leave]để phần ong.

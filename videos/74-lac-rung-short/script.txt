@@ -1,0 +1,13 @@
+# Video 74 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân đặt làm 25/12, đã duyệt lời và hình 25/12.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh Lem gặp nạn" (tập 56–80): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: Souman và cộng sự (Viện Max Planck), Current Biology 2009, qua National Geographic, ABC News: gắn GPS, 4 người đi trong rừng lúc trời âm u đều đi vòng tròn mà không biết.
+#   US Forest Service (fs.usda.gov, "If you get lost"): dừng lại, bình tĩnh, ở yên một chỗ; thổi còi ba hồi là tín hiệu cầu cứu.
+Anh Lem mải hái nấm, ngẩng lên thì [lost]lạc giữa rừng. Trong phim, cứ [myth]đi thẳng là ra. {pause=0.3}
+Nên anh đi thẳng, suốt một tiếng. Rồi anh thấy một [mark]giỏ nấm ai bỏ quên. Khoan, đó là [mine]giỏ của anh! {pause=0.3}
+Rõ ràng đi thẳng, sao lại [kill]về chỗ cũ? {pause=0.25}
+Vì trời âm u, không có mặt trời làm mốc, anh [drift]lệch từng chút mà không hay. Người ta đã [gps]gắn máy định vị để thử. Cả bốn người đều [circle]đi vòng tròn. {pause=0.3}
+Càng đi, anh càng mệt, mà người ta càng khó tìm. Nên anh [stop]dừng lại, ngồi yên một chỗ. {pause=0.3}
+Anh [whistle]thổi còi, ba hồi. Nghỉ. Rồi lại ba hồi. Ai đi rừng cũng hiểu, đó là [signal]kêu cứu. {pause=0.3}
+Đội cứu hộ [found]tìm ra anh. Hoá ra đường lớn nằm [near]ngay sau bụi cây.

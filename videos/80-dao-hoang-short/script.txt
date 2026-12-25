@@ -1,0 +1,13 @@
+# Video 80 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân đặt làm 25/12, đã duyệt lời và hình 25/12.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh Lem gặp nạn" (tập 56–80): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: Discover, Outdoor Life: nước biển khoảng 3% muối; thận phải lấy thêm nước của cơ thể để thải muối, càng uống càng khát. Ước chừng: thiếu nước sống khoảng 3 ngày, thiếu ăn khoảng 3 tuần.
+#   NPR, CBS News: tháng 4/2024, ba người kẹt trên đảo Pikelot (Thái Bình Dương) hơn một tuần, xếp chữ HELP bằng lá cọ, máy bay hải quân Mỹ nhìn thấy.
+Anh Lem [wake]tỉnh dậy trên đảo hoang, khát khô cổ. Trong phim, anh sẽ [myth]kết bè ra khơi. {pause=0.3}
+Nhưng ngoài khơi làm gì có nước ngọt. Khát quá, anh [sip]uống đại nước biển. {pause=0.3}
+Uống no cả bụng, sao anh lại [kill]khát hơn? {pause=0.25}
+Vì nước biển [salt]quá mặn. Muốn thải chỗ muối đó, thận phải [pee]lấy thêm nước của chính anh. Càng uống, anh [dry]càng khô. {pause=0.3}
+Nên anh bỏ cái bè, [rain]hứng nước mưa trước đã. Nhịn ăn, người ta sống được mấy tuần. Nhịn uống, chỉ [three]chừng ba ngày. {pause=0.3}
+Uống no rồi, anh mới nhặt lá dừa, [sign]xếp chữ thật to trên cát. Năm hai nghìn không trăm hai mươi bốn, có [real]ba người được cứu nhờ đúng cách này. {pause=0.3}
+Máy bay [plane]thấy anh thật. Người ta hỏi anh cần gì nhất. Anh nói: [water]cho ly nước, đừng bỏ muối.

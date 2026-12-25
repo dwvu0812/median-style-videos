@@ -82,6 +82,16 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 68 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Dù không bung, bạn còn cơ hội nào? | ~33 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [68](videos/68-nhay-du-short/) |
 | 69 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Bé bằng con kiến, thứ gì giết bạn trước? | ~36 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [69](videos/69-be-bang-kien-short/) |
 | 70 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Ngửi thấy mùi gas, đừng làm gì đầu tiên? | ~32 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [70](videos/70-ro-gas-short/) |
+| 71 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Chọc trúng tổ ong, chạy đi đâu? | ~33 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [71](videos/71-ong-vo-ve-short/) |
+| 72 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Gặp gấu nâu, leo cây hay chạy? | ~33 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [72](videos/72-gau-nau-short/) |
+| 73 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Ngã giữa đàn piranha, còn lại gì? | ~35 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [73](videos/73-ca-piranha-short/) |
+| 74 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Lạc trong rừng, cứ đi thẳng à? | ~36 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [74](videos/74-lac-rung-short/) |
+| 75 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Đỉa bám chân, xát muối hay hơ lửa? | ~37 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [75](videos/75-dia-cam-short/) |
+| 76 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Gặp khủng long bạo chúa, đứng im hay chạy? | ~35 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [76](videos/76-khung-long-short/) |
+| 77 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Người nhà méo miệng, làm gì đầu tiên? | ~37 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [77](videos/77-dot-quy-short/) |
+| 78 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Chân trời loé sáng, có nên ra cửa sổ? | ~34 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [78](videos/78-bom-hat-nhan-short/) |
+| 79 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Tàu lượn kẹt ngược, có nên tự leo xuống? | ~37 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [79](videos/79-tau-luon-short/) |
+| 80 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Lạc đảo hoang, uống nước biển được không? | ~38 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [80](videos/80-dao-hoang-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 

@@ -1,0 +1,13 @@
+# Video 73 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân đặt làm 25/12, đã duyệt lời và hình 25/12.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh Lem gặp nạn" (tập 56–80): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: Mental Floss, HowStuffWorks: chuyến đi Brazil năm 1913 của cựu tổng thống Mỹ Theodore Roosevelt, dân địa phương chặn sông, bỏ đói cá rồi đẩy một con bò xuống.
+#   Haddad & Sazima, Wilderness and Environmental Medicine 2003: cá bố mẹ giữ ổ cắn cảnh cáo một miếng; 3 vụ cá ăn xác người đều là người đã chết trước đó (đau tim, đuối nước). Tạp chí Y học Nhiệt đới Brazil 2025: 711 ca trong 10 năm, 82% nhẹ, một vết cắn tròn.
+Anh Lem đi câu, ngã tùm xuống [fish]đàn cá piranha. Trong phim, một phút là anh [myth]còn bộ xương. {pause=0.3}
+Chuyện đó nổi tiếng từ năm [year]một nghìn chín trăm mười ba. Dân ở đó nhốt cá, [starve]bỏ đói, rồi đẩy một con bò xuống cho ông Roosevelt xem. {pause=0.3}
+Còn đàn cá này thì no, nó [avoid]né anh ra. Vậy mà anh vẫn bị [kill]cắn một phát. Vì sao? {pause=0.25}
+Vì anh [nest]đạp trúng ổ trứng. Cá bố mẹ [bite]cắn một miếng để đuổi, rồi thôi. {pause=0.3}
+Thứ đáng sợ hơn là [drown]nước. Ba vụ cá ăn thịt người từng được ghi lại, nạn nhân đều [dead]đã chết từ trước, như chết đuối. {pause=0.3}
+Nên anh thôi vùng vẫy, tránh xa ổ trứng, [swim]bơi thẳng vào bờ. {pause=0.3}
+Cá cắn anh [scar]một miếng. Tối đó, anh [eat]cắn lại con cá.

@@ -1,0 +1,13 @@
+# Video 75 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân đặt làm 25/12, đã duyệt lời và hình 25/12.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh Lem gặp nạn" (tập 56–80): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: Healthline, Popular Science, Art of Manliness: đừng hơ lửa, xát muối, bóp con đỉa vì nó có thể nôn ngược vào vết cắn, dễ nhiễm trùng; lách móng tay dưới miệng nó cho bật ra, rửa xà phòng, ép vết cắn.
+#   Tuổi Trẻ News, Báo Nghệ An: nhiều ca đỉa sống trong mũi sau khi tắm, uống nước suối; có ca gần 2 tháng. Bác sĩ khuyên đun sôi nước.
+Anh Lem lội ruộng bắt cá, lên bờ thấy con [leech]đỉa bám chân. Nhiều người sẽ [myth]hơ lửa, xát muối. {pause=0.3}
+Nó rớt ra thật. Nhưng trước khi rớt, nó có thể [vomit]nôn ngược vào vết cắn, dễ nhiễm trùng. {pause=0.3}
+Anh cất cái bật lửa. Mà lạ, nó hút nãy giờ, sao anh [kill]không thấy đau? {pause=0.25}
+Vì nó cắn rất êm. Rồi nước bọt của nó [thin]làm máu không đông, cứ thế nó [full]hút tới no căng. {pause=0.3}
+Anh [nail]lách móng tay vào dưới miệng nó. [pop]Bật ra! Rửa xà phòng, rồi ép chặt vết cắn. {pause=0.3}
+Máu rỉ mấy tiếng mới ngừng. Nhưng đáng sợ hơn là [nose]lỗ mũi. Có người uống nước suối, đỉa chui vào mũi, [live]ở luôn gần hai tháng. {pause=0.3}
+Nên khát mấy, anh cũng [boil]đun sôi nước đã. Còn con đỉa, anh [back]thả về ruộng. Nó no rồi.

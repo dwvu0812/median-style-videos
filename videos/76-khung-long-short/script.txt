@@ -1,0 +1,13 @@
+# Video 76 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân đặt làm 25/12, đã duyệt lời và hình 25/12.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh Lem gặp nạn" (tập 56–80): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: Sellers và cộng sự, PeerJ 2017 (Đại học Manchester): chạy thì xương chân T. rex dễ gãy, nên nó chỉ đi bộ, khoảng 5 mét/giây (~18 km/h); có bài báo ghi tới 27 km/h.
+#   Stevens, Journal of Vertebrate Paleontology 2006 (Science News, Mental Floss): vùng nhìn bằng hai mắt của T. rex rộng hơn diều hâu; đứng im không giấu được. The Conversation 2021 (dấu chân hoá thạch), AMNH "The Young and the Fast": con non nhẹ hơn, nhiều khả năng nhanh nhẹn hơn con lớn.
+Anh Lem mở cửa, gặp ngay [rex]khủng long bạo chúa! Trong phim, cứ [myth]đứng im là nó không thấy. {pause=0.3}
+Nên anh đứng im. Nhưng hai mắt nó [eye]nhìn thẳng về trước, còn giỏi hơn diều hâu. Nó [look]cúi xuống nhìn anh. {pause=0.3}
+Anh co giò chạy. Nó to bằng cái xe buýt, [kill]đuổi kịp không? {pause=0.25}
+Nó không chạy nổi. Nặng thế, chạy là [bone]gãy xương chân. Nó chỉ đi bộ. Mà nó đi bộ cũng [speed]mười tám cây số một giờ. {pause=0.3}
+Anh chạy được một lúc thì [tired]hụt hơi. Bước chân nó [near]ngay sau lưng. {pause=0.3}
+Nên anh [turn]quẹo gấp, chui tọt vào [hide]khe đá hẹp. Cái mõm to quá, [stuck]thò không lọt. {pause=0.3}
+Nó bỏ đi. Anh thở phào, rồi [chick]quay lại nhìn. Một đàn khủng long con. Loại này nhẹ, [baby]chạy được.
