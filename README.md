@@ -92,6 +92,11 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 78 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Chân trời loé sáng, có nên ra cửa sổ? | ~34 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [78](videos/78-bom-hat-nhan-short/) |
 | 79 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Tàu lượn kẹt ngược, có nên tự leo xuống? | ~37 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [79](videos/79-tau-luon-short/) |
 | 80 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Lạc đảo hoang, uống nước biển được không? | ~38 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [80](videos/80-dao-hoang-short/) |
+| 81 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Kẹt thang máy, có nên cạy cửa trèo ra? | ~39 giây (nháp, 1.0x) | chủ nhân bảo giao thẳng, chờ Muse làm âm thanh — [81](videos/81-ket-thang-may-short/) |
+| 82 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Vách máy bay bật tung, có bị hút ra ngoài? | ~39 giây (nháp, 1.0x) | chủ nhân bảo giao thẳng, chờ Muse làm âm thanh — [82](videos/82-vach-may-bay-short/) |
+| 83 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Bị trăn quấn, có nên gồng tay bung ra? | ~39 giây (nháp, 1.0x) | chủ nhân bảo giao thẳng, chờ Muse làm âm thanh — [83](videos/83-tran-quan-short/) |
+| 84 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Rơi vào hố đen, chuyện gì xảy ra với bạn? | ~39 giây (nháp, 1.0x) | chủ nhân bảo giao thẳng, chờ Muse làm âm thanh — [84](videos/84-ho-den-short/) |
+| 85 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Hóc xương cá, nuốt cục cơm được không? | ~38 giây (nháp, 1.0x) | chủ nhân bảo giao thẳng, chờ Muse làm âm thanh — [85](videos/85-hoc-xuong-ca-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 

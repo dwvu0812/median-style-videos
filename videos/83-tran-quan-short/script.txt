@@ -1,0 +1,13 @@
+# Video 83 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân đặt làm 25/12, bảo làm xong thì đưa Muse luôn.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh Lem gặp nạn" (tập 56–85): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: Boback và cộng sự, Journal of Experimental Biology 2015 (National Geographic, Science News): trăn giết mồi bằng cách chặn máu chứ không phải làm ngạt; ở chuột, huyết áp tụt còn một nửa trong 6 giây. Boback và cộng sự, Biology Letters 2012: trăn cảm được nhịp tim con mồi để biết lúc nào ngừng siết.
+#   Lính cứu hoả Malaysia (Syok) và các hướng dẫn gỡ trăn: che cổ, kêu người, gỡ từ đuôi lên. NZ Herald, Dawn, NPR 2009: Ben Nyaumbe ở Kenya bị trăn quấn kéo lên cây, cắn vào đuôi nó, gọi điện thoại kêu cứu và sống.
+Con trăn [wrap]quấn chặt lấy anh Lem, lúc anh đang lội đi tìm vịt. Trong phim, anh sẽ [myth]gồng tay bung ra. {pause=0.3}
+Nhưng anh càng gồng, nó [tight]càng siết. Trăn cảm được cả [beat]nhịp tim con mồi. Tim còn đập, nó còn siết. {pause=0.3}
+Ai cũng tưởng nó làm mình ngạt thở. Không phải. Vậy nó [kill]chặn thứ gì? {pause=0.25}
+[blood]Máu. Bị siết mạnh quá, tim [pump]đẩy máu đi không nổi. Người ta thử trên chuột, chỉ [six]sáu giây, huyết áp đã tụt một nửa. {pause=0.3}
+Nên anh thôi gồng, chèn tay [neck]che cổ, la thật to. Hàng xóm chạy tới, [tail]gỡ từ cái đuôi, từng vòng một. {pause=0.3}
+Ở Kenya, từng có người bị trăn [tree]kéo lên cây. Anh ta [bite]cắn vào đuôi nó, rút điện thoại gọi cứu, và [alive]sống. {pause=0.3}
+Anh Lem cũng thoát rồi. Còn đàn vịt? Nó [duck]đứng xem từ đầu tới cuối.

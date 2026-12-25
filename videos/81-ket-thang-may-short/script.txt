@@ -1,0 +1,13 @@
+# Video 81 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân đặt làm 25/12, bảo làm xong thì đưa Muse luôn.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh Lem gặp nạn" (tập 56–85): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: KONE (kone.com, "Top 6 elevator myths debunked"): buồng thang có thông gió, không hết khí; tuyệt đối đừng cạy cửa hay tự trèo ra, hãy bấm chuông, ở yên, chờ cứu. Sở Cấp phép bang Texas (TDLR): thang dừng giữa hai tầng thì ở trong, đừng cạy cửa.
+#   VietNamNet, Báo Mới: có người tử vong vì chui ra khỏi thang kẹt giữa hai tầng rồi rơi xuống hố thang. CBS News, GMA: Nicholas White kẹt một mình gần 41 tiếng trong thang máy ở New York, tháng 10/1999, có camera mà không ai thấy, vẫn sống.
+Thang máy [stuck]kẹt cứng, anh Lem còn xách tô phở trên tay. Đèn chớp tắt. Trong phim, anh sẽ [myth]cạy cửa trèo ra. {pause=0.3}
+Cửa hé ra thật. Nhưng thang đang kẹt giữa hai tầng, ngay dưới khe hở là [shaft]cái hố sâu hun hút. Mà thang có thể [move]chạy lại bất cứ lúc nào. {pause=0.3}
+Anh rụt đầu vào. Nhưng ngồi trong cái hộp kín này, anh có [kill]chết ngạt không? {pause=0.25}
+Không. Buồng thang [vent]có khe thông gió, không khí vẫn ra vào. Trong này ngột ngạt, chứ [safe]an toàn hơn ngoài kia. {pause=0.3}
+Nên anh [bell]bấm chuông, gọi số cứu hộ, rồi [sit]ngồi xuống chờ. {pause=0.3}
+Ở New York, từng có người kẹt một mình [h41]bốn mươi mốt tiếng. Camera quay suốt mà [nosee]không ai để ý. Ông ấy vẫn [alive]sống. {pause=0.3}
+Anh Lem thì may hơn, một tiếng sau [door]cửa mở. Anh không sao. Tô phở thì [pho]nở hết rồi.

@@ -1,0 +1,13 @@
+# Video 82 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân đặt làm 25/12, bảo làm xong thì đưa Muse luôn.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh Lem gặp nạn" (tập 56–85): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: NTSB (hồ sơ DCA24MA063): ngày 5/1/2024, chuyến Alaska Airlines 1282, tấm bịt cửa bật ra lúc máy bay ở khoảng 4.500 mét; 177 người trên máy bay đều sống. CBS News, Bloomberg: điện thoại của khách rơi xuống lề đường, vẫn chạy (báo ghi rơi từ 16.000 feet, gần 4.900 mét).
+#   Cục Hàng không Mỹ (FAA), qua AOPA và Flight Safety: ở khoảng 10.700 mét, thiếu oxy thì chỉ còn tỉnh táo chừng 30 đến 60 giây.
+Vách máy bay [blow]bật tung, ngay cạnh chỗ anh Lem ngủ gật! Trong phim, ai cũng [myth]bị hút bay ra ngoài. {pause=0.3}
+Gió giật thật. Cái nón [hat]bay mất, điện thoại [phone]bay theo luôn. Vậy mà anh vẫn [stay]dính trên ghế. {pause=0.3}
+Thứ gì đang [kill]giữ anh lại? {pause=0.25}
+Cái [belt]dây an toàn. Khí trong khoang ép mạnh hơn bên ngoài, nên nó [rush]ùa ra, cuốn theo mọi thứ không buộc. Rồi gió [calm]yếu dần. {pause=0.3}
+Nhưng trên cao, không khí [thin]loãng lắm. Anh chỉ còn tỉnh táo chừng [sec]ba mươi giây. Nên anh [mask]đeo mặt nạ cho mình trước, rồi mới giúp người bên cạnh. {pause=0.3}
+Phi công [dive]hạ thật nhanh, xuống chỗ thở được. Năm hai nghìn không trăm hai mươi bốn, một chuyến bay ở Mỹ bị y vậy. [all]Một trăm bảy mươi bảy người, đều sống. {pause=0.3}
+Điện thoại của khách rơi [fall]hơn bốn cây số. Người ta nhặt lên. Nó [works]vẫn chạy.

@@ -1,0 +1,13 @@
+# Video 85 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân đặt làm 25/12, bảo làm xong thì đưa Muse luôn.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh Lem gặp nạn" (tập 56–85): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: VietnamPlus, Đại biểu Nhân dân, BV Tâm Anh, BV Thống Nhất, BV Nhân dân 115: nuốt cơm, nuốt vỏ cam, vuốt cổ, móc họng có thể làm xương đâm sâu hơn, thủng thực quản; nên tới bệnh viện sớm, tốt nhất trong 2 giờ đầu.
+#   Bệnh viện Bạch Mai (bachmai.gov.vn, 2023): có ca xương cá đâm thủng thực quản và màng tim.
+Đang ăn cá kho, anh Lem bỗng [stuck]đau nhói ở cổ. Hóc xương rồi! Bà nội bảo: [myth]nuốt cục cơm to vào. {pause=0.3}
+Anh nuốt một cục. Còn đau. Nuốt cục nữa, [worse]đau hơn. Cô hàng xóm đẻ ngược chạy qua [rub]vuốt cổ cho anh. {pause=0.3}
+Cả xóm giúp một tay rồi. Sao cái xương [kill]không chịu trôi? {pause=0.25}
+Vì nó đang [stab]cắm vào thịt. Cục cơm đâu có gỡ nó ra, có khi còn [push]ấn nó sâu thêm. Nặng thì [hole]thủng thực quản. Có ca, xương đâm tới tận [heart]màng tim. {pause=0.3}
+Nên anh [stop]thôi nuốt, thôi móc họng, [go]đi bệnh viện liền, tốt nhất là trong hai tiếng đầu. {pause=0.3}
+Bác sĩ [light]rọi đèn, đưa kẹp vào, [pull]gắp một cái. Xong! Cả xóm loay hoay, mà cái xương chỉ [size]bằng móng tay. {pause=0.3}
+Tối đó, bà nội lại dọn [fish]cá kho. Anh Lem lẳng lặng [egg]ăn trứng.
