@@ -1,6 +1,6 @@
 # Short 67 — "Cá sấu lao tới, chạy zíc zắc hay chạy thẳng?" (ghi chú cho Muse)
 
-Chủ nhân cho commit để Muse lồng tiếng ngày 25/12. **Chủ nhân CHƯA xem hình bản này**: ghép tiếng xong gửi chủ nhân xem trước khi đăng.
+Chủ nhân đã duyệt lời và hình ngày 25/12. Muse lồng tiếng được luôn.
 Loạt "anh Lem gặp nạn" (nón lá, áo đỏ). Từ tập 61 mỗi tập là một mạch truyện, luật ở WORKFLOW.md, mục "Kể chuyện cho Short". Muse làm toàn bộ âm thanh: giọng, SFX, nhạc.
 Kiểu hình: 2D. Dài 33,00 giây.
 

@@ -72,16 +72,16 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 58 | Short (loạt anh nón lá gặp nạn, 2D): Cá mập bơi vòng quanh, thứ gì cứu bạn? | ~30 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [58](videos/58-ca-map-short/) |
 | 59 | Short (loạt anh nón lá gặp nạn, 2D): Bị rắn độc cắn, thứ gì giết bạn? | ~30 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [59](videos/59-ran-can-short/) |
 | 60 | Short (loạt anh nón lá gặp nạn, 2D): Rơi xuống biển băng, thứ gì giết bạn? | ~31 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [60](videos/60-bien-lanh-short/) |
-| 61 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Biển rút cạn, vì sao phải chạy? | ~33 giây (nháp, 1.0x) | chờ Muse làm âm thanh, chủ nhân chưa xem hình — [61](videos/61-song-than-short/) |
-| 62 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Động đất: chạy ra cửa hay chui gầm bàn? | ~34 giây (nháp, 1.0x) | chờ Muse làm âm thanh, chủ nhân chưa xem hình — [62](videos/62-dong-dat-short/) |
-| 63 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Nhà cháy giữa đêm, thứ gì giết bạn? | ~35 giây (nháp, 1.0x) | chờ Muse làm âm thanh, chủ nhân chưa xem hình — [63](videos/63-chay-nha-short/) |
-| 64 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Lốc xoáy tới, có nên mở cửa sổ? | ~33 giây (nháp, 1.0x) | chờ Muse làm âm thanh, chủ nhân chưa xem hình — [64](videos/64-loc-xoay-short/) |
-| 65 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Lở tuyết chôn sống, bạn còn mấy phút? | ~34 giây (nháp, 1.0x) | chờ Muse làm âm thanh, chủ nhân chưa xem hình — [65](videos/65-lo-tuyet-short/) |
-| 66 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Chó dại cắn, bạn còn bao lâu? | ~35 giây (nháp, 1.0x) | chờ Muse làm âm thanh, chủ nhân chưa xem hình — [66](videos/66-cho-dai-short/) |
-| 67 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Cá sấu lao tới, chạy zíc zắc hay chạy thẳng? | ~33 giây (nháp, 1.0x) | chờ Muse làm âm thanh, chủ nhân chưa xem hình — [67](videos/67-ca-sau-short/) |
-| 68 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Dù không bung, bạn còn cơ hội nào? | ~33 giây (nháp, 1.0x) | chờ Muse làm âm thanh, chủ nhân chưa xem hình — [68](videos/68-nhay-du-short/) |
-| 69 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Bé bằng con kiến, thứ gì giết bạn trước? | ~36 giây (nháp, 1.0x) | chờ Muse làm âm thanh, chủ nhân chưa xem hình — [69](videos/69-be-bang-kien-short/) |
-| 70 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Ngửi thấy mùi gas, đừng làm gì đầu tiên? | ~32 giây (nháp, 1.0x) | chờ Muse làm âm thanh, chủ nhân chưa xem hình — [70](videos/70-ro-gas-short/) |
+| 61 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Biển rút cạn, vì sao phải chạy? | ~33 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [61](videos/61-song-than-short/) |
+| 62 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Động đất: chạy ra cửa hay chui gầm bàn? | ~34 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [62](videos/62-dong-dat-short/) |
+| 63 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Nhà cháy giữa đêm, thứ gì giết bạn? | ~35 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [63](videos/63-chay-nha-short/) |
+| 64 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Lốc xoáy tới, có nên mở cửa sổ? | ~33 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [64](videos/64-loc-xoay-short/) |
+| 65 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Lở tuyết chôn sống, bạn còn mấy phút? | ~34 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [65](videos/65-lo-tuyet-short/) |
+| 66 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Chó dại cắn, bạn còn bao lâu? | ~35 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [66](videos/66-cho-dai-short/) |
+| 67 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Cá sấu lao tới, chạy zíc zắc hay chạy thẳng? | ~33 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [67](videos/67-ca-sau-short/) |
+| 68 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Dù không bung, bạn còn cơ hội nào? | ~33 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [68](videos/68-nhay-du-short/) |
+| 69 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Bé bằng con kiến, thứ gì giết bạn trước? | ~36 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [69](videos/69-be-bang-kien-short/) |
+| 70 | Short (loạt anh Lem gặp nạn, 2D, có truyện): Ngửi thấy mùi gas, đừng làm gì đầu tiên? | ~32 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [70](videos/70-ro-gas-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 
