@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><title>Động đất: chạy ra cửa hay chui gầm bàn?</title></head>
+<body>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit-world.js"></script>
+<script src="../../template/kit-gapnan.js"></script>
+<script>
+/* One room, shaking. Door on the right, table in the middle, shelf on the left, lamp on the ceiling.
+ * He runs for the door → old advice: doorframe, it cracks like everything else → what hurts people: things falling, tripping, bricks outside → redo: drop, cover, hold. */
+(() => {
+const { ramp, win, clamp, lerp, ease, C, B } = E, RD = B[4].start - 0.1, SH = B[6].start - 0.15;
+const G = GAPNAN({ head: ["Động đất: ra cửa", "hay chui gầm bàn?"], headSize: [92, 92], label: "NHIỀU NGƯỜI LÀM", shakes: [[C.fall, 18, 0.4], [C.brick, 14, 0.5]],
+  pills: [["bỏ tô, lao ra cửa", C.myth - 0.1, null, 0, G0()], ["đứng ở khung cửa: lời khuyên cũ", C.old, null, 0, B[2].start - 0.1], ["cố chạy lúc nhà đang rung", C.fall, null, 0, RD - 0.1], [null, 0, "cúi, chui gầm bàn, bám chặt", C.drop, B[5].start - 0.1], [null, 0, "mất bàn: ôm đầu, xa cửa kính", C.head - 0.3, SH], [null, 0, "hết rung rồi mới ra", C.out - 0.2, B[6].end + 0.7]],
+  sfx: [[0.02, "rumble", 1], [C.myth, "steps", 0.7], [C.weak, "crack", 0.7], [C.fall, "smash", 0.9], [C.trip, "thud", 0.8], [C.brick, "crash", 0.9], [C.drop, "whoosh", 0.4], [C.cover, "whoosh", 0.4], [C.hold, "ting", 0.6], [C.out, "ting", 0.6]] });
+function G0() { return E.B[1].start - 0.05; }
+const { K, g, f, key, hash, io, P } = G, WALL = K.tile(9, "#E9D3A8", "#D8BC88", "#F6E7C6", { stones: 0 }), k = 5.6, GY = 1290, DX = 850;
+const Lo = G.lab(720, 560, "nhà đất ngày xưa", 44, "#FFE7C2"), Lb = [G.lab(300, 700, "1. cúi", 66, "#7BE08A"), G.lab(540, 700, "2. che", 66, "#7BE08A"), G.lab(790, 700, "3. bám", 66, "#7BE08A")];
+const pot = (q, x, y, r, c) => { q.save(); q.translate(x, y); q.rotate(r); K.poly(q, [[-34, -30], [34, -30], [24, 34], [-24, 34]], c, "#4B2A12", 5); q.fillStyle = "#3F8A2E"; for (const a of [-0.6, 0, 0.6]) { q.beginPath(); q.ellipse(26 * a, -54, 11, 32, a, 0, 7); q.fill(); } q.restore(); };
+G.run((t) => {
+  const quake = t < SH ? 1 : 1 - ramp(t, SH, SH + 0.35), jx = quake * 9 * Math.sin(t * 41), jy = quake * 6 * Math.cos(t * 47), noT = t > B[5].start - 0.1 && t < SH ? 1 : 0; g.translate(jx, jy);
+  // wall, window, cracks
+  g.fillStyle = WALL; g.fillRect(-60, -60, 1200, 1400); g.fillStyle = "rgba(120,80,40,.12)"; for (let i = 0; i < 8; i++) g.fillRect(i * 150 - 40, -60, 60, 1400); g.fillStyle = "#8A6238"; g.fillRect(-60, GY - 26, 1200, 30); g.fillStyle = "#B98A5A"; g.fillRect(-60, GY, 1200, 700); g.strokeStyle = "#94683E"; g.lineWidth = 5; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(-60, GY + 70 + i * 130); g.lineTo(1140, GY + 70 + i * 130); g.stroke(); }
+  g.strokeStyle = "rgba(70,40,20,.75)"; g.lineWidth = 6; for (const [x, y, s] of [[420, 560, 1], [80, 900, -1], [640, 640, 1]]) { g.beginPath(); g.moveTo(x, y); for (let i = 1; i < 7; i++) g.lineTo(x + s * i * 22 + 16 * (hash(i + x) - 0.5), y + i * 34); g.stroke(); }
+  // lamp
+  g.save(); g.translate(540, 480); g.rotate(quake * 0.5 * Math.sin(t * 5.2)); g.strokeStyle = "#3A2412"; g.lineWidth = 7; g.beginPath(); g.moveTo(0, -540); g.lineTo(0, 60); g.stroke(); K.poly(g, [[-70, 110], [-26, 50], [26, 50], [70, 110]], "#E5432D", "#5A1A10", 6); g.fillStyle = "#FFF3B0"; g.beginPath(); g.arc(0, 116, 24, 0, 7); g.fill(); g.restore();
+  // shelf on the left with pots that fall
+  g.fillStyle = "#7A4A2A"; g.save(); g.translate(150, 820); g.rotate(quake * 0.05 * Math.sin(t * 9)); g.fillRect(-140, 0, 290, 20); g.fillRect(-120, 20, 16, 60); g.fillRect(110, 20, 16, 60); g.restore(); const cols = ["#C8452F", "#2F7FD0", "#E0A23A"]; for (let i = 0; i < 3; i++) { const u = (t * 0.7 + i / 3) % 1; const fall = quake > 0.5 && i < 2 ? u : 0; if (i < 2 && quake > 0.5) pot(g, 60 + i * 95 + 40 * fall, 786 + 560 * fall * fall, fall * 4, cols[i]); else pot(g, 60 + i * 85, 786, quake * 0.12 * Math.sin(t * 20 + i), cols[i]); }
+  // door on the right: outside is bright
+  const lean = 0.05 * ramp(t, C.weak - 0.3, C.weak + 0.3); g.save(); g.translate(DX + 90, GY); g.rotate(lean); G.box(g, -140, -660, 280, 660, 4, "#BFE6FF", "#6B4422", 28); g.fillStyle = "#6FB35C"; g.fillRect(-126, -110, 252, 110); if (lean > 0) { g.strokeStyle = "#2B1A0C"; g.lineWidth = 7; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 140, -520); g.lineTo(s * 112, -450); g.lineTo(s * 150, -390); g.lineTo(s * 118, -300); g.stroke(); } } g.restore();
+  const br = win(t, C.brick - 0.5, RD, 0.15, 0.01); if (br > 0) for (let i = 0; i < 12; i++) { const u = (t * 1.4 + i / 12) % 1, x = DX - 20 + hash(i) * 220, y = 640 + 640 * u * u; g.save(); g.translate(x, y); g.rotate(u * 5 + i); if (i % 3) { g.fillStyle = "#B4532F"; g.fillRect(-24, -13, 48, 26); g.strokeStyle = "#5A2412"; g.lineWidth = 4; g.strokeRect(-24, -13, 48, 26); } else K.poly(g, [[-20, 14], [4, -24], [20, 10]], "rgba(225,245,255,.95)", "#6FA0C0", 4); g.restore(); }
+  // the man: where and how
+  const run = Math.max(win(t, C.myth - 0.1, C.old - 0.1, 0.15, 0.2), win(t, B[2].start, C.fall, 0.1, 0.05), win(t, C.fall + 0.6, C.trip, 0.1, 0.05)), x = key([[0, 330], [C.myth - 0.1, 330], [C.old - 0.1, DX + 90], [B[2].start, DX + 90], [C.fall, 860], [C.trip, 820], [C.trip + 0.4, 790], [C.drop, 790], [C.hold - 0.1, 500], [SH, 500], [C.out - 0.1, 500], [B[6].end + 0.6, DX + 60]], t, (u) => u), ph = t * 15;
+  const crawl = win(t, C.drop - 0.05, B[5].start - 0.1, 0.22, 0.01), tr = win(t, C.trip - 0.05, C.drop, 0.2, 0.1), hd = win(t, C.head - 0.5, SH + 0.1, 0.2, 0.3), door = win(t, C.old - 0.2, B[2].start + 0.1, 0.2, 0.1), out = win(t, SH + 0.2, B[6].end + 0.8, 0.3, 0.2), hold = win(t, C.hold - 0.1, B[5].start - 0.1, 0.15, 0.01), bonk = win(t, C.fall, C.trip, 0.05, 0.1);
+  const scared = clamp((1 - out) * (0.75 + 0.25 * Math.max(run, tr))), jump = quake * 6 * Math.abs(Math.sin(t * 17)); let w;
+  if (crawl > 0.5) w = G.crawl(x, GY, k, -1, hold > 0 ? 0 : t * 12, { panic: 0.5, t, hat: [0, 2, 0], ...(hold > 0 ? { wA: [-24, -6], wB: [-26, 6] } : {}) });
+  else if (tr > 0) w = G.act({ cx: x, cy: lerp(GY - 50 * k, GY - 14 * k, tr), k, flip: true, rot: -84 * tr, hands: G.mix([[1, P.up(t)]]), ...G.legs(ph, 0.5 * (1 - tr)), panic: 1, t, hat: [6 * tr, -6 * tr, 20 * tr] });
+  else w = G.act({ x, y: GY - jump, k, flip: t > B[2].start && t < C.drop, low: 12 * hd, lean: 8 * run + 10 * hd, hands: G.mix([[t < C.myth - 0.1 ? 1 : 0, P.up(t)], [run * 3, P.run(ph)], [door * 3, [[-25, -20], [26, -20]]], [hd * 4, P.guard()], [bonk * 5, P.guard()], [out * 2, [[-15, 8], [16, 6]]]]), ...(hd > 0 ? { fa: [-13, 47], fb: [14, 47] } : G.legs(ph * (run > 0 ? 1 : 0.6), Math.max(run, win(t, C.out - 0.1, B[6].end + 0.6, 0.2, 0.2) * 0.7))), panic: scared, happy: out, sweat: scared, t });
+  // the table (gone in the "no table" beat)
+  const tx0 = 560, ty = GY - 330; { f.translate(jx, jy); f.fillStyle = "#8A5428"; f.strokeStyle = "#4B2A12"; f.lineWidth = 7; const slide = ease.inOut(clamp((t - B[5].start) / 0.8)), TX = 560 - 900 * slide; if (slide < 0.05) { f.save(); f.translate(TX + 70 + 14 * Math.sin(t * 13), ty - 4); K.poly(f, [[-62, -52], [62, -52], [36, 0], [-36, 0]], "#F7F4EC", "#2F6FB8", 7); f.fillStyle = "#E8C36A"; f.beginPath(); f.ellipse(0, -52, 58, 13, 0, 0, 7); f.fill(); f.strokeStyle = "rgba(255,255,255,.7)"; f.lineWidth = 6; for (const q of [-22, 4, 28]) { f.beginPath(); f.moveTo(q, -70); f.quadraticCurveTo(q + 12 * Math.sin(t * 4 + q), -96, q, -122); f.stroke(); } f.restore(); } else { const d = ease.in(clamp((t - B[5].start) / 0.55)), by = lerp(ty, GY + 16, d); f.fillStyle = "rgba(232,195,106,.85)"; if (d >= 1) { f.beginPath(); f.ellipse(720, GY + 22, 120, 16, 0, 0, 7); f.fill(); } K.poly(f, [[650, by - 40], [716, by - 50], [708, by], [672, by]], "#F7F4EC", "#2F6FB8", 6); K.poly(f, [[738, by - 34], [790, by - 24], [770, by + 4], [730, by]], "#F7F4EC", "#2F6FB8", 6); } G.box(f, TX - 250, ty, 500, 40, 8, "#A9682F", "#4B2A12", 7); for (const s of [-1, 1]) G.box(f, TX + s * 215 - 17, ty + 40, 34, 290, 4, "#8A5428", "#4B2A12", 6); f.translate(-jx, -jy); }
+  if (hold > 0) { const p = [352, GY - 200]; f.strokeStyle = `rgba(255,224,102,${hold})`; f.lineWidth = 8; f.beginPath(); f.arc(p[0], p[1] + 20, 56 + 6 * Math.sin(t * 7), 0, 7); f.stroke(); }
+  // things falling in front
+  const rain = quake * (t < 0 || t < RD || t > RD ? 1 : 0); if (rain > 0.3) for (let i = 0; i < 9; i++) { const u = (t * 0.9 + hash(i)) % 1, X = 60 + hash(i + 7) * 960, onT = !noT && t > RD && Math.abs(X - 560) < 260, Y = 500 + (onT ? ty - 510 : GY - 510) * Math.min(1, u * 1.25) ** 2; f.save(); f.translate(X, Y); f.rotate(i + u * 5); K.poly(f, [[-14, -8], [4, -16], [16, 4], [-4, 14]], "#C9B38A", "#7A6238", 4); f.restore(); }
+  if (t > C.fall - 0.35 && t < C.fall + 0.9) { const u = clamp((t - C.fall + 0.35) / 0.35), hX = 850, hY = GY - 104 * k, v = Math.max(0, t - C.fall); pot(f, hX + 260 * v, u < 1 ? lerp(420, hY - 20, u * u) : hY - 20 + 1500 * v * v - 260 * v, 3 * v, "#C8452F"); } G.bang(f, 850, GY - 100 * k, t, C.fall - 0.02, 120);
+  // the old adobe house
+  G.lens(f, 720, 740, 150, win(t, C.old - 0.1, C.weak - 0.15, 0.2, 0.2), DX + 60, 900, (q) => { q.fillStyle = "#F0C98A"; q.fillRect(-160, -160, 320, 320); q.fillStyle = "#B98A5A"; q.fillRect(-160, 60, 320, 120); for (let i = 0; i < 9; i++) { q.fillStyle = i % 2 ? "#A67244" : "#C08B58"; q.beginPath(); q.ellipse(-120 + i * 30, 66, 30, 22 + 12 * hash(i), 0, 0, 7); q.fill(); } G.box(q, -42, -76, 84, 142, 2, "#5A3A22", "#7A4A2A", 16); }); G.show(Lo, win(t, C.old - 0.1, C.weak - 0.15, 0.2, 0.2));
+  G.show(Lb[0], win(t, C.drop - 0.05, B[5].start - 0.1, 0.2, 0.2)); G.show(Lb[1], win(t, C.cover - 0.05, B[5].start - 0.1, 0.2, 0.2)); G.show(Lb[2], win(t, C.hold - 0.05, B[5].start - 0.1, 0.2, 0.2));
+});
+})();
+</script>
+</body>
+</html>

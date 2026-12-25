@@ -47,7 +47,7 @@ Chỉ dùng nhạc không bị claim (vd. YouTube Audio Library). Sau khi tải 
 ## Nguồn, và chỗ chưa chắc
 - G. Giesbrecht (Đại học Manitoba), nguyên tắc 1-10-1 (Canadian Safe Boating Council): 1 phút sốc lạnh, khoảng 10 phút còn cử động có ích, khoảng 1 giờ mới bất tỉnh vì hạ thân nhiệt. Là số ước chừng.
 - M. Tipton (Đại học Portsmouth), Times Higher Education 2002: nạn nhân Titanic phần lớn gục vì sốc lạnh. Nước đêm đó khoảng âm 2 độ C.
-- **CHƯA KIỂM TRA:** "ngửa ra thả nổi trước khi bơi" viết theo trí nhớ của Claude về chiến dịch Float to Live của RNLI (Anh). Hôm 24/12 tra chưa ra nguồn. Nên tra lại trước khi đăng.
+- "Ngửa ra thả nổi trước khi bơi": đã tra 25/12, đúng theo RNLI (cứu hộ biển Anh), chiến dịch Float to Live: đừng bơi ngay, sốc lạnh qua đi trong chưa đầy một phút, ngửa đầu, thở đều, rồi mới gọi cứu hoặc bơi. rnli.org/float
 - Hình minh hoạ, không theo tỉ lệ.
 
 ## Vì sao chọn chủ đề này

@@ -1,0 +1,13 @@
+# Video 65 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân cho commit 25/12, CHƯA xem hình.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh nón lá gặp nạn" (tập 56–70): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: Đường cong sống sót (Falk và cộng sự, Nature 1994; số liệu Thuỵ Sĩ): trong 18 phút đầu trên 91% còn sống, tới 35 phút còn khoảng 34%, phần lớn do ngạt thở.
+#   Avalanche.org: khi tuyết chậm lại, một tay giữ khoảng trống trước miệng, tay kia với lên mặt tuyết; tuyết dừng rất nhanh, đừng đợi giây cuối. HowStuffWorks: tuyết vừa dừng là cứng lại.
+Lở tuyết! Anh Lem bị [hit]cuốn đi, rồi [bury]chôn vùi. Trong phim, anh sẽ [myth]tự đào lên. {pause=0.3}
+Ngoài đời, tuyết sắp dừng, anh chỉ còn một giây. Anh kịp [pocket]che tay trước miệng, tay kia [reach]với lên trên. {pause=0.3}
+Rồi tuyết [hard]cứng lại như đá. Anh [stuck]không nhúc nhích nổi. {pause=0.3}
+Lạnh thế này, anh sẽ [kill]chết cóng à? {pause=0.25}
+Không kịp cóng. Anh sẽ [air]hết khí để thở trước. Cả mạng sống nằm trong khoảng trống bé xíu đó. {pause=0.3}
+Ở trên, anh Sơn đang đào. Trong [eighteen]mười tám phút đầu, hơn chín mươi phần trăm còn sống. Tới phút [thirty]ba mươi lăm, chỉ còn một phần ba. {pause=0.3}
+Anh Lem [calm]thở thật chậm. Phút thứ mười. Phút mười lăm. Rồi [friend]một bàn tay chạm vào tay anh.

@@ -1,0 +1,12 @@
+# Video 68 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân cho commit 25/12, CHƯA xem hình.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh nón lá gặp nạn" (tập 56–70): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: USPA (Hiệp hội nhảy dù Mỹ), khảo sát 2025: khoảng 726 lần nhảy mới có một lần dùng dù phụ; 16 người chết trên 3,47 triệu lần nhảy.
+#   USPA: phần lớn các năm, đa số ca tử vong là do đáp đất hỏng khi dù vẫn mở tốt; hay gặp là bẻ lái ở tầm thấp. Máy tự kích hoạt (AAD) gần như xoá các ca không kịp giật dù.
+Anh Lem giật dây. Dù [fail]không bung. Trong phim, thế là [myth]hết. {pause=0.3}
+Nhưng sau lưng anh còn [second]một cái dù nữa. Khoảng [rate]bảy trăm lần nhảy, mới có một lần phải dùng tới nó. Hôm nay là lần đó. {pause=0.3}
+Anh [cut]cắt bỏ dù hỏng, rồi [reserve]giật dù phụ. Lỡ anh ngất, còn có [aad]cái máy nhỏ tự bung giúp. {pause=0.3}
+Thoát rồi! Anh đâu ngờ, giờ mới là lúc [kill]nguy hiểm nhất. {pause=0.25}
+Sắp [land]đáp đất, dù đang [good]mở rất tốt. Anh mừng quá, bẻ lái một vòng [turn]sát mặt đất. Dù chúi xuống, anh [slam]lao thẳng vào đất! {pause=0.3}
+Anh vội trả lái, [straight]bay thẳng lại, kéo phanh [flare]đều hai tay, [feet]chụm chân. Chạm đất! Chân run lẩy bẩy, mà còn nguyên.

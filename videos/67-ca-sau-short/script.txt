@@ -1,0 +1,13 @@
+# Video 67 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân cho commit 25/12, CHƯA xem hình.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh nón lá gặp nạn" (tập 56–70): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: Live Science (chuyên gia cá sấu): chạy zíc zắc là chuyện bịa, hãy chạy thẳng ra xa. HowStuffWorks, Australian Geographic: trên cạn chỉ chạy nhanh được quãng ngắn, khoảng 10 dặm/giờ (~16 km/h).
+#   Bang Queensland (Úc): đứng cách mép nước ít nhất 5 mét; cá sấu có thể tấn công ngay ở mép nước, cả khi đang lặn. UF/IFAS, Live Science: bị cắn thì chống trả, đánh vào mõm, chọc mắt, đừng giả chết.
+Cá sấu [lunge]lao lên từ mép nước! Anh Lem nhớ lời dặn: [myth]chạy zíc zắc. {pause=0.3}
+Nhưng zíc zắc chỉ làm anh [slow]chậm lại. Trên cạn, nó chạy cỡ [speed]mười sáu cây số một giờ, và mau [tired]đuối sức. Nên anh [straight]chạy thẳng, và thoát. {pause=0.3}
+Khổ nỗi, anh rớt đôi dép. Anh quay lại lấy. Con cá sấu [kill]đâu rồi? {pause=0.25}
+Nó [hide]nấp dưới nước đục, [inches]ngay sát chân anh. Anh không thấy gì cả. {pause=0.3}
+Tấm bảng sau lưng ghi rõ: đứng [five]cách mép nước ít nhất năm mét. {pause=0.3}
+Muộn rồi, nó cắn vào chân! Anh không [dead]giả chết. Anh [eye]đánh vào mõm, chọc vào mắt. {pause=0.3}
+Nó nhả ra, anh [go]chạy thẳng, xa khỏi nước. Còn đôi dép, cho nó luôn.

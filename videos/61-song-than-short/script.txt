@@ -1,0 +1,14 @@
+# Video 61 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân cho commit 25/12, CHƯA xem hình.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh nón lá gặp nạn" (tập 56–70): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: NOAA/NWS: ngoài biển sâu sóng thần nhanh hơn 500 dặm/giờ (~800 km/h), cỡ máy bay; vào nước nông còn khoảng 20–30 dặm/giờ (32–48 km/h) và cao lên.
+#   National Geographic: năm 2004 nhiều người chết vì ra bãi xem biển rút. NWS: chạy lên chỗ cao hoặc vào sâu trong đất liền; lên tầng cao chỉ là cách cuối khi không kịp.
+#   "Sóng sau có thể to hơn sóng đầu": kiến thức phổ biến của NOAA, hôm 25/12 tra chưa thấy đúng câu này.
+Sáng sớm, biển bỗng [suck]rút cạn. Anh Lem mừng quá, [myth]chạy ra nhặt cá. {pause=0.3}
+Anh đâu biết, đó là [alarm]lời báo cuối cùng. Sóng thần đang tới. {pause=0.3}
+Ngoài khơi, nó nhanh như [jet]máy bay. Gần bờ, nó chậm lại, còn khoảng [slow]bốn mươi cây số một giờ. Nhưng nó [tall]cao vọt lên. {pause=0.3}
+Anh ôm cá [kill]bỏ chạy. Kịp không? {pause=0.25}
+Không. Nước [push]tràn tới, cứ dâng mãi, cuốn theo [wreck]cả xe lẫn nhà. {pause=0.3}
+May sao, nó xô anh vào chân đồi. Anh buông cá, [high]leo vội lên chỗ cao, vừa leo vừa la cho cả xóm. {pause=0.3}
+Một lúc sau, biển lại rút. Có người đòi xuống. Lần này anh [wait]giữ lại. Đợt sau [second]còn to hơn.

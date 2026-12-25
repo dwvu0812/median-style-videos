@@ -1,0 +1,14 @@
+# Video 69 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân cho commit 25/12, CHƯA xem hình.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh nón lá gặp nạn" (tập 56–70): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: J.B.S. Haldane, "On Being the Right Size" (1926): vật nhỏ rơi từ rất cao vẫn an toàn nhờ sức cản không khí; người tắm xong mang lớp nước nặng khoảng 1 pound (~nửa cân);
+#   chuột ướt mang nước nặng bằng chính nó, ruồi ướt mang nước nặng gấp nhiều lần nó; côn trùng dính nước dễ chết đuối, nên nhiều con uống từ xa bằng vòi dài.
+#   Tự tính: bàn 75 cm so với người cao 5 mm là 150 lần chiều cao, với người 1,7 m là 255 m, cỡ toà nhà 80 tầng (3,2 m mỗi tầng).
+Anh Lem vừa [shrink]bé bằng con kiến. Trong phim, anh phải [myth]chạy trốn con nhện. {pause=0.3}
+Chạy tới mép bàn, anh [edge]trượt chân. Với anh, cái bàn cao như [tower]toà nhà tám mươi tầng. {pause=0.3}
+Thế mà rơi xuống, anh [fine]chẳng sao. Bé thế này, không khí [float]đỡ anh, như cái dù. {pause=0.3}
+Anh cười: giờ còn gì [kill]giết được mình? {pause=0.25}
+Một [drop]giọt nước. Người thường tắm xong, nước bám trên da nặng [half]nửa cân. Bé bằng con kiến, nước bám nặng [times]gấp nhiều lần chính anh. Nó [trap]dính chặt, không vùng ra nổi. {pause=0.3}
+May sao, một con ruồi khát nước bay tới. Nó [away]đứng từ xa, thò cái vòi dài, uống cạn. {pause=0.25}
+Anh hiểu ra. Từ đó, khát tới mấy, anh cũng [sip]đứng từ xa, uống bằng ống hút.

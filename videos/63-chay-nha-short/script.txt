@@ -1,0 +1,13 @@
+# Video 63 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân cho commit 25/12, CHƯA xem hình.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh nón lá gặp nạn" (tập 56–70): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: Michigan State University Extension dẫn NFPA: phần lớn người chết trong đám cháy là do hít khói, không phải do bỏng.
+#   Ready.gov: khói nặng và khí độc gom ở trần trước, nên bò sát sàn; sờ cửa trước khi mở, cửa nóng thì đi lối khác; đóng cửa lại để chặn khói và lửa. Số cứu hoả Việt Nam: 114.
+Nửa đêm, [wake]nhà anh Lem cháy. Trong phim, anh sẽ [myth]lao xuyên qua lửa. {pause=0.3}
+Ngoài đời, lửa còn [far]chưa tới giường. {pause=0.25}
+Vậy mà anh sắp gục. Vì [kill]cái gì? {pause=0.25}
+Vì [smoke]khói. Phần lớn người chết trong đám cháy là vì [choke]hít khói, không phải vì bỏng. Khói nóng [rise]bốc lên trần, mà anh thì [stand]đứng thẳng, đầu ở ngay trong khói. {pause=0.3}
+Anh khuỵu xuống, và thấy con mèo. Nó vẫn tỉnh queo. Anh [crawl]bò theo nó. Sát sàn [air]còn không khí để thở. {pause=0.3}
+Tới cửa, anh [touch]sờ thử bằng mu bàn tay. Nóng rực! Lửa ở ngay sau đó, nên anh [hot]không mở, quay sang lối khác. {pause=0.3}
+Ra được ngoài, anh [close]đóng cửa lại, chặn khói. Rồi gọi [call]một một bốn. Con mèo thì đòi ăn sáng.

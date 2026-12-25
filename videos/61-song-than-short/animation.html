@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><title>Biển rút cạn, vì sao phải chạy?</title></head>
+<body>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit-world.js"></script>
+<script src="../../template/kit-gapnan.js"></script>
+<script>
+/* Beach cut from the side: hill on the left, sea on the right. The wave = a front at x = fx with height h (px above the sand).
+ * The sea pulls back → he picks up fish → the wave: jet speed far out, 40 km/h near shore but tall → it never stops pushing → redo: run uphill, stay there. */
+(() => {
+const { ramp, win, clamp, lerp, ease, C, B } = E, RD = C.high - 0.1, S6 = B[6].start;
+const G = GAPNAN({ head: ["Biển rút cạn,", "vì sao phải chạy?"], headSize: [100, 92], label: "NHIỀU NGƯỜI LÀM", pillY: 400, shakes: [[C.push - 0.2, 14, 0.7], [C.second, 12, 0.6]],
+  pills: [["ra nhặt cá", C.myth - 0.2, "biển rút = lời báo cuối", C.alarm, B[2].start - 0.1], ["ôm cá chạy đua với sóng", B[3].start, null, 0, B[5].start - 0.1], [null, 0, "buông hết, leo lên chỗ cao", C.high, B[6].start - 0.1], [null, 0, "biển lại rút = còn sóng nữa", C.wait - 0.8, B[6].end + 0.7]],
+  sfx: [[0.1, "water", 0.6], [C.myth, "pop", 0.5], [C.alarm, "sting", 0.8], [C.jet, "jet", 0.7], [C.tall, "wave", 0.8], [C.push - 0.2, "wave", 1], [C.wreck, "crash", 0.8], [C.high, "steps", 0.8], [C.wait, "ting", 0.5], [C.second, "wave", 0.9]] });
+const { K, g, f, key, hash, io, P } = G, SAND = K.tile(5, "#E3C68F", "#B9965A", "#F4E2B4", { stones: 26, big: 14 }), hud = K.hud(), k = 5.2;
+const Lj = G.lab(850, 950, "nhanh như máy bay", 44, "#FFE066"), L2 = G.lab(800, 640, "", 46);
+const ground = (x) => (x < 270 ? 1010 : x < 500 ? lerp(1010, 1255, io((x - 270) / 230)) : lerp(1255, 1300, (x - 500) / 620));
+const FX = [[0, 830], [1.6, 1010], [C.slow - 0.3, 1010], [C.tall + 0.7, 860], [B[3].start, 820], [C.push, 470], [C.push + 0.8, 60], [RD, 0], [S6 - 0.3, 60], [S6 + 1.2, 1010], [C.second - 0.7, 960], [C.second + 0.3, 40]], FH = [[0, 70], [C.alarm, 120], [C.slow - 0.3, 170], [C.tall + 0.7, 600], [C.push, 470], [C.push + 0.8, 235], [RD, 262], [S6 - 0.3, 235], [S6 + 1.2, 80], [C.second - 0.7, 330], [C.second + 0.3, 268]];
+const MX = [[0, 560], [C.alarm, 560], [C.alarm + 0.3, 540], [B[3].start - 0.1, 540], [C.push, 470], [C.push + 0.8, 410], [RD, 390], [C.high + 1.3, 215]];
+const car = (q, x, y, r, col) => { q.save(); q.translate(x, y); q.rotate(r); K.poly(q, [[-110, 30], [-110, -4], [-52, -12], [-30, -52], [46, -52], [74, -12], [112, -4], [112, 30]], col, "#1D1A24", 6); q.fillStyle = "#CFEFFF"; q.fillRect(-22, -44, 60, 30); for (const w of [-62, 66]) { q.fillStyle = "#1D1A24"; q.beginPath(); q.arc(w, 32, 23, 0, 7); q.fill(); } q.restore(); };
+const house = (q, x, y, r) => { q.save(); q.translate(x, y); q.rotate(r); K.poly(q, [[-90, 0], [-90, -120], [90, -120], [90, 0]], "#F4E3C1", "#5A3A22", 6); K.poly(q, [[-116, -116], [0, -210], [116, -116]], "#C8452F", "#5A3A22", 6); q.fillStyle = "#7A4A2A"; q.fillRect(-24, -76, 48, 76); q.restore(); };
+const fish = (q, x, y, t, i) => { q.save(); q.translate(x, y - 26 * Math.abs(Math.sin(t * 5 + i))); q.rotate(0.5 * Math.sin(t * 9 + i * 2)); q.fillStyle = i % 2 ? "#8FB4D8" : "#F29A4A"; q.beginPath(); q.ellipse(0, 0, 32, 15, 0, 0, 7); q.fill(); K.poly(q, [[24, 0], [50, -16], [50, 16]], q.fillStyle); q.fillStyle = "#1D1A24"; q.beginPath(); q.arc(-18, -4, 4, 0, 7); q.fill(); q.restore(); };
+G.run((t) => {
+  G.sky("#3D97E8", "#D3F1FF"); K.glow(g, 190, 330, 230, "#FFF3B0", 0.9); g.fillStyle = "#FFE066"; g.beginPath(); g.arc(190, 330, 58, 0, 7); g.fill(); K.cloud(g, 660 + t * 6, 560, 0.9, 0.9);
+  const fx = key(FX, t), h = key(FH, t), flood = win(t, C.push - 0.3, RD + 0.35, 0.4, 0.35), flow = t > C.push ? (t < RD ? (t - C.push) : 0) : 0, topY = (x) => { const u = clamp((x - fx) / 230), s = u * u * (3 - 2 * u); return lerp(1262, 1285 - h, s) + 8 * Math.sin(x / 60 + t * 3) * s - 46 * Math.exp(-(((x - fx - 250) / 90) ** 2)) * clamp(h / 300); };
+  // sea far behind, then the ground
+  g.fillStyle = "#2E7FC4"; g.fillRect(-40, 1010, 1160, 300);
+  g.fillStyle = SAND; g.beginPath(); g.moveTo(-40, 1960); for (let x = -40; x <= 1120; x += 20) g.lineTo(x, ground(x)); g.lineTo(1120, 1960); g.fill(); g.strokeStyle = "#57A644"; g.lineWidth = 26; g.beginPath(); for (let x = -40; x <= 400; x += 20) g[x > -40 ? "lineTo" : "moveTo"](x, ground(x) + 4); g.stroke();
+  for (const [px, ph] of [[60, 200], [235, 150]]) { g.strokeStyle = "#6B4A24"; g.lineWidth = 13; g.beginPath(); g.moveTo(px, 1010); g.quadraticCurveTo(px + 16, 1010 - ph / 2, px + 8, 1010 - ph); g.stroke(); g.strokeStyle = "#2E9E4F"; g.lineWidth = 11; for (let j = 0; j < 6; j++) { const a = -2.6 + j * 0.42 + 0.07 * Math.sin(t * 2 + j); g.beginPath(); g.moveTo(px + 8, 1010 - ph); g.quadraticCurveTo(px + 8 + 50 * Math.cos(a), 992 - ph + 50 * Math.sin(a), px + 8 + 82 * Math.cos(a), 1022 - ph + 82 * Math.sin(a)); g.stroke(); } }
+  for (let i = 0; i < 7; i++) if (t < C.push || (t > S6 + 0.9 && t < C.second - 0.1)) fish(g, 620 + i * 66, ground(640 + i * 66) + 30 + 26 * (i % 3), t, i);
+  // the man
+  const x = key(MX, t, (u) => u), swept = flood * ramp(t, C.push, C.push + 0.4), run = Math.max(win(t, B[3].start - 0.1, C.push + 0.2, 0.2, 0.2), win(t, C.high - 0.2, C.high + 1.6, 0.15, 0.2)), up = t > C.high + 1.5, pick = win(t, C.myth - 0.4, C.alarm - 0.1, 0.3, 0.2), ph = t * 15, sx = swept > 0 ? x + 40 * Math.sin(t * 3) : x, sy = lerp(ground(x) + (t < C.high && x > 500 ? 20 : 0), topY(x) + 40 * k, swept);
+  const scared = clamp(Math.max(t < G.F0 ? 0.9 : 0, win(t, C.alarm - 0.1, RD + 1, 0.1, 0.3), run, win(t, C.second - 0.1, C.second + 0.7, 0.1, 0.2) * 0.6)), low = pick * 7;
+  const w = G.act({ x: sx, y: sy, k, flip: run > 0.3 || (up && false), rot: swept * 28 * Math.sin(t * 4), low, lean: 16 * pick + 9 * run, hands: G.mix([[t < G.F0 ? 1 : 0, P.up(t)], [pick * 3, [[-4, 24], [20, 22 + 6 * Math.sin(t * 8)]]], [run * 3, P.run(ph)], [swept * 5, P.flail(t)], [up ? 1 : 0, t > C.wait - 0.5 ? [[-15, 8], [30, -12]] : [[-22, -42], [24, -44 + 3 * Math.sin(t * 9)]]], [win(t, C.alarm, B[3].start, 0.2, 0.2), [[-15, 4], [22, -20]]]]), ...G.legs(ph, run), panic: scared, happy: pick, sweat: scared, t });
+  if (pick > 0) { const p = w([21, 20]); fish(f, p[0] + 20, p[1] + 20, t, 1); }
+  const vk = 4.6, vi = ramp(t, C.high + 0.8, C.high + 2.2, (u) => u); if (vi > 0) { G.act({ id: "bà", style: { shirt: "#7A4FB0", shirtD: "#5C3888", pants: "#3E4458", pantsD: "#2C3142", hat: "none" }, x: lerp(-90, 50, vi), y: 1010, k: 4.3, ...G.legs(t * 14, vi < 1 ? 1 : 0), hands: vi < 1 ? P.run(t * 14) : t > C.second ? P.up(t) : P.stand(), panic: vi < 1 || t > C.second ? 1 : 0, t }); const dn = ramp(t, S6 + 0.7, C.wait - 0.2, (u) => u) * (1 - ramp(t, C.wait + 0.1, C.wait + 0.5)); G.act({ id: "sơn", style: { shirt: "#2F7FD0", shirtD: "#1F5C9C", pants: "#4A4458", pantsD: "#322E40", hat: "none" }, x: lerp(-170, 125, vi) + 190 * dn, y: ground(lerp(-170, 125, vi) + 190 * dn), k: vk, flip: t > C.wait, ...G.legs(t * 12, vi < 1 || (dn > 0 && dn < 1) ? 0.9 : 0), hands: vi < 1 ? P.run(t * 14) : t > C.second ? P.up(t) : dn > 0 ? [[-15, 8], [26, -10]] : P.stand(), panic: vi < 1 || t > C.second ? 1 : 0, happy: dn > 0 && t < C.wait ? 1 : 0, t }); } else { G.hide("bà"); G.hide("sơn"); }
+  // the wave
+  const wg = f.createLinearGradient(0, 1285 - h, 0, 1310); wg.addColorStop(0, "rgba(52,140,205,.86)"); wg.addColorStop(1, "rgba(20,74,140,.92)"); f.fillStyle = wg; const X0 = Math.max(-40, fx - 20), wet = (xx) => Math.min(topY(xx), ground(xx) + 40); f.beginPath(); for (let xx = X0; xx <= 1130; xx += 10) f[xx > X0 ? "lineTo" : "moveTo"](xx, wet(xx)); for (let xx = 1130; xx >= X0; xx -= 10) f.lineTo(xx, Math.max(wet(xx), ground(xx) + (xx > 480 ? 60 : 0))); f.fill();
+  f.strokeStyle = "rgba(255,255,255,.95)"; f.lineWidth = 14; f.beginPath(); let on = false; for (let xx = X0; xx <= 1130; xx += 10) { if (topY(xx) > ground(xx) + 40) { on = false; continue; } f[on ? "lineTo" : "moveTo"](xx, topY(xx)); on = true; } f.stroke(); for (let i = 0; i < 14; i++) { const u = (t * 1.3 + i / 14) % 1; f.fillStyle = `rgba(255,255,255,${0.9 * (1 - u)})`; f.beginPath(); f.arc(fx + 40 + 230 * hash(i) - 60 * u, topY(fx + 40 + 230 * hash(i)) - 60 * u * clamp(h / 250), 8 + 12 * hash(i + 4), 0, 7); f.fill(); }
+  const wr = win(t, C.wreck - 0.5, S6 + 0.3, 0.3, 0.5); if (wr > 0) { const s = (t - C.wreck + 0.5) * 105; car(f, 1130 - s * 1.5, topY(1130 - s * 1.5) + 4, 0.2 * Math.sin(t * 4), "#E5432D"); house(f, 1300 - s * 1.4, topY(Math.min(1100, 1300 - s * 1.4)) + 60, 0.13 * Math.sin(t * 3)); }
+  // far out at sea: as fast as a jet
+  const lz = win(t, C.jet - 0.5, C.slow - 0.2, 0.2, 0.2); G.lens(f, 850, 700, 195, lz, 1040, 1110, (q) => { q.fillStyle = "#BFE6FF"; q.fillRect(-220, -220, 440, 440); q.fillStyle = "#1B5FA8"; q.beginPath(); q.moveTo(-220, 60); for (let i = -220; i <= 220; i += 10) q.lineTo(i, 60 - 34 * Math.exp(-(((i + 20) / 60) ** 2))); q.lineTo(220, 220); q.lineTo(-220, 220); q.fill(); for (let i = 0; i < 6; i++) { q.fillStyle = "rgba(255,255,255,.7)"; const xx = 220 - ((t * 700 + i * 120) % 440); q.fillRect(-xx, -150 + i * 62, 70, 5); } q.save(); q.translate(-20 + 6 * Math.sin(t * 9), -70); q.scale(-1, 1); K.poly(q, [[-110, 0], [-90, -40], [-70, -14], [80, -16], [112, 2], [80, 16], [-90, 14]], "#fff", "#39404F", 5); K.poly(q, [[-6, 0], [-50, 62], [-22, 62], [34, 2]], "#C9D3E0", "#39404F", 5); q.restore(); }); G.show(Lj, lz);
+  const ha = Math.max(win(t, C.jet - 0.3, C.slow - 0.2, 0.15, 0.1), win(t, C.slow - 0.2, B[3].start - 0.1, 0.1, 0.2)); hud(ha, t < C.slow - 0.2 ? "800" : "40", "km/h", t < C.slow - 0.2 ? "#FF6B5A" : "#FFD166");
+  const ta = win(t, C.tall - 0.1, B[3].start, 0.2, 0.2); if (ta > 0) G.arrow(f, 790, 900 - 30 * Math.sin(t * 6), -Math.PI / 2, 1.9, "#FFE066", ta); G.show(L2, 0);
+});
+})();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 # Nguồn: G. Giesbrecht (Đại học Manitoba), nguyên tắc 1-10-1 (Cold Water Boot Camp, Canadian Safe Boating Council): 1 phút sốc lạnh, khoảng 10 phút còn cử động có ích,
 #   khoảng 1 giờ mới bất tỉnh vì hạ thân nhiệt. Đây là con số ước chừng, đổi theo nhiệt độ nước, quần áo, áo phao.
 #   M. Tipton (Đại học Portsmouth), Times Higher Education 2002: nạn nhân Titanic phần lớn gục vì sốc lạnh, không phải chết cóng dần. Nước đêm đó khoảng âm 2 độ C.
-#   Thả nổi trước khi bơi: chiến dịch "Float to Live" của RNLI (Anh). CHƯA tra lại hôm nay, viết theo trí nhớ của Claude: nên kiểm tra trước khi đăng.
+#   Thả nổi trước khi bơi: chiến dịch "Float to Live" của RNLI (Anh). Đã tra 25/12, đúng: rnli.org/float và rnli.org/safety/know-the-risks/cold-water-shock.
 Tàu chìm. Bạn [fall]rơi xuống biển âm hai độ, như đêm Titanic. Trong phim, vài phút là [freeze]chết cóng. {pause=0.3}
 Ngoài đời, lạnh tới mức tim ngừng đập phải mất [hour]khoảng một giờ. Thứ giết bạn tới sớm hơn nhiều. {pause=0.3}
 [one]Phút đầu tiên: sốc lạnh. Bạn [gasp]há miệng hớp hơi, thở dồn dập, không nín được. Hớp phải [water]nước là chìm. {pause=0.3}

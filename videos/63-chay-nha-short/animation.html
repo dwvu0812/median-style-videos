@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><title>Nhà cháy giữa đêm, thứ gì giết bạn?</title></head>
+<body>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit-world.js"></script>
+<script src="../../template/kit-gapnan.js"></script>
+<script>
+/* A bedroom at night, cut open. Smoke hangs from the ceiling down to key(SM), fire is behind the right door. Left door = the way out.
+ * Film: run through flames → real: smoke comes first, it rises, standing up puts your head in it → crawl, touch the door, shut it behind you → outside, call 114. */
+(() => {
+const { ramp, win, clamp, lerp, ease, C, B } = E, OUT = C.close - 0.35, CUT = C.close + 1.1;
+const G = GAPNAN({ head: ["Nhà cháy giữa đêm,", "thứ gì giết bạn?"], headSize: [96, 92], redo: [], shakes: [[C.smoke, 8, 0.4]],
+  pills: [["phim: lao xuyên qua lửa", C.myth - 0.1, "thật: lửa chưa tới giường", C.far, B[2].start - 0.1], ["đứng thẳng: hít trọn khói", C.stand, "bò sát sàn", C.crawl, B[5].start - 0.1], [null, 0, "sờ cửa trước, nóng thì đừng mở", C.touch, B[6].start - 0.1], [null, 0, "đóng cửa lại, gọi 114", C.close, B[6].end + 0.7]],
+  sfx: [[0.05, "alarm", 0.8], [0.1, "fire", 0.6], [C.myth, "whoosh", 0.8], [C.far, "ting", 0.4], [C.smoke, "drone", 0.8], [C.choke, "cough", 0.8], [C.stand, "cough", 0.6], [C.crawl, "steps", 0.4], [B[4].start + 1.1, "meow", 0.6], [C.touch, "sizzle", 0.8], [C.close, "door", 0.9], [C.call, "phone", 0.7]] });
+const { K, g, f, key, hash, io, P } = G, k = 5.8, GY = 1300; const Ls = G.lab(540, 660, "KHÓI ĐỘC", 80, "#FF8A7A"), La = G.lab(540, 1262, "còn không khí", 44, "#BFF3FF"), Lh = G.lab(840, 700, "nóng!", 70, "#FF6B5A"), Lc = G.lab(800, 640, "114", 130, "#FFE066");
+const SM = [[0, 640], [B[1].start, 640], [C.smoke - 0.2, 700], [C.choke, 960], [C.stand, 1000], [C.crawl, 1010], [OUT, 1060]];
+const smoke = (q, y, t, a) => { if (a <= 0) return; const z = q.createLinearGradient(0, 380, 0, y + 60); z.addColorStop(0, `rgba(24,22,28,${0.96 * a})`); z.addColorStop(0.75, `rgba(52,48,56,${0.86 * a})`); z.addColorStop(1, `rgba(80,74,82,${0.35 * a})`); q.fillStyle = z; q.beginPath(); q.moveTo(-60, -60); q.lineTo(1140, -60); q.lineTo(1140, y); for (let x = 1140; x >= -60; x -= 60) q.quadraticCurveTo(x + 30, y + 46 + 22 * Math.sin(x / 70 + t * 2), x, y + 14 * Math.sin(x / 90 + t * 1.6)); q.fill(); };
+const flames = (q, x0, x1, y, s, t) => { for (let x = x0, i = 0; x <= x1; x += 34 * s, i++) K.flame(q, x, y, s * (2.6 + 1.6 * hash(i) + 0.6 * Math.sin(t * 9 + i)), t + i * 0.37); };
+const cat = (q, x, y, s, t, dir, walk) => { q.save(); q.translate(x, y); q.scale(s * dir, s); const c = "#F2A03D", d = "#B8691B"; q.lineCap = "round"; q.strokeStyle = c; q.lineWidth = 11; q.beginPath(); q.moveTo(-46, -34); q.quadraticCurveTo(-84, -44, -80, -86 + 8 * Math.sin(t * 5)); q.stroke(); q.lineWidth = 12; for (const [a, p] of [[-34, 0], [-22, 3], [24, 1.5], [36, 4.5]]) { q.beginPath(); q.moveTo(a, -26); q.lineTo(a + walk * 11 * Math.sin(t * 15 + p), -3); q.stroke(); } q.fillStyle = c; q.beginPath(); q.ellipse(0, -38, 54, 23, 0, 0, 7); q.fill(); q.strokeStyle = d; q.lineWidth = 6; for (const a of [-24, -6, 12]) { q.beginPath(); q.moveTo(a, -59); q.lineTo(a + 3, -42); q.stroke(); } q.fillStyle = c; q.beginPath(); q.arc(56, -58, 25, 0, 7); q.fill(); K.poly(q, [[36, -72], [38, -98], [54, -82]], c); K.poly(q, [[60, -82], [76, -98], [78, -70]], c); q.fillStyle = "#1D1A24"; for (const e of [52, 69]) { q.beginPath(); q.arc(e, -60, 4, 0, 7); q.fill(); } q.fillStyle = "#E5737A"; q.beginPath(); q.arc(62, -51, 3.4, 0, 7); q.fill(); q.restore(); };
+G.run((t) => {
+  const film = G.inFilm(t), heat = 0.6 + 0.4 * Math.sin(t * 11);
+  if (t > CUT) { // outside
+    const u = t - CUT; G.sky("#0B1030", "#33406E"); for (let i = 0; i < 40; i++) { g.fillStyle = "rgba(255,255,255,.7)"; g.beginPath(); g.arc(hash(i) * 1080, hash(i + 60) * 800, 2 + 2 * hash(i + 9), 0, 7); g.fill(); } g.fillStyle = "#2C3A2E"; g.fillRect(-60, GY, 1200, 700); g.fillStyle = "#3E5240"; g.fillRect(-60, GY, 1200, 16);
+    G.box(g, -80, 620, 560, 680, 4, "#8D7A66", "#3A2E24", 8); K.poly(g, [[-120, 630], [200, 420], [530, 630]], "#7A3324", "#3A1A12", 8); G.box(g, 60, 780, 180, 170, 6, heat > 0.5 ? "#FF9A3D" : "#FFB35A", "#3A2E24", 12); for (let i = 0; i < 6; i++) { const s = (t * 0.5 + i / 6) % 1; g.fillStyle = `rgba(60,56,64,${0.7 * (1 - s)})`; g.beginPath(); g.arc(150 + 60 * Math.sin(i + s * 3), 760 - 420 * s, 50 + 90 * s, 0, 7); g.fill(); } G.box(g, 300, 920, 160, 380, 4, "#7BE08A", "#1E5B2E", 10); g.fillStyle = "#1E5B2E"; g.beginPath(); g.arc(432, 1120, 11, 0, 7); g.fill(); K.glow(g, 150, 860, 300, "#FF8A3D", 0.35 * heat);
+    const w = G.act({ x: 700, y: GY, k, hands: [[-15, 8], [13, -30]], panic: 0, happy: ramp(t, C.call, C.call + 0.4), sweat: 0.5, t }); cat(f, 900, GY + 8, 1.5, t, -1, 0); if (t > B[6].end - 1.4) { const o = E.bump(t, B[6].end - 1.4, 0.9); f.strokeStyle = `rgba(255,224,102,${o})`; f.lineWidth = 7; for (const a of [-2.5, -2.1, -1.7]) { f.beginPath(); f.moveTo(812 + 34 * Math.cos(a), GY - 130 + 34 * Math.sin(a)); f.lineTo(812 + 66 * Math.cos(a), GY - 130 + 66 * Math.sin(a)); f.stroke(); } } const p = w([14, -33]); G.phone(f, p[0], p[1], t, 1); G.show(Lc, win(t, C.call - 0.05, B[6].end + 0.9, 0.2, 0.2), 850, 600); [Ls, La, Lh].forEach((e) => G.show(e, 0)); return; }
+  G.show(Lc, 0);
+  // room
+  g.fillStyle = "#3B4A78"; g.fillRect(-60, -60, 1200, 1400); g.fillStyle = "rgba(255,255,255,.04)"; for (let i = 0; i < 9; i++) g.fillRect(i * 140 - 60, -60, 66, 1400); g.fillStyle = "#6B4A34"; g.fillRect(-60, GY, 1200, 700); g.fillStyle = "#8A6244"; g.fillRect(-60, GY, 1200, 18); G.box(g, 380, 560, 250, 250, 6, "#101A40", "#8A94B8", 16); g.fillStyle = "#F1F4FF"; g.beginPath(); g.arc(540, 650, 34, 0, 7); g.fill();
+  const near = Math.max(0.35, film, win(t, C.touch - 0.8, OUT, 0.5, 0.5) * 0.9); K.glow(g, 990, 1000, 620, "#FF7A2D", 0.55 * near * (0.8 + 0.2 * heat));
+  // right door: fire behind it
+  const hot = win(t, C.touch - 0.2, OUT, 0.4, 0.3); G.box(g, 880, 760, 230, 540, 4, K.mixC("#8A5A34", "#FF5A2D", 0.25 + 0.6 * hot), "#4B2A12", 14); g.fillStyle = "#FFD166"; g.beginPath(); g.arc(910, 1050, 13, 0, 7); g.fill(); g.fillStyle = `rgba(255,190,60,${0.6 + 0.4 * heat})`; g.fillRect(876, 1288, 240, 14); flames(g, 900, 1100, 1306, 0.55, t);
+  // left door: the way out, opens at the end
+  const op2 = ramp(t, OUT - 0.8, OUT - 0.4, io) * (1 - ramp(t, C.close - 0.1, C.close + 0.2, io)); G.box(g, -40, 760, 210, 540, 4, "#16224A", "#4B2A12", 14); if (op2 > 0) { g.fillStyle = "#2C3A2E"; g.fillRect(-30, 1200, 190, 96); } K.poly(g, [[-34, 766], [lerp(166, 20, op2), 766 + 30 * op2], [lerp(166, 20, op2), 1296 + 20 * op2], [-34, 1296]], "#A9743F", "#4B2A12", 8);
+  // bed
+  G.box(g, 200, 1150, 420, 90, 14, "#E8E2D2", "#5A4A6A", 6); G.box(g, 190, 1210, 440, 60, 8, "#7A4A2A", "#3A2412", 6); G.box(g, 170, 1040, 34, 260, 6, "#7A4A2A", "#3A2412", 6); G.box(g, 214, 1112, 110, 52, 18, "#fff", "#9AA4C0", 5); for (const x of [210, 590]) g.fillRect(x, 1262, 18, 40);
+  if (film > 0) flames(g, 120, 1060, GY + 4, 1.25, t);
+  // man
+  const sy = key(SM, t), crawl = t >= C.crawl - 0.35 && t < CUT, fall = win(t, C.choke - 0.1, C.stand - 0.5, 0.3, 0.3), st = win(t, C.stand - 0.3, C.crawl - 0.35, 0.2, 0.01), kn = ramp(t, B[4].start - 0.1, B[4].start + 0.4, io), run = win(t, C.myth - 0.3, G.F1, 0.15, 0.1); let w;
+  if (crawl) { const x = key([[C.crawl - 0.35, 420], [C.touch - 0.15, 640], [C.hot + 0.5, 640], [OUT - 0.2, 230], [OUT + 0.3, -20], [CUT, -120]], t, (u) => u), back = t > C.hot + 0.45, tch = win(t, C.touch - 0.25, C.hot + 0.45, 0.2, 0.1); w = G.crawl(x, GY, k, back ? -1 : 1, tch > 0 ? 0 : t * 12, { panic: 0.45 + 0.5 * win(t, C.hot - 0.1, C.hot + 0.5, 0.1, 0.2), t, ...(tch > 0.1 ? { wB: [36, -20 + (t > C.touch + 0.7 ? 3 * Math.sin(t * 30) : 0)] } : {}) }); }
+  else { const x = key([[0, 440], [C.myth - 0.3, 440], [G.F1, 800], [G.F1 + 0.01, 440]], t, (u) => u); w = G.act({ x, y: GY - (t < G.F0 ? 10 * Math.abs(Math.sin(t * 10)) : 0), k, low: 8 * fall + 13 * kn, lean: 14 * run + 14 * fall, hands: G.mix([[t < G.F0 ? 1 : 0, P.up(t)], [run * 4, [[-24, -10], [26, -18]]], [win(t, G.F1, B[2].end, 0.2, 0.2), [[-15, 8], [21, -18]]], [Math.max(fall, st) * 4, [[-4, -24], [8, -27 + 2 * Math.sin(t * 16)]]]]), ...(kn > 0.05 ? { fa: [-14, 47], fb: [13, 47] } : G.legs(t * 15, run)), panic: clamp(Math.max(t < G.F0 ? 1 : 0, 0.4 * (1 - run), fall, st)), blue: 0.8 * Math.max(fall, st), happy: run, sweat: 0.8, t }); }
+  { const mx = key([[C.crawl - 0.35, 420], [C.touch - 0.15, 640], [C.hot + 0.5, 640], [OUT - 0.2, 230], [OUT + 0.3, -20], [CUT, -120]], t, (u) => u), bk = t > C.hot + 0.45, wk = win(t, C.crawl - 0.6, C.touch - 0.3, 0.1, 0.1) || win(t, C.hot + 0.3, CUT, 0.1, 0.1), X = t < C.crawl - 0.6 ? 690 : t < C.crawl ? lerp(690, 800, clamp((t - C.crawl + 0.6) / 0.6)) : bk ? Math.min(800, mx - 250 * clamp((t - C.hot - 0.45) / 0.8) + 160 * (1 - clamp((t - C.hot - 0.45) / 0.8))) : 800; cat(f, X, GY + 10, 1.5, t, bk || t < C.crawl - 0.6 ? -1 : 1, wk); }
+  // air at the floor
+  const air = win(t, C.air - 0.7, OUT, 0.3, 0.3); if (air > 0) { const z = f.createLinearGradient(0, 1060, 0, GY); z.addColorStop(0, "rgba(120,220,255,0)"); z.addColorStop(1, `rgba(120,220,255,${0.34 * air})`); f.fillStyle = z; f.fillRect(0, 1060, 1080, GY - 1060); } G.show(La, win(t, C.air - 0.1, C.touch - 0.3, 0.2, 0.2), 540, 1370);
+  smoke(f, sy, t, 1 - 0.55 * film); const ri = win(t, C.rise - 0.1, C.stand + 0.2, 0.2, 0.2); for (let i = 0; i < 4; i++) G.arrow(f, 720 + i * 95, 1200 - 260 * ((t * 0.9 + i * 0.27) % 1), -Math.PI / 2, 1.1, "#FFB35A", ri);
+  if (film > 0) flames(f, 60, 1060, GY + 60, 1.5, t + 4);
+  G.show(Ls, win(t, C.smoke - 0.05, C.rise - 0.1, 0.2, 0.2)); G.show(Lh, win(t, C.hot - 0.1, C.hot + 0.9, 0.1, 0.2), 800, 900); const tc = win(t, C.touch, C.hot + 0.5, 0.1, 0.1); if (tc > 0) { f.strokeStyle = `rgba(255,224,102,${tc})`; f.lineWidth = 8; f.beginPath(); f.arc(868, GY - 45 * k, 56 + 6 * Math.sin(t * 8), 0, 7); f.stroke(); }
+});
+})();
+</script>
+</body>
+</html>

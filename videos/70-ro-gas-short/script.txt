@@ -1,0 +1,13 @@
+# Video 70 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân cho commit 25/12, CHƯA xem hình.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh nón lá gặp nạn" (tập 56–70): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: Công an TP.HCM (Tuổi Trẻ): không bật tắt công tắc, quạt, thiết bị điện vì có thể sinh tia lửa; khoá van bình chỉ khi tới được an toàn; mở cửa; ra ngoài rồi gọi 114.
+#   HSE và Calor (Anh): gas bình (propan, butan) nặng hơn không khí khoảng 1,5 tới 2 lần, đọng ở chỗ thấp và có thể nằm đó rất lâu.
+Nửa đêm, nhà anh Lem [smell]sặc mùi gas. Anh mò tới công tắc, định [myth]bật đèn lên xem. {pause=0.3}
+Khoan! Trong công tắc có một [spark]tia lửa bé xíu. Bật lên, là [boom]nổ cả nhà. {pause=0.3}
+Anh rụt tay lại, nhìn sang cái quạt. Bật quạt, [fan]cũng nổ. {pause=0.3}
+Vậy đống gas đó đang [kill]nằm ở đâu? {pause=0.25}
+Ngay dưới chân anh. Gas bình [heavy]nặng hơn không khí. Nó [sink]chảy xuống sàn, lan ra như nước, rồi [pool]đọng lại đó rất lâu. {pause=0.3}
+Nên anh [dark]cứ để tối, lần theo tường. Với tới bình, [valve]khoá van lại. Rồi [open]mở toang cửa. {pause=0.3}
+Ra [out]hẳn ngoài đường, anh mới gọi [call]một một bốn. Căn nhà còn nguyên, vì một ngọn đèn không bật.

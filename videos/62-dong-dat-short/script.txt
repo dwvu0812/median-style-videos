@@ -1,0 +1,13 @@
+# Video 62 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân cho commit 25/12, CHƯA xem hình.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh nón lá gặp nạn" (tập 56–70): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: USGS, Scientific American: đứng ở khung cửa là lời khuyên cũ, từ ảnh nhà đất nện sập chỉ còn khung cửa. ShakeOut: khung cửa nhà hiện nay không chắc hơn chỗ khác.
+#   Thành phố Kirkland (Mỹ): bị thương chủ yếu do đồ vật rơi trúng và do cố đi, cố chạy lúc đất rung. CDC: đừng chạy ra ngoài khi đang rung. ShakeOut: cúi, che, bám (Drop, Cover, Hold On).
+[shake]Động đất! Anh Lem đang ăn phở, bỏ tô [myth]lao ra cửa. {pause=0.3}
+Anh nhớ lời ông nội: cứ đứng ở khung cửa. Mà đó là [old]lời khuyên thời nhà đất. Khung cửa nhà anh [weak]đang nứt ra. {pause=0.3}
+Anh quay vào. Thứ gì sẽ [kill]đánh gục anh? {pause=0.25}
+Một chậu cây [fall]rơi trúng đầu. Anh choáng, [trip]ngã sấp, vì cố chạy lúc nhà đang rung. Ngoài cửa, [brick]gạch với kính rơi rào rào. {pause=0.3}
+Nằm dưới sàn, anh mới thấy cái bàn. Anh [drop]cúi thấp, [cover]chui vào gầm, [hold]bám chặt chân bàn. {pause=0.3}
+Rung mạnh quá, cái bàn trượt đi mất! Anh [head]ôm chặt đầu, tránh xa cửa kính. {pause=0.3}
+Rồi tất cả im lặng. Anh [out]mới bước ra. Tô phở đổ hết, còn anh thì nguyên.

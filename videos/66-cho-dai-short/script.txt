@@ -1,0 +1,13 @@
+# Video 66 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân cho commit 25/12, CHƯA xem hình.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh nón lá gặp nạn" (tập 56–70): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: WHO: ủ bệnh thường 2–3 tháng, có thể từ 1 tuần tới 1 năm; đã có triệu chứng (sợ nước, sợ gió) thì gần như 100% tử vong; mỗi năm khoảng 59.000 người chết.
+#   WHO: rửa vết thương ngay bằng xà phòng và nước ít nhất 15 phút, rồi tiêm phòng. Merck Manual: virus đi theo dây thần kinh lên não.
+Con chó lạ [bite]cắn anh Bình, rồi cắn luôn anh Lem. Vết cắn bé xíu. Anh Bình [myth]dán miếng băng, rồi quên luôn. {pause=0.3}
+Nhưng đó là chó dại. Virus đang [crawl]bò theo dây thần kinh, lên não anh. Anh [feel]chẳng thấy gì, suốt mấy tháng. {pause=0.3}
+Rồi một sáng, anh Bình [water]sợ ly nước. Sợ cả gió. Lúc này đã [late]muộn. Gần như [kill]không ai sống sót. {pause=0.3}
+Còn anh Lem? Ngay hôm bị cắn, virus của anh [stop]còn nằm ở chân. Vẫn chặn được. {pause=0.25}
+Nên anh [wash]rửa vết cắn bằng xà phòng, dưới vòi nước chảy, đủ [fifteen]mười lăm phút. {pause=0.3}
+Rồi đi [vaccine]tiêm phòng ngay. Không đắp lá, [wait]không chờ xem sao. {pause=0.3}
+Vắc xin của anh [race]tới trước virus. Mấy tháng sau, anh Lem [drink]uống ly nước ngon lành.

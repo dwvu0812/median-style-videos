@@ -99,6 +99,21 @@ bố ngưỡng. Dùng làm giả thuyết, đo lại bằng số của kênh.)
    - <45%: bỏ kiểu đó.
    Ghi số mỗi Short vào `CHANNEL-HISTORY-LEMORA.md`.
 
+### Kể chuyện cho Short — luật từ 25/12/2026 (chủ nhân yêu cầu: "thêm storytelling", "hấp dẫn", "bớt rời rạc")
+
+Chưa đo được là có tăng tỉ lệ ở lại hay không: so số của Short 61–70 (có truyện) với 57–60 (lời khuyên rời) rồi ghi vào `CHANNEL-HISTORY-LEMORA.md`.
+
+1. **Một nhân vật cố định: anh Lem** (nón lá, áo đỏ). Kể ngôi thứ ba: "Anh Lem mừng quá, chạy ra nhặt cá". Tiêu đề trên hình vẫn hỏi "bạn".
+2. **Anh ấy đang muốn một thứ nhỏ, đời thường** (nhặt cá, ăn phở, lấy lại đôi dép). Tai nạn chen vào ngay giây đầu.
+3. **Câu sau phải là hậu quả của câu trước.** Thử chèn NHƯNG / NÊN / VÌ giữa hai câu. Chỉ chèn được "và rồi" thì viết lại.
+4. **Kiến thức nằm trong việc anh ấy làm**, không tách ra thành "Cách đúng: một, hai, ba". Con số chỉ vào khi nó làm truyện căng hơn.
+5. **Không "tua lại, làm lại cho đúng".** Anh Lem suýt chết, tự nhận ra, rồi thoát ở phút cuối. Nhảy thời gian thì ghi chữ lên hình ("tháng sau").
+6. **Câu cuối trả lời câu đầu, có một nụ cười nhỏ** ("Còn đôi dép, cho nó luôn").
+7. Người thứ hai chỉ thêm khi truyện cần (anh Sơn đào tuyết, anh Bình không đi tiêm). Không quá 2 người có tên.
+8. **Truyện bịa, kiến thức không bịa.** Mọi lời khuyên và con số vẫn phải có nguồn ở đầu `script.txt`.
+
+Phần hình dùng chung: `template/kit-gapnan.js` (tư thế, "TRONG PHIM", dấu hỏi, nối cuối về đầu). Mẫu để đọc: `videos/63-chay-nha-short/`, `videos/65-lo-tuyet-short/`.
+
 ### Desire Hook — áp từ 12/12 (chủ nhân gửi video Anh Sắc Ánh @anhsacanh.vn, "Phương pháp Desire Hook cho video Viral")
 
 Phương pháp gốc (video chỉ dạy 2/3 bước, bước 3 bị khóa): **(1) dẫn dắt bằng kết quả mong muốn** — mở đầu bằng kết quả cụ thể người xem khao khát, có con số + mốc thời gian, thay vì mở bằng thông tin/chủ đề; **(2) gắn kết quả với nhân vật đồng cảm** — mình / người xem / người thứ ba, để kết quả thành câu chuyện của một người thật. Gốc của nó là bán hàng ("nhiều view ≠ ra đơn") — Lemora là kênh khoa học, áp theo cách dịch sau, không hứa kết quả không có bằng chứng:

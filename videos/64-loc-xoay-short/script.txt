@@ -1,0 +1,13 @@
+# Video 64 — Lemora Short dọc, loạt anh Lem gặp nạn. Chủ nhân cho commit 25/12, CHƯA xem hình.
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Loạt "anh nón lá gặp nạn" (tập 56–70): cùng một nhân vật, gặp nguy ngay giây 0, có cái kết. Chủ đề đã đo bằng scripts/topic_demand.py ngày 25/12.
+# Kiểu kể: MỘT mạch truyện, nhân vật "anh Lem". Câu sau nối câu trước bằng NHƯNG / NÊN / VÌ, không phải "và rồi". Câu cuối trả lời câu đầu.
+# Nguồn: NWS, "Severe weather myths": mở cửa sổ không làm cân bằng áp suất, nhà hỏng là do gió. AccuWeather: mở cửa còn cho gió và mảnh vỡ vào nhà.
+#   USDA Forest Service: vật bay gây phần lớn cái chết và thương tích. NWS: không trốn dưới gầm cầu vượt; vào phòng trong cùng, tầng thấp nhất; ở ngoài trời thì nằm xuống mương, che đầu.
+Lốc xoáy [come]lao thẳng tới nhà anh Lem. Sợ nhà nổ tung, anh [myth]mở hết cửa sổ. {pause=0.3}
+Nhưng mở cửa [useless]chẳng cứu được nhà, chỉ mời gió [windin]vào trong. {pause=0.3}
+Anh sợ [kill]bị gió cuốn đi. Mà thứ bay tới lại là thứ khác. {pause=0.25}
+Là [debris]đồ vật. Mái tôn, ván gỗ, mảnh kính, lao vào [dart]như phi tiêu. {pause=0.3}
+Anh hoảng quá, chạy ra nấp dưới [bridge]gầm cầu. Ai ngờ gió lùa qua đó còn mạnh hơn, giật bay cả nón. {pause=0.3}
+Hết đường, anh lăn xuống mương, [ditch]nằm sát đất, ôm đầu. Lốc đi qua ngay trên lưng. {pause=0.3}
+Tháng sau, còi báo lốc lại hú. Lần này anh xuống [low]tầng thấp nhất, vào [inner]phòng trong cùng, [head]che kín đầu. Còn cửa sổ? Kệ nó.
