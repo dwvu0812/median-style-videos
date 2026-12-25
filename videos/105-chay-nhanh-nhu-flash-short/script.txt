@@ -1,0 +1,14 @@
+# Video 105 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–96; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần hai, ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Nếu chạy nhanh như Flash, bạn có tới nơi nguyên vẹn?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "chạy nhanh như flash" MẠNH (2 Short mới từ 20 nghìn view, cao nhất 527K).
+# Nguồn: Tự tính bằng vật lý phổ thông. Tốc độ âm thanh trong không khí khoảng 340 m/giây (1.235 km/giờ). Ma sát giày – đường cho gia tốc tối đa khoảng 1 g: quãng đường để đạt 340 m/giây là v²/(2g) ≈ 5,9 km, dừng lại cũng vậy. Lực cản không khí lên người đứng thẳng (Cd·A ≈ 0,7 m²): 0,5 × 1,2 × 340² × 0,7 ≈ 48.500 N ≈ 4,9 tấn lực; công suất ≈ 16,5 MW ≈ 22.000 mã lực. Một bát phở khoảng 450 kcal ≈ 1,9 triệu jun, đủ cho khoảng 0,1 giây (chưa tính cơ bắp chỉ dùng được khoảng 25%). Cả quãng 12 km cần cỡ 400 triệu jun cơ học, tức khoảng 1.000 bát nếu tính hiệu suất cơ.
+Trời sắp mưa. Con gái đang [gate]chờ ở cổng trường, cách nhà mười hai cây số. Bạn quyết chạy nhanh bằng [sound]tiếng động, để tới nơi trong chưa đầy một phút. Bạn [push]đạp chân thật mạnh. {pause=0.3}
+Nhưng giày bạn [slipf]trượt tại chỗ. Mặt đường chỉ bám được có hạn. Thế nên bạn tăng tốc [gradual]vừa hết mức đường còn bám. Chạy được [sixkm]sáu cây số, bạn mới nhanh bằng tiếng động. {pause=0.3}
+Nhưng không khí [wall]không kịp tránh. Ở tốc độ này, gió ép vào ngực bạn mạnh bằng [fivetons]gần năm tấn. Thế nên bạn mặc [suit]một bộ áo nhọn đầu, như mũi máy bay. {pause=0.3}
+Nhưng rẽ không khí ra thì tốn sức. Chạy cỡ này, bạn cần sức của [horse]hơn hai mươi nghìn con ngựa. Một bát phở chỉ đủ cho bạn chạy [pho]chừng một phần mười giây. Thế nên bạn dừng lại, [eat]ăn trước một nghìn bát. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Chưa đầy một phút sau, cổng trường [arrive]hiện ra trước mặt. {pause=0.4}
+Rồi [whoosh]vụt lại sau lưng. Tăng tốc cần sáu cây số, thì dừng lại cũng cần [brakekm]sáu cây số. Bạn phanh cháy đế giày, dừng ở [town]tận thị trấn bên cạnh. {pause=0.3}
+Bạn chạy bộ ngược về, lần này bằng [jog]tốc độ của người. {pause=0.3}
+Con vẫn đứng đó, cặp che trên đầu: sao bố không chạy nhanh hơn? Chân bố nhanh được. Chỉ có không khí là không chịu [air]tránh đường. Và mặt đường thì không cho bố [end]dừng gấp.

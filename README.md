@@ -108,6 +108,16 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 94 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Thang máy lên vũ trụ: vì sao chưa ai xây? | ~65 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [94](videos/94-thang-may-vu-tru-short/) |
 | 95 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Nếu Trái Đất ngừng quay, một ngày dài bao lâu? | ~62 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [95](videos/95-trai-dat-ngung-quay-short/) |
 | 96 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Nguyên tử toàn chỗ trống, sao bạn không đi xuyên tường được? | ~67 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [96](videos/96-di-xuyen-tuong-short/) |
+| 97 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Tơ nhện bền hơn thép, sao không ai dệt áo? | ~65 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [97](videos/97-to-nhen-short/) |
+| 98 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Con người có thể bất tử được không? | ~66 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [98](videos/98-bat-tu-short/) |
+| 99 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Nếu bạn cao bằng toà nhà, bạn có đứng nổi không? | ~64 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [99](videos/99-nguoi-khong-lo-short/) |
+| 100 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Một thìa sao neutron nặng bằng cái gì? | ~61 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [100](videos/100-sao-neutron-short/) |
+| 101 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Lạnh nhất là âm 273 độ. Thế nóng nhất là bao nhiêu? | ~63 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [101](videos/101-nong-nhat-short/) |
+| 102 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Không có tên lửa, làm sao bạn biết Trái Đất tròn? | ~63 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [102](videos/102-trai-dat-tron-short/) |
+| 103 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Máy bay hết xăng giữa trời có rơi như hòn đá không? | ~67 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [103](videos/103-may-bay-het-xang-short/) |
+| 104 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Thiên thạch lao tới Trái Đất, bạn chặn nó bằng gì? | ~69 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [104](videos/104-chan-thien-thach-short/) |
+| 105 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Nếu chạy nhanh như Flash, bạn có tới nơi nguyên vẹn? | ~59 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [105](videos/105-chay-nhanh-nhu-flash-short/) |
+| 106 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Hét thật to thì tiếng có đi nhanh hơn không? | ~68 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [106](videos/106-toc-do-am-thanh-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 

@@ -1,0 +1,14 @@
+# Video 100 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–96; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần hai, ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Một thìa sao neutron nặng bằng cái gì?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "sao neutron" MẠNH (7 Short mới từ 20 nghìn view, cao nhất 194K).
+# Nguồn: NASA ('Neutron Stars Are Weird!', 'What's Inside a Dead Star'): sao neutron là lõi còn lại sau vụ nổ sao lớn, nặng hơn Mặt Trời, rộng khoảng 20 km; một viên đường vật chất sao neutron nặng khoảng 1 tỷ tấn, một thìa nặng cỡ núi Everest. Horowitz và Kadau, Physical Review Letters 2009: vỏ sao neutron bền hơn thép khoảng 10 tỷ lần (TỪ TRÍ NHỚ, chưa tra lại). Động đất sao (starquake) làm nứt vỏ là hiện tượng đã quan sát gián tiếp. Lực triều kéo dãn vật thể tới gần; vật chất neutron rời khỏi sao sẽ bung ra dữ dội (Astronomy Magazine, mục hỏi đáp 2018; là suy luận lý thuyết).
+Sinh nhật con gái, con xin đúng một thứ: [wish]một mẩu sao trên trời. Bạn hứa hái về. Nhưng sao bình thường là [hotstar]quả cầu lửa, không cầm được. {pause=0.3}
+Thế nên bạn chọn [dead]một ngôi sao đã tắt: sao neutron. Nó là cái lõi còn lại sau khi một ngôi sao lớn nổ tung. Nặng hơn cả Mặt Trời, mà bị ép lại chỉ còn rộng [city]hai mươi cây số, bằng một thành phố. {pause=0.3}
+Nhưng ép chặt thế thì sức hút của nó [gravity]mạnh khủng khiếp. Tàu của bạn tới gần là bị [pull]kéo dài ra như sợi mì. Thế nên bạn đứng thật xa, thả xuống [arm]một cánh tay máy cầm thìa. {pause=0.3}
+Nhưng vỏ của nó [hard]cứng hơn thép hàng tỷ lần. Thìa nào cũng mẻ. Thế nên bạn chờ lúc vỏ sao [quake]tự nứt ra, rồi hớt lấy một mẩu. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Trong thìa của bạn là [spoon]một mẩu sao, nhỏ bằng viên đường. {pause=0.4}
+Cho đến khi bạn [carry]nhấc nó lên. Một viên đường sao neutron nặng [billion]một tỷ tấn, ngang một quả núi. Tay máy [break]gãy đôi. {pause=0.3}
+Mà có mang về được thì cũng không đặt nổi lên bàn. Nó sẽ rơi [fall]xuyên qua bàn, qua sàn nhà, qua cả Trái Đất. Và rời khỏi ngôi sao, không còn gì ép nó nữa, nó sẽ [expand]bung ra thành một vụ nổ. {pause=0.3}
+Bạn về tay không. Con hỏi: sao của con đâu? Bạn chỉ lên trời. Ngôi sao của con [far]vẫn ở đó. Có những món quà chỉ đẹp khi để [end]nguyên chỗ.

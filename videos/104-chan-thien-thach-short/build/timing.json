@@ -1,0 +1,1758 @@
+{
+ "voice": "draft",
+ "speed": null,
+ "total": 67.308,
+ "beats": [
+  {
+   "i": 0,
+   "start": 0.25,
+   "end": 10.41,
+   "text": "Con gái xem phim khủng long, quay sang hỏi: thiên thạch giết hết khủng long, thế mình có sao không bố? Đúng lúc đó, đài báo: một tảng đá to bằng sân bóng sắp đâm vào Trái Đất. Bạn nhận việc chặn nó."
+  },
+  {
+   "i": 1,
+   "start": 10.71,
+   "end": 18.175,
+   "text": "Bạn làm như trong phim: bắn nổ nó. Nhưng nổ tung thì một tảng đá thành cả nghìn mảnh, vẫn bay tiếp đúng đường cũ. Một viên đạn hoá thành một chùm đạn."
+  },
+  {
+   "i": 2,
+   "start": 18.475,
+   "end": 26.854,
+   "text": "Thế nên bạn không phá nữa. Bạn chỉ đẩy nó lệch đi. Nhưng tảng đá nặng hàng triệu tấn, tên lửa nào đẩy nổi? Thế nên bạn cho một con tàu đâm thẳng vào nó, thật nhanh."
+  },
+  {
+   "i": 3,
+   "start": 27.154,
+   "end": 37.757,
+   "text": "Năm hai nghìn không trăm hai mươi hai, người ta thử thật. Một con tàu nặng hơn nửa tấn đâm vào một tảng đá, nhanh hơn hai mươi hai nghìn cây số một giờ. Đường bay của tảng đá đổi thật: mỗi vòng ngắn đi ba mươi ba phút."
+  },
+  {
+   "i": 4,
+   "start": 38.057,
+   "end": 45.025,
+   "text": "Nhưng cú đâm chỉ làm nó lệch một chút xíu. Muốn chút xíu ấy thành trượt hẳn Trái Đất, phải đâm sớm trước nhiều năm. Thế nên bạn đâm từ rất sớm."
+  },
+  {
+   "i": 5,
+   "start": 45.325,
+   "end": 48.848,
+   "text": "Giờ thì ổn cả rồi. Tảng đá trượt qua, cách Trái Đất một quãng xa."
+  },
+  {
+   "i": 6,
+   "start": 49.248,
+   "end": 59.903,
+   "text": "Cho đến một buổi sáng, bầu trời loé sáng, kính cửa vỡ loảng xoảng. Một tảng đá khác, nhỏ hơn, tới từ phía Mặt Trời. Chói quá, không kính nào thấy. Chuyện này đã xảy ra ở Nga, năm hai nghìn mười ba."
+  },
+  {
+   "i": 7,
+   "start": 60.203,
+   "end": 66.708,
+   "text": "Bạn ôm con, phủi mảnh kính trên tóc. Mình có sao không bố? Chặn thì mình biết cách rồi. Việc khó nhất là nhìn thấy nó kịp lúc."
+  }
+ ],
+ "words": [
+  {
+   "w": "Con",
+   "start": 0.25,
+   "end": 0.425,
+   "beat": 0
+  },
+  {
+   "w": "gái",
+   "start": 0.425,
+   "end": 0.599,
+   "beat": 0
+  },
+  {
+   "w": "xem",
+   "start": 0.599,
+   "end": 0.774,
+   "beat": 0
+  },
+  {
+   "w": "phim",
+   "start": 0.774,
+   "end": 0.97,
+   "beat": 0
+  },
+  {
+   "w": "khủng",
+   "start": 0.97,
+   "end": 1.188,
+   "beat": 0
+  },
+  {
+   "w": "long,",
+   "start": 1.188,
+   "end": 1.385,
+   "beat": 0
+  },
+  {
+   "w": "quay",
+   "start": 1.665,
+   "end": 1.861,
+   "beat": 0
+  },
+  {
+   "w": "sang",
+   "start": 1.861,
+   "end": 2.057,
+   "beat": 0
+  },
+  {
+   "w": "hỏi:",
+   "start": 2.057,
+   "end": 2.232,
+   "beat": 0
+  },
+  {
+   "w": "thiên",
+   "start": 2.512,
+   "end": 2.73,
+   "beat": 0
+  },
+  {
+   "w": "thạch",
+   "start": 2.73,
+   "end": 2.948,
+   "beat": 0
+  },
+  {
+   "w": "giết",
+   "start": 2.948,
+   "end": 3.145,
+   "beat": 0
+  },
+  {
+   "w": "hết",
+   "start": 3.145,
+   "end": 3.319,
+   "beat": 0
+  },
+  {
+   "w": "khủng",
+   "start": 3.319,
+   "end": 3.537,
+   "beat": 0
+  },
+  {
+   "w": "long,",
+   "start": 3.537,
+   "end": 3.734,
+   "beat": 0
+  },
+  {
+   "w": "thế",
+   "start": 4.014,
+   "end": 4.188,
+   "beat": 0
+  },
+  {
+   "w": "mình",
+   "start": 4.188,
+   "end": 4.385,
+   "beat": 0
+  },
+  {
+   "w": "có",
+   "start": 4.385,
+   "end": 4.537,
+   "beat": 0
+  },
+  {
+   "w": "sao",
+   "start": 4.537,
+   "end": 4.712,
+   "beat": 0
+  },
+  {
+   "w": "không",
+   "start": 4.712,
+   "end": 4.93,
+   "beat": 0
+  },
+  {
+   "w": "bố?",
+   "start": 4.93,
+   "end": 5.083,
+   "beat": 0
+  },
+  {
+   "w": "Đúng",
+   "start": 5.363,
+   "end": 5.559,
+   "beat": 0
+  },
+  {
+   "w": "lúc",
+   "start": 5.559,
+   "end": 5.734,
+   "beat": 0
+  },
+  {
+   "w": "đó,",
+   "start": 5.734,
+   "end": 5.886,
+   "beat": 0
+  },
+  {
+   "w": "đài",
+   "start": 6.166,
+   "end": 6.341,
+   "beat": 0
+  },
+  {
+   "w": "báo:",
+   "start": 6.341,
+   "end": 6.515,
+   "beat": 0
+  },
+  {
+   "w": "một",
+   "start": 6.795,
+   "end": 6.97,
+   "beat": 0
+  },
+  {
+   "w": "tảng",
+   "start": 6.97,
+   "end": 7.166,
+   "beat": 0
+  },
+  {
+   "w": "đá",
+   "start": 7.166,
+   "end": 7.319,
+   "beat": 0
+  },
+  {
+   "w": "to",
+   "start": 7.319,
+   "end": 7.472,
+   "beat": 0
+  },
+  {
+   "w": "bằng",
+   "start": 7.472,
+   "end": 7.668,
+   "beat": 0
+  },
+  {
+   "w": "sân",
+   "start": 7.668,
+   "end": 7.843,
+   "beat": 0
+  },
+  {
+   "w": "bóng",
+   "start": 7.843,
+   "end": 8.039,
+   "beat": 0
+  },
+  {
+   "w": "sắp",
+   "start": 8.039,
+   "end": 8.214,
+   "beat": 0
+  },
+  {
+   "w": "đâm",
+   "start": 8.214,
+   "end": 8.388,
+   "beat": 0
+  },
+  {
+   "w": "vào",
+   "start": 8.388,
+   "end": 8.563,
+   "beat": 0
+  },
+  {
+   "w": "Trái",
+   "start": 8.563,
+   "end": 8.759,
+   "beat": 0
+  },
+  {
+   "w": "Đất.",
+   "start": 8.759,
+   "end": 8.934,
+   "beat": 0
+  },
+  {
+   "w": "Bạn",
+   "start": 9.214,
+   "end": 9.388,
+   "beat": 0
+  },
+  {
+   "w": "nhận",
+   "start": 9.388,
+   "end": 9.585,
+   "beat": 0
+  },
+  {
+   "w": "việc",
+   "start": 9.585,
+   "end": 9.781,
+   "beat": 0
+  },
+  {
+   "w": "chặn",
+   "start": 9.781,
+   "end": 9.977,
+   "beat": 0
+  },
+  {
+   "w": "nó.",
+   "start": 9.977,
+   "end": 10.13,
+   "beat": 0
+  },
+  {
+   "w": "Bạn",
+   "start": 10.71,
+   "end": 10.885,
+   "beat": 1
+  },
+  {
+   "w": "làm",
+   "start": 10.885,
+   "end": 11.059,
+   "beat": 1
+  },
+  {
+   "w": "như",
+   "start": 11.059,
+   "end": 11.234,
+   "beat": 1
+  },
+  {
+   "w": "trong",
+   "start": 11.234,
+   "end": 11.452,
+   "beat": 1
+  },
+  {
+   "w": "phim:",
+   "start": 11.452,
+   "end": 11.648,
+   "beat": 1
+  },
+  {
+   "w": "bắn",
+   "start": 11.928,
+   "end": 12.103,
+   "beat": 1
+  },
+  {
+   "w": "nổ",
+   "start": 12.103,
+   "end": 12.255,
+   "beat": 1
+  },
+  {
+   "w": "nó.",
+   "start": 12.255,
+   "end": 12.408,
+   "beat": 1
+  },
+  {
+   "w": "Nhưng",
+   "start": 12.688,
+   "end": 12.906,
+   "beat": 1
+  },
+  {
+   "w": "nổ",
+   "start": 12.906,
+   "end": 13.059,
+   "beat": 1
+  },
+  {
+   "w": "tung",
+   "start": 13.059,
+   "end": 13.255,
+   "beat": 1
+  },
+  {
+   "w": "thì",
+   "start": 13.255,
+   "end": 13.43,
+   "beat": 1
+  },
+  {
+   "w": "một",
+   "start": 13.43,
+   "end": 13.605,
+   "beat": 1
+  },
+  {
+   "w": "tảng",
+   "start": 13.605,
+   "end": 13.801,
+   "beat": 1
+  },
+  {
+   "w": "đá",
+   "start": 13.801,
+   "end": 13.954,
+   "beat": 1
+  },
+  {
+   "w": "thành",
+   "start": 13.954,
+   "end": 14.172,
+   "beat": 1
+  },
+  {
+   "w": "cả",
+   "start": 14.172,
+   "end": 14.325,
+   "beat": 1
+  },
+  {
+   "w": "nghìn",
+   "start": 14.325,
+   "end": 14.543,
+   "beat": 1
+  },
+  {
+   "w": "mảnh,",
+   "start": 14.543,
+   "end": 14.739,
+   "beat": 1
+  },
+  {
+   "w": "vẫn",
+   "start": 15.019,
+   "end": 15.194,
+   "beat": 1
+  },
+  {
+   "w": "bay",
+   "start": 15.194,
+   "end": 15.368,
+   "beat": 1
+  },
+  {
+   "w": "tiếp",
+   "start": 15.368,
+   "end": 15.565,
+   "beat": 1
+  },
+  {
+   "w": "đúng",
+   "start": 15.565,
+   "end": 15.761,
+   "beat": 1
+  },
+  {
+   "w": "đường",
+   "start": 15.761,
+   "end": 15.979,
+   "beat": 1
+  },
+  {
+   "w": "cũ.",
+   "start": 15.979,
+   "end": 16.132,
+   "beat": 1
+  },
+  {
+   "w": "Một",
+   "start": 16.412,
+   "end": 16.586,
+   "beat": 1
+  },
+  {
+   "w": "viên",
+   "start": 16.586,
+   "end": 16.783,
+   "beat": 1
+  },
+  {
+   "w": "đạn",
+   "start": 16.783,
+   "end": 16.957,
+   "beat": 1
+  },
+  {
+   "w": "hoá",
+   "start": 16.957,
+   "end": 17.132,
+   "beat": 1
+  },
+  {
+   "w": "thành",
+   "start": 17.132,
+   "end": 17.35,
+   "beat": 1
+  },
+  {
+   "w": "một",
+   "start": 17.35,
+   "end": 17.525,
+   "beat": 1
+  },
+  {
+   "w": "chùm",
+   "start": 17.525,
+   "end": 17.721,
+   "beat": 1
+  },
+  {
+   "w": "đạn.",
+   "start": 17.721,
+   "end": 17.895,
+   "beat": 1
+  },
+  {
+   "w": "Thế",
+   "start": 18.475,
+   "end": 18.65,
+   "beat": 2
+  },
+  {
+   "w": "nên",
+   "start": 18.65,
+   "end": 18.825,
+   "beat": 2
+  },
+  {
+   "w": "bạn",
+   "start": 18.825,
+   "end": 18.999,
+   "beat": 2
+  },
+  {
+   "w": "không",
+   "start": 18.999,
+   "end": 19.217,
+   "beat": 2
+  },
+  {
+   "w": "phá",
+   "start": 19.217,
+   "end": 19.392,
+   "beat": 2
+  },
+  {
+   "w": "nữa.",
+   "start": 19.392,
+   "end": 19.566,
+   "beat": 2
+  },
+  {
+   "w": "Bạn",
+   "start": 19.846,
+   "end": 20.021,
+   "beat": 2
+  },
+  {
+   "w": "chỉ",
+   "start": 20.021,
+   "end": 20.195,
+   "beat": 2
+  },
+  {
+   "w": "đẩy",
+   "start": 20.195,
+   "end": 20.37,
+   "beat": 2
+  },
+  {
+   "w": "nó",
+   "start": 20.37,
+   "end": 20.523,
+   "beat": 2
+  },
+  {
+   "w": "lệch",
+   "start": 20.523,
+   "end": 20.719,
+   "beat": 2
+  },
+  {
+   "w": "đi.",
+   "start": 20.719,
+   "end": 20.872,
+   "beat": 2
+  },
+  {
+   "w": "Nhưng",
+   "start": 21.152,
+   "end": 21.37,
+   "beat": 2
+  },
+  {
+   "w": "tảng",
+   "start": 21.37,
+   "end": 21.566,
+   "beat": 2
+  },
+  {
+   "w": "đá",
+   "start": 21.566,
+   "end": 21.719,
+   "beat": 2
+  },
+  {
+   "w": "nặng",
+   "start": 21.719,
+   "end": 21.915,
+   "beat": 2
+  },
+  {
+   "w": "hàng",
+   "start": 21.915,
+   "end": 22.112,
+   "beat": 2
+  },
+  {
+   "w": "triệu",
+   "start": 22.112,
+   "end": 22.33,
+   "beat": 2
+  },
+  {
+   "w": "tấn,",
+   "start": 22.33,
+   "end": 22.505,
+   "beat": 2
+  },
+  {
+   "w": "tên",
+   "start": 22.785,
+   "end": 22.959,
+   "beat": 2
+  },
+  {
+   "w": "lửa",
+   "start": 22.959,
+   "end": 23.134,
+   "beat": 2
+  },
+  {
+   "w": "nào",
+   "start": 23.134,
+   "end": 23.308,
+   "beat": 2
+  },
+  {
+   "w": "đẩy",
+   "start": 23.308,
+   "end": 23.483,
+   "beat": 2
+  },
+  {
+   "w": "nổi?",
+   "start": 23.483,
+   "end": 23.657,
+   "beat": 2
+  },
+  {
+   "w": "Thế",
+   "start": 23.937,
+   "end": 24.112,
+   "beat": 2
+  },
+  {
+   "w": "nên",
+   "start": 24.112,
+   "end": 24.286,
+   "beat": 2
+  },
+  {
+   "w": "bạn",
+   "start": 24.286,
+   "end": 24.461,
+   "beat": 2
+  },
+  {
+   "w": "cho",
+   "start": 24.461,
+   "end": 24.635,
+   "beat": 2
+  },
+  {
+   "w": "một",
+   "start": 24.635,
+   "end": 24.81,
+   "beat": 2
+  },
+  {
+   "w": "con",
+   "start": 24.81,
+   "end": 24.985,
+   "beat": 2
+  },
+  {
+   "w": "tàu",
+   "start": 24.985,
+   "end": 25.159,
+   "beat": 2
+  },
+  {
+   "w": "đâm",
+   "start": 25.159,
+   "end": 25.334,
+   "beat": 2
+  },
+  {
+   "w": "thẳng",
+   "start": 25.334,
+   "end": 25.552,
+   "beat": 2
+  },
+  {
+   "w": "vào",
+   "start": 25.552,
+   "end": 25.726,
+   "beat": 2
+  },
+  {
+   "w": "nó,",
+   "start": 25.726,
+   "end": 25.879,
+   "beat": 2
+  },
+  {
+   "w": "thật",
+   "start": 26.159,
+   "end": 26.355,
+   "beat": 2
+  },
+  {
+   "w": "nhanh.",
+   "start": 26.355,
+   "end": 26.574,
+   "beat": 2
+  },
+  {
+   "w": "Năm",
+   "start": 27.154,
+   "end": 27.328,
+   "beat": 3
+  },
+  {
+   "w": "hai",
+   "start": 27.328,
+   "end": 27.503,
+   "beat": 3
+  },
+  {
+   "w": "nghìn",
+   "start": 27.503,
+   "end": 27.721,
+   "beat": 3
+  },
+  {
+   "w": "không",
+   "start": 27.721,
+   "end": 27.939,
+   "beat": 3
+  },
+  {
+   "w": "trăm",
+   "start": 27.939,
+   "end": 28.135,
+   "beat": 3
+  },
+  {
+   "w": "hai",
+   "start": 28.135,
+   "end": 28.31,
+   "beat": 3
+  },
+  {
+   "w": "mươi",
+   "start": 28.31,
+   "end": 28.506,
+   "beat": 3
+  },
+  {
+   "w": "hai,",
+   "start": 28.506,
+   "end": 28.681,
+   "beat": 3
+  },
+  {
+   "w": "người",
+   "start": 28.961,
+   "end": 29.179,
+   "beat": 3
+  },
+  {
+   "w": "ta",
+   "start": 29.179,
+   "end": 29.332,
+   "beat": 3
+  },
+  {
+   "w": "thử",
+   "start": 29.332,
+   "end": 29.506,
+   "beat": 3
+  },
+  {
+   "w": "thật.",
+   "start": 29.506,
+   "end": 29.703,
+   "beat": 3
+  },
+  {
+   "w": "Một",
+   "start": 29.983,
+   "end": 30.157,
+   "beat": 3
+  },
+  {
+   "w": "con",
+   "start": 30.157,
+   "end": 30.332,
+   "beat": 3
+  },
+  {
+   "w": "tàu",
+   "start": 30.332,
+   "end": 30.506,
+   "beat": 3
+  },
+  {
+   "w": "nặng",
+   "start": 30.506,
+   "end": 30.703,
+   "beat": 3
+  },
+  {
+   "w": "hơn",
+   "start": 30.703,
+   "end": 30.877,
+   "beat": 3
+  },
+  {
+   "w": "nửa",
+   "start": 30.877,
+   "end": 31.052,
+   "beat": 3
+  },
+  {
+   "w": "tấn",
+   "start": 31.052,
+   "end": 31.226,
+   "beat": 3
+  },
+  {
+   "w": "đâm",
+   "start": 31.226,
+   "end": 31.401,
+   "beat": 3
+  },
+  {
+   "w": "vào",
+   "start": 31.401,
+   "end": 31.575,
+   "beat": 3
+  },
+  {
+   "w": "một",
+   "start": 31.575,
+   "end": 31.75,
+   "beat": 3
+  },
+  {
+   "w": "tảng",
+   "start": 31.75,
+   "end": 31.946,
+   "beat": 3
+  },
+  {
+   "w": "đá,",
+   "start": 31.946,
+   "end": 32.099,
+   "beat": 3
+  },
+  {
+   "w": "nhanh",
+   "start": 32.379,
+   "end": 32.597,
+   "beat": 3
+  },
+  {
+   "w": "hơn",
+   "start": 32.597,
+   "end": 32.772,
+   "beat": 3
+  },
+  {
+   "w": "hai",
+   "start": 32.772,
+   "end": 32.946,
+   "beat": 3
+  },
+  {
+   "w": "mươi",
+   "start": 32.946,
+   "end": 33.143,
+   "beat": 3
+  },
+  {
+   "w": "hai",
+   "start": 33.143,
+   "end": 33.317,
+   "beat": 3
+  },
+  {
+   "w": "nghìn",
+   "start": 33.317,
+   "end": 33.535,
+   "beat": 3
+  },
+  {
+   "w": "cây",
+   "start": 33.535,
+   "end": 33.71,
+   "beat": 3
+  },
+  {
+   "w": "số",
+   "start": 33.71,
+   "end": 33.863,
+   "beat": 3
+  },
+  {
+   "w": "một",
+   "start": 33.863,
+   "end": 34.037,
+   "beat": 3
+  },
+  {
+   "w": "giờ.",
+   "start": 34.037,
+   "end": 34.212,
+   "beat": 3
+  },
+  {
+   "w": "Đường",
+   "start": 34.492,
+   "end": 34.71,
+   "beat": 3
+  },
+  {
+   "w": "bay",
+   "start": 34.71,
+   "end": 34.885,
+   "beat": 3
+  },
+  {
+   "w": "của",
+   "start": 34.885,
+   "end": 35.059,
+   "beat": 3
+  },
+  {
+   "w": "tảng",
+   "start": 35.059,
+   "end": 35.255,
+   "beat": 3
+  },
+  {
+   "w": "đá",
+   "start": 35.255,
+   "end": 35.408,
+   "beat": 3
+  },
+  {
+   "w": "đổi",
+   "start": 35.408,
+   "end": 35.583,
+   "beat": 3
+  },
+  {
+   "w": "thật:",
+   "start": 35.583,
+   "end": 35.779,
+   "beat": 3
+  },
+  {
+   "w": "mỗi",
+   "start": 36.059,
+   "end": 36.234,
+   "beat": 3
+  },
+  {
+   "w": "vòng",
+   "start": 36.234,
+   "end": 36.43,
+   "beat": 3
+  },
+  {
+   "w": "ngắn",
+   "start": 36.43,
+   "end": 36.626,
+   "beat": 3
+  },
+  {
+   "w": "đi",
+   "start": 36.626,
+   "end": 36.779,
+   "beat": 3
+  },
+  {
+   "w": "ba",
+   "start": 36.779,
+   "end": 36.932,
+   "beat": 3
+  },
+  {
+   "w": "mươi",
+   "start": 36.932,
+   "end": 37.128,
+   "beat": 3
+  },
+  {
+   "w": "ba",
+   "start": 37.128,
+   "end": 37.281,
+   "beat": 3
+  },
+  {
+   "w": "phút.",
+   "start": 37.281,
+   "end": 37.477,
+   "beat": 3
+  },
+  {
+   "w": "Nhưng",
+   "start": 38.057,
+   "end": 38.275,
+   "beat": 4
+  },
+  {
+   "w": "cú",
+   "start": 38.275,
+   "end": 38.428,
+   "beat": 4
+  },
+  {
+   "w": "đâm",
+   "start": 38.428,
+   "end": 38.603,
+   "beat": 4
+  },
+  {
+   "w": "chỉ",
+   "start": 38.603,
+   "end": 38.777,
+   "beat": 4
+  },
+  {
+   "w": "làm",
+   "start": 38.777,
+   "end": 38.952,
+   "beat": 4
+  },
+  {
+   "w": "nó",
+   "start": 38.952,
+   "end": 39.105,
+   "beat": 4
+  },
+  {
+   "w": "lệch",
+   "start": 39.105,
+   "end": 39.301,
+   "beat": 4
+  },
+  {
+   "w": "một",
+   "start": 39.301,
+   "end": 39.475,
+   "beat": 4
+  },
+  {
+   "w": "chút",
+   "start": 39.475,
+   "end": 39.672,
+   "beat": 4
+  },
+  {
+   "w": "xíu.",
+   "start": 39.672,
+   "end": 39.846,
+   "beat": 4
+  },
+  {
+   "w": "Muốn",
+   "start": 40.126,
+   "end": 40.323,
+   "beat": 4
+  },
+  {
+   "w": "chút",
+   "start": 40.323,
+   "end": 40.519,
+   "beat": 4
+  },
+  {
+   "w": "xíu",
+   "start": 40.519,
+   "end": 40.694,
+   "beat": 4
+  },
+  {
+   "w": "ấy",
+   "start": 40.694,
+   "end": 40.846,
+   "beat": 4
+  },
+  {
+   "w": "thành",
+   "start": 40.846,
+   "end": 41.065,
+   "beat": 4
+  },
+  {
+   "w": "trượt",
+   "start": 41.065,
+   "end": 41.283,
+   "beat": 4
+  },
+  {
+   "w": "hẳn",
+   "start": 41.283,
+   "end": 41.457,
+   "beat": 4
+  },
+  {
+   "w": "Trái",
+   "start": 41.457,
+   "end": 41.654,
+   "beat": 4
+  },
+  {
+   "w": "Đất,",
+   "start": 41.654,
+   "end": 41.828,
+   "beat": 4
+  },
+  {
+   "w": "phải",
+   "start": 42.108,
+   "end": 42.305,
+   "beat": 4
+  },
+  {
+   "w": "đâm",
+   "start": 42.305,
+   "end": 42.479,
+   "beat": 4
+  },
+  {
+   "w": "sớm",
+   "start": 42.479,
+   "end": 42.654,
+   "beat": 4
+  },
+  {
+   "w": "trước",
+   "start": 42.654,
+   "end": 42.872,
+   "beat": 4
+  },
+  {
+   "w": "nhiều",
+   "start": 42.872,
+   "end": 43.09,
+   "beat": 4
+  },
+  {
+   "w": "năm.",
+   "start": 43.09,
+   "end": 43.265,
+   "beat": 4
+  },
+  {
+   "w": "Thế",
+   "start": 43.545,
+   "end": 43.719,
+   "beat": 4
+  },
+  {
+   "w": "nên",
+   "start": 43.719,
+   "end": 43.894,
+   "beat": 4
+  },
+  {
+   "w": "bạn",
+   "start": 43.894,
+   "end": 44.068,
+   "beat": 4
+  },
+  {
+   "w": "đâm",
+   "start": 44.068,
+   "end": 44.243,
+   "beat": 4
+  },
+  {
+   "w": "từ",
+   "start": 44.243,
+   "end": 44.395,
+   "beat": 4
+  },
+  {
+   "w": "rất",
+   "start": 44.395,
+   "end": 44.57,
+   "beat": 4
+  },
+  {
+   "w": "sớm.",
+   "start": 44.57,
+   "end": 44.745,
+   "beat": 4
+  },
+  {
+   "w": "Giờ",
+   "start": 45.325,
+   "end": 45.499,
+   "beat": 5
+  },
+  {
+   "w": "thì",
+   "start": 45.499,
+   "end": 45.674,
+   "beat": 5
+  },
+  {
+   "w": "ổn",
+   "start": 45.674,
+   "end": 45.826,
+   "beat": 5
+  },
+  {
+   "w": "cả",
+   "start": 45.826,
+   "end": 45.979,
+   "beat": 5
+  },
+  {
+   "w": "rồi.",
+   "start": 45.979,
+   "end": 46.154,
+   "beat": 5
+  },
+  {
+   "w": "Tảng",
+   "start": 46.434,
+   "end": 46.63,
+   "beat": 5
+  },
+  {
+   "w": "đá",
+   "start": 46.63,
+   "end": 46.783,
+   "beat": 5
+  },
+  {
+   "w": "trượt",
+   "start": 46.783,
+   "end": 47.001,
+   "beat": 5
+  },
+  {
+   "w": "qua,",
+   "start": 47.001,
+   "end": 47.175,
+   "beat": 5
+  },
+  {
+   "w": "cách",
+   "start": 47.455,
+   "end": 47.652,
+   "beat": 5
+  },
+  {
+   "w": "Trái",
+   "start": 47.652,
+   "end": 47.848,
+   "beat": 5
+  },
+  {
+   "w": "Đất",
+   "start": 47.848,
+   "end": 48.023,
+   "beat": 5
+  },
+  {
+   "w": "một",
+   "start": 48.023,
+   "end": 48.197,
+   "beat": 5
+  },
+  {
+   "w": "quãng",
+   "start": 48.197,
+   "end": 48.415,
+   "beat": 5
+  },
+  {
+   "w": "xa.",
+   "start": 48.415,
+   "end": 48.568,
+   "beat": 5
+  },
+  {
+   "w": "Cho",
+   "start": 49.248,
+   "end": 49.423,
+   "beat": 6
+  },
+  {
+   "w": "đến",
+   "start": 49.423,
+   "end": 49.597,
+   "beat": 6
+  },
+  {
+   "w": "một",
+   "start": 49.597,
+   "end": 49.772,
+   "beat": 6
+  },
+  {
+   "w": "buổi",
+   "start": 49.772,
+   "end": 49.968,
+   "beat": 6
+  },
+  {
+   "w": "sáng,",
+   "start": 49.968,
+   "end": 50.165,
+   "beat": 6
+  },
+  {
+   "w": "bầu",
+   "start": 50.445,
+   "end": 50.619,
+   "beat": 6
+  },
+  {
+   "w": "trời",
+   "start": 50.619,
+   "end": 50.815,
+   "beat": 6
+  },
+  {
+   "w": "loé",
+   "start": 50.815,
+   "end": 50.99,
+   "beat": 6
+  },
+  {
+   "w": "sáng,",
+   "start": 50.99,
+   "end": 51.186,
+   "beat": 6
+  },
+  {
+   "w": "kính",
+   "start": 51.466,
+   "end": 51.663,
+   "beat": 6
+  },
+  {
+   "w": "cửa",
+   "start": 51.663,
+   "end": 51.837,
+   "beat": 6
+  },
+  {
+   "w": "vỡ",
+   "start": 51.837,
+   "end": 51.99,
+   "beat": 6
+  },
+  {
+   "w": "loảng",
+   "start": 51.99,
+   "end": 52.208,
+   "beat": 6
+  },
+  {
+   "w": "xoảng.",
+   "start": 52.208,
+   "end": 52.426,
+   "beat": 6
+  },
+  {
+   "w": "Một",
+   "start": 52.706,
+   "end": 52.881,
+   "beat": 6
+  },
+  {
+   "w": "tảng",
+   "start": 52.881,
+   "end": 53.077,
+   "beat": 6
+  },
+  {
+   "w": "đá",
+   "start": 53.077,
+   "end": 53.23,
+   "beat": 6
+  },
+  {
+   "w": "khác,",
+   "start": 53.23,
+   "end": 53.426,
+   "beat": 6
+  },
+  {
+   "w": "nhỏ",
+   "start": 53.706,
+   "end": 53.881,
+   "beat": 6
+  },
+  {
+   "w": "hơn,",
+   "start": 53.881,
+   "end": 54.055,
+   "beat": 6
+  },
+  {
+   "w": "tới",
+   "start": 54.335,
+   "end": 54.51,
+   "beat": 6
+  },
+  {
+   "w": "từ",
+   "start": 54.51,
+   "end": 54.663,
+   "beat": 6
+  },
+  {
+   "w": "phía",
+   "start": 54.663,
+   "end": 54.859,
+   "beat": 6
+  },
+  {
+   "w": "Mặt",
+   "start": 54.859,
+   "end": 55.034,
+   "beat": 6
+  },
+  {
+   "w": "Trời.",
+   "start": 55.034,
+   "end": 55.23,
+   "beat": 6
+  },
+  {
+   "w": "Chói",
+   "start": 55.51,
+   "end": 55.706,
+   "beat": 6
+  },
+  {
+   "w": "quá,",
+   "start": 55.706,
+   "end": 55.881,
+   "beat": 6
+  },
+  {
+   "w": "không",
+   "start": 56.161,
+   "end": 56.379,
+   "beat": 6
+  },
+  {
+   "w": "kính",
+   "start": 56.379,
+   "end": 56.575,
+   "beat": 6
+  },
+  {
+   "w": "nào",
+   "start": 56.575,
+   "end": 56.75,
+   "beat": 6
+  },
+  {
+   "w": "thấy.",
+   "start": 56.75,
+   "end": 56.946,
+   "beat": 6
+  },
+  {
+   "w": "Chuyện",
+   "start": 57.226,
+   "end": 57.466,
+   "beat": 6
+  },
+  {
+   "w": "này",
+   "start": 57.466,
+   "end": 57.641,
+   "beat": 6
+  },
+  {
+   "w": "đã",
+   "start": 57.641,
+   "end": 57.794,
+   "beat": 6
+  },
+  {
+   "w": "xảy",
+   "start": 57.794,
+   "end": 57.968,
+   "beat": 6
+  },
+  {
+   "w": "ra",
+   "start": 57.968,
+   "end": 58.121,
+   "beat": 6
+  },
+  {
+   "w": "ở",
+   "start": 58.121,
+   "end": 58.252,
+   "beat": 6
+  },
+  {
+   "w": "Nga,",
+   "start": 58.252,
+   "end": 58.426,
+   "beat": 6
+  },
+  {
+   "w": "năm",
+   "start": 58.706,
+   "end": 58.881,
+   "beat": 6
+  },
+  {
+   "w": "hai",
+   "start": 58.881,
+   "end": 59.055,
+   "beat": 6
+  },
+  {
+   "w": "nghìn",
+   "start": 59.055,
+   "end": 59.274,
+   "beat": 6
+  },
+  {
+   "w": "mười",
+   "start": 59.274,
+   "end": 59.47,
+   "beat": 6
+  },
+  {
+   "w": "ba.",
+   "start": 59.47,
+   "end": 59.623,
+   "beat": 6
+  },
+  {
+   "w": "Bạn",
+   "start": 60.203,
+   "end": 60.377,
+   "beat": 7
+  },
+  {
+   "w": "ôm",
+   "start": 60.377,
+   "end": 60.53,
+   "beat": 7
+  },
+  {
+   "w": "con,",
+   "start": 60.53,
+   "end": 60.705,
+   "beat": 7
+  },
+  {
+   "w": "phủi",
+   "start": 60.985,
+   "end": 61.181,
+   "beat": 7
+  },
+  {
+   "w": "mảnh",
+   "start": 61.181,
+   "end": 61.377,
+   "beat": 7
+  },
+  {
+   "w": "kính",
+   "start": 61.377,
+   "end": 61.574,
+   "beat": 7
+  },
+  {
+   "w": "trên",
+   "start": 61.574,
+   "end": 61.77,
+   "beat": 7
+  },
+  {
+   "w": "tóc.",
+   "start": 61.77,
+   "end": 61.945,
+   "beat": 7
+  },
+  {
+   "w": "Mình",
+   "start": 62.225,
+   "end": 62.421,
+   "beat": 7
+  },
+  {
+   "w": "có",
+   "start": 62.421,
+   "end": 62.574,
+   "beat": 7
+  },
+  {
+   "w": "sao",
+   "start": 62.574,
+   "end": 62.748,
+   "beat": 7
+  },
+  {
+   "w": "không",
+   "start": 62.748,
+   "end": 62.966,
+   "beat": 7
+  },
+  {
+   "w": "bố?",
+   "start": 62.966,
+   "end": 63.119,
+   "beat": 7
+  },
+  {
+   "w": "Chặn",
+   "start": 63.399,
+   "end": 63.595,
+   "beat": 7
+  },
+  {
+   "w": "thì",
+   "start": 63.595,
+   "end": 63.77,
+   "beat": 7
+  },
+  {
+   "w": "mình",
+   "start": 63.77,
+   "end": 63.966,
+   "beat": 7
+  },
+  {
+   "w": "biết",
+   "start": 63.966,
+   "end": 64.163,
+   "beat": 7
+  },
+  {
+   "w": "cách",
+   "start": 64.163,
+   "end": 64.359,
+   "beat": 7
+  },
+  {
+   "w": "rồi.",
+   "start": 64.359,
+   "end": 64.534,
+   "beat": 7
+  },
+  {
+   "w": "Việc",
+   "start": 64.814,
+   "end": 65.01,
+   "beat": 7
+  },
+  {
+   "w": "khó",
+   "start": 65.01,
+   "end": 65.185,
+   "beat": 7
+  },
+  {
+   "w": "nhất",
+   "start": 65.185,
+   "end": 65.381,
+   "beat": 7
+  },
+  {
+   "w": "là",
+   "start": 65.381,
+   "end": 65.534,
+   "beat": 7
+  },
+  {
+   "w": "nhìn",
+   "start": 65.534,
+   "end": 65.73,
+   "beat": 7
+  },
+  {
+   "w": "thấy",
+   "start": 65.73,
+   "end": 65.926,
+   "beat": 7
+  },
+  {
+   "w": "nó",
+   "start": 65.926,
+   "end": 66.079,
+   "beat": 7
+  },
+  {
+   "w": "kịp",
+   "start": 66.079,
+   "end": 66.254,
+   "beat": 7
+  },
+  {
+   "w": "lúc.",
+   "start": 66.254,
+   "end": 66.428,
+   "beat": 7
+  }
+ ],
+ "cues": {
+  "dino": 2.512,
+  "rock": 6.795,
+  "vow": 9.388,
+  "nuke": 11.928,
+  "shards": 14.172,
+  "nudge": 20.195,
+  "ram": 24.635,
+  "fastram": 32.597,
+  "shift": 35.408,
+  "tiny": 39.301,
+  "early": 42.479,
+  "ok": 45.674,
+  "miss": 46.783,
+  "flash": 50.815,
+  "sunside": 54.663,
+  "chely": 58.881,
+  "look": 65.534,
+  "end": 66.079
+ },
+ "word_timing": "draft"
+}

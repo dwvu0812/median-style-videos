@@ -1,0 +1,14 @@
+# Video 106 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–96; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần hai, ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Hét thật to thì tiếng có đi nhanh hơn không?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "tốc độ âm thanh" MẠNH (2 Short mới từ 20 nghìn view, cao nhất 191K).
+# Nguồn: Vật lý phổ thông: âm thanh trong không khí ở 20 độ C đi khoảng 343 m/giây, không phụ thuộc to hay nhỏ; trong thép khoảng 5.100 m/giây (gấp khoảng 15 lần); sóng vô tuyến và ánh sáng đi 300.000 km/giây, gấp âm thanh khoảng 880.000 lần. Tự tính: 1 km mất gần 3 giây trong không khí, khoảng 0,2 giây trong thép. Bay nhanh hơn âm thanh thì sóng âm dồn lại thành tiếng nổ siêu thanh (NASA).
+Bạn đứng ở hiên, gọi: con ơi, [call]về ăn cơm! Con trai thả diều tận cuối cánh đồng, cách [onekm]một cây số. Ba giây sau nó mới [turn]quay đầu lại. Thế nên bạn [shout]hét thật to hơn. {pause=0.3}
+Nhưng to hơn không phải là nhanh hơn. Tiếng to hay nhỏ đều đi trong không khí đúng [speed]ba trăm bốn mươi mét một giây. Vẫn [three]ba giây. {pause=0.3}
+Thế nên bạn đổi đường đi. Tiếng động đi trong [steel]thép nhanh gấp mười lăm lần trong không khí. Bạn kéo một sợi dây thép dài một cây số, [tap]gõ vào đầu này. Con áp tai vào đầu kia, nghe thấy sau [fifth]một phần năm giây. Nhưng chỉ là tiếng cạch cạch, không ra lời. {pause=0.3}
+Thế nên bạn tự mang lời đi. Bạn lên [jet]máy bay phản lực, bay nhanh gấp đôi tiếng động, vừa bay vừa gọi. Nhưng bay nhanh hơn tiếng của chính mình, thì tiếng gọi [behind]rớt lại phía sau, dồn thành [boom]một tiếng nổ. Con giật mình, diều rơi. {pause=0.3}
+Thế nên bạn thôi dùng tiếng. Bạn lấy [phoneup]điện thoại ra gọi. Giờ thì [ok]ổn cả rồi. Con nghe máy [instant]gần như ngay lập tức. {pause=0.4}
+Vì trong điện thoại, lời của bạn không còn là tiếng động. Nó thành [wave]sóng điện, đi nhanh như ánh sáng: ba trăm nghìn cây số một giây, gấp tiếng động gần [million]một triệu lần. {pause=0.3}
+Con nghe rõ từng lời. Rồi con [hang]cúp máy, thả diều tiếp. {pause=0.3}
+Cuối cùng, bạn [walk]đi bộ ra tận cánh đồng, vỗ vai con. Tiếng gọi về ăn cơm đi nhanh nhất khi nó không còn là tiếng. Nhưng [works]có tác dụng nhất, vẫn là khi nó tới bằng [end]chân.

@@ -1,0 +1,14 @@
+# Video 101 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–96; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần hai, ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Lạnh nhất là âm 273 độ. Thế nóng nhất là bao nhiêu?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "nhiệt độ nóng nhất" MẠNH (5 Short mới từ 20 nghìn view, cao nhất 278K).
+# Nguồn: Guinness World Records, CERN/ALICE (13/8/2012): máy gia tốc LHC (vòng 27 km, dưới biên giới Pháp – Thuỵ Sĩ) cho hạt nhân chì va nhau, tạo nhiệt độ hơn 5 nghìn tỷ độ, có thể tới 5,5 nghìn tỷ; số đo còn sai số lớn. NASA: mặt Mặt Trời khoảng 5.500 độ C, tâm khoảng 15 triệu độ; NOAA: kênh sét khoảng 30.000 độ, gấp 5 lần mặt Mặt Trời. Tâm vụ nổ siêu tân tinh khoảng 100 tỷ độ (sách thiên văn đại cương, TỪ TRÍ NHỚ). Lửa bếp ga khoảng 1.900–2.000 độ C. Độ không tuyệt đối: âm 273,15 độ C.
+Con gái học tới bài nhiệt độ, hỏi: lạnh nhất là [cold]âm hai trăm bảy mươi ba độ, không xuống được nữa. Thế nóng nhất là bao nhiêu hả bố? Bạn [vow]đi tìm. Bạn bật [stove]bếp ga: gần hai nghìn độ. {pause=0.3}
+Nhưng thế đã là gì. Bạn bay tới [sun]mặt Mặt Trời: năm nghìn năm trăm độ. Nhưng ngay trên đầu bạn, một [bolt]tia sét còn nóng gấp năm lần thế. {pause=0.3}
+Thế nên bạn chui xuống [core]tâm Mặt Trời: mười lăm triệu độ. Ở đó nóng tới mức các hạt [fuse]dính vào nhau và phát sáng. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Bạn ghi vào vở cho con: nóng nhất là [note]tâm Mặt Trời. {pause=0.4}
+Cho đến khi một ngôi sao lớn [nova]nổ tung. Tâm vụ nổ ấy nóng tới [hundredb]một trăm tỷ độ, gấp mấy nghìn lần tâm Mặt Trời. Bạn gạch dòng cũ, [rewrite]viết lại. {pause=0.3}
+Nhưng nơi nóng nhất mà loài người từng đo được lại không nằm trên trời. Nó nằm [tunnel]dưới lòng đất châu Âu, trong một cỗ máy hình vòng dài hai mươi bảy cây số. Năm hai nghìn mười hai, người ta cho các hạt [smash]đâm vào nhau ở gần tốc độ ánh sáng. Điểm va chạm nóng hơn [trillion]năm nghìn tỷ độ. {pause=0.3}
+Nó chỉ có trong [blink]một cái chớp cực ngắn, ở một chỗ nhỏ hơn cả nguyên tử. Nên không ai bị bỏng cả. {pause=0.3}
+Bạn về, viết cho con dòng cuối. Lạnh thì có đáy. Nóng thì chưa ai [nolimit]chạm tới trần. Và chỗ nóng nhất mà ta từng đo được, là do chính tay [end]con người làm ra.

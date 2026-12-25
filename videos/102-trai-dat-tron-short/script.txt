@@ -1,0 +1,14 @@
+# Video 102 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–96; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần hai, ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Không có tên lửa, làm sao bạn biết Trái Đất tròn?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "trái đất phẳng" MẠNH (3 Short mới từ 20 nghìn view, cao nhất 193K).
+# Nguồn: Eratosthenes (khoảng năm 240 trước Công nguyên, thủ thư ở Alexandria): đo bóng nắng giữa trưa ở hai thành phố, tính ra chu vi Trái Đất. Aristotle: bóng Trái Đất lên Mặt Trăng lúc nguyệt thực luôn tròn. Tàu khuất thân trước, cột buồm sau. Đường chân trời chỉ thấy cong rõ từ độ cao khoảng 10 km trở lên (Lynch, Applied Optics 2008, TỪ TRÍ NHỚ). Tự tính: Hà Nội 21,03 độ Bắc, TP.HCM 10,78 độ Bắc, lệch 10,25 độ; theo hướng bắc – nam cách nhau khoảng 1.140 km; 1.140 × 360 / 10,25 ≈ 40.000 km. Chu vi Trái Đất thật: 40.008 km qua hai cực.
+Con trai xem điện thoại xong, bảo: [phone]Trái Đất phẳng mà bố, nhìn đâu cũng phẳng. Bạn hứa [vow]chứng minh cho con, không cần tên lửa. Bạn dắt con ra [sea]biển. {pause=0.3}
+Nhưng mặt biển [flat]phẳng lì tới tận chân trời. Thế nên bạn leo lên [mount]đỉnh núi cao nhất. Vẫn phẳng. Vì Trái Đất quá to: phải lên cao hơn [tenkm]mười cây số mới thấy nó hơi cong. {pause=0.3}
+Thế nên bạn chỉ cho con [ship]một con tàu đang ra khơi. Thân tàu khuất trước, cột buồm khuất sau, như đi xuống dốc. Nhưng con bảo: tại xa quá nên [blur]mờ thôi. {pause=0.3}
+Thế nên bạn chờ đêm [eclipse]nguyệt thực. Bóng Trái Đất in lên Mặt Trăng, lần nào cũng [round]tròn. Chỉ quả cầu mới có bóng tròn từ mọi phía. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Con gật gù. Rồi con hỏi thêm: thế nó tròn [howbig]to cỡ nào? {pause=0.4}
+Bạn [stuck]đứng hình. Rồi bạn nhớ tới một ông thủ thư sống cách đây hai nghìn hai trăm năm. Bạn cắm [stick]một cái que ở Hà Nội, và gọi cho bạn mình ở Sài Gòn cắm một cái y hệt. Đúng giữa trưa, hai cái bóng [shadow]dài khác nhau. {pause=0.3}
+Nếu đất phẳng, hai bóng phải bằng nhau. Đằng này chúng lệch nhau [angle]hơn mười độ, mà hai nơi cách nhau hơn một nghìn một trăm cây số. Nhân lên cho đủ một vòng: [forty]bốn mươi nghìn cây số. {pause=0.3}
+Con tròn mắt. Không tên lửa, không vệ tinh. Chỉ cần [two]hai cái que, và một người bạn ở [end]đủ xa.

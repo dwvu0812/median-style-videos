@@ -1,0 +1,14 @@
+# Video 97 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–96; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần hai, ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Tơ nhện bền hơn thép, sao không ai dệt áo?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "tơ nhện" MẠNH (11 Short mới từ 20 nghìn view, cao nhất 1,1 triệu).
+# Nguồn: Bảo tàng V&A (Golden Spider Silk, 2012): tấm áo choàng dệt từ tơ của khoảng 1,2 triệu con nhện vàng Madagascar, làm trong khoảng 8 năm. Nhện ăn thịt nhau khi nuôi chung nên không nuôi kiểu tằm được (lý do chung của ngành). Lazaris và cộng sự, Science 2002 (Nexia Biotechnologies): dê mang gen tơ nhện, sữa có đạm tơ, sợi kéo ra yếu hơn tơ thật (TỪ TRÍ NHỚ, chưa tra lại). Mi và cộng sự, tạp chí Matter 2023 (Đại học Đông Hoa): tằm biến đổi gen nhả sợi tơ nhện nguyên vẹn (TỪ TRÍ NHỚ, chưa tra lại). Hiện tượng siêu co (supercontraction): tơ kéo của nhện gặp độ ẩm trên khoảng 70% thì co lại 40–60% chiều dài nếu không bị giữ (bài tổng quan RSC Advances 2015, arXiv 2021).
+Con trai nhặt được [web]một sợi tơ nhện, kéo mãi không đứt. Sách bảo nó bền hơn thép. Con xin: bố dệt cho con một cái áo bằng tơ nhện nhé. Bạn [vow]hứa. Bạn bắt nhện về, [farm]nuôi chung một chuồng. {pause=0.3}
+Nhưng nhện không phải tằm. Nhốt chung là chúng [eat]ăn thịt nhau. Sáng ra, chuồng chỉ còn [one]một con béo nhất. {pause=0.3}
+Thế nên bạn nuôi riêng [jar]mỗi con một lọ, rồi kéo tơ từng con bằng tay. Đã có người làm vậy: hơn [million]một triệu con nhện, tám năm, mới dệt xong [cape]một tấm áo choàng. {pause=0.3}
+Thế nên bạn bỏ nhện. Bạn lấy đoạn gen làm tơ, cấy vào [goat]dê, để sữa dê có chất tơ. Nhưng chất tơ trong sữa mới là nguyên liệu. Kéo nó thành sợi bằng máy thì [weak]yếu hơn tơ thật nhiều. Vì con nhện có [spin]cái vòi kéo sợi mà chưa máy nào bắt chước nổi. {pause=0.3}
+Thế nên bạn nhờ một con vật vốn đã có vòi kéo sợi: [worm]con tằm. Năm hai nghìn không trăm hai mươi ba, người ta cấy gen nhện vào tằm, và tằm nhả ra [silk]sợi tơ nhện. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Bạn dệt xong áo. Con mặc vào, [fit]vừa in, chạy ù ra sân. {pause=0.4}
+Cho đến khi trời [rain]đổ mưa. Tơ nhện gặp ẩm thì [shrink]co rút lại, có thể ngắn đi một nửa. Cái áo bó dần, bó dần. {pause=0.3}
+Bạn cởi vội áo cho con. Giờ nó vừa in [doll]con gấu bông. Tơ nhện bền hơn thép, sách nói đúng. Nhưng làm ra nó đã khó. Giữ nó [end]khô còn khó hơn.

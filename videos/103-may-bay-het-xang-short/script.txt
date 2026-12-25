@@ -1,0 +1,14 @@
+# Video 103 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–96; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần hai, ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Máy bay hết xăng giữa trời có rơi như hòn đá không?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "máy bay hết xăng" MẠNH (3 Short mới từ 20 nghìn view, cao nhất 337K).
+# Nguồn: Chuyến bay Air Canada 143, 'Gimli Glider', 23/7/1983 (Wikipedia, CBC Archives, Hội đồng điều tra Canada): Boeing 767 hết nhiên liệu ở độ cao 41.000 feet (12.500 m) vì tính nhầm đơn vị; chong chóng gió khẩn cấp (ram air turbine) bung ra cấp điện và thuỷ lực; cơ trưởng Pearson lái nghiêng trượt cạnh (sideslip) để giảm độ cao; hạ xuống đường băng quân sự cũ ở Gimli đã thành đường đua, hôm đó có người và trẻ em đạp xe trên đường băng; càng mũi sập, mũi cạ đường toé lửa; cả 69 người đều sống. Tỉ lệ lượn khoảng 12:1 (số phổ thông, chưa tra báo cáo gốc).
+Bạn là cơ trưởng. Con gái bạn ngồi ở [seat]hàng ghế đầu, chuyến bay đầu tiên trong đời. Ở độ cao [high]mười hai cây số, cả hai động cơ cùng [quiet]im bặt. Hết xăng. {pause=0.3}
+Bạn tưởng máy bay sẽ rơi như hòn đá. Nhưng nó [glide]không rơi. Cánh vẫn nâng, miễn là máy bay còn lao tới. Thế nên bạn [nose]chúi mũi xuống một chút. Cứ xuống một cây số, bạn lượn được [ratio]hơn mười cây số. {pause=0.3}
+Nhưng động cơ tắt thì điện cũng tắt. Màn hình [black]tối đen, tay lái nặng trịch. Thế nên dưới bụng máy bay bung ra [rat]một cái chong chóng nhỏ. Gió quay nó, cho bạn vừa đủ điện để lái. {pause=0.3}
+Nhưng lượn thì chỉ có [once]một lần hạ cánh, không bay vòng lại được. Thế nên bạn nhắm [strip]một đường băng cũ ở gần nhất. {pause=0.3}
+Nhưng tới nơi, bạn còn [toohigh]quá cao. Thế nên bạn [slip]lái nghiêng máy bay, cho nó trôi ngang trong gió để xuống nhanh hơn. Bánh xe [touch]chạm đất. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Mọi người vỗ tay. Bạn nhìn qua kính lái. {pause=0.4}
+Giữa đường băng có [kids]hai đứa trẻ đang đạp xe. Đường băng này bỏ lâu rồi, thành chỗ chơi. Mà máy bay tắt động cơ thì [silent]không có tiếng. Bạn [brake]đạp phanh hết cỡ. Mũi máy bay cạ xuống đường, toé lửa, và [stop]dừng lại kịp. {pause=0.3}
+Chuyện này có thật, năm một chín tám ba, ở Canada. Cả sáu mươi chín người đều sống. Con gái hỏi: hết xăng sao mình không rơi hả bố? Vì máy bay nào cũng là [paper]một chiếc tàu lượn. Chỉ là hôm đó, nó [end]phải nhớ ra.

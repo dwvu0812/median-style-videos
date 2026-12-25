@@ -1,0 +1,14 @@
+# Video 104 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–96; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần hai, ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Thiên thạch lao tới Trái Đất, bạn chặn nó bằng gì?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "chặn thiên thạch" MẠNH (2 Short mới từ 20 nghìn view, cao nhất 516K).
+# Nguồn: NASA DART (26/9/2022), Thomas và cộng sự, Nature 2023: tàu nặng khoảng 570 kg đâm vào tiểu hành tinh Dimorphos (rộng khoảng 160 m) ở khoảng 6,1 km/giây (hơn 22.000 km/giờ); chu kỳ quay quanh Didymos ngắn đi 33 phút. NASA Planetary Defense: cho nổ có thể làm vỡ thành nhiều mảnh vẫn bay tiếp; làm lệch quỹ đạo cần làm sớm nhiều năm. Thiên thạch Chelyabinsk (Nga, 15/2/2013): rộng khoảng 20 m, tới từ phía Mặt Trời nên không ai thấy trước, sóng nổ làm vỡ kính, khoảng 1.500 người bị thương (TỪ TRÍ NHỚ, chưa tra lại hôm nay).
+Con gái xem phim khủng long, quay sang hỏi: [dino]thiên thạch giết hết khủng long, thế mình có sao không bố? Đúng lúc đó, đài báo: [rock]một tảng đá to bằng sân bóng sắp đâm vào Trái Đất. Bạn [vow]nhận việc chặn nó. {pause=0.3}
+Bạn làm như trong phim: [nuke]bắn nổ nó. Nhưng nổ tung thì một tảng đá thành [shards]cả nghìn mảnh, vẫn bay tiếp đúng đường cũ. Một viên đạn hoá thành một chùm đạn. {pause=0.3}
+Thế nên bạn không phá nữa. Bạn chỉ [nudge]đẩy nó lệch đi. Nhưng tảng đá nặng hàng triệu tấn, tên lửa nào đẩy nổi? Thế nên bạn cho [ram]một con tàu đâm thẳng vào nó, thật nhanh. {pause=0.3}
+Năm hai nghìn không trăm hai mươi hai, người ta thử thật. Một con tàu nặng hơn nửa tấn đâm vào một tảng đá, nhanh [fastram]hơn hai mươi hai nghìn cây số một giờ. Đường bay của tảng đá [shift]đổi thật: mỗi vòng ngắn đi ba mươi ba phút. {pause=0.3}
+Nhưng cú đâm chỉ làm nó lệch [tiny]một chút xíu. Muốn chút xíu ấy thành trượt hẳn Trái Đất, phải đâm [early]sớm trước nhiều năm. Thế nên bạn đâm từ rất sớm. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Tảng đá [miss]trượt qua, cách Trái Đất một quãng xa. {pause=0.4}
+Cho đến một buổi sáng, bầu trời [flash]loé sáng, kính cửa vỡ loảng xoảng. Một tảng đá khác, nhỏ hơn, tới từ [sunside]phía Mặt Trời. Chói quá, không kính nào thấy. Chuyện này đã xảy ra ở Nga, năm [chely]hai nghìn mười ba. {pause=0.3}
+Bạn ôm con, phủi mảnh kính trên tóc. Mình có sao không bố? Chặn thì mình biết cách rồi. Việc khó nhất là [look]nhìn thấy nó [end]kịp lúc.

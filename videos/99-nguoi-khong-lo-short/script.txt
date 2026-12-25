@@ -1,0 +1,14 @@
+# Video 99 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–96; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần hai, ngày 25/12. Chủ nhân đã duyệt hình ngày 25/12.
+# Tiêu đề: Nếu bạn cao bằng toà nhà, bạn có đứng nổi không?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "người khổng lồ" MẠNH (8 Short mới từ 20 nghìn view, cao nhất 964K).
+# Nguồn: Galileo Galilei, 'Hai khoa học mới' (1638): định luật bình phương – lập phương. Phóng to 10 lần thì thể tích và cân nặng gấp 1.000, tiết diện xương và diện tích da chỉ gấp 100 (tự tính: 1,7 m × 10 = 17 m; 70 kg × 1.000 = 70 tấn). J. B. S. Haldane, 'On Being the Right Size' (1926). Hươu cao cổ có huyết áp khoảng gấp đôi người để đưa máu lên đầu (sinh lý học động vật). Voi dùng tai để toả nhiệt; động vật nhỏ mất nhiệt nhanh (sinh học đại cương).
+Đêm pháo hoa, con trai [crowd]bị che hết. Con ước: giá mà bố cao bằng toà nhà. Bạn uống [potion]thuốc lớn, cao gấp mười lần: [tall]mười bảy mét. {pause=0.3}
+Nhưng cao gấp mười thì rộng và dày cũng gấp mười. Bạn nặng gấp [thousand]một nghìn lần: bảy mươi tấn. Còn xương chân chỉ khoẻ lên gấp [hundred]một trăm. Bước đầu tiên, chân bạn [snap]gãy. {pause=0.3}
+Thế nên bạn làm chân [pillar]to như cột đình, thẳng đứng như chân voi. Đứng được rồi. Nhưng đầu bạn giờ ở tít trên cao, tim [heart]không bơm nổi máu lên tới não. Bạn hoa mắt. {pause=0.3}
+Thế nên bạn làm tim [bigheart]to bằng cái tủ lạnh, bơm mạnh gấp đôi, như tim hươu cao cổ. Nhưng thân bạn sinh nhiệt gấp một nghìn, mà da để toả nhiệt chỉ rộng gấp một trăm. Bạn [hot]nóng hầm hập. {pause=0.3}
+Thế nên bạn mọc thêm [ears]đôi tai thật to để quạt cho mát, như voi. Giờ thì [ok]ổn cả rồi. Bạn đứng vững, mát, tỉnh táo. Con trèo lên vai, [watch]xem pháo hoa. {pause=0.4}
+Cho đến khi con [look]nhìn sang bạn. Chân cột đình. Tai quạt mo. Ngực to như cái thùng. Bạn [shape]không còn hình người nữa. {pause=0.3}
+Vì mỗi hình dáng chỉ hợp với [size]một cỡ. Con kiến phóng to thì sụp. Con voi thu nhỏ thì chết rét. Gần bốn trăm năm trước, ông [galileo]Galileo đã tính ra điều này. {pause=0.3}
+Bạn uống thuốc nhỏ lại, rồi [lift]công kênh con lên vai. Cao thêm chưa tới [onemeter]một mét. Nhưng vừa đủ để con thấy [end]pháo hoa.
