@@ -1,0 +1,14 @@
+# Video 109 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–106; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần ba, ngày 25/12. Chủ nhân đã duyệt ngày 26/12 ("Duyệt, đưa Muse").
+# Tiêu đề: Bạn có bắt được một ngôi sao băng không?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "sao băng" MẠNH (8 Short mới từ 20 nghìn view, cao nhất 683K).
+# Nguồn: Rojas và cộng sự, Earth & Planetary Science Letters 2021 (CNRS; Space.com, Science News): khoảng 5.200 tấn bụi vũ trụ (vi thiên thạch) rơi tới mặt đất mỗi năm, đo từ tuyết ở Dome C, Nam Cực. Genge và Larsen, tạp chí Geology 2017 (Imperial College; Smithsonian): khoảng 500 vi thiên thạch lấy từ khoảng 300 kg cặn máng nước mái nhà, phần lớn ở Oslo; cách làm: rửa, sàng, dùng nam châm. Sao băng: hạt bụi đá lao vào khí quyển ở 11–72 km/giây, cháy sáng ở độ cao khoảng 70–100 km (NASA, Hội Sao băng Mỹ; TỪ TRÍ NHỚ). Nam Cực là nơi tìm được nhiều thiên thạch nhất vì đá đen nổi trên băng trắng (chương trình ANSMET; TỪ TRÍ NHỚ).
+Một vệt sáng [streak]xẹt qua trời. Con gái reo lên: sao băng! Bố bắt cho con một ngôi đi! Bạn [vow]hứa. Bạn tưởng đó là một ngôi sao rơi. Nhưng nó chỉ là [grain]một hạt bụi đá, nhỏ như hạt cát. {pause=0.3}
+Nó sáng vì nó lao vào không khí nhanh hơn [fast]viên đạn mấy chục lần, và cháy lên ở độ cao [high]gần một trăm cây số. Thế nên bạn bay lên đó, giăng [net]một cái lưới. {pause=0.3}
+Nhưng hạt cát bay nhanh thế thì [hole]xuyên thủng lưới, như đạn. Thế nên bạn thôi bắt nó trên trời. Bạn chờ nó [land]rơi xuống đất. {pause=0.3}
+Nhưng gần hết sao băng [burn]cháy sạch trước khi chạm đất. Chỉ viên nào đủ to mới còn sót lại [stone]một hòn đá đen. Mà đá đen thì lẫn vào [rocks]muôn vàn hòn đá khác. {pause=0.3}
+Thế nên bạn tới nơi [ice]không có hòn đá nào khác: cánh đồng băng Nam Cực. Trên nền trắng, bạn thấy [black]một chấm đen. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Bạn mang hòn đá trời về. Con cầm lên, [sad]xị mặt: nó có sáng đâu bố. {pause=0.4}
+Bạn [stuck]bí. Rồi bạn đọc được một chuyện. Mỗi năm có hơn [tons]năm nghìn tấn bụi sao rơi xuống Trái Đất, rơi lên mọi nơi. Năm hai nghìn mười bảy, người ta tìm thấy chúng trong [gutter]máng nước trên mái nhà, giữa thành phố. {pause=0.3}
+Bạn leo lên mái, vét một nắm bụi, rà [magnet]nam châm qua, rồi cho con soi [lens]kính lúp. Giữa đám bụi có một viên bi tròn xíu, bóng loáng. Sao băng không cần bắt. Nó vẫn rơi xuống [roof]mái nhà mình. Chỉ cần biết [end]chỗ tìm.

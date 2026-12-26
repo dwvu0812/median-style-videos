@@ -1,0 +1,14 @@
+# Video 114 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–106; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần ba, ngày 25/12. Chủ nhân đã duyệt ngày 26/12 ("Duyệt, đưa Muse").
+# Tiêu đề: Sao chim đậu dây điện không bị giật?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "vì sao chim đậu dây điện không bị giật" MẠNH (2 Short mới từ 20 nghìn view, cao nhất 47K).
+# Nguồn: Vật lý phổ thông: dòng điện chỉ chạy qua vật khi hai đầu vật có điện áp khác nhau; chim đậu hai chân trên cùng một dây nên gần như không có chênh lệch. Wikipedia 'Live-line working', OSHA 1910.269, Hubbell Power Systems: thợ làm việc tay trần trên đường dây đang có điện mặc bộ áo dẫn điện (lồng Faraday), được nối vào dây để cùng điện áp với dây, có thể tiếp cận bằng trực thăng; chính các nguồn này so sánh với con chim đậu trên dây. Lưới điện trung thế ở Việt Nam: 22 kV (22.000 vôn); điện trong nhà 220 vôn. Ngành điện Việt Nam nhiều lần cảnh báo không thả diều, không tự gỡ diều gần đường dây.
+Diều của con trai [kite]mắc lên dây điện. Con chỉ: mấy con chim [birds]đậu trên đó có sao đâu bố. Bố trèo lên lấy đi! Bạn [ladder]dựng thang. Nhưng bạn dừng lại, nghĩ đã. {pause=0.3}
+Con chim không sao vì hai chân nó đậu trên [onewire]cùng một sợi dây. Điện chỉ chạy qua người khi có [path]lối để đi, từ chỗ điện cao xuống chỗ điện thấp. Con chim không cho nó lối nào. {pause=0.3}
+Còn bạn đứng trên thang, thang chạm [ground]đất. Tay bạn chạm dây, là điện có ngay một lối xuống đất: [through]xuyên qua người bạn. Thế nên bạn đeo [gloves]găng cao su rửa bát. {pause=0.3}
+Nhưng dây ngoài đường mang điện [kv]hai mươi hai nghìn vôn, gấp một trăm lần ổ điện trong nhà. Găng mỏng thế thì điện [spark]đánh xuyên qua. Thế nên bạn dùng [pole]cây sào tre để khều. Nhưng tre ẩm vẫn dẫn điện. {pause=0.3}
+Thế nên bạn làm y như chim: không chạm đất. Bạn xuống từ [heli]trực thăng, chỉ chạm đúng một sợi dây. Thợ điện đường dây cao thế làm thật như vậy, trong [suit]bộ áo dệt sợi kim loại. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Bạn ngồi trên dây như một con chim, tay cầm [gotkite]con diều. {pause=0.4}
+Rồi bạn nhìn [down]xuống. Xuống bằng cách nào? Chỉ cần chân chạm [touchpole]cột điện, hay với tay sang sợi dây bên cạnh, là điện có lối đi. Con chim thì [flyoff]bay đi được. Bạn thì không. {pause=0.3}
+May là bạn mới chỉ nghĩ, chưa trèo. Bạn cất thang, gọi [call]điện lực tới gỡ. Chim không bị giật không phải vì nó giỏi. Nó chỉ không bao giờ chạm vào [never]hai thứ [end]cùng lúc.

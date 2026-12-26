@@ -1,0 +1,14 @@
+# Video 112 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–106; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần ba, ngày 25/12. Chủ nhân đã duyệt ngày 26/12 ("Duyệt, đưa Muse").
+# Tiêu đề: Sao máy bay không bay thẳng lên vũ trụ?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "máy bay lên vũ trụ" MẠNH (3 Short mới từ 20 nghìn view, cao nhất 227K).
+# Nguồn: X-15 chuyến 91 (Wikipedia, NASA, Space.com): ngày 22/8/1963 phi công Joseph Walker đưa máy bay tên lửa X-15 lên 107,96 km, không trọng lượng khoảng 5 phút, tốc độ cao nhất 6.106 km/giờ. Ranh giới vũ trụ quy ước (đường Kármán): 100 km. Trạm vũ trụ quốc tế bay ở khoảng 400 km với khoảng 28.000 km/giờ (NASA). Máy bay chở khách bay ở khoảng 10–12 km; máy bay phản lực bay bằng cao nhất khoảng 26 km (SR-71; TỪ TRÍ NHỚ). Tự tính: 6.106 / 28.000 ≈ một phần năm; năng lượng chuyển động tỉ lệ với bình phương tốc độ nên gấp khoảng 21 lần. Hà Nội – Hạ Long theo đường bộ khoảng 150 km.
+Trên máy bay, con gái dí mũi vào [window]cửa sổ: mình ở [tenkm]mười cây số rồi. Vũ trụ ở một trăm cây số. Bố bay lên thêm tí nữa đi! Bạn là phi công. Bạn [pull]kéo cần lái. {pause=0.3}
+Nhưng càng lên cao, không khí càng [thin]loãng. Cánh máy bay cần không khí để tựa lên. Lên chừng [twenty]hai, ba mươi cây số, cánh hết chỗ tựa. Máy bay [sink]không lên nổi nữa. {pause=0.3}
+Thế nên bạn bay thật nhanh, để cánh vẫn tựa được. Nhưng động cơ cũng cần [oxy]hút không khí để đốt xăng. Không khí loãng quá, động cơ [flame]tắt lửa. {pause=0.3}
+Thế nên bạn mang theo [tank]bình ô xy cho động cơ. Thế thì nó không còn là máy bay nữa. Nó là [rocketplane]tên lửa có cánh. Năm một chín sáu ba, một chiếc như thế đã lên tới [x15]một trăm lẻ tám cây số. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Trời ngoài cửa sổ [black]đen kịt. Con gái [floatg]lơ lửng khỏi ghế, cười khanh khách: mình tới vũ trụ rồi! {pause=0.4}
+Năm phút sau, hai bố con [falling]rơi xuống lại. Vì lên tới vũ trụ không khó bằng [stay]ở lại đó. Trạm vũ trụ không rơi không phải vì nó ở cao. Nó bay ngang cực nhanh: [orbit]hai mươi tám nghìn cây số một giờ. {pause=0.3}
+Chiếc tên lửa có cánh năm ấy mới đạt [fifth]một phần năm tốc độ đó. Muốn ở lại, bạn phải nhanh gấp năm, và tốn sức [fuel]gấp hơn hai mươi lần. {pause=0.3}
+Bạn hạ cánh. Con gái hỏi: vũ trụ gần thế, sao khó vậy bố? Vũ trụ không [far]ở xa. Nó gần hơn từ Hà Nội ra Hạ Long. Cái khó không phải là lên. Cái khó là [end]đừng rơi xuống.

@@ -1,0 +1,14 @@
+# Video 116 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–106; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần ba, ngày 25/12. Chủ nhân đã duyệt ngày 26/12 ("Duyệt, đưa Muse").
+# Tiêu đề: Đi bộ một vòng quanh Trái Đất mất bao lâu?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "đi bộ quanh trái đất" MẠNH (2 Short mới từ 20 nghìn view, cao nhất 318K).
+# Nguồn: Guinness World Records, Wikipedia, History.com: Dave Kunst (Mỹ) đi bộ vòng quanh thế giới từ 20/6/1970 tới 5/10/1974, thật sự bước khoảng 14.450 dặm (khoảng 23.250 km), qua biển bằng máy bay, mòn 21 đôi giày (có nguồn ghi 22); Guinness ghi là chuyến đi bộ vòng quanh thế giới đầu tiên được xác nhận (có tài liệu nêu một người đi từ 1894–1898). Chu vi Trái Đất ở xích đạo: 40.075 km; khoảng 71% bề mặt là nước. Tự tính: 40.000 / 5 = 8.000 giờ ≈ 333 ngày; 40.000 / 30 km mỗi ngày ≈ 1.333 ngày ≈ 3,65 năm; 40.000 / 3 km mỗi ngày ≈ 13.333 ngày ≈ 36,5 năm. Ở điểm cực Nam mọi kinh tuyến gặp nhau, nên đi một vòng nhỏ quanh cọc mốc là đi qua mọi kinh tuyến.
+Con gái xoay [globe]quả địa cầu: đi bộ một vòng mất bao lâu hả bố? Bạn bấm máy tính. Một vòng dài [forty]bốn mươi nghìn cây số. Đi không nghỉ thì [oneyear]chưa đầy một năm. Bạn hứa: sinh nhật sau, bố về. Bạn [go]lên đường. {pause=0.3}
+Nhưng người thì phải [sleepc]ngủ, phải ăn. Mỗi ngày bạn chỉ đi được chừng [thirty]ba mươi cây số. Một năm hoá thành [fouryears]gần bốn năm. {pause=0.3}
+Thế nên bạn đi nhanh hơn. Nhưng giày [shoes]mòn thủng đế sau mỗi nghìn cây số. Người đầu tiên đi bộ vòng quanh thế giới đã đi hỏng [pairs]hai mươi mốt đôi. {pause=0.3}
+Thế nên bạn kéo theo [cart]một xe giày. Nhưng rồi bạn đứng trước [ocean]biển. Bảy phần mười mặt Trái Đất là nước. Người đi bộ ấy cũng phải [plane]lên máy bay qua biển, và vẫn mất [four]hơn bốn năm. {pause=0.3}
+Sinh nhật con [cake]qua mất rồi. Bạn ngồi bên bờ biển, nhìn [map]bản đồ. Rồi bạn thấy: một vòng quanh Trái Đất đâu cứ phải là vòng [equator]to nhất. {pause=0.3}
+Càng gần cực, vòng tròn quanh Trái Đất càng [small]nhỏ lại. Thế nên bạn bay tới [pole]Nam Cực, tìm cây cọc cắm ở đúng điểm cực, và bước [ten]mười bước quanh nó. Bạn vừa đi qua [alllines]mọi múi giờ. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Bạn về kịp sinh nhật năm sau, khoe: bố đi một vòng rồi nhé. Con gái [frown]khoanh tay: thế là ăn gian. {pause=0.4}
+Con nói đúng. Nên từ hôm ấy, [walk]mỗi chiều hai bố con đi bộ ba cây số, rồi tô dần lên quả địa cầu. Đi bộ một vòng Trái Đất mất bao lâu? Nếu không vội thì [lifetime]khoảng ba mươi sáu năm. Vừa kịp lúc con có một đứa nhỏ [end]đi cùng.

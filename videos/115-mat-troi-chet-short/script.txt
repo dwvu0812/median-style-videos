@@ -1,0 +1,14 @@
+# Video 115 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–106; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần ba, ngày 25/12. Chủ nhân đã duyệt ngày 26/12 ("Duyệt, đưa Muse").
+# Tiêu đề: Khi Mặt Trời chết, Trái Đất chạy đi đâu?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "mặt trời chết" MẠNH (2 Short mới từ 20 nghìn view, cao nhất 37K).
+# Nguồn: Astronomy Magazine ('Time will tell', 2004): khoảng 1 tỷ năm nữa Mặt Trời sáng hơn 10%, biển bắt đầu bốc hơi; sau đó thành sao khổng lồ đỏ, phình ít nhất 100 lần. Korycansky, Laughlin, Adams, Astrophysics and Space Science 2001 ('Astronomical engineering: a strategy for modifying planetary orbits'): cho một thiên thể lớn bay sượt qua Trái Đất nhiều lần để đẩy quỹ đạo ra xa dần; ScienceDaily 2008 tóm tắt: một lần sượt qua mỗi khoảng 6.000 năm. Schröder và Smith 2008: nếu không dời, Trái Đất bị nuốt sau khoảng 7,6 tỷ năm. Sau giai đoạn khổng lồ đỏ, Mặt Trời thành sao lùn trắng cỡ Trái Đất, nguội dần (thiên văn đại cương; TỪ TRÍ NHỚ). 'Năm tỷ năm' là số tròn hay dùng; có nguồn ghi 6 tỷ.
+Con trai trồng [flower]một chậu hoa hướng dương, hỏi: Mặt Trời có tắt không bố? Có, nhưng còn chừng [five]năm tỷ năm nữa. Con lo: thế lúc đó hoa của con thì sao? Bạn [vow]hứa lo việc đó. {pause=0.3}
+Nhưng rắc rối tới sớm hơn. Mặt Trời không tắt ngay. Nó [brighter]nóng dần lên. Chừng một tỷ năm nữa, nó sáng hơn một phần mười, đủ để biển [boil]bắt đầu bốc hơi. {pause=0.3}
+Thế nên bạn dời [move]Trái Đất ra xa hơn. Các nhà khoa học đã tính thử cách này: cho một tảng đá lớn [flyby]bay sượt qua Trái Đất, mỗi lần kéo nó ra xa một chút. Cứ sáu nghìn năm một lần, làm suốt [billion]hàng tỷ năm. {pause=0.3}
+Nhưng rồi Mặt Trời [giant]phình to gấp hơn một trăm lần, nuốt sao Thuỷ, sao Kim. Thế nên bạn dời Trái Đất ra xa nữa, tới [jupiter]gần sao Mộc. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Trời ấm vừa phải. Chậu hoa hướng dương [bloom]nở to. {pause=0.4}
+Cho đến khi Mặt Trời [shed]thổi bay lớp vỏ ngoài, co lại thành [dwarf]một cục than hồng, nhỏ bằng Trái Đất. Nó vẫn nóng, nhưng nhỏ quá, sưởi không tới. Trái Đất [frozen]đóng băng. {pause=0.3}
+Thế nên bạn lại dời Trái Đất, lần này [close]vào thật gần, sát bên cục than ấy, như ngồi sát bếp lửa. Nhưng cục than cũng [cool]nguội dần, và không sáng lại nữa. {pause=0.3}
+Bạn kể hết cho con nghe. Con nghĩ một lúc, rồi [seeds]cầm một hạt hướng dương lên: thế thì mình mang hạt đi tìm Mặt Trời khác. Khi Mặt Trời chết, Trái Đất không chạy đâu cho thoát. Thứ chạy được là [end]hạt giống.

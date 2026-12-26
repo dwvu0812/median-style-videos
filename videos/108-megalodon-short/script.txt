@@ -1,0 +1,14 @@
+# Video 108 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–106; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần ba, ngày 25/12. Chủ nhân đã duyệt ngày 26/12 ("Duyệt, đưa Muse").
+# Tiêu đề: Megalodon còn trốn dưới đáy biển không?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "megalodon" MẠNH (9 Short mới từ 20 nghìn view, cao nhất 585K).
+# Nguồn: Bảo tàng Lịch sử Tự nhiên London (NHM, 'Megalodon: the truth about the largest shark that ever lived'): răng dài tới 18 cm; ước lượng dài 15–18 m; sống ở vùng biển ấm nhiệt đới và cận nhiệt đới; gần như mọi hoá thạch là răng. Wikipedia: nghiên cứu 2025 dựa trên cột sống ước lượng tới 24,3 m; tuyệt chủng khoảng 3,6 triệu năm trước (đánh giá 2019), có nguồn ghi 2,6 triệu năm. Cá mập thay răng suốt đời, rụng hàng nghìn cái (sinh học đại cương). Lý do 'không thể còn sống' (không răng mới, không vết cắn trên cá voi, không ai thấy) là lập luận chung của NHM và các nhà cổ sinh.
+Con trai được tặng [tooth]một cái răng cá mập hoá thạch, to bằng bàn tay. Con bảo: con cá này chắc còn trốn dưới [deep]đáy biển sâu. Bố tìm nó đi! Bạn [vow]lên tàu lặn. {pause=0.3}
+Bạn lặn xuống [dark]chỗ sâu nhất, tối nhất. Nhưng megalodon là cá của [warm]vùng nước ấm, gần bờ. Dưới này chỉ có nước lạnh buốt, và rất ít mồi. {pause=0.3}
+Thế nên bạn quay lên [shore]vùng biển ấm gần bờ. Nhưng một con cá dài hơn [long]mười lăm mét mà bơi gần bờ, thì tàu thuyền, ngư dân, máy quay phải [seen]thấy nó từ lâu rồi. Không ai thấy cả. {pause=0.3}
+Thế nên bạn thôi tìm nó. Bạn tìm [meal]bữa ăn của nó. Cá to thế phải ăn cá voi. Nhưng trên mình cá voi ngày nay [nobite]không có vết cắn nào cỡ đó. {pause=0.3}
+Thế nên bạn tìm thứ nó [drop]đánh rơi. Cá mập thay răng suốt đời, rụng cả nghìn cái. Bạn rà đáy biển, và nhặt lên [found]một cái răng khổng lồ. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Có răng là có cá. Bạn mang nó đi [lab]đo tuổi. {pause=0.4}
+Cái răng ấy đã [age]khoảng ba triệu năm tuổi. Cái nào nhặt được cũng già như thế. Không có [fresh]một cái răng mới nào. Con cá cuối cùng đã chết từ trước khi có loài người. {pause=0.3}
+Bạn về, đặt cái răng lên bàn, cạnh cái của con. Biển sâu giấu được nhiều thứ. Nhưng một con cá dài hơn [bus]xe buýt, ăn cá voi, rụng răng suốt đời, thì không [hide]trốn được ở [end]đâu cả.

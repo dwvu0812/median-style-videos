@@ -1,0 +1,14 @@
+# Video 113 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–106; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần ba, ngày 25/12. Chủ nhân đã duyệt ngày 26/12 ("Duyệt, đưa Muse").
+# Tiêu đề: Bịt miệng núi lửa lại thì nó có hết phun không?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "núi lửa phun trào" MẠNH (3 Short mới từ 20 nghìn view, cao nhất 534K).
+# Nguồn: Cục Địa chất Mỹ (USGS, Open-File Report 97-724): núi lửa Eldfell trên đảo Heimaey, Iceland, phun từ tháng 1/1973; người dân bơm nước biển lên mặt trước dòng dung nham trong nhiều tháng, tạo một vách đá nguội, giữ được cảng; khoảng một phần ba thị trấn vẫn bị vùi. USGS Volcano Watch và Cục Công viên Quốc gia Mỹ: ngày 27/12/1935 máy bay quân đội thả bom lên dòng dung nham của núi Mauna Loa (Hawaii) đang chảy về phía Hilo; dòng chảy yếu dần và dừng khoảng sáu ngày sau; USGS nói không rõ bom có tác dụng gì, nhiều nhà địa chất nghi ngờ. Núi lửa phun do khí hoà tan trong đá nóng chảy nở ra khi áp suất giảm (ví dụ chai nước ngọt là của USGS). Dòng tro và khí nóng (dòng mạt vụn núi lửa) chạy hàng trăm km/giờ (USGS; TỪ TRÍ NHỚ).
+Ngọn núi sau làng [smoke]bắt đầu nhả khói. Con gái ôm con mèo, hỏi: bố ơi, bố [plugask]bịt nó lại được không? Bạn [vow]hứa. Bạn chở xi măng lên, [plug]đổ kín miệng núi. {pause=0.3}
+Nhưng núi lửa phun vì bên dưới có [gas]khí nén trong đá nóng chảy, như chai nước ngọt bị lắc. Bịt nắp lại thì khí vẫn dồn lên. Áp lực tăng dần, cái nút [crack]bắt đầu nứt. {pause=0.3}
+Thế nên bạn làm ngược lại: [drill]khoan một lỗ bên sườn núi để xả bớt khí. Nhưng xả đột ngột cũng như [soda]mở nắp chai nước ngọt vừa lắc. Tất cả [burst]trào ra cùng lúc. {pause=0.3}
+Thế nên bạn thôi đụng vào ngọn núi. Bạn chỉ chặn [lava]dòng đá nóng đang bò về phía làng. Bạn [bomb]thả bom để nó rẽ hướng. Năm một chín ba lăm, người ta đã thử ở Hawaii. Dòng đá [shrug]vẫn chảy tiếp gần một tuần. {pause=0.3}
+Thế nên bạn dùng [water]nước. Năm một chín bảy ba, dân một hòn đảo ở Iceland bơm nước biển lên dòng đá suốt mấy tháng. Mặt trước của nó [freeze]nguội đi, cứng thành một bức tường. Bạn làm theo. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Dòng đá [stop]dừng lại, cách làng một quãng. Con gái thả con mèo xuống đất. {pause=0.4}
+Cho đến khi trời [ash]tối sầm giữa ban ngày. Thứ nguy hiểm nhất của núi lửa không bò dưới đất. Nó là [cloud]tro và khí nóng, tràn xuống nhanh hơn ô tô. Không bức tường nào chặn được. {pause=0.3}
+Bạn bế con, ôm mèo, [run]lên xe chạy. Bịt núi lửa lại thì nó không hết phun. Chặn thì chỉ chặn được phần chậm nhất. Cách duy nhất có tác dụng là [away]biết trước, và đi [end]thật xa.

@@ -1,0 +1,14 @@
+# Video 111 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–106; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần ba, ngày 25/12. Chủ nhân đã duyệt ngày 26/12 ("Duyệt, đưa Muse").
+# Tiêu đề: Đuổi theo tàu Voyager, bao giờ bạn bắt kịp?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "tàu Voyager" MẠNH (3 Short mới từ 20 nghìn view, cao nhất 179K).
+# Nguồn: NASA/JPL ('Voyager 1 makes history, reaching one light-day from Earth'), EarthSky, Space.com: ngày 18/11/2026 Voyager 1 cách Trái Đất đúng một ngày ánh sáng (25,9 tỷ km, 173 đơn vị thiên văn), sau 49 năm 2 tháng bay; tốc độ khoảng 61.000 km/giờ; phần lớn máy đo đã tắt. Phóng ngày 5/9/1977, mang Đĩa Vàng (tiếng nói, âm nhạc, 115 hình ảnh). Voyager 1 mượn đà sao Mộc (1979) và sao Thổ (1980); các hành tinh ngoài xếp thuận như thế khoảng 175–176 năm một lần (NASA; TỪ TRÍ NHỚ). Khoảng 40.000 năm nữa nó đi qua cách sao Gliese 445 khoảng 1,6 năm ánh sáng (NASA; TỪ TRÍ NHỚ). Tự tính: Voyager đi trước 49 năm; đuổi nhanh gấp đôi thì mất thêm 49 năm; lúc đó nó cách Trái Đất khoảng hai ngày ánh sáng.
+Con trai đọc về [probe]tàu Voyager. Nó mang [disc]một chiếc đĩa vàng, ghi tiếng nói và hình ảnh Trái Đất, bay đi từ năm một chín bảy bảy. Con đưa bạn [drawing]bức vẽ nhà mình: bố dán thêm vào đĩa giúp con. Bạn [vow]lên tàu. {pause=0.3}
+Nhưng Voyager đã chạy trước bạn gần năm mươi năm, với tốc độ [speed]sáu mươi mốt nghìn cây số một giờ. Nó ở xa tới mức ánh sáng cũng phải đi [lightday]trọn một ngày mới tới. {pause=0.3}
+Thế nên bạn cần con tàu nhanh hơn nó. Nhưng chưa con tàu nào [rocket]rời xa Mặt Trời nhanh hơn Voyager. Nó nhanh nhờ [sling]mượn đà của sao Mộc và sao Thổ, lúc các hành tinh xếp hàng. Chuyện đó [rare]hơn một trăm bảy mươi năm mới có một lần. {pause=0.3}
+Thế nên bạn chế [sail]một cánh buồm khổng lồ, để nắng đẩy đi, nhanh gấp đôi Voyager. Nhưng trong lúc bạn đuổi, nó vẫn chạy. Nhanh gấp đôi, bạn vẫn mất [fifty]năm mươi năm mới kịp. {pause=0.3}
+Thế nên bạn [sleep]ngủ suốt chuyến đi. Năm mươi năm sau, bạn mở mắt. Giờ thì [ok]ổn cả rồi. Voyager ở ngay [catch]trước mặt. {pause=0.4}
+Nó [dark]tối om và im lặng: pin đã cạn từ lâu. Bạn dán bức vẽ lên chiếc đĩa. Rồi bạn nhìn [ahead]phía trước. Ngôi sao gần nhất trên đường nó đi còn cách [forty]bốn mươi nghìn năm nữa. {pause=0.3}
+Bạn chụp một tấm ảnh, [send]gửi về nhà. Tín hiệu bay hai ngày mới tới Trái Đất. Người mở thư là [oldson]một người đàn ông tóc bạc: con trai bạn. {pause=0.3}
+Ông ấy nhìn tấm ảnh, thấy bức vẽ năm xưa nằm trên chiếc đĩa vàng. Bắt kịp Voyager không khó. Chỉ cần nhanh gấp đôi, và [life]năm mươi năm [end]cuộc đời.

@@ -118,6 +118,16 @@ python3 scripts/make_srt.py videos/NN-ten/build/timing.json videos/NN-ten/captio
 | 104 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Thiên thạch lao tới Trái Đất, bạn chặn nó bằng gì? | ~69 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [104](videos/104-chan-thien-thach-short/) |
 | 105 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Nếu chạy nhanh như Flash, bạn có tới nơi nguyên vẹn? | ~59 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [105](videos/105-chay-nhanh-nhu-flash-short/) |
 | 106 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Hét thật to thì tiếng có đi nhanh hơn không? | ~68 giây (nháp, 1.0x) | chủ nhân đã duyệt hình, chờ Muse làm âm thanh — [106](videos/106-toc-do-am-thanh-short/) |
+| 107 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Gọi cho người ngoài hành tinh, bao giờ họ trả lời? | ~65 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [107](videos/107-nguoi-ngoai-hanh-tinh-short/) |
+| 108 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Megalodon còn trốn dưới đáy biển không? | ~62 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [108](videos/108-megalodon-short/) |
+| 109 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Bạn có bắt được một ngôi sao băng không? | ~66 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [109](videos/109-sao-bang-short/) |
+| 110 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Nam châm mạnh nhất thế giới hút được gì? | ~70 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [110](videos/110-nam-cham-manh-nhat-short/) |
+| 111 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Đuổi theo tàu Voyager, bao giờ bạn bắt kịp? | ~69 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [111](videos/111-duoi-theo-voyager-short/) |
+| 112 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Sao máy bay không bay thẳng lên vũ trụ? | ~68 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [112](videos/112-may-bay-len-vu-tru-short/) |
+| 113 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Bịt miệng núi lửa lại thì nó có hết phun không? | ~68 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [113](videos/113-bit-nui-lua-short/) |
+| 114 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Sao chim đậu dây điện không bị giật? | ~67 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [114](videos/114-chim-dau-day-dien-short/) |
+| 115 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Khi Mặt Trời chết, Trái Đất chạy đi đâu? | ~67 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [115](videos/115-mat-troi-chet-short/) |
+| 116 | Short (khuôn kể chuyện mới, kể bằng "bạn"): Đi bộ một vòng quanh Trái Đất mất bao lâu? | ~68 giây (nháp, 1.0x) | chủ nhân đã duyệt, chờ Muse làm âm thanh — [116](videos/116-di-bo-quanh-trai-dat-short/) |
 
 ## Cách cũ (v3, ghi màn hình — chỉ để tham khảo video 01–04)
 

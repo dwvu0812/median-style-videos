@@ -1,0 +1,14 @@
+# Video 107 — Lemora Short dọc, khuôn kể chuyện mới (như tập 86–106; đo 25/12, xem INSIGHT-2026-12-25-ke-chuyen.md). Chủ nhân bảo "làm thêm 10 video nữa" lần ba, ngày 25/12. Chủ nhân đã duyệt ngày 26/12 ("Duyệt, đưa Muse").
+# Tiêu đề: Gọi cho người ngoài hành tinh, bao giờ họ trả lời?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Giờ nháp ở 300 tiếng/phút. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem vẫn ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo. Có một lần "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối trả lời câu đầu.
+# Chủ đề đo bằng scripts/topic_demand.py ngày 25/12: "người ngoài hành tinh" MẠNH (9 Short mới từ 20 nghìn view, cao nhất 6,3 triệu).
+# Nguồn: Bức thư Arecibo (Wikipedia, NASA APOD, National Geographic): phát một lần ngày 16/11/1974 từ kính Arecibo, nhắm chùm sao M13 cách hơn 25.000 năm ánh sáng (chùm có vài trăm nghìn ngôi sao); thư tới nơi sau khoảng 25.000 năm, câu đáp về sau gần 50.000 năm. Sao gần nhất ngoài Mặt Trời: Proxima Centauri, khoảng 4,2 năm ánh sáng (NASA). Sóng vô tuyến đi nhanh bằng ánh sáng; âm thanh cần không khí. Tự tính: 2026 − 1974 = 52 năm; 52 / 25.000 ≈ 0,2% = hai phần nghìn.
+Con gái chỉ lên [sky]trời đêm: trên kia có bạn nào không bố? Bố gọi thử đi. Bạn [vow]hứa. Bạn ra sân, [yell]hét thật to lên trời. {pause=0.3}
+Nhưng tiếng hét cần không khí để đi. Lên cao chừng một trăm cây số là [vacuum]hết không khí, tiếng tắt. Thế nên bạn dùng [radio]sóng vô tuyến. Nó đi được trong chỗ trống, và nhanh bằng ánh sáng. {pause=0.3}
+Nhưng trời rộng quá. Ngôi sao gần nhất cũng cách hơn [four]bốn năm ánh sáng. Gửi một câu chào, hơn [eight]tám năm sau mới có câu đáp. Mà chỗ đó chưa chắc có ai. {pause=0.3}
+Thế nên bạn nhắm vào chỗ [cluster]đông sao nhất: một chùm có hàng trăm nghìn ngôi sao. Năm một chín bảy tư, người ta đã làm đúng thế, gửi tới đó [message]một bức thư bằng sóng. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Thư đang bay. Con gái ngồi [wait]chờ bên cửa sổ. {pause=0.4}
+Cho đến khi bạn tính [calc]đường đi. Chùm sao ấy cách ta hai mươi lăm nghìn năm ánh sáng. Thư bay hơn năm mươi năm rồi, mới đi được [tiny]hai phần nghìn quãng đường. Câu trả lời, nếu có, sẽ về sau [fifty]năm mươi nghìn năm. {pause=0.3}
+Bạn không chờ nổi. Con bạn cũng không. Nhưng bạn nghĩ ngược lại: biết đâu [they]họ đã gọi trước, từ rất lâu rồi, và thư của họ [incoming]sắp tới nơi. {pause=0.3}
+Thế nên bạn dựng một cái [dish]chảo thật to, hướng lên trời, và dạy con cách [listen]nghe. Trên kia có ai không, chưa ai biết. Nhưng muốn biết thì gọi thôi chưa đủ. Phải có người [end]ngồi nghe.
