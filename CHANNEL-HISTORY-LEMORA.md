@@ -270,16 +270,28 @@ Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains i
 - Channel at publish: **24 YT subs; TikTok 30 followers, 1.1K likes.**
 - Next: Short 40 đáy biển 26/12 09:00 both places.
 
-## Short 40 "Lặn tới đáy biển: bạn kẹt ở đâu trước?" — TikTok published 26/12 ~09:03, YouTube BLOCKED on 2-Step Verification
+## Short 40 "Lặn tới đáy biển: bạn kẹt ở đâu trước?" published 26/12
 - Second of the reordered 40-44 batch (44 rau muống 25/12, 40 đáy biển 26/12, 43 Everest 27/12, 42 nhà cao 28/12, 41 tủ lạnh 29/12). VieNeu preset natural speed, 48.2s, NO fast cut. Verified not already published (latest both = Short 44).
-- TikTok https://www.tiktok.com/@lemora_science/video/7723427309784403218 (Everyone, comments on, caption per pack; initially Content under review/Only me, 0 views at 09:03 check — recheck flip to Everyone; copyright/music check clean).
-- YouTube NOT yet published: Google 2-Step Verification for alpha.vu12@gmail.com, number 69 — tap Yes then 69 on Galaxy Tab S9 FE, or Gmail app on iPhone XS Max. Once approved: upload mp4 + VN SRT, title "Lặn tới đáy biển: bạn kẹt ở đâu trước?", description/caption per pack, playlist PLNk7xg-eh1FM at end, Education/Vietnamese/Public/comments on/not for kids, related video Short 44 https://youtube.com/shorts/4eVbiCbO2cE (overrides pack's Short 38).
+- TikTok https://www.tiktok.com/@lemora_science/video/7723427309784403218 (Everyone/public, confirmed 27/12 afternoon at 404 views, comments on, caption per pack; copyright/music check clean).
+- YouTube https://youtube.com/shorts/9n54OQknjvg (Public, Education, Vietnamese, comments on, not for kids; VN SRT subtitles published; playlist PLNk7xg-eh1FM; related video Short 44 https://youtube.com/shorts/4eVbiCbO2cE, overriding pack's Short 38). Published after Google 2SV number 69 cleared on retry at user's request.
 - Channel at publish: **26 YT subs (36 videos); TikTok 31 followers, 1,187 likes.**
-- GitHub push of this entry pending (no gh auth in publish run; local file updated).
 
-## Short 43 "Nấu cơm trên đỉnh Everest: có chín nổi không?" — TikTok published 27/12 ~09:04, YouTube BLOCKED on 2-Step Verification
+## Short 43 "Nấu cơm trên đỉnh Everest: có chín nổi không?" published 27/12
 - Third of the reordered 40-44 batch (user approved order 23/12: 44 rau muống 25/12, 40 đáy biển 26/12, 43 Everest 27/12, 42 nhà cao 28/12, 41 tủ lạnh 29/12). VieNeu preset natural speed, 50.8s, NO fast cut. Verified not already published (latest both = Short 40).
-- TikTok https://www.tiktok.com/@lemora_science/video/7723798747347455240 (Everyone, comments on, caption per pack; initially Content under review/Only me, flipped to Everyone/public within ~30s, 0 views at check).
-- YouTube NOT yet published: Google 2-Step Verification for alpha.vu12@gmail.com, number 46 — tap Yes then 46 on Galaxy Tab S9 FE, or Gmail app on iPhone XS Max. Once approved: upload mp4 + VN SRT, title "Nấu cơm trên đỉnh Everest: có chín nổi không?", description/caption per pack, playlist PLNk7xg-eh1FM at end, Education/Vietnamese/Public/comments on/not for kids, related video Short 40 https://youtube.com/shorts/9n54OQknjvg (overrides pack's Short 25).
+- TikTok https://www.tiktok.com/@lemora_science/video/7723798747347455240 (Everyone/public, comments on, caption per pack; 1,280 views/15 shares at ~5h, 2,820 views/138 likes/16 shares at 24h).
+- YouTube https://youtube.com/shorts/LzcAiMiAV8E (Public, Education, Vietnamese, comments on, not for kids; VN SRT subtitles published; playlist PLNk7xg-eh1FM; related video Short 40 https://youtube.com/shorts/9n54OQknjvg, overriding pack's Short 25). Published after Google 2SV number-46 block; retry at user's request passed with no number.
 - Channel at publish: **27 YT subs (37 videos); TikTok 31 followers, 1,199 likes.**
-- GitHub push of this entry pending (no gh auth in publish run; local file updated).
+
+## Short 42 "Xây nhà cao mãi: cái gì hỏng trước?" published 28/12 ~09:05-09:09
+- Fourth of the reordered 40-44 batch (user approved order 23/12: 44 rau muống 25/12, 40 đáy biển 26/12, 43 Everest 27/12, 42 nhà cao 28/12, 41 tủ lạnh 29/12). VieNeu preset natural speed, 49.3s, NO fast cut. No 2SV needed.
+- YouTube https://youtube.com/shorts/C2dCzkkO4K0 (Public, Education, Vietnamese, comments on, not for kids; VN SRT subtitles published; playlist PLNk7xg-eh1FM added — playlist currently titled "Vì sao muỗi CHỈ đốt mỗi bạn?", 41 videos; related video Short 43 Everest https://youtube.com/shorts/LzcAiMiAV8E, overriding pack's Short 44).
+- TikTok https://www.tiktok.com/@lemora_science/video/7724171305225850113 (Everyone/public after initial Under review/Only me, comments on, caption per pack).
+- Channel at publish: **28 YT subs; TikTok 32 followers, 1,340 likes.**
+- Next: Short 41 tủ lạnh 29/12 09:00 both places.
+
+## Short 41 "Mở tủ lạnh cho mát phòng, có được không?" published 29/12 ~08:57-09:02
+- Last of the reordered 40-44 batch (user approved order 23/12: 44 rau muống 25/12, 40 đáy biển 26/12, 43 Everest 27/12, 42 nhà cao 28/12, 41 tủ lạnh 29/12; fridge kept). VieNeu preset natural speed, 47.5s, NO fast cut. Verified not already published (latest both = Short 42). No 2SV needed.
+- YouTube https://youtube.com/shorts/Hi8O0gHE-yQ (Public, Education, Vietnamese, comments on, not for kids; VN SRT subtitles published; playlist PLNk7xg-eh1FM now 43 videos, Short 41 at end after Short 42; related video Short 42 https://youtube.com/shorts/C2dCzkkO4K0, overriding pack's Short 26).
+- TikTok https://www.tiktok.com/@lemora_science/video/7724539114279734546 (Everyone/public after initial Content under review/Only me, comments on, caption per pack; 13 views/3 likes at final check).
+- Channel at publish: **29 YT subs; TikTok 34 followers, 1.4K likes.**
+- Next: Short 45 (45-49 batch) 30/12 09:00 both places.
