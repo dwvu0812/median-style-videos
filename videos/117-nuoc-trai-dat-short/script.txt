@@ -1,0 +1,10 @@
+# Video 117 — Lemora Short dọc, khuôn kể chuyện mới (như 86–116, xem INSIGHT-2026-12-25-ke-chuyen.md). Làm lại 27/12 sau khi chủ nhân chê bản đầu "xấu, không giống các video gần nhất".
+# Tiêu đề: Gom hết nước trên Trái Đất lại thì to cỡ nào?
+# Giọng VieNeu mặc định, tốc độ tự nhiên 1.0x, KHÔNG tăng tốc. Câu đầu KHÔNG nói đáp án.
+# Khuôn: lời kể gọi "bạn" (anh Lem ở trên hình). Mỗi lần hỏng do chính cách sửa trước gây ra. Có một người nhỏ để lo (con gái). Có "ổn cả rồi" giả, rồi mới tới cú lật. Câu cuối nối câu đầu.
+# Nguồn: USGS Water Science School, "How much water is there on Earth?" (nhớ từ trí nhớ, CẦN TRA LẠI): tổng nước ~1.386.000.000 km³ → quả cầu đường kính ~1.385 km; nước ngọt dạng lỏng (gồm nước ngầm) ~10,6 triệu km³ → ~273 km; sông và hồ → ~56 km. Đại dương ~96,5% tổng nước. Mặt Trăng 3.474 km, Trái Đất 12.742 km. Bể bơi chuẩn thi đấu 2.500 m³ = 2,5 triệu lít; 1.386 tỷ km³ = 1,386e21 lít; chia ra ~5,5e14 bể = ~550 nghìn tỷ bể.
+Con gái xoay [globe]quả địa cầu: nếu gom hết nước trên Trái Đất lại, nó to cỡ nào hả bố? Bạn đoán: [moon]chắc cỡ Mặt Trăng. Bạn xách [bucket]cái xô ra vòi nước. {pause=0.3}
+Nhưng một xô [ten]chỉ có mười lít. Thế nên bạn [pool]mượn cả một bể bơi, hai triệu rưỡi lít. Nhưng Trái Đất cần [many]hơn năm trăm nghìn tỷ bể như thế. {pause=0.3}
+Thế nên bạn nhìn ra [sea]biển. Biển giữ gần chín mươi bảy phần trăm số nước. Nhưng làm gì có xô nào bê nổi biển. Thế nên bạn bay [space]lên vũ trụ, để nước tự dồn lại thành một quả cầu. {pause=0.3}
+Giờ thì [ok]ổn cả rồi. Quả cầu nước rộng [km]một nghìn bốn trăm cây số. Bạn khoe con: [half]chưa bằng nửa Mặt Trăng. Con gái nhìn [earthc]Trái Đất bên cạnh, hỏi: [drink]thế nước con uống được đâu? {pause=0.4}
+Bạn tách riêng nước ngọt. Nó rộng [fresh]hai trăm bảy mươi cây số. Còn sông với hồ, [lakes]chỉ năm mươi sáu. Con nói đúng. Nên từ hôm ấy, mỗi tối hai bố con [tap]đi khoá vòi nước. Quả cầu bé thế mà là tất cả nước [end]của chúng ta.
