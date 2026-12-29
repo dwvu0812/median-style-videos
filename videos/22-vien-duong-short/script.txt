@@ -1,0 +1,12 @@
+# Video 22 — Lemora Short dọc, PHONG CÁCH MEDIAN (nền đen, 1 vật ở giữa, trắng/xám + periwinkle/mint, fade chậm, không rung/flash).
+# Giọng Muse smoky_teacup speed 95, xuất xong tăng tốc 1.25x. Câu hỏi trước, đáp án (viên đường) ở ~70%. Câu cuối nối về câu đầu.
+# Nguồn: hạt nhân nhỏ hơn nguyên tử ~100.000 lần (đường kính ~10⁻¹⁵ m vs ~10⁻¹⁰ m); mật độ hạt nhân ~2,3×10¹⁷ kg/m³;
+#   khối lượng loài người ~0,06 Gt C (Bar-On, Phillips, Milo, PNAS 2018) ≈ 400 triệu tấn ướt; 4×10¹¹ kg ÷ 2,3×10¹⁷ ≈ 1,7 cm³ ≈ 1 viên đường
+#   (Astronomy, 3/2023 "The cubic centimeter"); NASA: 1 thìa vật chất sao neutron nặng ~1 tỷ tấn. Đây là thí nghiệm tưởng tượng — nói "nếu".
+[crowd]Lấy hết tám tỷ người trên Trái Đất. [squeeze]Ép lại, thật chặt. Bạn nghĩ nó [guess]to cỡ nào? {pause=0.4}
+Mọi thứ trong bạn làm từ [atom]nguyên tử. Mà nguyên tử, [empty]gần như trống rỗng. {pause=0.3}
+Nếu một nguyên tử to bằng [stadium]sân Mỹ Đình, thì [nucleus]hạt nhân chỉ bằng một hạt gạo ở giữa. [rest]Còn lại là khoảng trống. {pause=0.3}
+Giờ, bỏ hết khoảng trống đi. Tám tỷ người, nặng [mass]bốn trăm triệu tấn, [shrink]co lại thành... {pause=0.5}
+[cube]một viên đường. {pause=0.5}
+Thứ này [star]có thật ngoài vũ trụ: sao neutron. Một thìa của nó, [spoon]nặng cả tỷ tấn. {pause=0.3}
+[share]Gửi cho đứa hay than mình béo. Vì nếu [end]lấy hết tám tỷ người...

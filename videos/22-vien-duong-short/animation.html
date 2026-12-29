@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ép cả 8 tỷ người lại sẽ to cỡ nào?</title>
+<style>
+  html,body { margin:0; background:#000; height:100%; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  svg { height:100vh; width:auto; aspect-ratio:9/16; display:block; background:#000; }
+  html.render svg { width:100vw; height:100vh; }
+  .sans { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; }
+  .serif { font-family:"Palatino","Palatino Linotype","Book Antiqua",Georgia,serif; }
+  .cap { font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; font-weight:800;
+         paint-order:stroke; stroke:#000; stroke-width:12px; stroke-linejoin:round; }
+  #hud { position:fixed; left:8px; top:8px; color:#666; font:12px monospace; }
+  html.render #hud { display:none; }
+</style>
+</head>
+<body>
+<svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1080" height="1920" fill="#000"/>
+  <g id="bg"></g>
+  <g id="world"></g>
+  <g id="fixed"></g>
+  <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+  <g id="caps"></g>
+</svg>
+<div id="hud">space: play · ←/→: ±2s · ?t=12 to jump</div>
+<audio src="build/mix.wav" preload="auto"></audio>
+<script src="build/timing.js"></script>
+<script src="../../template/engine.js"></script>
+<script src="../../template/kit.js"></script>
+<script>
+// Median style: black, one object, white/grey, mint = question, periwinkle = pointed-at; slow fades, draw-on lines, no shake/flash.
+const { $, mk, set, op, ramp, win, bump, lerp, clamp, ease, C } = E;
+const W = 1080, H = 1920;
+const { MINT, PERI, INK, GREY } = COL;
+const K = Kit({ W, H });
+const { T, G, sfx, fit, END } = K;
+const B = E.B;
+const world = $("world"), fixed = $("fixed");
+const FITS = []; const TT = (p, x, y, s, o, w) => { const el = T(p, x, y, s, o); FITS.push([el, w || 980]); return el; };
+const R = E.rng(22);
+const CX = 540, CY = 840;
+const inLoop = (t, a) => clamp(1 - ramp(t, a - 0.5, a) + ramp(t, C.end - 0.4, C.end + 0.2));
+const fade = (el, t, a, b, din = 0.5, dout = 0.4) => op(el, win(t, a, b, din, dout));
+const draw = (el, k) => set(el, { "stroke-dashoffset": 1 - k });
+const line = (p, d, col = INK, w = 3) => mk("path", { d, fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": 1 }, p);
+mk("text", { x: 1040, y: 1880, text: "lemora — 22", class: "sans", "font-size": 24, fill: GREY, opacity: 0.5, "text-anchor": "end" }, fixed);
+
+// people glyph: head + shoulders, line art
+const glyph = (p, col) => { const g = G(p); mk("circle", { cx: 0, cy: -9, r: 6, fill: "none", stroke: col, "stroke-width": 2.4 }, g);
+  mk("path", { d: "M-11 10 Q-11 0 0 0 Q11 0 11 10", fill: "none", stroke: col, "stroke-width": 2.4, "stroke-linecap": "round" }, g); return g; };
+const N = 420, GA = 2.39996;
+const crowdG = G(world);
+const PEOPLE = [...Array(N)].map((_, i) => ({ g: glyph(crowdG, i % 7 === 0 ? INK : GREY), u: Math.sqrt((i + 0.5) / N), a: i * GA, j: R() }));
+const ME = PEOPLE[0]; // the one that becomes "you"
+
+// ── 0. hook ──
+const h1 = TT(fixed, 540, 270, "Ép cả 8 tỷ người lại", { size: 88, w: 800 });
+const h2 = TT(fixed, 540, 385, "sẽ to cỡ nào?", { size: 88, w: 800, fill: MINT });
+const q = T(world, CX, CY + 60, "?", { size: 220, w: 800, fill: MINT });
+const nPeople = TT(fixed, 540, 1290, "8.000.000.000 người", { size: 64, serif: true, italic: true });
+const nMass = TT(fixed, 540, 1290, "≈ 400 triệu tấn", { size: 64, serif: true, italic: true, fill: INK });
+E.on((t) => {
+  const hv = inLoop(t, B[1].start + 0.2); op(h1, hv); op(h2, hv);
+  // crowd radius: hook squeeze, then reappears in part 3 and shrinks to a point
+  const loopBack = ramp(t, C.end - 0.4, C.end + 0.2);
+  const sq = ease.inOut(ramp(t, C.squeeze, C.squeeze + 1.2)) * (1 - loopBack);
+  const shrink = ease.inOut(ramp(t, C.shrink, C.cube - 0.1)) * (1 - loopBack);
+  const Rr = lerp(420, 250, sq) * lerp(1, 0.004, shrink);
+  const sc = lerp(1, 0.72, sq) * lerp(1, 0.02, shrink);
+  const part3 = win(t, B[3].start - 0.3, C.cube, 0.6, 0.15);
+  const crowdV = Math.max(inLoop(t, B[1].start + 0.6), part3);
+  PEOPLE.forEach((p, i) => {
+    let x = CX + Math.cos(p.a) * p.u * Rr, y = CY + Math.sin(p.a) * p.u * Rr, s = sc, o = crowdV * (0.55 + 0.45 * p.j);
+    if (p === ME) { // "you": slides to the centre and grows, then becomes the atom
+      const k = ease.inOut(ramp(t, B[1].start, C.atom - 0.2)) * (1 - loopBack) * (t < B[3].start - 0.3 ? 1 : 0);
+      x = lerp(x, CX, k); y = lerp(y, CY, k); s = lerp(s, 9, k); o = Math.max(o, k * (1 - ramp(t, C.atom - 0.1, C.atom + 0.5)));
+      set(p.g.children[0], { stroke: k > 0.05 ? MINT : INK }); set(p.g.children[1], { stroke: k > 0.05 ? MINT : INK });
+    }
+    set(p.g, { transform: `translate(${x} ${y}) scale(${s})`, opacity: o });
+  });
+  fade(q, t, C.guess, B[1].start + 0.2, 0.5, 0.4);
+  fade(nPeople, t, B[3].start, C.mass - 0.1, 0.5, 0.3); fade(nMass, t, C.mass, C.cube - 0.2, 0.4, 0.3);
+});
+
+// ── 1. atom ──
+const atom = G(world);
+const ORB = [0, 60, 120].map((rot) => { const g = G(atom); set(g, { transform: `translate(${CX} ${CY}) rotate(${rot})` });
+  return { g, path: line(g, "M-300 0 A300 110 0 1 0 300 0 A300 110 0 1 0 -300 0", GREY, 2.5), rot }; });
+const nuc = mk("circle", { cx: CX, cy: CY, r: 10, fill: INK }, atom);
+const EL = ORB.map((o, i) => ({ o, ph: i * 2.1, el: mk("circle", { r: 12, fill: PERI }, atom) }));
+const aLab = TT(fixed, 540, 300, "nguyên tử", { size: 70, serif: true, italic: true });
+const pct1 = TT(fixed, 540, 1200, "≈ 99,9999999999999%", { size: 76, serif: true });
+const pct2 = TT(fixed, 540, 1290, "là khoảng trống", { size: 56, serif: true, italic: true, fill: GREY });
+E.on((t) => {
+  const a = C.atom - 0.2, b = C.stadium - 0.4;
+  op(atom, win(t, a, b, 0.3, 0.5));
+  ORB.forEach((o, i) => draw(o.path, ease.inOut(ramp(t, C.atom + i * 0.25, C.atom + 1.2 + i * 0.25))));
+  EL.forEach((e) => { const th = t * 2.2 + e.ph, x = 300 * Math.cos(th), y = 110 * Math.sin(th), r = (e.o.rot * Math.PI) / 180;
+    set(e.el, { cx: CX + x * Math.cos(r) - y * Math.sin(r), cy: CY + x * Math.sin(r) + y * Math.cos(r), opacity: ramp(t, C.atom + 1.0, C.atom + 1.5) }); });
+  fade(aLab, t, C.atom, b); fade(pct1, t, C.empty, b, 0.6); fade(pct2, t, C.empty + 0.4, b, 0.6);
+});
+
+// ── 2. stadium + grain of rice ──
+const st = G(world);
+const sOuter = line(st, `M${CX - 420} ${CY} A420 300 0 1 0 ${CX + 420} ${CY} A420 300 0 1 0 ${CX - 420} ${CY}`, INK, 3);
+const sInner = line(st, `M${CX - 330} ${CY} A330 220 0 1 0 ${CX + 330} ${CY} A330 220 0 1 0 ${CX - 330} ${CY}`, GREY, 2);
+const pitchFill = mk("rect", { x: CX - 230, y: CY - 145, width: 460, height: 290, fill: "#1C1C1C" }, st);
+const pitch = line(st, `M${CX - 230} ${CY - 145} H${CX + 230} V${CY + 145} H${CX - 230} Z M${CX} ${CY - 145} V${CY + 145}`, GREY, 2.5);
+const midC = line(st, `M${CX - 50} ${CY} A50 50 0 1 0 ${CX + 50} ${CY} A50 50 0 1 0 ${CX - 50} ${CY}`, GREY, 2);
+const rice = mk("ellipse", { cx: CX, cy: CY, rx: 5, ry: 2.2, fill: INK, transform: `rotate(-20 ${CX} ${CY})` }, st);
+const ptr = mk("circle", { cx: CX, cy: CY, r: 34, fill: "none", stroke: PERI, "stroke-width": 4 }, st);
+const ptrLine = mk("path", { d: `M${CX + 26} ${CY - 22} L${CX + 150} ${CY - 230}`, stroke: PERI, "stroke-width": 3 }, st);
+const sLab = TT(fixed, 540, 300, "sân Mỹ Đình", { size: 70, serif: true, italic: true });
+const nLab = T(st, CX + 160, CY - 250, "hạt nhân = hạt gạo", { size: 46, w: 700, fill: PERI, anchor: "middle" });
+const eLab = TT(fixed, 540, 1290, "còn lại: khoảng trống", { size: 56, serif: true, italic: true, fill: GREY });
+E.on((t) => {
+  const a = C.stadium - 0.3, b = B[3].start - 0.3;
+  op(st, win(t, a, b, 0.3, 0.5));
+  draw(sOuter, ease.inOut(ramp(t, C.stadium, C.stadium + 1.0))); draw(sInner, ease.inOut(ramp(t, C.stadium + 0.2, C.stadium + 1.2)));
+  draw(pitch, ease.inOut(ramp(t, C.stadium + 0.4, C.stadium + 1.4))); draw(midC, ease.inOut(ramp(t, C.stadium + 0.6, C.stadium + 1.4)));
+  op(pitchFill, ramp(t, C.rest, C.rest + 0.6) * 0.9);
+  fade(sLab, t, C.stadium, b); op(rice, ramp(t, C.nucleus, C.nucleus + 0.3));
+  const pk = ramp(t, C.nucleus + 0.2, C.nucleus + 0.7); set(ptr, { opacity: pk, r: 34 + 6 * Math.sin(t * 4) }); op(ptrLine, pk); op(nLab, pk);
+  fade(eLab, t, C.rest, b);
+});
+
+// ── 4. sugar cube ──
+const cube = G(world);
+const cubeFace = (pts, fill) => mk("path", { d: "M" + pts.map((p) => p.join(" ")).join(" L") + " Z", fill, stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, cube);
+const s = 130, k87 = 0.87 * s;
+cubeFace([[0, -s], [k87, -s / 2], [0, 0], [-k87, -s / 2]], "#2A2A2A");
+cubeFace([[-k87, -s / 2], [0, 0], [0, s], [-k87, s / 2]], "#1C1C1C");
+cubeFace([[k87, -s / 2], [0, 0], [0, s], [k87, s / 2]], "#141414");
+const cT1 = TT(fixed, 540, 1200, "Một viên đường", { size: 84, w: 800, fill: MINT });
+const cT2 = TT(fixed, 540, 1290, "≈ 1,7 cm³ · nặng 400 triệu tấn", { size: 50, serif: true, italic: true, fill: GREY });
+E.on((t) => {
+  const v = win(t, C.cube - 0.05, C.share - 0.4, 0.5, 0.5);
+  const up = ease.inOut(ramp(t, C.star - 0.2, C.star + 0.8));
+  set(cube, { transform: `translate(${lerp(CX, 250, up)} ${lerp(CY, 520, up)}) scale(${lerp(lerp(0.7, 1, ease.out(ramp(t, C.cube, C.cube + 0.8))), 0.45, up)})`, opacity: v });
+  fade(cT1, t, C.cube, C.star - 0.2, 0.4, 0.3); fade(cT2, t, C.cube + 0.4, C.star - 0.2, 0.5, 0.3);
+});
+
+// ── 5. neutron star + spoon ──
+const ns = G(world);
+const fieldL = [1, -1].map((sgn) => line(ns, `M${CX} ${CY - 120} C${CX + sgn * 330} ${CY - 420} ${CX + sgn * 330} ${CY + 420} ${CX} ${CY + 120}`, PERI, 2.5));
+mk("circle", { cx: CX, cy: CY, r: 120, fill: "#1A1A1A", stroke: INK, "stroke-width": 3 }, ns);
+const nsLab = TT(fixed, 540, 300, "sao neutron", { size: 70, serif: true, italic: true });
+const sp = G(world);
+line(sp, "M-180 0 L40 0", INK, 6);
+mk("ellipse", { cx: 110, cy: 0, rx: 80, ry: 44, fill: "#1A1A1A", stroke: INK, "stroke-width": 4 }, sp);
+mk("path", { d: "M58 -6 Q110 -46 162 -6 Z", fill: INK }, sp);
+const spT = TT(fixed, 540, 1290, "1 thìa ≈ 1 tỷ tấn", { size: 70, serif: true });
+E.on((t) => {
+  const a = C.star - 0.2, b = C.share - 0.4;
+  op(ns, win(t, a, b, 0.6, 0.5)); fieldL.forEach((f, i) => draw(f, ease.inOut(ramp(t, C.star + 0.3 + i * 0.2, C.star + 1.5 + i * 0.2))));
+  set(ns, { transform: `translate(0 ${-140 * ease.inOut(ramp(t, C.spoon - 0.4, C.spoon + 0.4))})` });
+  fade(nsLab, t, C.star, b);
+  set(sp, { transform: `translate(${CX - 20} ${CY + 260})`, opacity: win(t, C.spoon - 0.1, b, 0.5, 0.5) }); fade(spT, t, C.spoon + 0.2, b, 0.5);
+});
+
+// ── 6. share line ──
+const sh1 = TT(fixed, 540, 780, "Gửi cho đứa", { size: 84, w: 800 });
+const sh2 = TT(fixed, 540, 890, "hay than mình béo", { size: 84, w: 800, fill: MINT });
+const sh3 = TT(fixed, 540, 1000, "— nó gần như trống rỗng.", { size: 52, serif: true, italic: true, fill: GREY });
+E.on((t) => { fade(sh1, t, C.share, C.end - 0.4, 0.4, 0.3); fade(sh2, t, C.share + 0.2, C.end - 0.4, 0.4, 0.3); fade(sh3, t, C.share + 0.9, C.end - 0.4, 0.5, 0.3); });
+
+sfx(0.05, "swish", 0.3); sfx(C.squeeze, "riser", 0.35); sfx(C.guess, "ping", 0.45);
+sfx(C.atom, "whoosh", 0.35); sfx(C.empty, "chime", 0.4); sfx(C.stadium, "swish", 0.35); sfx(C.nucleus, "ping", 0.5); sfx(C.rest, "swish", 0.3);
+sfx(C.mass, "tick", 0.4); sfx(C.shrink, "riser", 0.5); sfx(C.cube, "boom", 0.55); sfx(C.star, "whoosh", 0.4); sfx(C.spoon, "stamp", 0.45); sfx(C.share, "swish", 0.35); sfx(C.end, "rise", 0.4);
+const KEY = /^(tỷ|nguyên|trống|hạt|gạo|đường|neutron|tấn|béo)/i, HOT = /^$/;
+
+K.captions({ x: 540, y: 1480, size: 70, maxW: 980, key: KEY, hot: HOT });
+K.camera({ breathe: 0, fadeFixed: false });
+document.fonts.ready.then(() => { FITS.forEach(([el, w]) => fit(el, w)); SFX.sort((a, b) => a.t - b.t); E.start(); });
+</script>
+</body>
+</html>
