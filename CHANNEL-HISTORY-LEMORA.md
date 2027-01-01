@@ -295,3 +295,38 @@ Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains i
 - TikTok https://www.tiktok.com/@lemora_science/video/7724539114279734546 (Everyone/public after initial Content under review/Only me, comments on, caption per pack; 13 views/3 likes at final check).
 - Channel at publish: **29 YT subs; TikTok 34 followers, 1.4K likes.**
 - Next: Short 45 (45-49 batch) 30/12 09:00 both places.
+
+## Short 45 "Bay tới Mặt Trời: bạn chết ở đâu trước?" published 30/12 ~09:00-09:12
+- First of the 2/day cadence (owner chose 29/12: 09:00 + 19:00 Asia/Saigon; queue 45,46,47,48,49,39,50-54,56,57-96 to 24/01/2027). VieNeu preset natural speed, 41.0s, NO fast cut. Verified not already published (latest both = Short 41 tủ lạnh, 29/12). No 2SV needed.
+- YouTube https://youtube.com/shorts/3Jr5HB-kFTs (Public, Education, Vietnamese, comments on, not for kids; VN SRT subtitles published, 10 cues; playlist PLNk7xg-eh1FM now 44 videos, Short 45 at end; related video Short 41 https://youtube.com/shorts/Hi8O0gHE-yQ; copyright + community checks clean).
+- TikTok https://www.tiktok.com/@lemora_science/video/7724913583632502024 (Everyone/public after initial Content under review/Only me, comments on, caption per pack; copyright check clean).
+- Channel at publish: **31 YT subs; TikTok 34 followers, 1,463 likes.**
+- Next: Short 46 30/12 19:00 both places.
+
+## Short 46 "Đi thang bộ lên Mặt Trăng: bỏ cuộc ở đâu trước?" published 30/12 evening
+- Second of the 2/day cadence (09:00 + 19:00). Published both places after user completed Google 2SV blocking the 19:00 slot.
+- YouTube https://youtube.com/shorts/zs2BzFUfFDs (Public, Education, Vietnamese, comments on, not for kids; VN SRT subtitles; playlist PLNk7xg-eh1FM; related video Short 45 https://youtube.com/shorts/3Jr5HB-kFTs).
+- TikTok https://www.tiktok.com/@lemora_science/video/7725067668906085650 (Everyone/public, comments on, caption per pack).
+- Channel at publish: **31 YT subs; TikTok 34 followers.**
+- Next: Short 47 31/12 09:00 both places.
+- Note: history entry added 31/12 morning (push for Shorts 45-46 was unconfirmed; local file ended at Short 45).
+
+## Short 47 "Bơi từ Việt Nam sang Mỹ: chìm ở đâu trước?" published 31/12 ~08:57-09:05
+- 2/day cadence slot 09:00. VieNeu preset natural speed, 39.4s, NO fast cut. Verified not already published (latest both = Short 46). No 2SV needed.
+- YouTube https://youtube.com/shorts/7wcG8h5M-DQ (Public, Education, Vietnamese, comments on, not for kids; VN SRT subtitles published, 9 cues; playlist PLNk7xg-eh1FM now 46 videos; related video Short 46 https://youtube.com/shorts/zs2BzFUfFDs, overriding pack's Short 40; copyright + community checks clean).
+- TikTok https://www.tiktok.com/@lemora_science/video/7725283237882301714 (Everyone/public after initial Content under review/Only me, comments on, caption per pack; slider CAPTCHA cleared before upload).
+- Channel at publish: **35 YT subs; TikTok 34 followers, 1,496 likes.**
+- Next: Short 48 31/12 19:00 both places.
+
+## Short 48 "Xây nhà trong miệng núi lửa: cái gì hỏng trước?" published 31/12 evening
+- 2/day cadence slot 19:00. Published both places after user said "Thử lại" following Google 2SV block (number 78).
+- YouTube https://youtube.com/shorts/G8fqULibcD8 (Public, Education, Vietnamese, comments on, not for kids; VN SRT subtitles; playlist PLNk7xg-eh1FM 47 videos; related video Short 47).
+- TikTok https://www.tiktok.com/@lemora_science/video/7589940387740568839 (Everyone/public, comments on, caption per pack).
+- Next: Short 49 01/01/2027 09:00 both places.
+
+## Short 49 "Nhốt kín một năm: cái gì hết trước?" published 01/01/2027 ~08:57-09:04
+- 2/day cadence slot 09:00. VieNeu preset natural speed, 41.2s, NO fast cut. Verified not already published (latest both = Short 48). No 2SV needed.
+- YouTube https://youtube.com/shorts/7OQkLQVA2gI (Public, Education, Vietnamese, comments on, not for kids; VN SRT subtitles published, 9 cues; playlist PLNk7xg-eh1FM now 48 videos, Short 49 at end; related video Short 48 https://youtube.com/shorts/G8fqULibcD8; copyright + community checks clean).
+- TikTok https://www.tiktok.com/@lemora_science/video/7725653873020505352 (Everyone/public after initial Content under review/Only me, comments on, caption per pack; slider CAPTCHA cleared; copyright check clean).
+- Channel at publish: **42 YT subs; TikTok 34 followers, 1,605 likes.**
+- Next: Short 39 01/01/2027 19:00 both places.
