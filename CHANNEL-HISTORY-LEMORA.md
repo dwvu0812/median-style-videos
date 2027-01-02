@@ -330,3 +330,17 @@ Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains i
 - TikTok https://www.tiktok.com/@lemora_science/video/7725653873020505352 (Everyone/public after initial Content under review/Only me, comments on, caption per pack; slider CAPTCHA cleared; copyright check clean).
 - Channel at publish: **42 YT subs; TikTok 34 followers, 1,605 likes.**
 - Next: Short 39 01/01/2027 19:00 both places.
+
+## Short 39 "Ánh nắng chạm mặt bạn hôm nay đã kẹt trong Mặt Trời hàng chục nghìn năm" published 01/01/2027 19:00 slot
+- 2/day cadence slot 19:00. VieNeu preset natural speed, 27.4s, NO fast cut (built as 38, renumbered 39 on 23/12). Verified not already published (latest both = Short 49).
+- TikTok https://www.tiktok.com/@lemora_science/video/7725808312071064884 (Everyone/public after initial Content under review/Only me, comments on, caption per pack; slider CAPTCHA cleared).
+- YouTube https://youtube.com/shorts/MWCCsXruwws (Public; first attempt hit Google 2-Step Verification number 33 which expired, retry same evening passed with no number needed).
+- Channel at publish: **44 YT subs; TikTok 34 followers, 1,623 likes.**
+- Next: Short 50 02/01/2027 09:00 both places.
+
+## Short 50 "Đêm nay, trên má bạn có một buổi hẹn hò" published 02/01/2027 ~08:55-09:05
+- 2/day cadence slot 09:00. VieNeu preset natural speed, 36.0s, NO fast cut. Verified not already published (latest both = Short 39). No 2SV needed.
+- YouTube https://youtube.com/shorts/3RFTKeCw9iM (Public, Education, Vietnamese, comments on, not for kids; VN SRT subtitles published, 8 cues; playlist PLNk7xg-eh1FM now 50 videos, Short 50 at end; related video Short 39 https://youtube.com/shorts/MWCCsXruwws; pinned comment "Gắn tên đứa cần biết chuyện này.").
+- TikTok https://www.tiktok.com/@lemora_science/video/7726025203892980999 (Everyone/public after initial Content under review/Only me, comments on, caption per pack; slider CAPTCHA cleared).
+- Channel at publish: **44 YT subs; TikTok 33 followers, 1,630 likes.**
+- Next: Short 51 02/01/2027 19:00 both places.
