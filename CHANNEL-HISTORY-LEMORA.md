@@ -344,3 +344,10 @@ Diagnosis: 26-28 longer (51-52s vs 25 46s), abstract mechanism, line1 explains i
 - TikTok https://www.tiktok.com/@lemora_science/video/7726025203892980999 (Everyone/public after initial Content under review/Only me, comments on, caption per pack; slider CAPTCHA cleared).
 - Channel at publish: **44 YT subs; TikTok 33 followers, 1,630 likes.**
 - Next: Short 51 02/01/2027 19:00 both places.
+
+## Short 51 "Sao muỗi chỉ đốt mình bạn?" published 02/01/2027 ~18:59-19:13
+- 2/day cadence slot 19:00. VieNeu preset natural speed, 35.1s, NO fast cut. Verified not already published (latest both = Short 50). No 2SV needed.
+- YouTube https://youtube.com/shorts/muFJc2Tqszc (Public, Education, Vietnamese, comments on, not for kids; VN SRT subtitles published, 9 cues; playlist PLNk7xg-eh1FM now 51 videos, Short 51 at end; related video Short 50 https://youtube.com/shorts/3RFTKeCw9iM, overriding pack's empty related; pinned comment "Gắn tên cái lá chắn muỗi của nhóm bạn."; copyright + community checks clean).
+- TikTok https://www.tiktok.com/@lemora_science/video/7726182029552782610 (Everyone/public after initial Content under review/Only me, comments on, caption per pack; slider CAPTCHA cleared; copyright check clean).
+- Channel at publish: **45 YT subs; TikTok 34 followers, 1,648 likes.**
+- Next: Short 52 03/01/2027 09:00 both places.
